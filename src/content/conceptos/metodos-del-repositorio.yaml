@@ -1,0 +1,9 @@
+nombre: { es: "Métodos de un repositorio", en: "Methods of a repository" }
+tipo: regla
+definicion:
+  es: "Usan palabras del dominio, filtran dentro y hay un repositorio por objeto principal, no por tabla."
+  en: "They use words from the domain, filter inside and there is one repository for each main object, not for each table."
+ejemplo:
+  es: "deCliente(\"Ana\") en lugar de todos() y un filtro fuera."
+  en: "ofCustomer(\"Ana\") instead of all() and a filter outside."
+relacionados: [repositorio, objeto-compuesto-en-el-dominio]

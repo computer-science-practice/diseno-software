@@ -1,0 +1,9 @@
+nombre: { es: "Carga perezosa", en: "Lazy loading" }
+tipo: definicion
+definicion:
+  es: "Traer los objetos relacionados solo cuando se piden. Lo contrario es la carga inmediata."
+  en: "Fetching related objects only when they are asked for. The opposite is eager loading."
+ejemplo:
+  es: "La película de una reserva se lee al llamar a pelicula()."
+  en: "A booking's film is read when film() is called."
+relacionados: [consultas-n-mas-1, tipos-de-representante]

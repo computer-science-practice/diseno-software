@@ -1,0 +1,10 @@
+nombre: { es: "Entidad e identidad", en: "Entity and identity" }
+tipo: definicion
+definicion:
+  es: "Una entidad es un objeto que sigue siendo el mismo aunque cambien sus datos; se reconoce por un número o clave."
+  en: "An entity is an object that is still the same even if its data changes; it is recognised by a number or key."
+ejemplo:
+  es: "La reserva 7 con 2 butacas y, después, con 5."
+  en: "Booking 7 with 2 seats and, later, with 5."
+alias: { es: ["Entidad del dominio"], en: ["Domain entity"] }
+relacionados: [objeto-valor, mapa-de-identidad, { id: bases-datos/clave-primaria, nombre: { es: "Clave primaria", en: "Primary key" } }]

@@ -1,0 +1,10 @@
+nombre: { es: "Registro activo", en: "Active record" }
+tipo: definicion
+definicion:
+  es: "Patrón en que cada objeto es una fila y sabe buscarse, guardarse y borrarse él mismo."
+  en: "Pattern in which each object is a row and knows how to look itself up, save itself and delete itself."
+ejemplo:
+  es: "reserva.guardar()"
+  en: "booking.save()"
+alias: { es: ["Active record"], en: ["Active Record pattern"] }
+relacionados: [repositorio, responsabilidad-unica]

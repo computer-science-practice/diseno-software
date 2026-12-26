@@ -1,0 +1,9 @@
+nombre: { es: "Unidad de trabajo", en: "Unit of work" }
+tipo: definicion
+definicion:
+  es: "Apunta los objetos nuevos, cambiados y borrados durante un caso de uso y los guarda juntos en una transacción."
+  en: "It writes down the new, changed and deleted objects during a use case and saves them together in a transaction."
+ejemplo:
+  es: "Guardar la venta y las butacas ocupadas, o ninguna de las dos."
+  en: "Saving the sale and the seats taken, or neither."
+relacionados: [capa-de-aplicacion, mapa-de-identidad, { id: bases-datos/transaccion, nombre: { es: "Transacción", en: "Transaction" } }]

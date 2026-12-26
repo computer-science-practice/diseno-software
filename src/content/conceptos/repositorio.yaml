@@ -1,0 +1,12 @@
+nombre: { es: "Repositorio", en: "Repository" }
+tipo: definicion
+definicion:
+  es: "Interfaz del dominio que se usa como una colección de objetos en memoria y esconde dónde y cómo se guardan."
+  en: "Domain interface used as a collection of objects in memory, which hides where and how they are saved."
+ejemplo:
+  es: "RepositorioReservas, con ReservasEnMemoria para probar y ReservasSql para trabajar."
+  en: "BookingRepository, with InMemoryBookings for testing and SqlBookings for real work."
+relacionados: [metodos-del-repositorio, dominio-en-el-centro, doble-de-prueba, registro-activo]
+errores:
+  - es: "Que sus métodos reciban trozos de SQL."
+    en: "Its methods receiving pieces of SQL."

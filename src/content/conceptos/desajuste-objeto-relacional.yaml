@@ -1,0 +1,10 @@
+nombre: { es: "Desajuste objeto-relacional", en: "Object-relational mismatch" }
+tipo: definicion
+definicion:
+  es: "Diferencias entre objetos y tablas que obligan a traducir: referencias, listas, valores, herencia e identidad."
+  en: "Differences between objects and tables that force a translation: references, lists, values, inheritance and identity."
+ejemplo:
+  es: "La lista de líneas de un pedido es otra tabla con el número del pedido."
+  en: "The list of lines of an order is another table with the order number."
+alias: { es: ["ORM"], en: ["Object-relational mapping"] }
+relacionados: [herencia-en-tablas, repositorio, { id: bases-datos/clave-foranea, nombre: { es: "Clave foránea", en: "Foreign key" } }]

@@ -1,0 +1,9 @@
+nombre: { es: "Mapa de identidad", en: "Identity map" }
+tipo: definicion
+definicion:
+  es: "Registro de los objetos ya leídos que devuelve siempre el mismo objeto para cada clave."
+  en: "Record of the objects already read that always returns the same object for each key."
+ejemplo:
+  es: "Buscar dos veces la reserva 7 da el mismo objeto."
+  en: "Looking up booking 7 twice gives the same object."
+relacionados: [entidad-e-identidad, unidad-de-trabajo]

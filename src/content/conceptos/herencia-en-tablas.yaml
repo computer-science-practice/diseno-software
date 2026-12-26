@@ -1,0 +1,9 @@
+nombre: { es: "Herencia en tablas", en: "Inheritance in tables" }
+tipo: teorema
+definicion:
+  es: "Todo en una tabla con una columna de tipo, una tabla por clase, o una tabla por clase concreta."
+  en: "Everything in one table with a type column, one table for each class, or one table for each concrete class."
+ejemplo:
+  es: "Tres maneras para Producto, Comida y Bebida."
+  en: "Three ways for Product, Food and Drink."
+relacionados: [desajuste-objeto-relacional]

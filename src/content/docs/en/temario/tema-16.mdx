@@ -1,0 +1,211 @@
+---
+title: 'Topic 16. Saving objects: repositories and persistence'
+description: 'How objects are saved without the rules knowing where: the repository, object identity, the difference between objects and tables, the active record, lazy loading, extra queries and the unit of work.'
+sidebar:
+  label: '16. Saving objects: repositories and persistence'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Objects live in memory and disappear when the program is closed. **Persisting** them means saving them somewhere that lasts: a file or, almost always, a database. This topic is about how to do it **without the domain finding out**.
+
+## The repository
+
+<Explica concepto="repositorio">
+
+**Problem:** the rules need to look up and save objects, but they should not know about SQL, tables or connections.
+
+**Solution:** an interface used **as if it were a collection** of objects in memory: add, look up, remove. The interface belongs to the domain; the class that talks to the database fulfils it.
+
+**Consequences:** the rules are tested with an in-memory repository, and the database can be changed. In exchange, there are more classes, and it is easy to forget that behind `find` there is an expensive trip.
+
+</Explica>
+
+```java
+class Booking {
+    private final int number;
+    private final String customer;
+    private int seats;
+
+    Booking(int number, String customer, int seats) {
+        this.number = number;
+        this.customer = customer;
+        this.seats = seats;
+    }
+
+    int number() {
+        return number;
+    }
+
+    String customer() {
+        return customer;
+    }
+
+    int seats() {
+        return seats;
+    }
+
+    void extend(int quantity) {
+        seats += quantity;
+    }
+}
+
+interface BookingRepository {
+    void save(Booking booking);
+
+    Optional<Booking> find(int number);
+
+    List<Booking> ofCustomer(String customer);
+}
+
+class InMemoryBookings implements BookingRepository {
+    private final Map<Integer, Booking> bookings = new TreeMap<>();
+
+    public void save(Booking booking) {
+        bookings.put(booking.number(), booking);
+    }
+
+    public Optional<Booking> find(int number) {
+        return Optional.ofNullable(bookings.get(number));
+    }
+
+    public List<Booking> ofCustomer(String customer) {
+        return bookings.values().stream()
+            .filter(r -> r.customer().equals(customer))
+            .toList();
+    }
+}
+
+class ExtendBooking {
+    private final BookingRepository bookings;
+
+    ExtendBooking(BookingRepository bookings) {
+        this.bookings = bookings;
+    }
+
+    boolean extend(int number, int quantity) {
+        Optional<Booking> booking = bookings.find(number);
+        if (booking.isEmpty()) {
+            return false;
+        }
+        booking.get().extend(quantity);
+        bookings.save(booking.get());
+        return true;
+    }
+}
+
+BookingRepository bookings = new InMemoryBookings();
+bookings.save(new Booking(1, "Ana", 2));
+bookings.save(new Booking(2, "Leo", 4));
+ExtendBooking useCase = new ExtendBooking(bookings);
+System.out.println(useCase.extend(1, 3));
+System.out.println(useCase.extend(9, 1));
+System.out.println(bookings.ofCustomer("Ana").get(0).seats());
+```
+
+```text
+true
+false
+5
+```
+
+<Diagrama nombre="tema-16/repositorio" />
+
+<Explica concepto="metodos-del-repositorio">
+
+The methods speak **the language of the domain**: `ofCustomer("Ana")`, and not `query("SELECT …")`. There is **one repository for each main object**, not one for each table: the booking is saved whole, with its lines, and the lines have no repository of their own.
+
+Queries go inside. Fetching everything with `all()` and filtering outside works with ten bookings, but not with a million.
+
+</Explica>
+
+## Who is who
+
+<Explica concepto="entidad-e-identidad">
+
+There are two kinds of objects in the domain:
+
+- An **entity** has an **identity**: booking 7 is still number 7 even if its seats change. In the database, the identity is the [[bases-datos/clave-primaria|primary key]].
+- A **value object** does not have one: two prices of €9 are the same. It is not saved on its own, but inside an entity.
+
+That is why two entities are compared by their number, and two values, by their content.
+
+</Explica>
+
+<Explica concepto="mapa-de-identidad">
+
+If booking 7 is looked up twice and **two different objects** come out, the changes to one are not seen in the other, and the last one saved wipes out the first one's. An **identity map** avoids it: it remembers the objects already read and always returns the same one for each key.
+
+</Explica>
+
+## Objects and tables
+
+<Explica concepto="desajuste-objeto-relacional">
+
+Objects and tables do not quite fit. It is the **object-relational mismatch**:
+
+| In objects | In tables |
+|---|---|
+| A reference to another object | A [[bases-datos/clave-foranea|foreign key]] |
+| A list of lines | Another table, which points to the order |
+| A value object, such as a price | One or several columns |
+| Many to many | A table in between |
+| Inheritance | It does not exist: we have to choose |
+| Identity is the object in memory | Identity is the key |
+
+Translation is needed both ways. It can be done by hand, with [[bases-datos/jdbc|JDBC]], or left to a framework (an **ORM**), which is told which class goes to each table.
+
+</Explica>
+
+<Explica concepto="herencia-en-tablas">
+
+There are three ways of storing inheritance. With `Product`, and its subclasses `Food` and `Drink`:
+
+| Way | Tables | Advantage | Drawback |
+|---|---|---|---|
+| All in one | `product`, with a type column | A single query | Empty columns |
+| One for each class | `product`, `food` and `drink` | No gaps | Tables have to be joined |
+| One for each **concrete** class | `food` and `drink` | Simple, separate tables | Asking for "all the products" means putting several together |
+
+</Explica>
+
+<Explica concepto="registro-activo">
+
+Who knows how to save an object?
+
+- **Repository:** somebody else. The object does not know it is saved.
+- **Active record:** **the object itself**. `booking.save()` and `Booking.find(7)`. Each object is a row, with its rules and its SQL.
+
+The active record is shorter and works well if there are few rules and the classes are almost the same as the tables. With many rules, it mixes two responsibilities, and they cannot be tested without a database.
+
+</Explica>
+
+## What reading costs
+
+<Explica concepto="carga-perezosa">
+
+When reading a booking, do we also read its screening, its film and the actors? With **lazy loading** only the booking is fetched, and the rest, when it is asked for. It is a virtual proxy. With **eager loading** everything is fetched at once.
+
+The lazy one avoids reading too much, but it can cause the following problem.
+
+</Explica>
+
+<Explica concepto="consultas-n-mas-1">
+
+100 bookings are shown with the title of their film. One query fetches the bookings and, on each round of the loop, `booking.film()` launches **another**: 1 + 100 = 101 queries, if all the films are different. It is the **N + 1** problem.
+
+It cannot be seen in the code, which is a normal loop, and in tests with three rows it is fast. It is fixed with a method that fetches both things in a single query, with a [[bases-datos/join-on|JOIN]].
+
+</Explica>
+
+## Saving several at once
+
+<Explica concepto="unidad-de-trabajo">
+
+A use case changes several objects, and **all or none** of them have to be saved. A **unit of work** writes down the new, changed and deleted objects, and at the end saves them together in a [[bases-datos/transaccion|transaction]].
+
+The **application layer**, which knows the whole use case, opens and closes it. Many ORMs already include one.
+
+</Explica>

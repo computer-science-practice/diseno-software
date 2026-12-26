@@ -1,0 +1,39 @@
+entidades:
+  AmpliarReserva:
+    nombre: AmpliarReserva|ExtendBooking
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+ampliar(numero: int, n: int): boolean|+extend(number: int, n: int): boolean'
+  RepositorioReservas:
+    nombre: RepositorioReservas|BookingRepository
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+guardar(r: Reserva): void|+save(r: Booking): void'
+    - '+buscar(numero: int): Optional|+find(number: int): Optional'
+    estereotipo: interface
+  ReservasEnMemoria:
+    nombre: ReservasEnMemoria|InMemoryBookings
+    en:
+    - 0.0
+    - 1.0
+  ReservasSql:
+    nombre: ReservasSql|SqlBookings
+    en:
+    - 1.0
+    - 1.0
+relaciones:
+- de: AmpliarReserva
+  a: RepositorioReservas
+  flecha: a
+jerarquias:
+- general: RepositorioReservas
+  especificas:
+  - ReservasEnMemoria
+  - ReservasSql
+  realizacion: true

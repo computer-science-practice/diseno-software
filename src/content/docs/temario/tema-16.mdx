@@ -1,0 +1,211 @@
+---
+title: 'Tema 16. Guardar los objetos: repositorios y persistencia'
+description: 'Cómo se guardan los objetos sin que las reglas sepan dónde: el repositorio, la identidad de los objetos, la diferencia entre objetos y tablas, el registro activo, la carga perezosa, las consultas de más y la unidad de trabajo.'
+sidebar:
+  label: '16. Guardar los objetos: repositorios y persistencia'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los objetos viven en la memoria y desaparecen al cerrar el programa. **Persistir** es guardarlos en un sitio que dure: un archivo o, casi siempre, una base de datos. Este tema trata de cómo hacerlo **sin que el dominio se entere**.
+
+## El repositorio
+
+<Explica concepto="repositorio">
+
+**Problema:** las reglas necesitan buscar y guardar objetos, pero no deberían saber de SQL, tablas ni conexiones.
+
+**Solución:** una interfaz que se usa **como si fuera una colección** de objetos en memoria: añadir, buscar, quitar. La interfaz es del dominio; la clase que habla con la base de datos la cumple.
+
+**Consecuencias:** las reglas se prueban con un repositorio en memoria, y se puede cambiar de base de datos. A cambio, hay más clases, y es fácil olvidar que detrás de `buscar` hay un viaje caro.
+
+</Explica>
+
+```java
+class Reserva {
+    private final int numero;
+    private final String cliente;
+    private int butacas;
+
+    Reserva(int numero, String cliente, int butacas) {
+        this.numero = numero;
+        this.cliente = cliente;
+        this.butacas = butacas;
+    }
+
+    int numero() {
+        return numero;
+    }
+
+    String cliente() {
+        return cliente;
+    }
+
+    int butacas() {
+        return butacas;
+    }
+
+    void ampliar(int cantidad) {
+        butacas += cantidad;
+    }
+}
+
+interface RepositorioReservas {
+    void guardar(Reserva reserva);
+
+    Optional<Reserva> buscar(int numero);
+
+    List<Reserva> deCliente(String cliente);
+}
+
+class ReservasEnMemoria implements RepositorioReservas {
+    private final Map<Integer, Reserva> reservas = new TreeMap<>();
+
+    public void guardar(Reserva reserva) {
+        reservas.put(reserva.numero(), reserva);
+    }
+
+    public Optional<Reserva> buscar(int numero) {
+        return Optional.ofNullable(reservas.get(numero));
+    }
+
+    public List<Reserva> deCliente(String cliente) {
+        return reservas.values().stream()
+            .filter(r -> r.cliente().equals(cliente))
+            .toList();
+    }
+}
+
+class AmpliarReserva {
+    private final RepositorioReservas reservas;
+
+    AmpliarReserva(RepositorioReservas reservas) {
+        this.reservas = reservas;
+    }
+
+    boolean ampliar(int numero, int cantidad) {
+        Optional<Reserva> reserva = reservas.buscar(numero);
+        if (reserva.isEmpty()) {
+            return false;
+        }
+        reserva.get().ampliar(cantidad);
+        reservas.guardar(reserva.get());
+        return true;
+    }
+}
+
+RepositorioReservas reservas = new ReservasEnMemoria();
+reservas.guardar(new Reserva(1, "Ana", 2));
+reservas.guardar(new Reserva(2, "Leo", 4));
+AmpliarReserva caso = new AmpliarReserva(reservas);
+System.out.println(caso.ampliar(1, 3));
+System.out.println(caso.ampliar(9, 1));
+System.out.println(reservas.deCliente("Ana").get(0).butacas());
+```
+
+```text
+true
+false
+5
+```
+
+<Diagrama nombre="tema-16/repositorio" />
+
+<Explica concepto="metodos-del-repositorio">
+
+Los métodos hablan **el idioma del dominio**: `deCliente("Ana")`, y no `consultar("SELECT …")`. Hay **un repositorio por cada objeto principal**, no uno por tabla: la reserva se guarda entera, con sus líneas, y las líneas no tienen repositorio propio.
+
+Las consultas van dentro. Traer todo con `todos()` y filtrar fuera funciona con diez reservas, pero no con un millón.
+
+</Explica>
+
+## Quién es quién
+
+<Explica concepto="entidad-e-identidad">
+
+Hay dos clases de objetos en el dominio:
+
+- Una **entidad** tiene **identidad**: la reserva 7 sigue siendo la 7 aunque cambien sus butacas. En la base de datos, la identidad es la [[bases-datos/clave-primaria|clave primaria]].
+- Un **objeto valor** no la tiene: dos precios de 9 € son el mismo. No se guarda solo, sino dentro de una entidad.
+
+Por eso dos entidades se comparan por su número, y dos valores, por su contenido.
+
+</Explica>
+
+<Explica concepto="mapa-de-identidad">
+
+Si se busca dos veces la reserva 7 y salen **dos objetos distintos**, los cambios de uno no se ven en el otro, y el último que se guarde borra lo del primero. Un **mapa de identidad** lo evita: recuerda los objetos ya leídos y devuelve siempre el mismo para cada clave.
+
+</Explica>
+
+## Objetos y tablas
+
+<Explica concepto="desajuste-objeto-relacional">
+
+Los objetos y las tablas no encajan del todo. Es el **desajuste objeto-relacional**:
+
+| En objetos | En tablas |
+|---|---|
+| Una referencia a otro objeto | Una [[bases-datos/clave-foranea|clave foránea]] |
+| Una lista de líneas | Otra tabla, que apunta al pedido |
+| Un objeto valor, como un precio | Una o varias columnas |
+| Muchos a muchos | Una tabla intermedia |
+| Herencia | No existe: hay que elegir |
+| La identidad es el objeto en memoria | La identidad es la clave |
+
+Hay que traducir en los dos sentidos. Se puede hacer a mano, con [[bases-datos/jdbc|JDBC]], o dejárselo a un framework (un **ORM**), al que se le dice qué clase va a cada tabla.
+
+</Explica>
+
+<Explica concepto="herencia-en-tablas">
+
+Para guardar una herencia hay tres maneras. Con `Producto`, y sus subclases `Comida` y `Bebida`:
+
+| Manera | Tablas | Ventaja | Inconveniente |
+|---|---|---|---|
+| Todo en una | `producto`, con una columna de tipo | Una sola consulta | Columnas vacías |
+| Una por clase | `producto`, `comida` y `bebida` | Sin huecos | Hay que combinar tablas |
+| Una por clase **concreta** | `comida` y `bebida` | Tablas sueltas y sencillas | Pedir "todos los productos" es juntar varias |
+
+</Explica>
+
+<Explica concepto="registro-activo">
+
+¿Quién sabe guardar un objeto?
+
+- **Repositorio:** otro. El objeto no sabe que se guarda.
+- **Registro activo** (*active record*): **él mismo**. `reserva.guardar()` y `Reserva.buscar(7)`. Cada objeto es una fila, con sus reglas y su SQL.
+
+El registro activo es más corto y va bien si las reglas son pocas y las clases son casi iguales que las tablas. Con muchas reglas, mezcla dos responsabilidades, y no se pueden probar sin base de datos.
+
+</Explica>
+
+## Lo que cuesta leer
+
+<Explica concepto="carga-perezosa">
+
+Al leer una reserva, ¿se leen también su sesión, su película y los actores? Con la **carga perezosa** solo se trae la reserva, y lo demás, cuando se pide. Es un representante virtual. Con la **carga inmediata** se trae todo a la vez.
+
+La perezosa evita leer de más, pero puede causar el problema siguiente.
+
+</Explica>
+
+<Explica concepto="consultas-n-mas-1">
+
+Se enseñan 100 reservas con el título de su película. Una consulta trae las reservas y, en cada vuelta del bucle, `reserva.pelicula()` lanza **otra**: 1 + 100 = 101 consultas, si todas las películas son distintas. Es el problema **N + 1**.
+
+No se ve en el código, que es un bucle normal, y en las pruebas con tres filas va rápido. Se arregla con un método que traiga las dos cosas en una sola consulta, con un [[bases-datos/join-on|JOIN]].
+
+</Explica>
+
+## Guardar varios a la vez
+
+<Explica concepto="unidad-de-trabajo">
+
+Un caso de uso cambia varios objetos, y hay que guardarlos **todos o ninguno**. Una **unidad de trabajo** apunta los objetos nuevos, cambiados y borrados, y al final los guarda juntos en una [[bases-datos/transaccion|transacción]].
+
+La abre y la cierra la **capa de aplicación**, que conoce el caso de uso entero. Muchos ORM ya la traen hecha.
+
+</Explica>

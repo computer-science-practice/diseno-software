@@ -1,0 +1,9 @@
+nombre: { es: "Problema N + 1", en: "N + 1 problem" }
+tipo: regla
+definicion:
+  es: "Una consulta trae N objetos y un bucle lanza otra por cada uno: N + 1 en lugar de una con JOIN."
+  en: "One query fetches N objects and a loop launches another for each one: N + 1 instead of one with JOIN."
+ejemplo:
+  es: "100 reservas y sus películas: 101 consultas."
+  en: "100 bookings and their films: 101 queries."
+relacionados: [carga-perezosa]
