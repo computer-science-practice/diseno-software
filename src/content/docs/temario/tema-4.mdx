@@ -1,0 +1,418 @@
+---
+title: 'Tema 4. Otros principios y señales de mal diseño'
+description: 'Más principios que SOLID: no repetirse, sencillez, la ley de Demeter, pedir en lugar de preguntar y composición antes que herencia. Y las señales más habituales de mal diseño, con su arreglo.'
+sidebar:
+  label: '4. Otros principios y señales de mal diseño'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+SOLID no lo dice todo. Hay otros consejos igual de conocidos, casi todos sobre una misma pregunta: ¿cuánto sabe cada
+clase de las demás? Y hay **señales** que se ven en el código antes de saber qué principio se ha incumplido.
+
+## No repetirse
+
+<Explica concepto="no-repetirse">
+
+Cada regla del programa debe estar escrita en **un solo sitio**. En inglés se llama *don't repeat yourself*, o **DRY**.
+
+Lo que no se debe repetir es el **conocimiento**, no las letras. Si la edad de la tarifa infantil está en tres clases, el día que
+cambie habrá que acordarse de las tres, y se olvidará una.
+
+</Explica>
+
+```java
+class Taquilla {
+    int precio(int edad) {
+        return edad < 12 ? 5 : 9;
+    }
+}
+
+class PaginaWeb {
+    String cartel(int edad) {
+        return edad <= 12 ? "Entrada infantil" : "Entrada normal";
+    }
+}
+
+System.out.println(new Taquilla().precio(12));
+System.out.println(new PaginaWeb().cartel(12));
+```
+
+```text
+9
+Entrada infantil
+```
+
+La regla está dos veces y ya no dice lo mismo: a los 12 años la web anuncia una entrada infantil y la taquilla cobra la
+normal. Escrita en un solo sitio, no puede contradecirse:
+
+```java
+class Edades {
+    static boolean esInfantil(int edad) {
+        return edad < 12;
+    }
+}
+
+class Taquilla {
+    int precio(int edad) {
+        return Edades.esInfantil(edad) ? 5 : 9;
+    }
+}
+
+class PaginaWeb {
+    String cartel(int edad) {
+        return Edades.esInfantil(edad) ? "Entrada infantil" : "Entrada normal";
+    }
+}
+
+System.out.println(new Taquilla().precio(12));
+System.out.println(new PaginaWeb().cartel(12));
+```
+
+```text
+9
+Entrada normal
+```
+
+<Explica concepto="repeticion-aparente">
+
+Dos trozos de código **iguales por casualidad** no son una repetición. La pregunta es: si cambia uno, ¿tiene que cambiar el
+otro **por la misma razón**?
+
+- **Sí:** es la misma regla escrita dos veces. Se junta.
+- **No:** son dos reglas que hoy coinciden. Juntarlas las ata, y el día que una cambie habrá que separarlas o llenar el
+  código común de casos especiales.
+
+Una costumbre útil es esperar a la **tercera** vez: con dos copias todavía no se ve bien qué tienen en común.
+
+</Explica>
+
+Que una butaca cueste 9 euros y que un socio sume 9 puntos por visita no hace que el 9 sea el mismo dato.
+
+## Sencillo y sin adelantarse
+
+<Explica concepto="sencillez">
+
+Entre dos diseños que resuelven el problema de hoy, el mejor es **el más sencillo**. Se resume en dos siglas inglesas:
+
+- **KISS** (*keep it simple*): que sea fácil de entender. Lo listo se paga cada vez que alguien lo lee.
+- **YAGNI** (*you aren't gonna need it*, "no lo vas a necesitar"): no se programa hoy lo que quizá haga falta mañana.
+
+No están en contra de diseñar. Un diseño con poco acoplamiento deja añadir después lo que no se ha hecho ahora.
+
+</Explica>
+
+Lo que se hace "por si acaso" cuesta tres veces: escribirlo, mantenerlo y rodearlo cada vez que se cambia algo cerca. Y
+cuando llega el caso de verdad, casi nunca es como se había imaginado.
+
+## Hablar solo con los vecinos
+
+<Explica concepto="ley-de-demeter">
+
+Un método solo debe usar objetos que tiene **cerca**:
+
+- Su propio objeto y sus atributos.
+- Los que recibe como parámetro.
+- Los que crea él mismo.
+
+No debe pedir un objeto a otro para, con ese, llegar a un tercero. La señal es una **cadena de llamadas** que va pasando de un objeto a otro:
+`reserva.getSesion().getSala().getAforo()`. Se llama ley de **Demeter** por el proyecto de investigación donde nació, y se
+resume en "no hables con desconocidos".
+
+</Explica>
+
+```java
+class Sala {
+    private int aforo;
+
+    Sala(int aforo) {
+        this.aforo = aforo;
+    }
+
+    int getAforo() {
+        return aforo;
+    }
+}
+
+class Sesion {
+    private Sala sala;
+    private int vendidas = 0;
+
+    Sesion(Sala sala) {
+        this.sala = sala;
+    }
+
+    Sala getSala() {
+        return sala;
+    }
+
+    int getVendidas() {
+        return vendidas;
+    }
+
+    boolean cabe(int cantidad) {
+        return vendidas + cantidad <= sala.getAforo();
+    }
+}
+
+class Taquilla {
+    boolean puedeVenderMal(Sesion sesion, int cantidad) {
+        return sesion.getVendidas() + cantidad <= sesion.getSala().getAforo();
+    }
+
+    boolean puedeVender(Sesion sesion, int cantidad) {
+        return sesion.cabe(cantidad);
+    }
+}
+
+Sesion sesion = new Sesion(new Sala(100));
+System.out.println(new Taquilla().puedeVenderMal(sesion, 101));
+System.out.println(new Taquilla().puedeVender(sesion, 101));
+```
+
+```text
+false
+false
+```
+
+Los dos métodos dan lo mismo. El primero conoce `Sesion`, conoce `Sala` y sabe cómo se unen; si un día una sesión ocupa dos salas, deja de
+valer. El segundo solo conoce `Sesion`.
+
+No se cuentan puntos, sino **desconocidos**. `texto.trim().toLowerCase().length()` tiene tres puntos y no pasa nada: siempre es un texto.
+
+<Explica concepto="pedir-no-preguntar">
+
+En lugar de **preguntar** a un objeto por sus datos y decidir fuera, se le **pide** que haga el trabajo. En inglés, *tell, don't
+ask*.
+
+- Preguntando: `if (caja.getSaldo() >= 5) { caja.setSaldo(caja.getSaldo() - 5); }`
+- Pidiendo: `caja.pagar(5)`
+
+La regla "no se puede pagar sin saldo" queda dentro del objeto que tiene el saldo, y nadie se la puede saltar.
+
+</Explica>
+
+Ninguno de los dos consejos prohíbe los `get`. Para enseñar un dato en la pantalla hay que preguntarlo. Lo que se evita es sacar datos
+para tomar fuera una decisión que era del objeto.
+
+## Composición antes que herencia
+
+<Explica concepto="composicion-antes-que-herencia">
+
+Para reutilizar código hay dos caminos: **heredar** de la clase que lo tiene, o **tener** un objeto de esa clase y pedirle el trabajo. Por
+defecto, el segundo.
+
+| | Herencia | Composición |
+|---|---|---|
+| Qué se ve | Todo lo que no es privado, y se hereda todo. | Solo los métodos públicos, y se ofrece lo que se quiere. |
+| Cuándo se decide | Al escribir la clase, para siempre. | Al crear el objeto, y se puede cambiar. |
+| Varias a la vez | En Java, una sola clase. | Las que hagan falta. |
+
+La herencia es para cuando la subclase **puede sustituir** a la clase en todo. Para aprovechar código, composición.
+
+</Explica>
+
+Una sesión puede ser en 3D, con subtítulos o con coloquio, y también varias cosas a la vez. Con herencia hace falta una clase por
+combinación:
+
+<Diagrama nombre="tema-4/explosion" />
+
+Y aún faltan. Con composición, la sesión **tiene** extras, y se combinan al crearla:
+
+```java
+interface Extra {
+    int recargo();
+}
+
+class TresD implements Extra {
+    public int recargo() {
+        return 3;
+    }
+}
+
+class Coloquio implements Extra {
+    public int recargo() {
+        return 1;
+    }
+}
+
+class Sesion {
+    private List<Extra> extras;
+
+    Sesion(List<Extra> extras) {
+        this.extras = extras;
+    }
+
+    int precio() {
+        int total = 9;
+        for (Extra extra : extras) {
+            total += extra.recargo();
+        }
+        return total;
+    }
+}
+
+System.out.println(new Sesion(List.of()).precio());
+System.out.println(new Sesion(List.of(new TresD(), new Coloquio())).precio());
+```
+
+```text
+9
+13
+```
+
+Con tres extras, la herencia llegaría a ocho clases; aquí son tres, más `Sesion` y la interfaz. El cuarto añade una.
+
+<Explica concepto="clase-base-fragil">
+
+Una subclase depende de **cómo está hecha** la clase, no solo de lo que ofrece. Un cambio interno en la clase puede romper
+subclases que nadie ha tocado. Es el problema de la **clase base frágil**, y la razón por la que la herencia es la relación que más
+acopla.
+
+</Explica>
+
+```java
+class Pedido {
+    protected int total = 0;
+
+    void anadir(int precio) {
+        total += precio;
+    }
+
+    void anadirDos(int precio) {
+        anadir(precio);
+        anadir(precio);
+    }
+}
+
+class PedidoConBolsa extends Pedido {
+    void anadir(int precio) {
+        super.anadir(precio + 1);
+    }
+
+    void anadirDos(int precio) {
+        super.anadirDos(precio + 1);
+    }
+}
+
+PedidoConBolsa pedido = new PedidoConBolsa();
+pedido.anadirDos(4);
+System.out.println(pedido.total);
+```
+
+```text
+12
+```
+
+Se quería sumar un euro de bolsa a cada producto: 10. Salen 12, porque `anadirDos` de `Pedido` llama a `anadir`, que ya lo sumaba. Para saberlo había
+que leer `Pedido` por dentro.
+
+## Señales de mal diseño
+
+<Explica concepto="senal-de-mal-diseno">
+
+Una **señal de mal diseño** (en inglés, *code smell*, "mal olor") es algo que se ve en el código y que suele venir de un problema de
+diseño. No es un error: el programa funciona. Tampoco es una prueba: hay que mirar si de verdad duele al cambiar.
+
+Sirve para saber **dónde mirar**. Lo que hay que arreglar es el problema, no la señal.
+
+</Explica>
+
+Las más habituales se agrupan por lo que cuentan.
+
+<Explica concepto="clase-dios">
+
+La **clase dios** lo sabe y lo hace casi todo; las demás solo guardan datos. Se reconoce por el tamaño, por nombres como `GestorCine`
+y porque aparece en todos los cambios. Tiene muy poca cohesión.
+
+Su pareja es la **clase de datos**: solo atributos con `get` y `set`, sin ningún comportamiento. Se arreglan juntas, llevando cada
+método a la clase que tiene los datos que usa.
+
+</Explica>
+
+<Explica concepto="envidia-de-datos">
+
+Un método tiene **envidia de datos** cuando usa más los datos de otra clase que los de la suya. Se nota por la fila de `get` sobre el
+mismo objeto. Se arregla **moviéndolo** a la clase de los datos.
+
+</Explica>
+
+```java
+class Entrada {
+    private int precio = 9;
+    private int descuento = 2;
+    private int recargo = 3;
+
+    int getPrecio() {
+        return precio;
+    }
+
+    int getDescuento() {
+        return descuento;
+    }
+
+    int getRecargo() {
+        return recargo;
+    }
+
+    int total() {
+        return precio - descuento + recargo;
+    }
+}
+
+class Recibo {
+    int totalConEnvidia(Entrada entrada) {
+        return entrada.getPrecio() - entrada.getDescuento() + entrada.getRecargo();
+    }
+
+    int total(Entrada entrada) {
+        return entrada.total();
+    }
+}
+
+System.out.println(new Recibo().totalConEnvidia(new Entrada()));
+System.out.println(new Recibo().total(new Entrada()));
+```
+
+```text
+10
+10
+```
+
+<Explica concepto="cirugia-dispersa">
+
+Hay dos señales opuestas que se ven al **cambiar** el programa:
+
+- **Cirugía dispersa** (*shotgun surgery*): un solo cambio obliga a tocar un poco en muchas clases. Lo que cambia junto está separado.
+  Se arregla **juntándolo**.
+- **Cambio divergente** (*divergent change*): una misma clase se toca por motivos que no tienen que ver. Lo que cambia por
+  separado está junto. Se arregla **partiéndola**.
+
+</Explica>
+
+<Explica concepto="obsesion-por-los-primitivos">
+
+Usar `int` o `String` para cosas que tienen **sus propias reglas**: un precio con moneda, un teléfono, una edad. Las comprobaciones se repiten
+en cada método que los recibe, y nada impide pasar una edad donde iba un precio.
+
+Se arregla con una clase pequeña que guarda el dato y sus reglas. Una **lista larga de parámetros** suele llevar a lo mismo: si `fila`,
+`numero` y `sala` viajan siempre juntos, falta una clase `Butaca`.
+
+</Explica>
+
+Más señales que ya han salido: el mismo `switch` en varios sitios, un `instanceof` para tratar aparte a una subclase, un método que lanza
+`UnsupportedOperationException` y un comentario que explica lo que tendría que decir el nombre.
+
+| Señal | Qué suele faltar |
+|---|---|
+| Clase dios | Repartir responsabilidades |
+| Envidia de datos, cadena de llamadas | Llevar el comportamiento a donde están los datos |
+| Cirugía dispersa, código repetido | Juntar lo que cambia junto |
+| Cambio divergente | Separar lo que cambia por motivos distintos |
+| `switch` repetido sobre un tipo | Una interfaz con una clase por caso |
+| Obsesión por los primitivos | Una clase con el dato y sus reglas |
+
+Los arreglos se hacen [[programacion-orientada-objetos/refactorizar|refactorizando]]: pasos pequeños que no cambian lo que hace el programa, con pruebas
+que lo confirmen después de cada uno.

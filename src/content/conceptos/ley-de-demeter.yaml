@@ -1,0 +1,13 @@
+nombre: { es: "Ley de Demeter", en: "Law of Demeter" }
+tipo: regla
+definicion:
+  es: "Un método solo usa su objeto y sus atributos, sus parámetros y lo que él mismo crea. No llega a un objeto pidiéndoselo a otro."
+  en: "A method only uses its object and its attributes, its parameters and what it creates itself. It does not reach an object by asking another one for it."
+ejemplo:
+  es: "sesion.cabe(4), en lugar de comparar con sesion.getSala().getAforo()."
+  en: "screening.fits(4), instead of comparing with screening.getRoom().getCapacity()."
+alias: { es: ["Principio de mínimo conocimiento", "no hables con desconocidos"], en: ["Principle of least knowledge", "don't talk to strangers"] }
+relacionados: [acoplamiento, pedir-no-preguntar]
+errores:
+  - es: "Contar puntos: una cadena de métodos sobre textos no la incumple."
+    en: "Counting dots: a chain of methods on texts does not break it."

@@ -1,0 +1,9 @@
+nombre: { es: "Envidia de datos", en: "Feature envy" }
+tipo: definicion
+definicion:
+  es: "Un método que usa más los datos de otra clase que los de la suya. Se arregla moviéndolo a la clase de los datos."
+  en: "A method that uses another class's data more than its own. It is fixed by moving it to the class with the data."
+ejemplo:
+  es: "Recibo suma el precio, el descuento y el recargo que le pide a Entrada."
+  en: "Receipt adds up the price, the discount and the surcharge it asks Ticket for."
+relacionados: [pedir-no-preguntar, clase-dios, cohesion]

@@ -1,0 +1,10 @@
+nombre: { es: "Composición antes que herencia", en: "Composition over inheritance" }
+tipo: regla
+definicion:
+  es: "Para reutilizar código, por defecto se tiene un objeto y se le pide el trabajo. Se hereda solo cuando la subclase puede sustituir a la clase en todo."
+  en: "To reuse code, by default we have an object and ask it to do the work. We inherit only when the subclass can replace the class in everything."
+ejemplo:
+  es: "Una sesión tiene una lista de extras, en lugar de una subclase por combinación."
+  en: "A screening has a list of extras, instead of a subclass for each combination."
+alias: { es: ["Delegación en lugar de herencia"], en: ["Delegation instead of inheritance"] }
+relacionados: [sustitucion-de-liskov, clase-base-fragil, { id: programacion-orientada-objetos/delegacion, nombre: { es: "Delegación", en: "Delegation" } }]

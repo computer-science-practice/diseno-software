@@ -1,0 +1,13 @@
+nombre: { es: "No repetirse", en: "Don't repeat yourself" }
+tipo: regla
+definicion:
+  es: "Cada regla del programa debe estar escrita en un solo sitio, para que cambiarla sea cambiarla una vez."
+  en: "Each rule of the program must be written in a single place, so that changing it means changing it once."
+ejemplo:
+  es: "La edad de la tarifa infantil está en un solo método, y lo usan la taquilla y la web."
+  en: "The age for the child rate is in a single method, used by the box office and the web."
+alias: { es: ["DRY", "duplicación de código"], en: ["DRY", "code duplication"] }
+relacionados: [repeticion-aparente, coste-del-cambio, cirugia-dispersa]
+errores:
+  - es: "Juntar código solo porque se parece."
+    en: "Merging code just because it looks alike."

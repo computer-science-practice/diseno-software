@@ -1,0 +1,10 @@
+nombre: { es: "Repetición aparente", en: "Apparent repetition" }
+tipo: definicion
+definicion:
+  es: "Código que hoy es igual, pero que cambia por razones distintas. No conviene juntarlo, porque ataría dos reglas que no tienen que ver."
+  en: "Code that is equal today, but changes for different reasons. It is best not merged, because it would tie two unrelated rules together."
+ejemplo:
+  es: "El precio de una butaca y los puntos por visita valen 9 los dos por casualidad."
+  en: "The price of a seat and the points per visit are both 9 by chance."
+alias: { es: ["Duplicación accidental"], en: ["Accidental duplication"] }
+relacionados: [no-repetirse, responsabilidad-unica]

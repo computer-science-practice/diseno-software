@@ -1,0 +1,10 @@
+nombre: { es: "Pedir, no preguntar", en: "Tell, don't ask" }
+tipo: regla
+definicion:
+  es: "En lugar de sacar los datos de un objeto y decidir fuera, se le pide que haga el trabajo. La decisión queda donde están los datos."
+  en: "Instead of taking the data out of an object and deciding outside, we tell it to do the work. The decision stays where the data is."
+ejemplo:
+  es: "caja.pagar(5), en lugar de leer el saldo, compararlo y volver a escribirlo."
+  en: "till.pay(5), instead of reading the balance, comparing it and writing it again."
+alias: { es: ["Tell, don't ask"], en: ["Tell, don't ask"] }
+relacionados: [ley-de-demeter, envidia-de-datos, ocultacion-de-informacion]

@@ -1,0 +1,13 @@
+nombre: { es: "Cirugía dispersa", en: "Shotgun surgery" }
+tipo: definicion
+definicion:
+  es: "Un solo cambio obliga a tocar muchas clases, porque lo que cambia junto está separado. Lo contrario es el cambio divergente: una clase que se toca por motivos distintos."
+  en: "A single change means touching many classes, because what changes together is apart. The opposite is divergent change: a class touched for different reasons."
+ejemplo:
+  es: "Añadir un idioma obliga a cambiar once clases."
+  en: "Adding a language means changing eleven classes."
+alias: { es: ["Cambio divergente", "shotgun surgery"], en: ["Divergent change"] }
+relacionados: [no-repetirse, cohesion, responsabilidad-unica]
+errores:
+  - es: "Arreglar las dos igual: una se junta y la otra se parte."
+    en: "Fixing both in the same way: one is brought together and the other is split."

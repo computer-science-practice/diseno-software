@@ -13,7 +13,7 @@ Versión condensada de cada tema, pensada para repasar.
 1. [Qué es diseñar bien: acoplamiento y cohesión](tema-1/)
 2. [Diagramas de diseño: clases y secuencia](tema-2/)
 3. [Principios SOLID](tema-3/)
-4. Otros principios y señales de mal diseño
+4. [Otros principios y señales de mal diseño](tema-4/)
 5. Qué es un patrón y cómo se elige
 
 ## Análisis y responsabilidades

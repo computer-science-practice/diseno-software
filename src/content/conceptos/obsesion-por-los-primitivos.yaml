@@ -1,0 +1,10 @@
+nombre: { es: "Obsesión por los primitivos", en: "Primitive obsession" }
+tipo: definicion
+definicion:
+  es: "Usar int o String para datos que tienen sus propias reglas. Las comprobaciones se repiten por todo el programa."
+  en: "Using int or String for data that has its own rules. The checks are repeated all over the program."
+ejemplo:
+  es: "El teléfono es un String, y cinco clases comprueban que tiene nueve cifras."
+  en: "The phone number is a String, and five classes check that it has nine digits."
+alias: { es: ["Lista larga de parámetros"], en: ["Long parameter list"] }
+relacionados: [senal-de-mal-diseno, no-repetirse]

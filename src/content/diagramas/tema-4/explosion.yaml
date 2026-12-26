@@ -1,0 +1,41 @@
+entidades:
+  Sesion:
+    nombre: Sesion|Screening
+    en:
+    - 1.0
+    - 0.0
+  Sesion3D:
+    nombre: Sesion3D|Screening3D
+    en:
+    - 0.0
+    - 1.0
+  SesionColoquio:
+    nombre: SesionColoquio|ScreeningTalk
+    en:
+    - 1.0
+    - 1.0
+  SesionSubtitulada:
+    nombre: SesionSubtitulada|SubtitledScreening
+    en:
+    - 2.0
+    - 1.0
+  Sesion3DColoquio:
+    nombre: Sesion3DColoquio|Screening3DTalk
+    en:
+    - 0.0
+    - 2.0
+  Sesion3DSubtitulada:
+    nombre: Sesion3DSubtitulada|Screening3DSubtitled
+    en:
+    - 1.0
+    - 2.0
+jerarquias:
+- general: Sesion
+  especificas:
+  - Sesion3D
+  - SesionColoquio
+  - SesionSubtitulada
+- general: Sesion3D
+  especificas:
+  - Sesion3DColoquio
+  - Sesion3DSubtitulada

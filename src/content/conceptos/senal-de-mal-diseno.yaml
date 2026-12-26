@@ -1,0 +1,10 @@
+nombre: { es: "Señal de mal diseño", en: "Sign of bad design" }
+tipo: definicion
+definicion:
+  es: "Algo que se ve en el código y suele venir de un problema de diseño. No es un error ni una prueba: dice dónde mirar."
+  en: "Something seen in the code that usually comes from a design problem. It is neither an error nor proof: it tells where to look."
+ejemplo:
+  es: "Un mismo switch en cuatro clases."
+  en: "The same switch in four classes."
+alias: { es: ["Mal olor", "code smell"], en: ["Bad smell", "code smell"] }
+relacionados: [clase-dios, envidia-de-datos, cirugia-dispersa, obsesion-por-los-primitivos]

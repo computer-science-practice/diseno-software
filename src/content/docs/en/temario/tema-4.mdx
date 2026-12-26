@@ -1,0 +1,418 @@
+---
+title: 'Topic 4. Other principles and signs of bad design'
+description: 'More principles than SOLID: don''t repeat yourself, simplicity, the law of Demeter, tell don''t ask and composition over inheritance. And the most common signs of bad design, with their fix.'
+sidebar:
+  label: '4. Other principles and signs of bad design'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+SOLID does not say everything. There are other pieces of advice just as well known, almost all of them about the same question: how much does each
+class know about the others? And there are **signs** that can be seen in the code before knowing which principle has been broken.
+
+## Don't repeat yourself
+
+<Explica concepto="no-repetirse">
+
+Each rule of the program must be written in **a single place**. The principle is *don't repeat yourself*, or **DRY**.
+
+What must not be repeated is the **knowledge**, not the letters. If the age for the child rate is in three classes, the day it
+changes we will have to remember all three, and one will be forgotten.
+
+</Explica>
+
+```java
+class BoxOffice {
+    int price(int age) {
+        return age < 12 ? 5 : 9;
+    }
+}
+
+class WebPage {
+    String label(int age) {
+        return age <= 12 ? "Child ticket" : "Regular ticket";
+    }
+}
+
+System.out.println(new BoxOffice().price(12));
+System.out.println(new WebPage().label(12));
+```
+
+```text
+9
+Child ticket
+```
+
+The rule is there twice and no longer says the same thing: at 12 the web announces a child ticket and the box office charges the
+regular one. Written in a single place, it cannot contradict itself:
+
+```java
+class Ages {
+    static boolean isChild(int age) {
+        return age < 12;
+    }
+}
+
+class BoxOffice {
+    int price(int age) {
+        return Ages.isChild(age) ? 5 : 9;
+    }
+}
+
+class WebPage {
+    String label(int age) {
+        return Ages.isChild(age) ? "Child ticket" : "Regular ticket";
+    }
+}
+
+System.out.println(new BoxOffice().price(12));
+System.out.println(new WebPage().label(12));
+```
+
+```text
+9
+Regular ticket
+```
+
+<Explica concepto="repeticion-aparente">
+
+Two pieces of code that are **equal by chance** are not a repetition. The question is: if one changes, does the other have to
+change **for the same reason**?
+
+- **Yes:** it is the same rule written twice. It is merged.
+- **No:** they are two rules that match today. Merging them ties them together, and the day one of them changes they will have to be separated or the
+  common code filled with special cases.
+
+A useful habit is to wait for the **third** time: with two copies it is not yet clear what they have in common.
+
+</Explica>
+
+A seat costing 9 euros and a member getting 9 points per visit do not make the 9 the same piece of data.
+
+## Simple and without getting ahead
+
+<Explica concepto="sencillez">
+
+Between two designs that solve today's problem, the best is **the simplest**. It is summed up in two acronyms:
+
+- **KISS** (*keep it simple*): it should be easy to understand. Cleverness is paid for every time somebody reads it.
+- **YAGNI** (*you aren't gonna need it*): what may be needed tomorrow is not programmed today.
+
+They are not against designing. A design with low coupling allows adding later what has not been done now.
+
+</Explica>
+
+What is done "just in case" costs three times: writing it, maintaining it and working around it each time something near it changes. And
+when the real case arrives, it is hardly ever as it had been imagined.
+
+## Talking only to neighbours
+
+<Explica concepto="ley-de-demeter">
+
+A method should only use objects that are **close** to it:
+
+- Its own object and its attributes.
+- Those it receives as a parameter.
+- Those it creates itself.
+
+It should not ask one object for another in order to reach a third with it. The sign is a **chain of calls** that goes from one object to the next:
+`booking.getScreening().getRoom().getCapacity()`. It is called the law of **Demeter** after the research project where it was born, and it is
+summed up as "don't talk to strangers".
+
+</Explica>
+
+```java
+class Room {
+    private int capacity;
+
+    Room(int capacity) {
+        this.capacity = capacity;
+    }
+
+    int getCapacity() {
+        return capacity;
+    }
+}
+
+class Screening {
+    private Room room;
+    private int sold = 0;
+
+    Screening(Room room) {
+        this.room = room;
+    }
+
+    Room getRoom() {
+        return room;
+    }
+
+    int getSold() {
+        return sold;
+    }
+
+    boolean fits(int quantity) {
+        return sold + quantity <= room.getCapacity();
+    }
+}
+
+class BoxOffice {
+    boolean canSellBadly(Screening screening, int quantity) {
+        return screening.getSold() + quantity <= screening.getRoom().getCapacity();
+    }
+
+    boolean canSell(Screening screening, int quantity) {
+        return screening.fits(quantity);
+    }
+}
+
+Screening screening = new Screening(new Room(100));
+System.out.println(new BoxOffice().canSellBadly(screening, 101));
+System.out.println(new BoxOffice().canSell(screening, 101));
+```
+
+```text
+false
+false
+```
+
+Both methods give the same. The first knows `Screening`, knows `Room` and knows how they are joined; if one day a screening takes two rooms, it is no longer
+valid. The second only knows `Screening`.
+
+We do not count dots, but **strangers**. `text.trim().toLowerCase().length()` has three dots and it is fine: it is always a text.
+
+<Explica concepto="pedir-no-preguntar">
+
+Instead of **asking** an object for its data and deciding outside, we **tell** it to do the work. It is known as *tell, don't
+ask*.
+
+- Asking: `if (till.getBalance() >= 5) { till.setBalance(till.getBalance() - 5); }`
+- Telling: `till.pay(5)`
+
+The rule "you cannot pay without a balance" stays inside the object that has the balance, and nobody can skip it.
+
+</Explica>
+
+Neither piece of advice forbids `get` methods. To show a piece of data on the screen you have to ask for it. What we avoid is taking data out
+to make outside a decision that belonged to the object.
+
+## Composition over inheritance
+
+<Explica concepto="composicion-antes-que-herencia">
+
+There are two ways to reuse code: **inheriting** from the class that has it, or **having** an object of that class and asking it to do the work. By
+default, the second.
+
+| | Inheritance | Composition |
+|---|---|---|
+| What is seen | Everything that is not private, and everything is inherited. | Only the public methods, and we offer what we want. |
+| When it is decided | When writing the class, for ever. | When creating the object, and it can be changed. |
+| Several at once | In Java, a single class. | As many as needed. |
+
+Inheritance is for when the subclass **can replace** the class in everything. To make use of code, composition.
+
+</Explica>
+
+A screening may be in 3D, with subtitles or with a talk, and also several things at once. With inheritance one class is needed for each
+combination:
+
+<Diagrama nombre="tema-4/explosion" />
+
+And there are still more to come. With composition, the screening **has** extras, and they are combined when creating it:
+
+```java
+interface Extra {
+    int surcharge();
+}
+
+class ThreeD implements Extra {
+    public int surcharge() {
+        return 3;
+    }
+}
+
+class Talk implements Extra {
+    public int surcharge() {
+        return 1;
+    }
+}
+
+class Screening {
+    private List<Extra> extras;
+
+    Screening(List<Extra> extras) {
+        this.extras = extras;
+    }
+
+    int price() {
+        int total = 9;
+        for (Extra extra : extras) {
+            total += extra.surcharge();
+        }
+        return total;
+    }
+}
+
+System.out.println(new Screening(List.of()).price());
+System.out.println(new Screening(List.of(new ThreeD(), new Talk())).price());
+```
+
+```text
+9
+13
+```
+
+With three extras, inheritance would reach eight classes; here there are three, plus `Screening` and the interface. The fourth adds one.
+
+<Explica concepto="clase-base-fragil">
+
+A subclass depends on **how the class is made**, not only on what it offers. An internal change in the class can break
+subclasses nobody has touched. It is the **fragile base class** problem, and the reason why inheritance is the relationship that
+couples most.
+
+</Explica>
+
+```java
+class Order {
+    protected int total = 0;
+
+    void add(int price) {
+        total += price;
+    }
+
+    void addTwo(int price) {
+        add(price);
+        add(price);
+    }
+}
+
+class OrderWithBag extends Order {
+    void add(int price) {
+        super.add(price + 1);
+    }
+
+    void addTwo(int price) {
+        super.addTwo(price + 1);
+    }
+}
+
+OrderWithBag order = new OrderWithBag();
+order.addTwo(4);
+System.out.println(order.total);
+```
+
+```text
+12
+```
+
+We wanted to add one euro for the bag to each product: 10. The result is 12, because `addTwo` in `Order` calls `add`, which already added it. To know that we had
+to read the inside of `Order`.
+
+## Signs of bad design
+
+<Explica concepto="senal-de-mal-diseno">
+
+A **sign of bad design** (a *code smell*) is something that can be seen in the code and that usually comes from a design
+problem. It is not an error: the program works. Nor is it proof: we have to see whether it really hurts when changing.
+
+It is useful to know **where to look**. What has to be fixed is the problem, not the sign.
+
+</Explica>
+
+The most common ones are grouped by what they tell.
+
+<Explica concepto="clase-dios">
+
+The **god class** knows and does almost everything; the others only keep data. It is recognised by its size, by names such as `CinemaManager`
+and because it turns up in every change. It has very low cohesion.
+
+Its partner is the **data class**: only attributes with `get` and `set`, without any behaviour. They are fixed together, by taking each
+method to the class that has the data it uses.
+
+</Explica>
+
+<Explica concepto="envidia-de-datos">
+
+A method has **feature envy** when it uses another class's data more than its own. It shows in the row of `get` calls on the
+same object. It is fixed by **moving it** to the class with the data.
+
+</Explica>
+
+```java
+class Ticket {
+    private int price = 9;
+    private int discount = 2;
+    private int surcharge = 3;
+
+    int getPrice() {
+        return price;
+    }
+
+    int getDiscount() {
+        return discount;
+    }
+
+    int getSurcharge() {
+        return surcharge;
+    }
+
+    int total() {
+        return price - discount + surcharge;
+    }
+}
+
+class Receipt {
+    int totalWithEnvy(Ticket ticket) {
+        return ticket.getPrice() - ticket.getDiscount() + ticket.getSurcharge();
+    }
+
+    int total(Ticket ticket) {
+        return ticket.total();
+    }
+}
+
+System.out.println(new Receipt().totalWithEnvy(new Ticket()));
+System.out.println(new Receipt().total(new Ticket()));
+```
+
+```text
+10
+10
+```
+
+<Explica concepto="cirugia-dispersa">
+
+There are two opposite signs that are seen when **changing** the program:
+
+- **Shotgun surgery**: a single change means touching a little in many classes. What changes together is apart.
+  It is fixed by **bringing it together**.
+- **Divergent change**: the same class is touched for unrelated reasons. What changes
+  separately is together. It is fixed by **splitting it**.
+
+</Explica>
+
+<Explica concepto="obsesion-por-los-primitivos">
+
+Using `int` or `String` for things that have **their own rules**: a price with a currency, a phone number, an age. The checks are repeated
+in each method that receives them, and nothing prevents passing an age where a price was expected.
+
+It is fixed with a small class that keeps the data and its rules. A **long parameter list** often leads to the same thing: if `row`,
+`number` and `room` always travel together, a class `Seat` is missing.
+
+</Explica>
+
+More signs that have already come up: the same `switch` in several places, an `instanceof` to treat a subclass separately, a method that throws
+`UnsupportedOperationException` and a comment explaining what the name should say.
+
+| Sign | What is usually missing |
+|---|---|
+| God class | Sharing out responsibilities |
+| Feature envy, chain of calls | Taking the behaviour to where the data is |
+| Shotgun surgery, repeated code | Bringing together what changes together |
+| Divergent change | Separating what changes for different reasons |
+| Repeated `switch` on a type | An interface with one class for each case |
+| Primitive obsession | A class with the data and its rules |
+
+The fixes are made by [[programacion-orientada-objetos/refactorizar|refactoring]]: small steps that do not change what the program does, with tests
+that confirm it after each one.

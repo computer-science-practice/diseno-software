@@ -1,0 +1,10 @@
+nombre: { es: "Clase dios", en: "God class" }
+tipo: definicion
+definicion:
+  es: "Clase que lo sabe y lo hace casi todo, rodeada de clases que solo guardan datos. Tiene poca cohesión y aparece en todos los cambios."
+  en: "Class that knows and does almost everything, surrounded by classes that only keep data. It has low cohesion and turns up in every change."
+ejemplo:
+  es: "GestorCine vende, imprime, reserva y manda correos."
+  en: "CinemaManager sells, prints, books and sends emails."
+alias: { es: ["Clase de datos", "modelo anémico"], en: ["Data class", "blob", "anemic model"] }
+relacionados: [cohesion, responsabilidad-unica, envidia-de-datos]

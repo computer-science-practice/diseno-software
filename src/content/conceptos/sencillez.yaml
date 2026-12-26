@@ -1,0 +1,10 @@
+nombre: { es: "Sencillez", en: "Simplicity" }
+tipo: regla
+definicion:
+  es: "Entre dos diseños que resuelven el problema de hoy, se elige el más fácil de entender, y no se programa lo que quizá haga falta algún día."
+  en: "Between two designs that solve today's problem, we choose the easiest to understand, and what may be needed some day is not programmed."
+ejemplo:
+  es: "Con un solo idioma, no se escribe todavía un sistema de traducción."
+  en: "With a single language, a translation system is not written yet."
+alias: { es: ["KISS", "YAGNI"], en: ["KISS", "YAGNI"] }
+relacionados: [cuando-aplicar-solid, no-repetirse]

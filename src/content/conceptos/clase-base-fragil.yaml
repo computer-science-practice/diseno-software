@@ -1,0 +1,9 @@
+nombre: { es: "Clase base frágil", en: "Fragile base class" }
+tipo: definicion
+definicion:
+  es: "Problema de la herencia: la subclase depende de cómo está hecha la clase, y un cambio interno en ella la puede romper."
+  en: "Problem of inheritance: the subclass depends on how the class is made, and an internal change in it can break the subclass."
+ejemplo:
+  es: "El recargo por la bolsa se suma dos veces porque anadirDos llama a anadir."
+  en: "The charge for the bag is added twice because addTwo calls add."
+relacionados: [composicion-antes-que-herencia, acoplamiento]
