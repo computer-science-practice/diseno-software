@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Qué principio incumple `Informe` y cómo se arregla?
+  en: Which principle does `Report` break and how is it fixed?
+figura:
+  java:
+    es: "class DiscoDuro {\n    void guardar(String texto) {\n        System.out.println(\"En el disco:\
+      \ \" + texto);\n    }\n}\n\nclass Informe {\n    private DiscoDuro disco = new DiscoDuro();\n\n\
+      \    void cerrarDia(int ventas) {\n        disco.guardar(\"Ventas \" + ventas);\n    }\n}\n\nnew\
+      \ Informe().cerrarDia(320);\n"
+    en: "class HardDisk {\n    void save(String text) {\n        System.out.println(\"On the disk: \"\
+      \ + text);\n    }\n}\n\nclass Report {\n    private HardDisk disk = new HardDisk();\n\n    void\
+      \ closeDay(int sales) {\n        disk.save(\"Sales \" + sales);\n    }\n}\n\nnew Report().closeDay(320);"
+opciones:
+- texto:
+    es: Inversión de dependencias; recibiendo una interfaz en el constructor
+    en: Dependency inversion; by receiving an interface in the constructor
+  correcta: true
+  porque:
+    es: '`Informe` deja de saber dónde se guarda.'
+    en: '`Report` stops knowing where things are saved.'
+- texto:
+    es: Sustitución de Liskov; heredando de `DiscoDuro`
+    en: Liskov substitution; by inheriting from `HardDisk`
+  porque:
+    es: Un informe no es un disco.
+    en: A report is not a disk.
+- texto:
+    es: Segregación de interfaces; partiendo `cerrarDia` en dos
+    en: Interface segregation; by splitting `closeDay` in two
+  porque:
+    es: No hay ninguna interfaz grande.
+    en: There is no large interface.
+- texto:
+    es: Responsabilidad única; juntando las dos clases
+    en: Single responsibility; by joining both classes
+  porque:
+    es: Las mezclaría.
+    en: It would mix them.
+pistas:
+- es: ¿Cómo se probaría sin escribir en el disco?
+  en: How would it be tested without writing to the disk?
+explicacion:
+  es: Cerrar el día es alto nivel; el disco, un detalle ([[inversion-de-dependencias]]).
+  en: Closing the day is high level; the disk, a detail ([[inversion-de-dependencias|dependency inversion]]).

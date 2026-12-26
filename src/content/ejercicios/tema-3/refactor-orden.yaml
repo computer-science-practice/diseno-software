@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solid
+enunciado:
+  es: Una clase calcula precios con un `switch`, escribe en pantalla y manda correos. ¿Por qué suele empezarse
+    por separar responsabilidades?
+  en: A class computes prices with a `switch`, prints on screen and sends emails. Why do we usually start
+    by separating responsibilities?
+opciones:
+- texto:
+    es: Porque Java no deja poner interfaces a clases grandes
+    en: Because Java does not let large classes have interfaces
+  porque:
+    es: Sí deja.
+    en: It does.
+- texto:
+    es: Porque es la primera letra de SOLID y van en orden
+    en: Because it is the first letter of SOLID and they go in order
+  porque:
+    es: El orden es solo el de la palabra.
+    en: The order is just that of the word.
+- texto:
+    es: Porque hasta entonces no se ve qué varía en cada parte
+    en: Because until then what varies in each part is not visible
+  correcta: true
+  porque:
+    es: Separado, el `switch` queda a la vista.
+    en: Once separated, the `switch` is in plain sight.
+- texto:
+    es: Porque los otros cuatro dejan de hacer falta después
+    en: Because the other four are no longer needed afterwards
+  porque:
+    es: El `switch` y el correo siguen ahí.
+    en: The `switch` and the email are still there.
+pistas:
+- es: ¿Qué cuesta más de ver en una clase con tres trabajos?
+  en: What is harder to see in a class with three jobs?
+explicacion:
+  es: Con cada trabajo aparte, los demás principios tienen dónde aplicarse ([[cuando-aplicar-solid]]).
+  en: With each job apart, the other principles have a place to be applied ([[cuando-aplicar-solid|when
+    to apply them]]).

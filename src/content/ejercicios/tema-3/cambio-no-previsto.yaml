@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: Todas las tarifas cumplen `int aplicar(int precio)`. Ahora hay una que depende de la hora. ¿Qué
+    pasa?
+  en: All the rates fulfil `int apply(int price)`. Now there is one that depends on the time. What happens?
+opciones:
+- texto:
+    es: Que hay que cambiar la interfaz y todas las tarifas
+    en: The interface and all the rates have to change
+  correcta: true
+  porque:
+    es: El diseño estaba cerrado a otro tipo de cambio.
+    en: The design was closed to another kind of change.
+- texto:
+    es: Que basta con añadir una clase, como siempre
+    en: Adding a class is enough, as always
+  porque:
+    es: '`aplicar` no recibe la hora.'
+    en: '`apply` does not receive the time.'
+- texto:
+    es: Que hay que volver al `switch` del principio
+    en: We have to go back to the initial `switch`
+  porque:
+    es: Sería peor.
+    en: That would be worse.
+- texto:
+    es: Que el principio de abierto y cerrado era falso
+    en: The open-closed principle was false
+  porque:
+    es: Nunca promete cerrarse a todo.
+    en: It never promises closing to everything.
+pistas:
+- es: ¿Puede saber la hora con esa cabecera?
+  en: Can it know the time with that header?
+explicacion:
+  es: También se le puede dar un reloj a esa tarifa en su constructor, y la interfaz no cambia ([[abierto-cerrado]]).
+  en: That rate can also be given a clock in its constructor, and the interface does not change ([[abierto-cerrado|open-closed]]).

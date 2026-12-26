@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: '`Sala` tiene doce métodos: ocupar, liberar, contar, buscar dos butacas juntas… todos sobre las
+    butacas. ¿Incumple la responsabilidad única?'
+  en: '`Room` has twelve methods: take, release, count, find two seats together… all about the seats.
+    Does it break single responsibility?'
+opciones:
+- texto:
+    es: 'Sí: más de siete métodos son demasiados'
+    en: 'Yes: more than seven methods is too many'
+  porque:
+    es: No hay ningún número.
+    en: There is no number.
+- texto:
+    es: 'No: todos cambian por el mismo motivo'
+    en: 'No: they all change for the same reason'
+  correcta: true
+  porque:
+    es: 'El asunto es uno: las butacas.'
+    en: 'There is one matter: the seats.'
+- texto:
+    es: 'No: el principio solo vale para interfaces'
+    en: 'No: the principle only applies to interfaces'
+  porque:
+    es: Vale sobre todo para clases.
+    en: It applies above all to classes.
+- texto:
+    es: 'Sí: buscar y ocupar son dos responsabilidades'
+    en: 'Yes: finding and taking are two responsibilities'
+  porque:
+    es: Las dos cambian si cambia cómo se guardan.
+    en: Both change if the way they are kept changes.
+pistas:
+- es: ¿Quién pediría cambios en ella?
+  en: Who would ask for changes in it?
+explicacion:
+  es: Se cuentan motivos, no métodos ([[responsabilidad-unica]]).
+  en: We count reasons, not methods ([[responsabilidad-unica|single responsibility]]).

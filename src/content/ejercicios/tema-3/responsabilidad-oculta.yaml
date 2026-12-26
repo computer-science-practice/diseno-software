@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: '`Tarifas.precio(edad)` calcula bien el precio y, además, apunta cada consulta en un archivo. ¿Cómo
+    se nota el problema?'
+  en: '`Rates.price(age)` computes the price correctly and also notes each query in a file. How does the
+    problem show?'
+opciones:
+- texto:
+    es: Al probar el precio, se escribe en el disco
+    en: When testing the price, it writes to the disk
+  correcta: true
+  porque:
+    es: 'Dos trabajos pegados: no se puede tener uno sin el otro.'
+    en: 'Two jobs glued together: you cannot have one without the other.'
+- texto:
+    es: Solo se puede llamar una vez al método
+    en: The method can only be called once
+  porque:
+    es: Se puede llamar las veces que haga falta.
+    en: It can be called as many times as needed.
+- texto:
+    es: La clase no compila sin el archivo
+    en: The class does not compile without the file
+  porque:
+    es: Compila; falla al ejecutar.
+    en: It compiles; it fails at run time.
+- texto:
+    es: El precio sale con decimales de más
+    en: The price comes out with extra decimals
+  porque:
+    es: El cálculo está bien.
+    en: The computation is right.
+pistas:
+- es: ¿Qué pasa cada vez que alguien pregunta un precio?
+  en: What happens every time somebody asks for a price?
+explicacion:
+  es: 'Preguntar un precio no debería tener más efectos: apuntar es otra responsabilidad ([[responsabilidad-unica]]).'
+  en: 'Asking for a price should have no other effects: noting is another responsibility ([[responsabilidad-unica|single
+    responsibility]]).'

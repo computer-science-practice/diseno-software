@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contrato-de-un-metodo
+enunciado:
+  es: '`cobrar(int importe)` solo funciona si el importe es positivo. ¿Qué es "el importe es positivo"?'
+  en: '`charge(int amount)` only works if the amount is positive. What is "the amount is positive"?'
+opciones:
+- texto:
+    es: Una postcondición
+    en: A postcondition
+  porque:
+    es: Eso es lo que garantiza el método al acabar.
+    en: That is what the method guarantees at the end.
+- texto:
+    es: Una excepción
+    en: An exception
+  porque:
+    es: Es lo que podría lanzar si no se cumple.
+    en: That is what it might throw if it is not met.
+- texto:
+    es: Un tipo de Java
+    en: A Java type
+  porque:
+    es: El tipo es `int`, que admite negativos.
+    en: The type is `int`, which allows negatives.
+- texto:
+    es: Una precondición
+    en: A precondition
+  correcta: true
+  porque:
+    es: La tiene que cumplir quien llama.
+    en: The caller has to fulfil it.
+pistas:
+- es: ¿Quién se encarga de cumplirlo?
+  en: Who is in charge of fulfilling it?
+explicacion:
+  es: Las dos partes forman el [[contrato-de-un-metodo|contrato]].
+  en: Both parts form the [[contrato-de-un-metodo|contract]].

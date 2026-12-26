@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: Después de poner la interfaz `Tarifa`, queda un `if` que elige entre `new TarifaInfantil()` y `new
+    TarifaSocio()`. ¿Es un fallo?
+  en: After adding the interface `Rate`, there is still an `if` that chooses between `new ChildRate()`
+    and `new MemberRate()`. Is it a fault?
+opciones:
+- texto:
+    es: 'Sí: hay que cambiarlo por un `switch`'
+    en: 'Yes: it has to be replaced with a `switch`'
+  porque:
+    es: Es lo mismo.
+    en: It is the same.
+- texto:
+    es: No, y conviene repetirlo en cada clase que cobre
+    en: No, and it is best repeated in each class that charges
+  porque:
+    es: Volvería el problema.
+    en: The problem would come back.
+- texto:
+    es: No, si es el único sitio donde se elige
+    en: No, if it is the only place where the choice is made
+  correcta: true
+  porque:
+    es: En algún sitio hay que decidirlo.
+    en: It has to be decided somewhere.
+- texto:
+    es: 'Sí: con interfaces no puede quedar ningún `if`'
+    en: 'Yes: with interfaces no `if` can remain'
+  porque:
+    es: Alguien tiene que crear los objetos.
+    en: Somebody has to create the objects.
+pistas:
+- es: ¿Cuántos sitios hay que tocar para una tarifa nueva?
+  en: How many places have to be touched for a new rate?
+explicacion:
+  es: Una clase nueva y una línea en ese sitio ([[abierto-cerrado]]).
+  en: One new class and one line in that place ([[abierto-cerrado|open-closed]]).

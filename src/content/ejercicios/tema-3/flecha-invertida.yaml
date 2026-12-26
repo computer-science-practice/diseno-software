@@ -1,0 +1,71 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Qué clase depende de qué, según el diagrama?
+  en: Which class depends on which, according to the diagram?
+figura:
+  diagrama:
+    entidades:
+      Reservas:
+        nombre: Reservas|Bookings
+        en:
+        - 0.0
+        - 0.0
+      Aviso:
+        nombre: Aviso|Notice
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+enviar(t: String): void|+send(t: String): void'
+        estereotipo: interface
+      Correo:
+        nombre: Correo|Email
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Reservas
+      a: Aviso
+      flecha: a
+    jerarquias:
+    - general: Aviso
+      especificas:
+      - Correo
+      realizacion: true
+opciones:
+- texto:
+    es: '`Reservas` depende de `Correo`'
+    en: '`Bookings` depends on `Email`'
+  porque:
+    es: No la nombra.
+    en: It does not name it.
+- texto:
+    es: '`Aviso` depende de las otras dos'
+    en: '`Notice` depends on the other two'
+  porque:
+    es: No sale ninguna flecha de ella.
+    en: No arrow goes out of it.
+- texto:
+    es: '`Reservas` y `Correo` dependen de `Aviso`'
+    en: '`Bookings` and `Email` depend on `Notice`'
+  correcta: true
+  porque:
+    es: Las dos flechas llegan a la interfaz.
+    en: Both arrows reach the interface.
+- texto:
+    es: '`Aviso` depende de `Correo`'
+    en: '`Notice` depends on `Email`'
+  porque:
+    es: El triángulo apunta a `Aviso`.
+    en: The triangle points at `Notice`.
+pistas:
+- es: Sigue el sentido de las dos flechas.
+  en: Follow the direction of both arrows.
+explicacion:
+  es: Sin la interfaz, la flecha iría de `Reservas` a `Correo` ([[inversion-de-dependencias]]).
+  en: Without the interface, the arrow would go from `Bookings` to `Email` ([[inversion-de-dependencias|dependency
+    inversion]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: ¿Qué prefiere el principio de segregación de interfaces?
+  en: What does the interface segregation principle prefer?
+opciones:
+- texto:
+    es: Varias interfaces pequeñas, según quien las use
+    en: Several small interfaces, according to whoever uses them
+  correcta: true
+  porque:
+    es: Nadie depende de lo que no usa.
+    en: Nobody depends on what they do not use.
+- texto:
+    es: Una interfaz por cada clase del programa
+    en: One interface for each class in the program
+  porque:
+    es: No se cuentan por clases, sino por usos.
+    en: They are counted by use, not by class.
+- texto:
+    es: Ninguna interfaz, solo clases abstractas
+    en: No interfaces, only abstract classes
+  porque:
+    es: No habla de eso.
+    en: It is not about that.
+- texto:
+    es: Una interfaz grande con todas las operaciones
+    en: One large interface with all the operations
+  porque:
+    es: Es lo que quiere evitar.
+    en: That is what it wants to avoid.
+pistas:
+- es: '"Segregar" es separar.'
+  en: '"Segregate" means to separate.'
+explicacion:
+  es: Una clase puede implementar varias ([[segregacion-de-interfaces]]).
+  en: A class can implement several ([[segregacion-de-interfaces|interface segregation]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: Una interfaz se parte en `Vendedor` y `Lector`. ¿Qué tiene que hacer una clase que cumplía la grande?
+  en: An interface is split into `Seller` and `Reader`. What does a class that fulfilled the large one
+    have to do?
+opciones:
+- texto:
+    es: Elegir una y borrar la mitad de sus métodos
+    en: Choose one and delete half of its methods
+  porque:
+    es: Sigue haciendo las dos cosas.
+    en: It still does both things.
+- texto:
+    es: 'Implementar las dos: `implements Vendedor, Lector`'
+    en: 'Implement both: `implements Seller, Reader`'
+  correcta: true
+  porque:
+    es: Una clase puede cumplir varias.
+    en: A class can fulfil several.
+- texto:
+    es: Partirse también en dos clases
+    en: Split into two classes as well
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Heredar de las dos con `extends`
+    en: Inherit from both with `extends`
+  porque:
+    es: Las interfaces se implementan.
+    en: Interfaces are implemented.
+pistas:
+- es: En Java solo se hereda de una clase, pero…
+  en: In Java you only inherit from one class, but…
+explicacion:
+  es: Partir la interfaz no obliga a partir la clase ([[segregacion-de-interfaces]]).
+  en: Splitting the interface does not mean splitting the class ([[segregacion-de-interfaces|interface
+    segregation]]).

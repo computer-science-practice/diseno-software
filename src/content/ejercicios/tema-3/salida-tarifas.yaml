@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Tarifa {\n    int aplicar(int precio);\n}\n\nclass Mitad implements Tarifa {\n    public\
+      \ int aplicar(int precio) {\n        return precio / 2;\n    }\n}\n\nclass Fija implements Tarifa\
+      \ {\n    public int aplicar(int precio) {\n        return 6;\n    }\n}\n\nTarifa[] tarifas = { new\
+      \ Fija(), new Mitad() };\nint total = 0;\nfor (Tarifa tarifa : tarifas) {\n    total += tarifa.aplicar(10);\n\
+      }\nSystem.out.println(total);\n"
+    en: "interface Rate {\n    int apply(int price);\n}\n\nclass Half implements Rate {\n    public int\
+      \ apply(int price) {\n        return price / 2;\n    }\n}\n\nclass Fixed implements Rate {\n   \
+      \ public int apply(int price) {\n        return 6;\n    }\n}\n\nRate[] rates = { new Fixed(), new\
+      \ Half() };\nint total = 0;\nfor (Rate rate : rates) {\n    total += rate.apply(10);\n}\nSystem.out.println(total);"
+respuestas:
+  es:
+  - '11'
+  en:
+  - '11'
+pistas:
+- es: Cada tarifa contesta a su manera.
+  en: Each rate answers in its own way.
+explicacion:
+  es: '6 de la fija y 5 de la mitad. El bucle no sabe qué tarifas hay: está cerrado a cambios ([[abierto-cerrado]]).'
+  en: '6 from the fixed one and 5 from the half one. The loop does not know which rates there are: it
+    is closed to changes ([[abierto-cerrado|open-closed]]).'

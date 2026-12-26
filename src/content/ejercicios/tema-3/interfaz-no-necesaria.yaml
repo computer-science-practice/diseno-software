@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-aplicar-solid
+enunciado:
+  es: ¿Dónde merece más la pena poner una interfaz en medio?
+  en: Where is it most worth putting an interface in between?
+opciones:
+- texto:
+    es: Entre la entrada y su número
+    en: Between the ticket and its number
+  porque:
+    es: Es un dato.
+    en: It is a piece of data.
+- texto:
+    es: Entre las reservas y `String`
+    en: Between the bookings and `String`
+  porque:
+    es: No cambia nunca.
+    en: It never changes.
+- texto:
+    es: Entre la sala y su lista de butacas
+    en: Between the room and its list of seats
+  porque:
+    es: Es algo interno de la sala.
+    en: It is internal to the room.
+- texto:
+    es: Entre las reservas y el banco que cobra
+    en: Between the bookings and the bank that charges
+  correcta: true
+  porque:
+    es: Es externo, cambia y estorba en las pruebas.
+    en: It is external, it changes and it gets in the way of tests.
+pistas:
+- es: ¿Qué es inestable o difícil de probar?
+  en: What is unstable or hard to test?
+explicacion:
+  es: La red, el disco, el reloj y los pagos son los candidatos habituales ([[cuando-aplicar-solid]]).
+  en: The network, the disk, the clock and payments are the usual candidates ([[cuando-aplicar-solid|when
+    to apply them]]).

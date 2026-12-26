@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-aplicar-solid
+enunciado:
+  es: Un `switch` con dos casos está en un único método y no ha cambiado en tres años. ¿Qué conviene?
+  en: A `switch` with two cases is in a single method and has not changed in three years. What is best?
+opciones:
+- texto:
+    es: Pasarlo a una variable global
+    en: Turning it into a global variable
+  porque:
+    es: Empeora el acoplamiento.
+    en: It worsens the coupling.
+- texto:
+    es: Cambiarlo por una interfaz con dos clases
+    en: Replacing it with an interface and two classes
+  porque:
+    es: Se paga por una flexibilidad que nadie pide.
+    en: We pay for flexibility nobody asks for.
+- texto:
+    es: Dejarlo como está
+    en: Leaving it as it is
+  correcta: true
+  porque:
+    es: No duele, y tres clases nuevas costarían más de leer.
+    en: It does not hurt, and three new classes would be harder to read.
+- texto:
+    es: Copiarlo en otra clase por si acaso
+    en: Copying it into another class just in case
+  porque:
+    es: Repetirlo es lo que lo haría peligroso.
+    en: Repeating it is what would make it dangerous.
+pistas:
+- es: ¿Qué cambio se espera ahí?
+  en: Which change is expected there?
+explicacion:
+  es: Los principios se aplican donde duele ([[cuando-aplicar-solid]]).
+  en: The principles are applied where it hurts ([[cuando-aplicar-solid|when to apply them]]).

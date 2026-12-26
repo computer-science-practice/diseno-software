@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- solid
+enunciado:
+  es: ¿Qué principio incumple esta clase?
+  en: Which principle does this class break?
+figura:
+  java:
+    es: "class Bar {\n    int precio(String producto) {\n        if (producto.equals(\"agua\")) {\n  \
+      \          return 2;\n        } else if (producto.equals(\"palomitas\")) {\n            return 5;\n\
+      \        }\n        return 0;\n    }\n\n    int calorias(String producto) {\n        if (producto.equals(\"\
+      agua\")) {\n            return 0;\n        } else if (producto.equals(\"palomitas\")) {\n      \
+      \      return 600;\n        }\n        return 0;\n    }\n}\n"
+    en: "class Bar {\n    int price(String product) {\n        if (product.equals(\"water\")) {\n    \
+      \        return 2;\n        } else if (product.equals(\"popcorn\")) {\n            return 5;\n \
+      \       }\n        return 0;\n    }\n\n    int calories(String product) {\n        if (product.equals(\"\
+      water\")) {\n            return 0;\n        } else if (product.equals(\"popcorn\")) {\n        \
+      \    return 600;\n        }\n        return 0;\n    }\n}"
+opciones:
+- texto:
+    es: 'Responsabilidad única: tiene dos métodos en vez de uno'
+    en: 'Single responsibility: it has two methods instead of one'
+  porque:
+    es: Dos métodos no son dos motivos.
+    en: Two methods are not two reasons.
+- texto:
+    es: 'Sustitución de Liskov: no cumple el contrato de `String`'
+    en: 'Liskov substitution: it does not fulfil the contract of `String`'
+  porque:
+    es: No hereda de nadie.
+    en: It inherits from nobody.
+- texto:
+    es: 'Segregación de interfaces: no implementa ninguna'
+    en: 'Interface segregation: it implements none'
+  porque:
+    es: No es obligatorio.
+    en: It is not compulsory.
+- texto:
+    es: 'Abierto y cerrado: cada producto nuevo toca los dos métodos'
+    en: 'Open-closed: each new product touches both methods'
+  correcta: true
+  porque:
+    es: Es el mismo `if` repetido.
+    en: It is the same `if` repeated.
+pistas:
+- es: ¿Qué se toca para vender también refrescos?
+  en: What is touched to sell soda as well?
+explicacion:
+  es: Una clase `Producto` con su precio y sus calorías quitaría los dos `if` ([[abierto-cerrado]]).
+  en: A class `Product` with its price and its calories would remove both `if` chains ([[abierto-cerrado|open-closed]]).

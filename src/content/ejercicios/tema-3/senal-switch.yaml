@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: ¿Qué señal avisa de que se incumple el principio de abierto y cerrado?
+  en: Which sign warns that the open-closed principle is being broken?
+opciones:
+- texto:
+    es: El mismo `switch` en varias clases
+    en: The same `switch` in several classes
+  correcta: true
+  porque:
+    es: Cada tipo nuevo obliga a tocarlas todas.
+    en: Every new type means touching them all.
+- texto:
+    es: Un atributo privado sin `get`
+    en: A private attribute without a `get`
+  porque:
+    es: Es información oculta.
+    en: It is hidden information.
+- texto:
+    es: Una interfaz con dos implementaciones
+    en: An interface with two implementations
+  porque:
+    es: 'Al contrario: ahí se puede añadir.'
+    en: 'On the contrary: things can be added there.'
+- texto:
+    es: Un método con un comentario muy largo
+    en: A method with a very long comment
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué habría que tocar para una variante nueva?
+  en: What would have to be touched for a new variant?
+explicacion:
+  es: Lo que se repite es la decisión de qué variante es ([[abierto-cerrado]]).
+  en: What is repeated is the decision of which variant it is ([[abierto-cerrado|open-closed]]).

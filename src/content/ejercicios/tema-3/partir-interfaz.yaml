@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: 'Tres clases usan la interfaz `GestionSocios`. ¿Cómo conviene partirla?
+
+
+    | Quien la usa | Métodos que llama |
+
+    |---|---|
+
+    | Taquilla | buscar |
+
+    | Bar | buscar, sumarPuntos |
+
+    | Oficina | darDeAlta, borrar |'
+  en: 'Three classes use the interface `MemberManagement`. How is it best split?
+
+
+    | Who uses it | Methods it calls |
+
+    |---|---|
+
+    | Box office | find |
+
+    | Bar | find, addPoints |
+
+    | Office | register, delete |'
+opciones:
+- texto:
+    es: '`buscar`, `sumarPuntos` y `darDeAlta` / `borrar`'
+    en: '`find`, `addPoints` and `register` / `delete`'
+  porque:
+    es: La taquilla dependería de dar de alta.
+    en: The box office would depend on registering.
+- texto:
+    es: '`buscar` y `borrar` / `sumarPuntos` y `darDeAlta`'
+    en: '`find` and `delete` / `addPoints` and `register`'
+  porque:
+    es: Todas acabarían dependiendo de algo que no usan.
+    en: They would all end up depending on something they do not use.
+- texto:
+    es: Una sola, con los cuatro métodos
+    en: A single one, with the four methods
+  porque:
+    es: La taquilla dependería de `borrar`.
+    en: The box office would depend on `delete`.
+- texto:
+    es: '`buscar` / `sumarPuntos` / `darDeAlta` y `borrar`'
+    en: '`find` / `addPoints` / `register` and `delete`'
+  correcta: true
+  porque:
+    es: Cada una coge las que necesita.
+    en: Each one takes those it needs.
+pistas:
+- es: Agrupa lo que siempre se usa junto.
+  en: Group what is always used together.
+explicacion:
+  es: Las interfaces se cortan según quien las usa ([[segregacion-de-interfaces]]).
+  en: Interfaces are cut according to who uses them ([[segregacion-de-interfaces|interface segregation]]).

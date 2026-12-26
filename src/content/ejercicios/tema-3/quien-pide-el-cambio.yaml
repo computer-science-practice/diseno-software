@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: 'Estos cambios se han pedido este año en `Programacion`. ¿Qué enseñan?
+
+
+    | Quién lo pide | Cambio |
+
+    |---|---|
+
+    | Dirección | No repetir película en dos salas |
+
+    | Diseño web | Horas en negrita |
+
+    | Dirección | Dejar 20 minutos entre sesiones |'
+  en: 'These changes have been requested this year in `Schedule`. What do they show?
+
+
+    | Who asks | Change |
+
+    |---|---|
+
+    | Management | Not repeating a film in two rooms |
+
+    | Web design | Times in bold |
+
+    | Management | Leaving 20 minutes between screenings |'
+opciones:
+- texto:
+    es: 'Que tiene dos responsabilidades: planificar y mostrar'
+    en: 'That it has two responsibilities: planning and showing'
+  correcta: true
+  porque:
+    es: Dos departamentos, dos motivos.
+    en: Two departments, two reasons.
+- texto:
+    es: 'Que está bien: todos los cambios hablan de sesiones'
+    en: 'That it is fine: all the changes are about screenings'
+  porque:
+    es: La negrita habla de la pantalla.
+    en: Bold is about the screen.
+- texto:
+    es: Que tiene tres responsabilidades, una por cada cambio
+    en: That it has three responsibilities, one for each change
+  porque:
+    es: Dos de los cambios son del mismo motivo.
+    en: Two of the changes share a reason.
+- texto:
+    es: Que hay que cerrarla para que nadie pida más cambios
+    en: That it must be closed so that nobody asks for more changes
+  porque:
+    es: Los cambios se van a pedir igual.
+    en: Changes will be requested anyway.
+pistas:
+- es: Cuenta quién pide, no cuántas veces.
+  en: Count who asks, not how many times.
+explicacion:
+  es: Se separa la parte que muestra en otra clase ([[responsabilidad-unica]]).
+  en: The part that shows is separated into another class ([[responsabilidad-unica|single responsibility]]).

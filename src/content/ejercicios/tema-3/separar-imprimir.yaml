@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: '`Factura` calcula el total, se imprime y se guarda en la base de datos. ¿Qué reparto cumple la
+    responsabilidad única?'
+  en: '`Invoice` computes the total, prints itself and saves itself to the database. Which split follows
+    single responsibility?'
+opciones:
+- texto:
+    es: '`Factura` calcula; otras dos clases la imprimen y la guardan'
+    en: '`Invoice` computes; two other classes print it and save it'
+  correcta: true
+  porque:
+    es: Cada una cambia por un motivo.
+    en: Each one changes for one reason.
+- texto:
+    es: Tres métodos privados dentro de `Factura`
+    en: Three private methods inside `Invoice`
+  porque:
+    es: La clase sigue teniendo tres motivos.
+    en: The class still has three reasons.
+- texto:
+    es: '`Factura` hereda de `Impresora` y de `BaseDatos`'
+    en: '`Invoice` inherits from `Printer` and `Database`'
+  porque:
+    es: Java no lo permite, y no es lo que es.
+    en: Java does not allow it, and it is not what it is.
+- texto:
+    es: Una clase por cada línea de la factura
+    en: One class for each line of the invoice
+  porque:
+    es: No separa los motivos.
+    en: It does not separate the reasons.
+pistas:
+- es: Contabilidad, imprenta y sistemas.
+  en: Accounting, printing and systems.
+explicacion:
+  es: Un motivo por clase ([[responsabilidad-unica]]).
+  en: One reason per class ([[responsabilidad-unica|single responsibility]]).

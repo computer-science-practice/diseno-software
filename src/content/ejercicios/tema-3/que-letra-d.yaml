@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Qué clase cumple mejor la inversión de dependencias?
+  en: Which class follows dependency inversion best?
+opciones:
+- texto:
+    es: '`Reservas`, con un atributo de tipo `Aviso`, una interfaz'
+    en: '`Bookings`, with an attribute of type `Notice`, an interface'
+  correcta: true
+  porque:
+    es: Depende de la abstracción.
+    en: It depends on the abstraction.
+- texto:
+    es: '`Reservas`, que hereda de `Correo`'
+    en: '`Bookings`, which inherits from `Email`'
+  porque:
+    es: Depende todavía más.
+    en: It depends even more.
+- texto:
+    es: '`Reservas`, que hace `new Correo()` en cada método'
+    en: '`Bookings`, which does `new Email()` in each method'
+  porque:
+    es: Depende del detalle.
+    en: It depends on the detail.
+- texto:
+    es: '`Reservas`, con un atributo de tipo `Correo`, una clase'
+    en: '`Bookings`, with an attribute of type `Email`, a class'
+  porque:
+    es: Sigue atada al correo.
+    en: It is still tied to the email.
+pistas:
+- es: ¿Cuál se puede usar con el móvil sin tocarla?
+  en: Which one can be used with the mobile phone without touching it?
+explicacion:
+  es: Se depende de abstracciones, no de detalles ([[inversion-de-dependencias]]).
+  en: We depend on abstractions, not on details ([[inversion-de-dependencias|dependency inversion]]).

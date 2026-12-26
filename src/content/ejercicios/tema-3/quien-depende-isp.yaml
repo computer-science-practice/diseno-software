@@ -1,0 +1,84 @@
+tipo: test
+dificultad: alta
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: 'Se cambia la cabecera de `servirPalomitas`. ¿Qué clases **no** tendrían que cambiar si la interfaz
+    se hubiera partido en tres?
+
+
+    La taquilla vende y lee tarjetas; el torno de la entrada solo lee tarjetas.'
+  en: 'The header of `servePopcorn` changes. Which classes would **not** have to change if the interface
+    had been split into three?
+
+
+    The box office sells and reads cards; the turnstile at the entrance only reads cards.'
+figura:
+  diagrama:
+    entidades:
+      Maquina:
+        nombre: Maquina|Machine
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+venderEntrada(): void|+sellTicket(): void'
+        - '+leerTarjeta(): void|+readCard(): void'
+        - '+servirPalomitas(): void|+servePopcorn(): void'
+        estereotipo: interface
+      Taquilla:
+        nombre: Taquilla|BoxOffice
+        en:
+        - 0.0
+        - 1.0
+      MaquinaBar:
+        nombre: MaquinaBar|BarMachine
+        en:
+        - 1.0
+        - 1.0
+      Torno:
+        nombre: Torno|Turnstile
+        en:
+        - 2.0
+        - 1.0
+    jerarquias:
+    - general: Maquina
+      especificas:
+      - Taquilla
+      - MaquinaBar
+      - Torno
+      realizacion: true
+opciones:
+- texto:
+    es: '`Taquilla` y `Torno`'
+    en: '`BoxOffice` and `Turnstile`'
+  correcta: true
+  porque:
+    es: Ninguna sirve palomitas.
+    en: Neither serves popcorn.
+- texto:
+    es: Las tres
+    en: All three
+  porque:
+    es: La del bar sí las sirve.
+    en: The bar one does serve it.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Así es con la interfaz grande.
+    en: That is how it is with the large interface.
+- texto:
+    es: Solo `Torno`
+    en: Only `Turnstile`
+  porque:
+    es: La taquilla tampoco las sirve.
+    en: The box office does not serve it either.
+pistas:
+- es: ¿A quién le toca ese método de verdad?
+  en: Whose business is that method really?
+explicacion:
+  es: Con la interfaz grande cambian las tres; partida, solo la del bar ([[segregacion-de-interfaces]]).
+  en: With the large interface all three change; once split, only the bar one ([[segregacion-de-interfaces|interface
+    segregation]]).

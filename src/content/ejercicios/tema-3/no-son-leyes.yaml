@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- solid
+enunciado:
+  es: ¿Verdadero o falso? Un programa solo está bien diseñado si cumple los cinco principios en todas
+    sus clases.
+  en: True or false? A program is only well designed if it follows the five principles in all its classes.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué coste tiene cada abstracción?
+  en: What does each abstraction cost?
+explicacion:
+  es: 'Son consejos: se aplican donde el próximo cambio va a doler ([[solid]], [[cuando-aplicar-solid]]).'
+  en: 'They are advice: they are applied where the next change is going to hurt ([[solid]], [[cuando-aplicar-solid|when
+    to apply them]]).'

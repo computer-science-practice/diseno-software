@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: '`Reservas` usa la interfaz `Aviso`, que tiene `conectarServidorCorreo(String url)` y `enviar(String
+    texto)`. ¿Qué falla?'
+  en: '`Bookings` uses the interface `Notice`, which has `connectEmailServer(String url)` and `send(String
+    text)`. What is wrong?'
+opciones:
+- texto:
+    es: Una interfaz no puede tener dos métodos
+    en: An interface cannot have two methods
+  porque:
+    es: Puede tener los que haga falta.
+    en: It may have as many as needed.
+- texto:
+    es: Falta un `get` para el servidor de correo
+    en: A `get` for the email server is missing
+  porque:
+    es: Contaría todavía más.
+    en: It would tell even more.
+- texto:
+    es: 'La interfaz cuenta el detalle: solo vale para correos'
+    en: 'The interface tells the detail: it is only good for emails'
+  correcta: true
+  porque:
+    es: El móvil no podría cumplirla.
+    en: The mobile phone could not fulfil it.
+- texto:
+    es: '`Reservas` debería heredar de `Aviso`'
+    en: '`Bookings` should inherit from `Notice`'
+  porque:
+    es: La usa, no la cumple.
+    en: It uses it, and does not fulfil it.
+pistas:
+- es: ¿Podría implementarla un aviso por pantalla?
+  en: Could a notice on a screen implement it?
+explicacion:
+  es: 'Usar la palabra `interface` no basta: tiene que ser una abstracción de lo que necesita `Reservas`
+    ([[inversion-de-dependencias]]).'
+  en: 'Using the word `interface` is not enough: it has to be an abstraction of what `Bookings` needs
+    ([[inversion-de-dependencias|dependency inversion]]).'

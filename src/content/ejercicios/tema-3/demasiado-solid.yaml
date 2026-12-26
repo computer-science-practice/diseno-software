@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-aplicar-solid
+enunciado:
+  es: Para sumar el IVA hay una interfaz `CalculadoraIva`, una clase abstracta, dos fábricas y una sola
+    implementación. ¿Qué enseña?
+  en: To add VAT there is an interface `VatCalculator`, an abstract class, two factories and a single
+    implementation. What does it show?
+opciones:
+- texto:
+    es: Que falta una segunda implementación para equilibrarlo
+    en: That a second implementation is missing to balance it
+  porque:
+    es: No se inventa trabajo para justificar una interfaz.
+    en: Work is not invented to justify an interface.
+- texto:
+    es: Que el IVA es un detalle de bajo nivel y hay que invertirlo
+    en: That VAT is a low-level detail and must be inverted
+  porque:
+    es: Es una regla del negocio.
+    en: It is a business rule.
+- texto:
+    es: Que cumple los cinco principios y es el mejor diseño
+    en: That it follows the five principles and is the best design
+  porque:
+    es: Cumplirlos no es el objetivo.
+    en: Following them is not the goal.
+- texto:
+    es: Que se ha pagado por una flexibilidad que nadie usa
+    en: That flexibility nobody uses has been paid for
+  correcta: true
+  porque:
+    es: Una línea se ha convertido en cinco archivos.
+    en: One line has become five files.
+pistas:
+- es: ¿Qué cambio sale más barato gracias a ellas?
+  en: Which change is cheaper thanks to them?
+explicacion:
+  es: Se juzga por lo que cuesta el próximo cambio ([[cuando-aplicar-solid]]).
+  en: It is judged by what the next change costs ([[cuando-aplicar-solid|when to apply them]]).

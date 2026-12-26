@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- solid
+enunciado:
+  es: Una clase implementa `borrar()` con `throw new UnsupportedOperationException()`. ¿De qué dos principios
+    avisa a la vez?
+  en: A class implements `delete()` with `throw new UnsupportedOperationException()`. Which two principles
+    does it warn about at once?
+opciones:
+- texto:
+    es: Abierto y cerrado e inversión de dependencias
+    en: Open-closed and dependency inversion
+  porque:
+    es: No hay variantes ni niveles.
+    en: There are no variants or levels.
+- texto:
+    es: Responsabilidad única y abierto y cerrado
+    en: Single responsibility and open-closed
+  porque:
+    es: No tiene dos motivos ni un `switch`.
+    en: It does not have two reasons or a `switch`.
+- texto:
+    es: Inversión de dependencias y responsabilidad única
+    en: Dependency inversion and single responsibility
+  porque:
+    es: No habla de detalles técnicos.
+    en: It is not about technical details.
+- texto:
+    es: Segregación de interfaces y sustitución de Liskov
+    en: Interface segregation and Liskov substitution
+  correcta: true
+  porque:
+    es: La interfaz le viene grande y no puede sustituirla.
+    en: The interface is too big for it and it cannot replace it.
+pistas:
+- es: ¿Por qué lo ha escrito? ¿Qué pasa si alguien lo llama?
+  en: Why was it written? What happens if somebody calls it?
+explicacion:
+  es: Partir la interfaz arregla las dos cosas ([[segregacion-de-interfaces]], [[sustitucion-de-liskov]]).
+  en: Splitting the interface fixes both ([[segregacion-de-interfaces|interface segregation]], [[sustitucion-de-liskov|Liskov
+    substitution]]).

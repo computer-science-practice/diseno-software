@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-dependencias
+- medir-dependencias
+enunciado:
+  es: Antes, `Reservas` dependía de `Correo`. Ahora las dos dependen de `Aviso`. ¿Cómo ha cambiado la
+    inestabilidad de `Correo`, si nadie más la usa y no depende de nada más?
+  en: Before, `Bookings` depended on `Email`. Now both depend on `Notice`. How has the instability of
+    `Email` changed, if nobody else uses it and it depends on nothing else?
+opciones:
+- texto:
+    es: 'De 0,5 a 1: ha perdido una de sus dos flechas'
+    en: 'From 0,5 to 1: it has lost one of its two arrows'
+  porque:
+    es: Nunca tuvo dos.
+    en: It never had two.
+- texto:
+    es: 'De 0 a 1: ahora se puede cambiar sin molestar'
+    en: 'From 0 to 1: now it can be changed without bothering anybody'
+  correcta: true
+  porque:
+    es: Antes tenía una entrante; ahora, una saliente.
+    en: Before it had one incoming; now, one outgoing.
+- texto:
+    es: 'No cambia: sigue teniendo una flecha'
+    en: 'It does not change: it still has one arrow'
+  porque:
+    es: Pero en el otro sentido.
+    en: But in the other direction.
+- texto:
+    es: 'De 1 a 0: ahora todos dependen de ella'
+    en: 'From 1 to 0: now everybody depends on it'
+  porque:
+    es: Ahora no la nombra nadie.
+    en: Now nobody names it.
+pistas:
+- es: Antes, entrante; ahora, saliente.
+  en: Before, incoming; now, outgoing.
+explicacion:
+  es: 'Un detalle técnico conviene que sea [[medir-dependencias|inestable]]: es lo que consigue la [[inversion-de-dependencias|inversión]].'
+  en: 'A technical detail had better be [[medir-dependencias|unstable]]: that is what [[inversion-de-dependencias|inversion]]
+    achieves.'

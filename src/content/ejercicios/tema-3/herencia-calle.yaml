@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: '"Un socio infantil es un socio, así que `SocioInfantil` hereda de `Socio`". ¿Qué hay que mirar
+    para saber si está bien?'
+  en: '"A child member is a member, so `ChildMember` inherits from `Member`". What must be looked at to
+    know whether it is right?'
+opciones:
+- texto:
+    es: Si la frase "es un" suena bien en español y en inglés
+    en: Whether the phrase "is a" sounds right in Spanish and in English
+  porque:
+    es: También sonaba bien con la tarjeta regalo.
+    en: It also sounded right with the gift card.
+- texto:
+    es: Si tiene más atributos que `Socio`, como el nombre de su padre
+    en: Whether it has more attributes than `Member`, such as a parent's name
+  porque:
+    es: Tener más no es un problema.
+    en: Having more is no problem.
+- texto:
+    es: Si cumple todo lo que promete `Socio`, como poder pagar
+    en: Whether it fulfils everything `Member` promises, such as being able to pay
+  correcta: true
+  porque:
+    es: Importa lo que hace, no la frase.
+    en: What matters is what it does, not the sentence.
+- texto:
+    es: Si las dos clases están en el mismo paquete de Java
+    en: Whether both classes are in the same Java package
+  porque:
+    es: No influye.
+    en: It has no influence.
+pistas:
+- es: Un socio infantil ¿puede hacer todo lo de un socio?
+  en: Can a child member do everything a member does?
+explicacion:
+  es: La herencia se juzga por el comportamiento ([[sustitucion-de-liskov]]).
+  en: Inheritance is judged by behaviour ([[sustitucion-de-liskov|Liskov substitution]]).

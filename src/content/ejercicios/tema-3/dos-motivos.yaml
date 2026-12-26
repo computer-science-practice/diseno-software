@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: '`Pelicula` guarda el título y la duración, y también dibuja su cartel en la web. ¿Qué principio
+    incumple?'
+  en: '`Film` keeps the title and the duration, and also draws its poster on the web. Which principle
+    does it break?'
+opciones:
+- texto:
+    es: Abierto y cerrado
+    en: Open-closed
+  porque:
+    es: No hay variantes que añadir.
+    en: There are no variants to add.
+- texto:
+    es: Responsabilidad única
+    en: Single responsibility
+  correcta: true
+  porque:
+    es: Datos y pantalla cambian por razones distintas.
+    en: Data and screen change for different reasons.
+- texto:
+    es: Segregación de interfaces
+    en: Interface segregation
+  porque:
+    es: No hay ninguna interfaz.
+    en: There is no interface.
+- texto:
+    es: Sustitución de Liskov
+    en: Liskov substitution
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+pistas:
+- es: ¿Cuántas personas distintas pueden pedir cambios?
+  en: How many different people can ask for changes?
+explicacion:
+  es: Quien diseña la web y quien lleva la cartelera ([[responsabilidad-unica]]).
+  en: Whoever designs the web and whoever runs the listings ([[responsabilidad-unica|single responsibility]]).

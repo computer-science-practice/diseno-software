@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- abierto-cerrado
+- sustitucion-de-liskov
+enunciado:
+  es: Varias tarifas comparten un redondeo y un tope de 12 euros. ¿Qué abstracción evita repetirlo y sigue
+    abierta a añadir?
+  en: Several rates share a rounding and a cap of 12 euros. Which abstraction avoids repeating it and
+    stays open to adding?
+opciones:
+- texto:
+    es: Una clase final con un `switch` para cada tarifa
+    en: A final class with a `switch` for each rate
+  porque:
+    es: Cerrada también a añadir.
+    en: Closed to adding as well.
+- texto:
+    es: Una interfaz sin nada más, y el redondeo copiado en cada tarifa
+    en: An interface with nothing else, and the rounding copied into each rate
+  porque:
+    es: Se repite.
+    en: It is repeated.
+- texto:
+    es: Que cada tarifa herede de la anterior y la cambie
+    en: Having each rate inherit from the previous one and change it
+  porque:
+    es: 'Una cadena frágil: tocar una rompe las siguientes.'
+    en: 'A fragile chain: touching one breaks the next ones.'
+- texto:
+    es: Una clase abstracta con lo común y un método abstracto para el cálculo
+    en: An abstract class with what is common and an abstract method for the computation
+  correcta: true
+  porque:
+    es: Cada tarifa escribe solo lo suyo.
+    en: Each rate writes only its own.
+pistas:
+- es: Hay algo común con código y algo que varía.
+  en: There is something common with code and something that varies.
+explicacion:
+  es: 'Interfaz o clase abstracta: las dos sirven como punto por el que añadir ([[abierto-cerrado]]).'
+  en: 'Interface or abstract class: both work as a point to add at ([[abierto-cerrado|open-closed]]).'

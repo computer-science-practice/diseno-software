@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solid
+enunciado:
+  es: ¿Qué principios incumple `Proceso.cerrar`?
+  en: Which principles does `Process.close` break?
+figura:
+  java:
+    es: "class Correo {\n    void enviar(String texto) {\n        System.out.println(texto);\n    }\n\
+      }\n\nclass Proceso {\n    int cerrar(String tipo, int importe) {\n        int total = importe;\n\
+      \        if (tipo.equals(\"socio\")) {\n            total = importe - 2;\n        } else if (tipo.equals(\"\
+      grupo\")) {\n            total = importe * 8 / 10;\n        }\n        new Correo().enviar(\"Total:\
+      \ \" + total);\n        return total;\n    }\n}\n\nnew Proceso().cerrar(\"grupo\", 50);\n"
+    en: "class Email {\n    void send(String text) {\n        System.out.println(text);\n    }\n}\n\n\
+      class Process {\n    int close(String type, int amount) {\n        int total = amount;\n       \
+      \ if (type.equals(\"member\")) {\n            total = amount - 2;\n        } else if (type.equals(\"\
+      group\")) {\n            total = amount * 8 / 10;\n        }\n        new Email().send(\"Total:\
+      \ \" + total);\n        return total;\n    }\n}\n\nnew Process().close(\"group\", 50);"
+opciones:
+- texto:
+    es: Sustitución de Liskov, segregación de interfaces y abierto y cerrado
+    en: Liskov substitution, interface segregation and open-closed
+  porque:
+    es: No hay herencia ni interfaces.
+    en: There is no inheritance and there are no interfaces.
+- texto:
+    es: Solo inversión de dependencias, por el `new Correo()`
+    en: Only dependency inversion, because of the `new Email()`
+  porque:
+    es: El `if` crecerá con cada tarifa.
+    en: The `if` will grow with each rate.
+- texto:
+    es: Responsabilidad única, abierto y cerrado e inversión de dependencias
+    en: Single responsibility, open-closed and dependency inversion
+  correcta: true
+  porque:
+    es: Calcula y avisa, lleva un `if` de tipos y hace `new Correo()`.
+    en: It computes and notifies, has an `if` on types and does `new Email()`.
+- texto:
+    es: Solo abierto y cerrado, por el `if` de los tipos
+    en: Only open-closed, because of the `if` on types
+  porque:
+    es: También avisa por correo y lo crea él.
+    en: It also sends an email and creates it itself.
+pistas:
+- es: Busca motivos para cambiar, variantes y detalles técnicos.
+  en: Look for reasons to change, variants and technical details.
+explicacion:
+  es: Se arregla con una interfaz para la tarifa y otra para el aviso, y separando el cálculo ([[solid]]).
+  en: It is fixed with an interface for the rate and another for the notice, and by separating the computation
+    ([[solid]]).

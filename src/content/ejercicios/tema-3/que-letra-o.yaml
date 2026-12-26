@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: ¿Qué quiere decir "abierto a añadir y cerrado a cambiar"?
+  en: What does "open to adding and closed to changing" mean?
+opciones:
+- texto:
+    es: Que una clase terminada no se puede cambiar nunca
+    en: That a finished class can never be changed
+  porque:
+    es: Si tiene un error, se arregla.
+    en: If it has a bug, it is fixed.
+- texto:
+    es: Que los atributos son públicos y los métodos, privados
+    en: That attributes are public and methods, private
+  porque:
+    es: No habla de la visibilidad.
+    en: It is not about visibility.
+- texto:
+    es: Que lo nuevo se añade sin tocar el código que ya funciona
+    en: That new things are added without touching the code that already works
+  correcta: true
+  porque:
+    es: Una clase más, y las otras igual.
+    en: One more class, and the others the same.
+- texto:
+    es: Que el código se puede leer, pero no copiar
+    en: That the code can be read, but not copied
+  porque:
+    es: No es una licencia.
+    en: It is not a licence.
+pistas:
+- es: Piensa en añadir una tarifa.
+  en: Think of adding a rate.
+explicacion:
+  es: Se consigue con una abstracción en lo que varía ([[abierto-cerrado]]).
+  en: It is achieved with an abstraction at what varies ([[abierto-cerrado|open-closed]]).

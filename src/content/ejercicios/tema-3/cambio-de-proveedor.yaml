@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-dependencias
+- coste-del-cambio
+enunciado:
+  es: El cine cambia de banco. `Reservas`, `Bar` y `Socios` usan la interfaz `Cobro`, que cumple `BancoViejo`.
+    ¿Qué se escribe o se toca?
+  en: The cinema changes bank. `Bookings`, `Bar` and `Members` use the interface `Charging`, fulfilled
+    by `OldBank`. What is written or touched?
+opciones:
+- texto:
+    es: Las tres clases, para que usen `BancoNuevo`
+    en: The three classes, so that they use `NewBank`
+  porque:
+    es: No saben qué banco hay.
+    en: They do not know which bank there is.
+- texto:
+    es: La interfaz `Cobro`, para añadir el banco nuevo
+    en: The interface `Charging`, to add the new bank
+  porque:
+    es: La interfaz no nombra bancos.
+    en: The interface names no banks.
+- texto:
+    es: Todas las clases del programa, porque cambia el banco
+    en: All the classes in the program, because the bank changes
+  porque:
+    es: Eso sería sin la interfaz.
+    en: That would be without the interface.
+- texto:
+    es: Una clase `BancoNuevo` y el sitio donde se crea el objeto
+    en: A class `NewBank` and the place where the object is created
+  correcta: true
+  porque:
+    es: Las otras tres solo conocen `Cobro`.
+    en: The other three only know `Charging`.
+pistas:
+- es: ¿Quién nombra `BancoViejo`?
+  en: Who names `OldBank`?
+explicacion:
+  es: Es el [[coste-del-cambio]] que se buscaba ([[inversion-de-dependencias]]).
+  en: That is the [[coste-del-cambio|cost of change]] we wanted ([[inversion-de-dependencias|dependency
+    inversion]]).

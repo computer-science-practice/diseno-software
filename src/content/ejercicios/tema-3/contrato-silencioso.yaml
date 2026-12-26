@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+- contrato-de-un-metodo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Coleccion {\n    protected List<String> datos = new ArrayList<>();\n\n    void anadir(String\
+      \ x) {\n        datos.add(x);\n    }\n\n    int cuantos() {\n        return datos.size();\n    }\n\
+      }\n\nclass SinRepetidos extends Coleccion {\n    void anadir(String x) {\n        if (!datos.contains(x))\
+      \ {\n            datos.add(x);\n        }\n    }\n}\n\nclass Prueba {\n    static boolean crece(Coleccion\
+      \ lista) {\n        int antes = lista.cuantos();\n        lista.anadir(\"Dune\");\n        return\
+      \ lista.cuantos() == antes + 1;\n    }\n}\n\nSinRepetidos lista = new SinRepetidos();\nSystem.out.println(Prueba.crece(lista));\n\
+      System.out.println(Prueba.crece(lista));\n"
+    en: "class Collection {\n    protected List<String> data = new ArrayList<>();\n\n    void add(String\
+      \ x) {\n        data.add(x);\n    }\n\n    int howMany() {\n        return data.size();\n    }\n\
+      }\n\nclass WithoutRepeats extends Collection {\n    void add(String x) {\n        if (!data.contains(x))\
+      \ {\n            data.add(x);\n        }\n    }\n}\n\nclass Test {\n    static boolean grows(Collection\
+      \ list) {\n        int before = list.howMany();\n        list.add(\"Dune\");\n        return list.howMany()\
+      \ == before + 1;\n    }\n}\n\nWithoutRepeats list = new WithoutRepeats();\nSystem.out.println(Test.grows(list));\n\
+      System.out.println(Test.grows(list));"
+opciones:
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Está al revés.
+    en: It is the other way round.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: Es lo que promete `Coleccion`.
+    en: That is what `Collection` promises.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: La primera vez la lista está vacía.
+    en: The first time the list is empty.
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: La segunda vez no se añade, y nadie se entera.
+    en: The second time it is not added, and nobody notices.
+pistas:
+- es: ¿Qué postcondición tiene `anadir` en `Coleccion`?
+  en: Which postcondition does `add` have in `Collection`?
+explicacion:
+  es: '"Después de añadir hay uno más" es parte del contrato, aunque nadie lo haya escrito. Un conjunto
+    no puede heredar de una lista ([[sustitucion-de-liskov]]).'
+  en: '"After adding there is one more" is part of the contract, even if nobody has written it. A set
+    cannot inherit from a list ([[sustitucion-de-liskov|Liskov substitution]]).'

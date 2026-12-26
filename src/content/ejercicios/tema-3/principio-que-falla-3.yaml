@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: ¿Qué principio incumple este diseño, y qué lo enseña?
+  en: Which principle does this design break, and what shows it?
+figura:
+  java:
+    es: "interface Empleado {\n    void vender();\n\n    void proyectar();\n}\n\nclass Taquillero implements\
+      \ Empleado {\n    public void vender() {\n        System.out.println(\"Vendo\");\n    }\n\n    public\
+      \ void proyectar() {\n        throw new UnsupportedOperationException();\n    }\n}\n"
+    en: "interface Employee {\n    void sell();\n\n    void project();\n}\n\nclass TicketSeller implements\
+      \ Employee {\n    public void sell() {\n        System.out.println(\"Selling\");\n    }\n\n    public\
+      \ void project() {\n        throw new UnsupportedOperationException();\n    }\n}"
+opciones:
+- texto:
+    es: 'Inversión de dependencias: usa una interfaz'
+    en: 'Dependency inversion: it uses an interface'
+  porque:
+    es: Usarla no lo incumple.
+    en: Using one does not break it.
+- texto:
+    es: 'Segregación de interfaces: `proyectar` no es cosa suya'
+    en: 'Interface segregation: `project` is not its business'
+  correcta: true
+  porque:
+    es: Ha tenido que escribirlo por la interfaz.
+    en: It had to write it because of the interface.
+- texto:
+    es: 'Responsabilidad única: `vender` escribe en pantalla'
+    en: 'Single responsibility: `sell` prints on screen'
+  porque:
+    es: No es lo que enseña la excepción.
+    en: That is not what the exception shows.
+- texto:
+    es: 'Abierto y cerrado: no se pueden añadir empleados'
+    en: 'Open-closed: employees cannot be added'
+  porque:
+    es: Se pueden añadir.
+    en: They can be added.
+pistas:
+- es: Mira el método que lanza la excepción.
+  en: Look at the method that throws the exception.
+explicacion:
+  es: Con `Vendedor` y `Proyeccionista` separadas, el método desaparece ([[segregacion-de-interfaces]]).
+  en: With `Seller` and `Projectionist` apart, the method disappears ([[segregacion-de-interfaces|interface
+    segregation]]).

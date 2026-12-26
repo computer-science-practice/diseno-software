@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- responsabilidad-unica
+enunciado:
+  es: ¿Qué pide el principio de responsabilidad única?
+  en: What does the single responsibility principle ask for?
+opciones:
+- texto:
+    es: Que una clase tenga un solo motivo para cambiar
+    en: For a class to have a single reason to change
+  correcta: true
+  porque:
+    es: El motivo es quien puede pedir el cambio.
+    en: The reason is whoever may ask for the change.
+- texto:
+    es: Que una clase la escriba una sola persona
+    en: For a class to be written by a single person
+  porque:
+    es: No habla de quién la escribe.
+    en: It says nothing about who writes it.
+- texto:
+    es: Que una clase tenga un solo atributo privado
+    en: For a class to have a single private attribute
+  porque:
+    es: No limita los atributos.
+    en: It does not limit attributes.
+- texto:
+    es: Que una clase tenga un solo método público
+    en: For a class to have a single public method
+  porque:
+    es: Puede tener muchos sobre el mismo asunto.
+    en: It may have many on the same matter.
+pistas:
+- es: No habla del tamaño de la clase.
+  en: It is not about the size of the class.
+explicacion:
+  es: Dos motivos sin relación son dos responsabilidades ([[responsabilidad-unica]]).
+  en: Two unrelated reasons are two responsibilities ([[responsabilidad-unica|single responsibility]]).

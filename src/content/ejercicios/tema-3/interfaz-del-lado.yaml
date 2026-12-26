@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: La interfaz `Aviso` se puede poner en el paquete `reservas` o en el paquete `correo`. ¿Dónde conviene?
+  en: The interface `Notice` can be put in the package `bookings` or in the package `email`. Where is
+    it best?
+opciones:
+- texto:
+    es: 'En `reservas`: así ese paquete no depende de ningún otro'
+    en: 'In `bookings`: that way that package depends on no other'
+  correcta: true
+  porque:
+    es: '`correo` depende de `reservas`, y la flecha queda invertida.'
+    en: '`email` depends on `bookings`, and the arrow is inverted.'
+- texto:
+    es: En los dos, con una copia en cada uno
+    en: In both, with a copy in each
+  porque:
+    es: Serían dos interfaces distintas.
+    en: They would be two different interfaces.
+- texto:
+    es: 'En `correo`: así está junto a la clase que la cumple'
+    en: 'In `email`: that way it is next to the class that fulfils it'
+  porque:
+    es: '`reservas` seguiría dependiendo de `correo`.'
+    en: '`bookings` would still depend on `email`.'
+- texto:
+    es: 'Da igual: una interfaz no crea dependencias'
+    en: 'It does not matter: an interface creates no dependencies'
+  porque:
+    es: Usarla obliga a depender del paquete donde está.
+    en: Using it means depending on the package where it is.
+pistas:
+- es: ¿Qué paquete quieres poder llevarte solo?
+  en: Which package do you want to be able to take on its own?
+explicacion:
+  es: La abstracción es de quien la necesita ([[inversion-de-dependencias]]).
+  en: The abstraction belongs to whoever needs it ([[inversion-de-dependencias|dependency inversion]]).

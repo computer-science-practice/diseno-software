@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solid
+enunciado:
+  es: ¿En cuál de estos casos **no** se incumple ningún principio?
+  en: In which of these cases is **no** principle broken?
+opciones:
+- texto:
+    es: '`Taquilla` y `Web` tienen el mismo `switch` de tarifas'
+    en: '`BoxOffice` and `Web` have the same `switch` of rates'
+  porque:
+    es: Abierto y cerrado.
+    en: Open-closed.
+- texto:
+    es: '`Taquillero` cumple una interfaz y lanza excepciones en dos métodos'
+    en: '`TicketSeller` fulfils an interface and throws exceptions in two methods'
+  porque:
+    es: Segregación y Liskov.
+    en: Segregation and Liskov.
+- texto:
+    es: '`Sala` guarda sus butacas en un `ArrayList` que crea ella misma'
+    en: '`Room` keeps its seats in an `ArrayList` it creates itself'
+  correcta: true
+  porque:
+    es: Es un detalle interno y estable.
+    en: It is an internal and stable detail.
+- texto:
+    es: '`Reservas` crea dentro el objeto que se conecta con el banco'
+    en: '`Bookings` creates inside the object that connects to the bank'
+  porque:
+    es: No se puede probar sin cobrar.
+    en: It cannot be tested without charging.
+pistas:
+- es: ¿Cuál no da problemas al cambiar ni al probar?
+  en: Which one causes no trouble when changing or testing?
+explicacion:
+  es: Hacer `new` de una clase estable de Java no es un problema ([[cuando-aplicar-solid]]).
+  en: Doing `new` of a stable Java class is not a problem ([[cuando-aplicar-solid|when to apply them]]).

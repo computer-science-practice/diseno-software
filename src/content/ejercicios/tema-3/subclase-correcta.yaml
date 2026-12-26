@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: ¿Qué escribe este programa? ¿Cumple `SalaConAviso` con la sustitución?
+  en: What does this program print? Does `RoomWithNotice` comply with substitution?
+figura:
+  java:
+    es: "class Sala {\n    protected int libres = 2;\n\n    boolean ocupar() {\n        if (libres ==\
+      \ 0) {\n            return false;\n        }\n        libres--;\n        return true;\n    }\n}\n\
+      \nclass SalaConAviso extends Sala {\n    boolean ocupar() {\n        boolean ok = super.ocupar();\n\
+      \        if (libres == 0) {\n            System.out.println(\"Llena\");\n        }\n        return\
+      \ ok;\n    }\n}\n\nSala sala = new SalaConAviso();\nsala.ocupar();\nsala.ocupar();\nSystem.out.println(sala.ocupar());\n"
+    en: "class Room {\n    protected int free = 2;\n\n    boolean occupy() {\n        if (free == 0) {\n\
+      \            return false;\n        }\n        free--;\n        return true;\n    }\n}\n\nclass\
+      \ RoomWithNotice extends Room {\n    boolean occupy() {\n        boolean ok = super.occupy();\n\
+      \        if (free == 0) {\n            System.out.println(\"Full\");\n        }\n        return\
+      \ ok;\n    }\n}\n\nRoom room = new RoomWithNotice();\nroom.occupy();\nroom.occupy();\nSystem.out.println(room.occupy());"
+opciones:
+- texto:
+    es: '`Llena / Llena / false`, y sí cumple'
+    en: '`Full / Full / false`, and it complies'
+  correcta: true
+  porque:
+    es: Hace lo mismo que `Sala` y además avisa.
+    en: It does the same as `Room` and also notifies.
+- texto:
+    es: '`Llena / Llena / false`, y no cumple'
+    en: '`Full / Full / false`, and it does not comply'
+  porque:
+    es: Ninguna promesa se rompe.
+    en: No promise is broken.
+- texto:
+    es: '`Llena / true`, y no cumple'
+    en: '`Full / true`, and it does not comply'
+  porque:
+    es: Solo había dos sitios.
+    en: There were only two places.
+- texto:
+    es: '`Llena / false`, y sí cumple'
+    en: '`Full / false`, and it complies'
+  porque:
+    es: El tercer intento también la encuentra llena.
+    en: The third try also finds it full.
+pistas:
+- es: Escribe "Llena" siempre que no queden, también al fallar.
+  en: It prints "Full" whenever there are none left, also when it fails.
+explicacion:
+  es: Añadir sin quitar es lo que se espera de una subclase ([[sustitucion-de-liskov]]).
+  en: Adding without removing is what is expected of a subclass ([[sustitucion-de-liskov|Liskov substitution]]).

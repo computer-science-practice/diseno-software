@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segregacion-de-interfaces
+enunciado:
+  es: Una clase implementa una interfaz de seis métodos y deja cuatro vacíos porque no le corresponden.
+    ¿Qué sobra?
+  en: A class implements an interface with six methods and leaves four empty because they are not its
+    business. What is the problem?
+opciones:
+- texto:
+    es: La clase tendría que ser abstracta
+    en: The class should be abstract
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+- texto:
+    es: La clase tiene pocos métodos
+    en: The class has too few methods
+  porque:
+    es: Tiene demasiados que no son suyos.
+    en: It has too many that are not its own.
+- texto:
+    es: La interfaz es demasiado grande
+    en: The interface is too large
+  correcta: true
+  porque:
+    es: Conviene partirla.
+    en: It is best split.
+- texto:
+    es: Los métodos tendrían que ser privados
+    en: The methods should be private
+  porque:
+    es: Los de una interfaz son públicos.
+    en: Those of an interface are public.
+pistas:
+- es: ¿Por qué ha tenido que escribirlos?
+  en: Why did it have to write them?
+explicacion:
+  es: Nadie debe depender de métodos que no usa ([[segregacion-de-interfaces]]).
+  en: Nobody should depend on methods they do not use ([[segregacion-de-interfaces|interface segregation]]).

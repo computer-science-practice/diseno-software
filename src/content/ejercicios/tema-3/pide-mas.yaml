@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: '`Caja.cobrar(int importe)` acepta cualquier importe positivo. ¿Qué subclase **no** la puede sustituir?'
+  en: '`Till.charge(int amount)` accepts any positive amount. Which subclass **cannot** replace it?'
+opciones:
+- texto:
+    es: '`CajaAmable`, que también acepta un importe de cero'
+    en: '`KindTill`, which also accepts an amount of zero'
+  porque:
+    es: Pide menos.
+    en: It asks for less.
+- texto:
+    es: '`CajaRapida`, que cobra igual, pero en menos tiempo'
+    en: '`FastTill`, which charges the same, but in less time'
+  porque:
+    es: Promete más.
+    en: It promises more.
+- texto:
+    es: '`CajaTarjeta`, que solo cobra a partir de 5 euros'
+    en: '`CardTill`, which only charges from 5 euros up'
+  correcta: true
+  porque:
+    es: Pide más a quien la llama.
+    en: It asks more of the caller.
+- texto:
+    es: '`CajaConRegistro`, que cobra y además lo apunta'
+    en: '`TillWithLog`, which charges and also notes it down'
+  porque:
+    es: Cumple todo lo de antes.
+    en: It fulfils everything it did before.
+pistas:
+- es: ¿Con cuál fallaría un programa que cobra 3 euros?
+  en: With which one would a program that charges 3 euros fail?
+explicacion:
+  es: Una subclase puede pedir menos, pero no más ([[sustitucion-de-liskov]]).
+  en: A subclass can ask for less, but not for more ([[sustitucion-de-liskov|Liskov substitution]]).

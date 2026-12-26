@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Sala {\n    protected int libres = 100;\n\n    void ocupar(int cantidad) {\n        libres\
+      \ -= cantidad;\n    }\n\n    int getLibres() {\n        return libres;\n    }\n}\n\nclass SalaVip\
+      \ extends Sala {\n    void ocupar(int cantidad) {\n        if (cantidad <= 2) {\n            libres\
+      \ -= cantidad;\n        }\n    }\n}\n\nList<Sala> salas = List.of(new Sala(), new SalaVip());\n\
+      for (Sala sala : salas) {\n    sala.ocupar(3);\n    System.out.println(sala.getLibres());\n}\n"
+    en: "class Room {\n    protected int free = 100;\n\n    void occupy(int quantity) {\n        free\
+      \ -= quantity;\n    }\n\n    int getFree() {\n        return free;\n    }\n}\n\nclass VipRoom extends\
+      \ Room {\n    void occupy(int quantity) {\n        if (quantity <= 2) {\n            free -= quantity;\n\
+      \        }\n    }\n}\n\nList<Room> rooms = List.of(new Room(), new VipRoom());\nfor (Room room :\
+      \ rooms) {\n    room.occupy(3);\n    System.out.println(room.getFree());\n}"
+opciones:
+- texto:
+    es: '`97 / 98`'
+    en: '`97 / 98`'
+  porque:
+    es: 'No ocupa dos: no ocupa ninguna.'
+    en: 'It does not take two: it takes none.'
+- texto:
+    es: '`97 / 97`'
+    en: '`97 / 97`'
+  porque:
+    es: Es lo que esperaría quien usa una `Sala`.
+    en: That is what whoever uses a `Room` would expect.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: No se lanza ninguna excepción.
+    en: No exception is thrown.
+- texto:
+    es: '`97 / 100`'
+    en: '`97 / 100`'
+  correcta: true
+  porque:
+    es: La sala vip no hace caso de más de dos, y no avisa.
+    en: The VIP room ignores more than two, and gives no warning.
+pistas:
+- es: ¿Qué hace `SalaVip` con 3?
+  en: What does `VipRoom` do with 3?
+explicacion:
+  es: 'Pide más que la clase (como mucho dos) y promete menos: incumple la [[sustitucion-de-liskov|sustitución
+    de Liskov]].'
+  en: 'It asks for more than the class (two at most) and promises less: it breaks [[sustitucion-de-liskov|Liskov
+    substitution]].'

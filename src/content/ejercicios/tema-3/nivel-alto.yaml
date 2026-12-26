@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Cuál de estas clases es de **alto nivel**?
+  en: Which of these classes is **high level**?
+opciones:
+- texto:
+    es: La que escribe un texto en un archivo
+    en: The one that writes a text to a file
+  porque:
+    es: Es un detalle técnico.
+    en: It is a technical detail.
+- texto:
+    es: La que manda un mensaje al móvil
+    en: The one that sends a message to the mobile phone
+  porque:
+    es: Es un detalle técnico.
+    en: It is a technical detail.
+- texto:
+    es: La que decide si una reserva se puede cancelar
+    en: The one that decides whether a booking can be cancelled
+  correcta: true
+  porque:
+    es: Es una regla del cine.
+    en: It is a rule of the cinema.
+- texto:
+    es: La que abre la conexión con la base de datos
+    en: The one that opens the connection to the database
+  porque:
+    es: Es un detalle técnico.
+    en: It is a technical detail.
+pistas:
+- es: ¿Cuál no serviría igual en una zapatería?
+  en: Which one would not be just as useful in a shoe shop?
+explicacion:
+  es: El alto nivel es lo que hace especial al programa ([[inversion-de-dependencias]]).
+  en: The high level is what makes the program special ([[inversion-de-dependencias|dependency inversion]]).

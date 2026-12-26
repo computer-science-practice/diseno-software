@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: '`Cartelera` hereda de `ArrayList<Pelicula>` para no escribir `add` ni `size`. ¿Qué problema trae?'
+  en: '`Listings` inherits from `ArrayList<Film>` so as not to write `add` or `size`. Which problem does
+    it bring?'
+opciones:
+- texto:
+    es: Que no se puede recorrer con un `for`
+    en: It cannot be gone through with a `for`
+  porque:
+    es: Al heredar, sí se puede.
+    en: By inheriting, it can.
+- texto:
+    es: Que cualquiera la puede vaciar con `clear`
+    en: Anybody can empty it with `clear`
+  correcta: true
+  porque:
+    es: Al heredar promete todo lo de una lista.
+    en: By inheriting it promises everything a list does.
+- texto:
+    es: Que no compila, porque `ArrayList` es de Java
+    en: It does not compile, because `ArrayList` belongs to Java
+  porque:
+    es: Se puede heredar de ella.
+    en: It can be inherited from.
+- texto:
+    es: Que una cartelera nunca tiene películas repetidas
+    en: A listing never has repeated films
+  porque:
+    es: Es justo la regla que no puede garantizar.
+    en: That is exactly the rule it cannot guarantee.
+pistas:
+- es: ¿Quieres que cualquiera pueda llamar a todos los métodos de una lista?
+  en: Do you want anybody to be able to call all the methods of a list?
+explicacion:
+  es: Mejor tener la lista en un atributo privado y ofrecer solo lo que toca ([[sustitucion-de-liskov]]).
+  en: It is better to have the list in a private attribute and offer only what is right ([[sustitucion-de-liskov|Liskov
+    substitution]]).

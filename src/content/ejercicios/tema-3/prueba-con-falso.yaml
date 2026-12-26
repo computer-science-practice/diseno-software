@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Qué escribe este programa, que usa un reloj de mentira?
+  en: What does this program print, using a fake clock?
+figura:
+  java:
+    es: "interface Reloj {\n    int hora();\n}\n\nclass RelojFijo implements Reloj {\n    private int\
+      \ hora;\n\n    RelojFijo(int hora) {\n        this.hora = hora;\n    }\n\n    public int hora()\
+      \ {\n        return hora;\n    }\n}\n\nclass Tarifas {\n    private Reloj reloj;\n\n    Tarifas(Reloj\
+      \ reloj) {\n        this.reloj = reloj;\n    }\n\n    int precio() {\n        return reloj.hora()\
+      \ < 18 ? 6 : 9;\n    }\n}\n\nSystem.out.println(new Tarifas(new RelojFijo(17)).precio());\nSystem.out.println(new\
+      \ Tarifas(new RelojFijo(18)).precio());\n"
+    en: "interface Clock {\n    int hour();\n}\n\nclass FixedClock implements Clock {\n    private int\
+      \ hour;\n\n    FixedClock(int hour) {\n        this.hour = hour;\n    }\n\n    public int hour()\
+      \ {\n        return hour;\n    }\n}\n\nclass Rates {\n    private Clock clock;\n\n    Rates(Clock\
+      \ clock) {\n        this.clock = clock;\n    }\n\n    int price() {\n        return clock.hour()\
+      \ < 18 ? 6 : 9;\n    }\n}\n\nSystem.out.println(new Rates(new FixedClock(17)).price());\nSystem.out.println(new\
+      \ Rates(new FixedClock(18)).price());"
+opciones:
+- texto:
+    es: '`9 / 9`'
+    en: '`9 / 9`'
+  porque:
+    es: A las 17 hay tarifa de tarde.
+    en: At 17 the afternoon rate applies.
+- texto:
+    es: Depende de la hora a la que se ejecute
+    en: It depends on the time it is run
+  porque:
+    es: El reloj es fijo.
+    en: The clock is fixed.
+- texto:
+    es: '`6 / 6`'
+    en: '`6 / 6`'
+  porque:
+    es: 18 no es menor que 18.
+    en: 18 is not below 18.
+- texto:
+    es: '`6 / 9`'
+    en: '`6 / 9`'
+  correcta: true
+  porque:
+    es: A las 18 ya no es menor que 18.
+    en: At 18 it is no longer below 18.
+pistas:
+- es: El reloj dice siempre la hora que se le ha dado.
+  en: The clock always tells the time it was given.
+explicacion:
+  es: Con la interfaz `Reloj` se prueban las dos tarifas a cualquier hora del día ([[inversion-de-dependencias]]).
+  en: With the interface `Clock` both rates are tested at any time of the day ([[inversion-de-dependencias|dependency
+    inversion]]).

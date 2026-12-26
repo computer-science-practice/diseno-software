@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-dependencias
+enunciado:
+  es: ¿Pensando en quién se escribe la interfaz `Aviso`?
+  en: With whom in mind is the interface `Notice` written?
+opciones:
+- texto:
+    es: En `Reservas`, que necesita avisar
+    en: '`Bookings`, which needs to notify'
+  correcta: true
+  porque:
+    es: La define quien la necesita.
+    en: It is defined by whoever needs it.
+- texto:
+    es: En la base de datos
+    en: The database
+  porque:
+    es: No participa.
+    en: It takes no part.
+- texto:
+    es: En `Correo`, con todo lo que sabe hacer
+    en: '`Email`, with everything it can do'
+  porque:
+    es: Copiaría el detalle en la interfaz.
+    en: It would copy the detail into the interface.
+- texto:
+    es: En las dos por igual, sumando sus métodos
+    en: Both equally, adding up their methods
+  porque:
+    es: Saldría una interfaz enorme.
+    en: A huge interface would come out.
+pistas:
+- es: ¿Quién la va a llamar?
+  en: Who is going to call it?
+explicacion:
+  es: Así es pequeña y no habla de correos ([[inversion-de-dependencias]]).
+  en: That way it is small and does not talk about emails ([[inversion-de-dependencias|dependency inversion]]).

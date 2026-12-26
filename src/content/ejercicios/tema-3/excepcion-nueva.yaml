@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: '`Pago.cobrar` promete devolver `false` si no se puede cobrar. ¿Qué hace una subclase que lanza
+    una excepción en ese caso?'
+  en: '`Payment.charge` promises to return `false` if charging is not possible. What does a subclass that
+    throws an exception in that case do?'
+opciones:
+- texto:
+    es: Cumple el contrato, porque el método se llama igual
+    en: It fulfils the contract, because the method has the same name
+  porque:
+    es: El nombre no es todo el contrato.
+    en: The name is not the whole contract.
+- texto:
+    es: 'Nada: Java lo comprueba al compilar'
+    en: 'Nothing: Java checks it when compiling'
+  porque:
+    es: No avisa de las excepciones no comprobadas.
+    en: It does not warn about unchecked exceptions.
+- texto:
+    es: 'Incumple el contrato: quien llama espera un `false`'
+    en: 'It breaks the contract: the caller expects a `false`'
+  correcta: true
+  porque:
+    es: El programa se pararía donde antes seguía.
+    en: The program would stop where it used to go on.
+- texto:
+    es: 'Lo mejora: una excepción da más información'
+    en: 'It improves it: an exception gives more information'
+  porque:
+    es: Quien llama no está preparado para ella.
+    en: The caller is not ready for it.
+pistas:
+- es: ¿Qué hace el código que pregunta `if (!pago.cobrar(9))`?
+  en: What does the code that asks `if (!payment.charge(9))` do?
+explicacion:
+  es: Una subclase no puede dar sorpresas ([[sustitucion-de-liskov]]).
+  en: A subclass cannot spring surprises ([[sustitucion-de-liskov|Liskov substitution]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: '`SesionPrivada` hereda de `Sesion`, pero su método `vender` siempre lanza una excepción. ¿Qué arreglo
+    es mejor?'
+  en: '`PrivateScreening` inherits from `Screening`, but its method `sell` always throws an exception.
+    Which fix is best?'
+opciones:
+- texto:
+    es: Un `instanceof` antes de cada llamada a `vender`
+    en: An `instanceof` before each call to `sell`
+  porque:
+    es: Hay que recordarlo en todos los sitios.
+    en: It must be remembered in every place.
+- texto:
+    es: Que `vender` no haga nada en lugar de lanzar la excepción
+    en: Having `sell` do nothing instead of throwing the exception
+  porque:
+    es: Falla igual, pero en silencio.
+    en: It fails just the same, but silently.
+- texto:
+    es: Una interfaz con lo que las dos cumplen, y `vender` solo en `Sesion`
+    en: An interface with what both fulfil, and `sell` only in `Screening`
+  correcta: true
+  porque:
+    es: Quien vende no puede recibir una privada.
+    en: Whoever sells cannot receive a private one.
+- texto:
+    es: Que `Sesion` herede de `SesionPrivada`
+    en: Having `Screening` inherit from `PrivateScreening`
+  porque:
+    es: Da la vuelta al problema.
+    en: It turns the problem around.
+pistas:
+- es: Que el error lo dé el compilador, no el programa.
+  en: Let the compiler give the error, not the program.
+explicacion:
+  es: No se hereda lo que no se puede cumplir ([[sustitucion-de-liskov]]).
+  en: What cannot be fulfilled is not inherited ([[sustitucion-de-liskov|Liskov substitution]]).

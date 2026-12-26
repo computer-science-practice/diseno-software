@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+- contrato-de-un-metodo
+enunciado:
+  es: La clase exige una edad entre 0 y 120 y garantiza un precio de 9 como mucho. ¿Qué subclase cumple?
+  en: The class demands an age between 0 and 120 and guarantees a price of at most 9. Which subclass complies?
+opciones:
+- texto:
+    es: La que acepta cualquier edad y garantiza 12 como mucho
+    en: The one that accepts any age and guarantees at most 12
+  porque:
+    es: 'Promete menos: puede dar 10.'
+    en: 'It promises less: it may give 10.'
+- texto:
+    es: La que acepta cualquier edad y garantiza un precio de 7 como mucho
+    en: The one that accepts any age and guarantees a price of at most 7
+  correcta: true
+  porque:
+    es: Pide menos y promete más.
+    en: It asks for less and promises more.
+- texto:
+    es: La que exige una edad entre 18 y 65 y garantiza 7 como mucho
+    en: The one that demands an age between 18 and 65 and guarantees at most 7
+  porque:
+    es: Promete más, pero pide más.
+    en: It promises more, but asks for more.
+- texto:
+    es: La que exige una edad entre 18 y 120 y garantiza 9 como mucho
+    en: The one that demands an age between 18 and 120 and guarantees at most 9
+  porque:
+    es: Pide más.
+    en: It asks for more.
+pistas:
+- es: Mira las dos partes del contrato por separado.
+  en: Look at both parts of the contract separately.
+explicacion:
+  es: Precondición igual o más débil, y postcondición igual o más fuerte ([[contrato-de-un-metodo]]).
+  en: Precondition the same or weaker, and postcondition the same or stronger ([[contrato-de-un-metodo|contract]]).

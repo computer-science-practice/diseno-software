@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-aplicar-solid
+enunciado:
+  es: Una interfaz `Calculadora` tiene una sola implementación, no se usa en las pruebas y nadie espera
+    otra. ¿Qué se puede decir?
+  en: An interface `Calculator` has a single implementation, is not used in the tests and nobody expects
+    another. What can be said?
+opciones:
+- texto:
+    es: Que probablemente sobra
+    en: That it is probably not needed
+  correcta: true
+  porque:
+    es: Añade un salto y no da nada a cambio.
+    en: It adds a jump and gives nothing in return.
+- texto:
+    es: Que incumple la sustitución de Liskov
+    en: That it breaks Liskov substitution
+  porque:
+    es: No hay nada que lo indique.
+    en: Nothing shows it.
+- texto:
+    es: Que toda clase necesita su interfaz
+    en: That every class needs its interface
+  porque:
+    es: Es un exceso habitual.
+    en: That is a common excess.
+- texto:
+    es: Que falta otra implementación, aunque no se use
+    en: That another implementation is missing, even if unused
+  porque:
+    es: Sería código muerto.
+    en: It would be dead code.
+pistas:
+- es: ¿Qué se gana con ella hoy?
+  en: What is gained with it today?
+explicacion:
+  es: Se puede añadir el día que haga falta ([[cuando-aplicar-solid]]).
+  en: It can be added the day it is needed ([[cuando-aplicar-solid|when to apply them]]).

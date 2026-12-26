@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: ¿Qué línea deja de compilar al separar `Monedero` y `TarjetaRegalo`?
+  en: Which line stops compiling when `Wallet` and `GiftCard` are separated?
+figura:
+  java:
+    es: "interface ConSaldo {\n    int getSaldo();\n}\n\nclass Monedero implements ConSaldo {\n    private\
+      \ int saldo;\n\n    void recargar(int cantidad) {\n        saldo += cantidad;\n    }\n\n    public\
+      \ int getSaldo() {\n        return saldo;\n    }\n}\n\nclass TarjetaRegalo implements ConSaldo {\n\
+      \    public int getSaldo() {\n        return 20;\n    }\n}\n\nConSaldo a = new TarjetaRegalo();\n\
+      Monedero b = new Monedero();\nb.recargar(5);\na.recargar(5);\n"
+    en: "interface WithBalance {\n    int getBalance();\n}\n\nclass Wallet implements WithBalance {\n\
+      \    private int balance;\n\n    void topUp(int quantity) {\n        balance += quantity;\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n}\n\nclass GiftCard implements\
+      \ WithBalance {\n    public int getBalance() {\n        return 20;\n    }\n}\n\nWithBalance a =\
+      \ new GiftCard();\nWallet b = new Wallet();\nb.topUp(5);\na.topUp(5);"
+opciones:
+- texto:
+    es: 'La primera: una interfaz no se puede usar como tipo'
+    en: 'The first one: an interface cannot be used as a type'
+  porque:
+    es: Es un tipo como otro.
+    en: It is a type like any other.
+- texto:
+    es: 'La tercera: `recargar` no es pública'
+    en: 'The third one: `topUp` is not public'
+  porque:
+    es: Está en el mismo paquete.
+    en: It is in the same package.
+- texto:
+    es: 'La segunda: `Monedero` es una interfaz'
+    en: 'The second one: `Wallet` is an interface'
+  porque:
+    es: Es una clase.
+    en: It is a class.
+- texto:
+    es: 'La última: `ConSaldo` no tiene `recargar`'
+    en: 'The last one: `WithBalance` does not have `topUp`'
+  correcta: true
+  porque:
+    es: El error aparece antes de ejecutar.
+    en: The error appears before running.
+pistas:
+- es: ¿Qué promete `ConSaldo`?
+  en: What does `WithBalance` promise?
+explicacion:
+  es: 'Es lo que se buscaba: que nadie pueda recargar una tarjeta regalo ([[sustitucion-de-liskov]]).'
+  en: 'That is what we wanted: that nobody can top up a gift card ([[sustitucion-de-liskov|Liskov substitution]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: En un bucle sobre monederos aparece `if (m instanceof TarjetaRegalo) continue;`. ¿De qué avisa?
+  en: In a loop over wallets there is `if (m instanceof GiftCard) continue;`. What does it warn about?
+opciones:
+- texto:
+    es: De que faltan monederos en la lista
+    en: That wallets are missing in the list
+  porque:
+    es: Se salta uno que sí está.
+    en: It skips one that is there.
+- texto:
+    es: De que la lista debería ser un vector
+    en: That the list should be an array
+  porque:
+    es: Pasaría lo mismo.
+    en: The same would happen.
+- texto:
+    es: De que `TarjetaRegalo` no puede sustituirla
+    en: That `GiftCard` cannot replace it
+  correcta: true
+  porque:
+    es: Hay que tratarla aparte para que no falle.
+    en: It has to be treated separately so that it does not fail.
+- texto:
+    es: De que `instanceof` está mal escrito
+    en: That `instanceof` is misspelt
+  porque:
+    es: Es Java correcto.
+    en: It is correct Java.
+pistas:
+- es: ¿Por qué necesita un trato especial?
+  en: Why does it need special treatment?
+explicacion:
+  es: Es la señal más habitual de que se incumple la [[sustitucion-de-liskov|sustitución de Liskov]].
+  en: It is the most common sign that [[sustitucion-de-liskov|Liskov substitution]] is being broken.

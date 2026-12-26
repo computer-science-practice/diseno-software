@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contrato-de-un-metodo
+enunciado:
+  es: ¿Cuál es una **postcondición** de `boolean ocupar(int butaca)`?
+  en: Which one is a **postcondition** of `boolean occupy(int seat)`?
+opciones:
+- texto:
+    es: Quien llama es la taquilla
+    en: The caller is the box office
+  porque:
+    es: No depende de quién llame.
+    en: It does not depend on who calls.
+- texto:
+    es: El número de butaca existe en la sala
+    en: The seat number exists in the room
+  porque:
+    es: Es una precondición.
+    en: It is a precondition.
+- texto:
+    es: Al terminar, la butaca está ocupada
+    en: When it finishes, the seat is taken
+  correcta: true
+  porque:
+    es: Es lo que garantiza el método.
+    en: It is what the method guarantees.
+- texto:
+    es: El parámetro es un `int`
+    en: The parameter is an `int`
+  porque:
+    es: Es un tipo, y lo comprueba Java.
+    en: It is a type, and Java checks it.
+pistas:
+- es: Tiene que ser cierto **después** de la llamada.
+  en: It has to be true **after** the call.
+explicacion:
+  es: Antes, precondición; después, postcondición ([[contrato-de-un-metodo]]).
+  en: Before, precondition; after, postcondition ([[contrato-de-un-metodo|contract]]).

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: Con herencia, cada combinación de tarifa y aviso necesita una subclase. Con dos interfaces, una
+    clase por tarifa y otra por aviso. Con 5 tarifas y 4 avisos, ¿cuántas clases concretas se **ahorran**
+    con las interfaces?
+  en: With inheritance, each combination of rate and notice needs a subclass. With two interfaces, one
+    class for each rate and another for each notice. With 5 rates and 4 notices, how many concrete classes
+    are **saved** with the interfaces?
+respuestas:
+  es:
+  - '11'
+  en:
+  - '11'
+pistas:
+- es: Multiplica en un caso y suma en el otro.
+  en: Multiply in one case and add in the other.
+explicacion:
+  es: 'Son 5 · 4 = 20 subclases frente a 5 + 4 = 9 clases: se ahorran 11 ([[abierto-cerrado]]).'
+  en: 'That is 5 · 4 = 20 subclasses against 5 + 4 = 9 classes: 11 are saved ([[abierto-cerrado|open-closed]]).'

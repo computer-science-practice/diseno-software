@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sustitucion-de-liskov
+enunciado:
+  es: Según la sustitución de Liskov, ¿qué tiene que cumplir una subclase?
+  en: According to Liskov substitution, what must a subclass fulfil?
+opciones:
+- texto:
+    es: Funcionar bien donde se espera la clase
+    en: Working well where the class is expected
+  correcta: true
+  porque:
+    es: Quien la usa no tiene que notar la diferencia.
+    en: Whoever uses it must not notice the difference.
+- texto:
+    es: Sobrescribir todos los métodos de la clase
+    en: Overriding all the methods of the class
+  porque:
+    es: Puede no sobrescribir ninguno.
+    en: It may override none.
+- texto:
+    es: No usar nunca `super`
+    en: Never using `super`
+  porque:
+    es: Usarlo es normal.
+    en: Using it is normal.
+- texto:
+    es: Tener más métodos que la clase
+    en: Having more methods than the class
+  porque:
+    es: Puede tener los mismos.
+    en: It may have the same ones.
+pistas:
+- es: Sustituir es poner una en el sitio de la otra.
+  en: Substituting is putting one in the place of the other.
+explicacion:
+  es: No basta con que compile ([[sustitucion-de-liskov]]).
+  en: Compiling is not enough ([[sustitucion-de-liskov|Liskov substitution]]).

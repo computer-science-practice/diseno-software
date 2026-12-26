@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solid
+enunciado:
+  es: '"Para reutilizar el cálculo de puntos en la web he tenido que llevarme también la base de datos
+    y el correo." ¿Qué principio habría ayudado más?'
+  en: '"To reuse the computation of points on the web I had to take the database and the email along too."
+    Which principle would have helped most?'
+opciones:
+- texto:
+    es: Inversión de dependencias
+    en: Dependency inversion
+  correcta: true
+  porque:
+    es: El cálculo no dependería de los detalles.
+    en: The computation would not depend on the details.
+- texto:
+    es: Abierto y cerrado
+    en: Open-closed
+  porque:
+    es: No se añade ninguna variante.
+    en: No variant is added.
+- texto:
+    es: Sustitución de Liskov
+    en: Liskov substitution
+  porque:
+    es: No hay herencia en el problema.
+    en: There is no inheritance in the problem.
+- texto:
+    es: Segregación de interfaces
+    en: Interface segregation
+  porque:
+    es: No se queja de métodos de más.
+    en: It does not complain about extra methods.
+pistas:
+- es: ¿Qué arrastra el cálculo?
+  en: What does the computation drag along?
+explicacion:
+  es: El alto nivel, los puntos, dependía del bajo ([[inversion-de-dependencias]]).
+  en: The high level, the points, depended on the low one ([[inversion-de-dependencias|dependency inversion]]).

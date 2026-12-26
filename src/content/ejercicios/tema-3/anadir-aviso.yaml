@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: '`Reservas` usa la interfaz `Aviso`, que cumplen `Correo` y `Movil`. Para avisar también por una
+    pantalla del vestíbulo, ¿qué se escribe?'
+  en: '`Bookings` uses the interface `Notice`, fulfilled by `Email` and `Mobile`. To notify through a
+    screen in the lobby as well, what is written?'
+opciones:
+- texto:
+    es: Un método más en `Aviso`
+    en: One more method in `Notice`
+  porque:
+    es: Obligaría a cambiar `Correo` y `Movil`.
+    en: It would force changes in `Email` and `Mobile`.
+- texto:
+    es: Un `if` más en `Reservas`
+    en: One more `if` in `Bookings`
+  porque:
+    es: '`Reservas` no sabe qué avisos hay.'
+    en: '`Bookings` does not know which notices there are.'
+- texto:
+    es: Una subclase de `Reservas` con la pantalla
+    en: A subclass of `Bookings` with the screen
+  porque:
+    es: No hace falta tocar las reservas.
+    en: There is no need to touch the bookings.
+- texto:
+    es: Una clase `Pantalla` que implementa `Aviso`
+    en: A class `Screen` that implements `Notice`
+  correcta: true
+  porque:
+    es: Se añade sin abrir ninguna.
+    en: It is added without opening any.
+pistas:
+- es: ¿Qué parte del diseño está preparada para crecer?
+  en: Which part of the design is ready to grow?
+explicacion:
+  es: Es lo que promete el principio [[abierto-cerrado|abierto y cerrado]].
+  en: That is what the [[abierto-cerrado|open-closed]] principle promises.

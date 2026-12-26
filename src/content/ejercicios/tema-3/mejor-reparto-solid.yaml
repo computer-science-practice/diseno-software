@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solid
+enunciado:
+  es: ¿Qué diseño permite añadir tarifas y formas de avisar **sin abrir** `Venta`?
+  en: Which design allows adding rates and ways of notifying **without opening** `Sale`?
+opciones:
+- texto:
+    es: '`Venta` recibe dos textos y elige con dos `switch`'
+    en: '`Sale` receives two texts and chooses with two `switch`'
+  porque:
+    es: Cada variante la abre.
+    en: Each variant opens it.
+- texto:
+    es: '`Venta` crea todas las tarifas y todos los avisos al empezar'
+    en: '`Sale` creates all the rates and all the notices at the start'
+  porque:
+    es: Tiene que conocerlos todos.
+    en: It has to know them all.
+- texto:
+    es: '`Venta` recibe una `Tarifa` y un `Aviso`, las dos interfaces'
+    en: '`Sale` receives a `Rate` and an `Notice`, both interfaces'
+  correcta: true
+  porque:
+    es: Lo que varía queda detrás de cada una.
+    en: What varies stays behind each one.
+- texto:
+    es: '`Venta` es abstracta, y hay una subclase por cada combinación'
+    en: '`Sale` is abstract, and there is a subclass for each combination'
+  porque:
+    es: Con 4 tarifas y 3 avisos serían 12 clases.
+    en: With 4 rates and 3 notices there would be 12 classes.
+pistas:
+- es: Hay dos cosas que varían, cada una por su lado.
+  en: There are two things that vary, each on its own.
+explicacion:
+  es: Dos ejes de cambio, dos interfaces ([[abierto-cerrado]], [[inversion-de-dependencias]]).
+  en: Two axes of change, two interfaces ([[abierto-cerrado|open-closed]], [[inversion-de-dependencias|dependency
+    inversion]]).

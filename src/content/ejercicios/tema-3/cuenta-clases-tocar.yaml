@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- abierto-cerrado
+enunciado:
+  es: Hay 4 clases con el mismo `switch` sobre el tipo de entrada. ¿Cuántas clases que **ya existen**
+    hay que abrir para añadir un tipo nuevo?
+  en: There are 4 classes with the same `switch` on the type of ticket. How many classes that **already
+    exist** have to be opened to add a new type?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Cada `switch` necesita un caso más.
+  en: Each `switch` needs one more case.
+explicacion:
+  es: Con una clase por tipo de entrada, serían cero, más el sitio donde se crean ([[abierto-cerrado]]).
+  en: With a class for each type of ticket, there would be zero, plus the place where they are created
+    ([[abierto-cerrado|open-closed]]).

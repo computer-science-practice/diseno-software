@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-dependencias
+- coherencia-entre-diagramas
+enunciado:
+  es: En el diagrama de clases, `Venta` solo conoce la interfaz `Banco`. ¿Es posible esta secuencia?
+  en: In the class diagram, `Sale` only knows the interface `Bank`. Is this sequence possible?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      v: :Venta|:Sale
+      b: :BancoFalso|:FakeBank
+    mensajes:
+    - de: v
+      a: b
+      texto: cobrar(9)|charge(9)
+    - de: b
+      a: v
+      texto: true|true
+      tipo: respuesta
+opciones:
+- texto:
+    es: 'No: `Venta` tendría que conocer `BancoFalso`'
+    en: 'No: `Sale` would have to know `FakeBank`'
+  porque:
+    es: Se lo han dado como un `Banco`.
+    en: It was given to it as a `Bank`.
+- texto:
+    es: Sí, pero solo si `Venta` hace `new BancoFalso()`
+    en: Yes, but only if `Sale` does `new FakeBank()`
+  porque:
+    es: Se lo pasan en el constructor.
+    en: It is passed in the constructor.
+- texto:
+    es: 'No: a una interfaz no se le pueden mandar mensajes'
+    en: 'No: messages cannot be sent to an interface'
+  porque:
+    es: El mensaje lo recibe el objeto.
+    en: The object receives the message.
+- texto:
+    es: 'Sí: al ejecutar, el objeto es de una clase que cumple `Banco`'
+    en: 'Yes: at run time, the object is of a class that fulfils `Bank`'
+  correcta: true
+  porque:
+    es: '`Venta` no sabe de cuál.'
+    en: '`Sale` does not know which.'
+pistas:
+- es: ¿Qué se ve en cada diagrama?
+  en: What does each diagram show?
+explicacion:
+  es: 'Es justo lo que se gana: probar una venta sin cobrar de verdad ([[inversion-de-dependencias]]).'
+  en: 'That is precisely the gain: testing a sale without really charging ([[inversion-de-dependencias|dependency
+    inversion]]).'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sustitucion-de-liskov
+- abierto-cerrado
+enunciado:
+  es: ¿Por qué incumplir Liskov acaba incumpliendo también abierto y cerrado?
+  en: Why does breaking Liskov end up breaking open-closed too?
+opciones:
+- texto:
+    es: Porque quien usa la clase añade un `if` por cada subclase rara
+    en: Because whoever uses the class adds an `if` for each odd subclass
+  correcta: true
+  porque:
+    es: Y tiene que abrirse cada vez que aparece otra.
+    en: And it has to be opened every time another one appears.
+- texto:
+    es: Porque la subclase tiene siempre más métodos públicos
+    en: Because the subclass always has more public methods
+  porque:
+    es: No es por el número.
+    en: It is not about the number.
+- texto:
+    es: Porque Java prohíbe añadir subclases a una clase que falla
+    en: Because Java forbids adding subclasses to a class that fails
+  porque:
+    es: No lo sabe.
+    en: It does not know.
+- texto:
+    es: Porque las dos hablan solo de clases abstractas
+    en: Because both are only about abstract classes
+  porque:
+    es: Valen para cualquier herencia.
+    en: They hold for any inheritance.
+pistas:
+- es: ¿Qué escribe quien se encuentra con la subclase que falla?
+  en: What does whoever comes across the failing subclass write?
+explicacion:
+  es: Sin sustitución, el polimorfismo no sirve para cerrar la clase ([[sustitucion-de-liskov]]).
+  en: Without substitution, polymorphism is no use to close the class ([[sustitucion-de-liskov|Liskov
+    substitution]]).
