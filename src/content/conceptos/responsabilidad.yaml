@@ -1,0 +1,12 @@
+nombre: { es: "Responsabilidad", en: "Responsibility" }
+tipo: definicion
+definicion:
+  es: "Algo de lo que se encarga una clase: conocer (datos, objetos, cálculos) o hacer (crear, calcular, coordinar)."
+  en: "Something a class takes care of: knowing (data, objects, computations) or doing (creating, computing, coordinating)."
+ejemplo:
+  es: "Saber el total de una reserva es una responsabilidad de Reserva."
+  en: "Knowing the total of a booking is a responsibility of Booking."
+relacionados: [grasp, responsabilidad-unica]
+errores:
+  - es: "Confundirla con un método: puede necesitar varios."
+    en: "Mistaking it for a method: it may need several."

@@ -19,7 +19,7 @@ A full explanation of each topic in the subject.
 ## Analysis and responsibilities
 
 6. [Analysis patterns](tema-6/)
-7. Who does what: GRASP
+7. [Who does what: GRASP](tema-7/)
 
 ## Design patterns
 

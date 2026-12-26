@@ -19,7 +19,7 @@ Explicación completa de cada tema de la asignatura.
 ## Análisis y responsabilidades
 
 6. [Patrones de análisis](tema-6/)
-7. Quién hace qué: GRASP
+7. [Quién hace qué: GRASP](tema-7/)
 
 ## Patrones de diseño
 

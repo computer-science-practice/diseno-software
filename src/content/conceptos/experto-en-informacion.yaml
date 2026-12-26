@@ -1,0 +1,13 @@
+nombre: { es: "Experto en información", en: "Information expert" }
+tipo: regla
+definicion:
+  es: "Una responsabilidad se da a la clase que tiene la información para cumplirla. Si está repartida, cada experto parcial hace su parte."
+  en: "A responsibility is given to the class that has the information to fulfil it. If it is spread out, each partial expert does its part."
+ejemplo:
+  es: "Reserva suma y cada Entrada calcula su importe."
+  en: "Booking adds up and each Ticket computes its amount."
+alias: { es: ["Experto"], en: ["Expert"] }
+relacionados: [grasp, pedir-no-preguntar, envidia-de-datos]
+errores:
+  - es: "Aplicarlo sin mirar la cohesión: una reserva no debe llevar el SQL para guardarse."
+    en: "Applying it without looking at cohesion: a booking must not carry the SQL to save itself."

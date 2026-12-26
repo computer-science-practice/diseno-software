@@ -1,0 +1,9 @@
+nombre: { es: "GRASP", en: "GRASP" }
+tipo: definicion
+definicion:
+  es: "Nueve patrones generales para decidir qué clase se encarga de cada cosa: experto, creador, controlador, fabricación pura, indirección, variaciones protegidas, polimorfismo, bajo acoplamiento y alta cohesión."
+  en: "Nine general patterns for deciding which class takes care of each thing: expert, creator, controller, pure fabrication, indirection, protected variations, polymorphism, low coupling and high cohesion."
+ejemplo:
+  es: "Ante \"¿quién calcula el total?\", se prueba primero con el experto."
+  en: "Faced with \"who computes the total?\", we try the expert first."
+relacionados: [responsabilidad, experto-en-informacion, creador, controlador, fabricacion-pura, { id: programacion-orientada-objetos/asignar-responsabilidades, nombre: { es: "Asignar responsabilidades", en: "Assigning responsibilities" } }]

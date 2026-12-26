@@ -1,0 +1,238 @@
+---
+title: 'Tema 7. Quién hace qué: GRASP'
+description: 'Cómo decidir qué clase hace cada cosa con los patrones GRASP: experto, creador, controlador y fabricación pura, y cómo repartir un caso de uso entero paso a paso sobre un diagrama de secuencia.'
+sidebar:
+  label: '7. Quién hace qué: GRASP'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El modelo del dominio dice qué conceptos hay: sesión, reserva, socio. Ahora hay que decidir **quién hace qué**. ¿Quién calcula el total? ¿Quién crea la reserva? ¿Quién
+recibe el clic? Cada respuesta cambia el acoplamiento y la cohesión de todo el diseño.
+
+<Explica concepto="responsabilidad">
+
+Una **responsabilidad** es algo de lo que se encarga una clase. Las hay de dos tipos:
+
+- **Conocer:** sus datos, los objetos con los que está unida, lo que puede calcular.
+- **Hacer:** una cuenta, crear un objeto, poner en marcha a otros y coordinarlos.
+
+Una responsabilidad no es un método. "Saber el total de la reserva" puede necesitar varios métodos en varias clases que colaboran.
+
+</Explica>
+
+<Explica concepto="grasp">
+
+**GRASP** (*general responsibility assignment software patterns*) son nueve patrones para repartir responsabilidades, reunidos por Craig Larman. Son más generales que los de GoF: no
+dan un dibujo, sino un **criterio** para elegir la clase.
+
+| Pregunta | Patrón |
+|---|---|
+| ¿Quién contesta a esto? | Experto |
+| ¿Quién crea este objeto? | Creador |
+| ¿Quién recibe lo que pide el usuario? | Controlador |
+| ¿Y si no hay ninguna clase adecuada? | Fabricación pura |
+| ¿Cómo se separan dos cosas que no deben conocerse? | Indirección |
+| ¿Cómo se evita que un cambio se extienda? | Variaciones protegidas |
+| ¿Y si depende del tipo? | Polimorfismo |
+
+Los otros dos, **bajo acoplamiento** y **alta cohesión**, sirven para elegir cuando hay varias respuestas posibles.
+
+</Explica>
+
+## Experto
+
+<Explica concepto="experto-en-informacion">
+
+Una responsabilidad se da a la clase que **tiene la información** necesaria para cumplirla. Es el primer patrón que se prueba y el que más se usa.
+
+Muchas veces la información está repartida. Entonces hay varios expertos **parciales**: cada uno hace su parte y pide el resto.
+
+</Explica>
+
+¿Quién sabe el total de una reserva? La reserva conoce sus entradas; cada entrada conoce su precio. Hay dos expertos:
+
+```java
+class Entrada {
+    private int precio;
+    private int recargo;
+
+    Entrada(int precio, int recargo) {
+        this.precio = precio;
+        this.recargo = recargo;
+    }
+
+    int importe() {
+        return precio + recargo;
+    }
+}
+
+class Reserva {
+    private List<Entrada> entradas = new ArrayList<>();
+
+    void anadir(int precio, int recargo) {
+        entradas.add(new Entrada(precio, recargo));
+    }
+
+    int total() {
+        int suma = 0;
+        for (Entrada entrada : entradas) {
+            suma += entrada.importe();
+        }
+        return suma;
+    }
+}
+
+Reserva reserva = new Reserva();
+reserva.anadir(9, 0);
+reserva.anadir(9, 3);
+System.out.println(reserva.total());
+```
+
+```text
+21
+```
+
+Es lo mismo que pedir en lugar de preguntar, visto desde el reparto: evita la envidia de datos.
+
+A veces el experto **no** es la mejor opción. `Reserva` tiene todos los datos para guardarse en la base de datos, pero hacerlo la llenaría de SQL y la
+ataría a un detalle técnico. Ahí ganan la cohesión y el bajo acoplamiento.
+
+## Creador
+
+<Explica concepto="creador">
+
+¿Qué clase hace el `new` de `B`? Una clase `A` que cumpla alguna de estas condiciones, y mejor cuantas más:
+
+- `A` **contiene** objetos `B`, o está compuesta de ellos.
+- `A` **guarda** objetos `B`.
+- `A` **usa** mucho los objetos `B`.
+- `A` **tiene los datos** para inicializar `B`.
+
+La idea es que `A` ya está unida a `B`, así que crearlo no añade ningún acoplamiento.
+
+</Explica>
+
+En el ejemplo, `Reserva` crea sus entradas: las contiene, las guarda y recibe los datos. Si crear un objeto es complicado, o hay que elegir entre varias clases, se le da a una
+fábrica, que es el tema 8.
+
+## Controlador
+
+<Explica concepto="controlador">
+
+El primer objeto que recibe lo que pide el usuario **detrás de la pantalla** es el **controlador**. No hace el trabajo: decide a quién pedírselo, en qué orden, y devuelve el resultado.
+
+Hay dos formas de elegirlo:
+
+- **De fachada:** una clase que representa todo el sistema o el aparato (`TaquillaAutomatica`). Vale si hay pocas operaciones.
+- **De caso de uso:** una clase por caso de uso (`HacerReserva`, `CancelarReserva`). Vale si hay muchas.
+
+La pantalla no toma decisiones del cine y el dominio no sabe que hay una pantalla. Así la misma reserva se puede hacer desde la web, la taquilla o una prueba.
+
+</Explica>
+
+```java
+class Sesion {
+    private int libres = 3;
+
+    boolean ocupar(int cantidad) {
+        if (cantidad > libres) {
+            return false;
+        }
+        libres -= cantidad;
+        return true;
+    }
+
+    int precio(int cantidad) {
+        return 9 * cantidad;
+    }
+}
+
+class HacerReserva {
+    private Map<String, Sesion> sesiones;
+
+    HacerReserva(Map<String, Sesion> sesiones) {
+        this.sesiones = sesiones;
+    }
+
+    String reservar(String titulo, int cantidad) {
+        Sesion sesion = sesiones.get(titulo);
+        if (sesion == null || !sesion.ocupar(cantidad)) {
+            return "No hay sitio";
+        }
+        return "Total: " + sesion.precio(cantidad);
+    }
+}
+
+HacerReserva controlador = new HacerReserva(Map.of("Dune", new Sesion()));
+System.out.println(controlador.reservar("Dune", 2));
+System.out.println(controlador.reservar("Dune", 2));
+```
+
+```text
+Total: 18
+No hay sitio
+```
+
+El controlador busca la sesión y pide. La regla de cuántas caben es de `Sesion`, que es la experta.
+
+<Explica concepto="controlador-hinchado">
+
+Un **controlador hinchado** hace él mismo el trabajo que debería pedir: calcula, comprueba reglas, guarda. Va camino de ser una clase dios, y sus reglas no se pueden usar sin
+él. Las señales: tiene muchos `if` sobre datos de otros objetos, y las clases del dominio solo tienen `get` y `set`.
+
+Se arregla **delegando**: cada regla, a su experto. Y si atiende demasiadas operaciones distintas, partiéndolo por casos de uso.
+
+</Explica>
+
+## Fabricación pura
+
+<Explica concepto="fabricacion-pura">
+
+Cuando el experto llevaría a poca cohesión o a mucho acoplamiento, se **inventa** una clase que no existe en el mundo real y se le da esa responsabilidad. Es una **fabricación
+pura**: `RepositorioReservas`, `ImpresoraEntradas`, `EnviadorCorreos`.
+
+Nadie en el cine habla de un "repositorio de reservas", y aun así es una buena clase: una sola tarea, reutilizable y separada del dominio.
+
+</Explica>
+
+El peligro es pasarse. Si todas las clases son `Calculador…`, `Gestor…` y `Validador…`, y las del dominio se quedan sin métodos, se ha vuelto a separar los
+datos del comportamiento.
+
+<Explica concepto="proteger-lo-que-varia">
+
+Dos patrones de GRASP explican por qué funcionan casi todos los que vienen después:
+
+- **Indirección:** se pone un objeto en medio para que dos no se conozcan. `Reservas` habla con `Aviso`, y `Aviso` con el correo.
+- **Variaciones protegidas:** se busca lo que puede cambiar y se rodea con una interfaz estable, para que el cambio no salga de ahí.
+
+La indirección es el medio y la protección, el fin. Un objeto en medio que no protege de nada solo estorba.
+
+</Explica>
+
+## Repartir un caso de uso
+
+<Explica concepto="repartir-un-caso-de-uso">
+
+Para pasar de "el cliente cancela una reserva" a un diseño:
+
+1. Escribir el **mensaje** que llega al sistema: `cancelar(codigo)`.
+2. Elegir el **controlador** que lo recibe.
+3. Por cada cosa que hay que hacer, preguntar **quién tiene la información** y mandarle un mensaje.
+4. Por cada objeto que nace, elegir su **creador**.
+5. Lo que no le toque a nadie del dominio, a una **fabricación pura**.
+6. Revisar: ¿alguna clase habla con desconocidos? ¿Alguna lo hace todo?
+
+Se dibuja en un diagrama de secuencia mientras se decide, y de él salen los métodos del diagrama de clases.
+
+</Explica>
+
+<Diagrama nombre="tema-7/cancelar" />
+
+- El controlador recibe el mensaje y coordina. No cambia ningún dato.
+- `Repositorio` es una fabricación pura: sabe buscar y guardar.
+- `Reserva` sabe cuántas butacas tenía, así que es ella quien se las devuelve a su sesión. El controlador no conoce `Sesion`.
+
+Casi siempre hay varios repartos correctos. Se comparan por el acoplamiento y la cohesión que dejan, no por cuál sale antes.

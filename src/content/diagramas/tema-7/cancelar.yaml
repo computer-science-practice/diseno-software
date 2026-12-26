@@ -1,0 +1,33 @@
+tipo: secuencia
+participantes:
+  c:
+    nombre: Cliente|Customer
+    actor: true
+  x: :CancelarReserva|:CancelBooking
+  r: :Repositorio|:Repository
+  v: :Reserva|:Booking
+  s: :Sesion|:Screening
+mensajes:
+- de: c
+  a: x
+  texto: cancelar(7)|cancel(7)
+- de: x
+  a: r
+  texto: buscar(7)|find(7)
+- de: r
+  a: x
+  texto: reserva|booking
+  tipo: respuesta
+- de: x
+  a: v
+  texto: cancelar()|cancel()
+- de: v
+  a: s
+  texto: liberar(2)|release(2)
+- de: x
+  a: r
+  texto: guardar(reserva)|save(booking)
+- de: x
+  a: c
+  texto: true|true
+  tipo: respuesta

@@ -1,0 +1,238 @@
+---
+title: 'Topic 7. Who does what: GRASP'
+description: 'How to decide which class does each thing with the GRASP patterns: expert, creator, controller and pure fabrication, and how to share out a whole use case step by step on a sequence diagram.'
+sidebar:
+  label: '7. Who does what: GRASP'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The domain model says which concepts there are: screening, booking, member. Now we have to decide **who does what**. Who computes the total? Who creates the booking? Who
+receives the click? Each answer changes the coupling and cohesion of the whole design.
+
+<Explica concepto="responsabilidad">
+
+A **responsibility** is something a class takes care of. There are two types:
+
+- **Knowing:** its data, the objects it is joined to, what it can compute.
+- **Doing:** a sum, creating an object, setting others in motion and coordinating them.
+
+A responsibility is not a method. "Knowing the total of the booking" may need several methods in several classes working together.
+
+</Explica>
+
+<Explica concepto="grasp">
+
+**GRASP** (*general responsibility assignment software patterns*) are nine patterns for sharing out responsibilities, gathered by Craig Larman. They are more general than the GoF ones: they do not
+give a drawing, but a **criterion** for choosing the class.
+
+| Question | Pattern |
+|---|---|
+| Who answers this? | Expert |
+| Who creates this object? | Creator |
+| Who receives what the user asks for? | Controller |
+| What if there is no suitable class? | Pure fabrication |
+| How are two things that must not know each other separated? | Indirection |
+| How do we stop a change from spreading? | Protected variations |
+| What if it depends on the type? | Polymorphism |
+
+The other two, **low coupling** and **high cohesion**, are for choosing when there are several possible answers.
+
+</Explica>
+
+## Expert
+
+<Explica concepto="experto-en-informacion">
+
+A responsibility is given to the class that **has the information** needed to fulfil it. It is the first pattern to be tried and the one used most.
+
+The information is often spread out. Then there are several **partial** experts: each one does its part and asks for the rest.
+
+</Explica>
+
+Who knows the total of a booking? The booking knows its tickets; each ticket knows its price. There are two experts:
+
+```java
+class Ticket {
+    private int price;
+    private int surcharge;
+
+    Ticket(int price, int surcharge) {
+        this.price = price;
+        this.surcharge = surcharge;
+    }
+
+    int amount() {
+        return price + surcharge;
+    }
+}
+
+class Booking {
+    private List<Ticket> tickets = new ArrayList<>();
+
+    void add(int price, int surcharge) {
+        tickets.add(new Ticket(price, surcharge));
+    }
+
+    int total() {
+        int sum = 0;
+        for (Ticket ticket : tickets) {
+            sum += ticket.amount();
+        }
+        return sum;
+    }
+}
+
+Booking booking = new Booking();
+booking.add(9, 0);
+booking.add(9, 3);
+System.out.println(booking.total());
+```
+
+```text
+21
+```
+
+It is the same as telling instead of asking, seen from the sharing out: it avoids feature envy.
+
+Sometimes the expert is **not** the best option. `Booking` has all the data needed to save itself to the database, but doing so would fill it with SQL and
+tie it to a technical detail. There cohesion and low coupling win.
+
+## Creator
+
+<Explica concepto="creador">
+
+Which class does the `new` of `B`? A class `A` that meets some of these conditions, and the more the better:
+
+- `A` **contains** `B` objects, or is composed of them.
+- `A` **keeps** `B` objects.
+- `A` **uses** `B` objects a lot.
+- `A` **has the data** to initialise `B`.
+
+The idea is that `A` is already joined to `B`, so creating it adds no coupling.
+
+</Explica>
+
+In the example, `Booking` creates its tickets: it contains them, keeps them and receives the data. If creating an object is complicated, or a class has to be chosen among several, it is given to a
+factory, which is topic 8.
+
+## Controller
+
+<Explica concepto="controlador">
+
+The first object that receives what the user asks for **behind the screen** is the **controller**. It does not do the work: it decides whom to ask, in which order, and returns the result.
+
+There are two ways of choosing it:
+
+- **Facade controller:** a class that represents the whole system or the device (`TicketMachine`). It works if there are few operations.
+- **Use case controller:** one class for each use case (`MakeBooking`, `CancelBooking`). It works if there are many.
+
+The screen makes no decisions about the cinema and the domain does not know there is a screen. That way the same booking can be made from the web, the box office or a test.
+
+</Explica>
+
+```java
+class Screening {
+    private int free = 3;
+
+    boolean occupy(int quantity) {
+        if (quantity > free) {
+            return false;
+        }
+        free -= quantity;
+        return true;
+    }
+
+    int price(int quantity) {
+        return 9 * quantity;
+    }
+}
+
+class MakeBooking {
+    private Map<String, Screening> screenings;
+
+    MakeBooking(Map<String, Screening> screenings) {
+        this.screenings = screenings;
+    }
+
+    String book(String title, int quantity) {
+        Screening screening = screenings.get(title);
+        if (screening == null || !screening.occupy(quantity)) {
+            return "No seats";
+        }
+        return "Total: " + screening.price(quantity);
+    }
+}
+
+MakeBooking controller = new MakeBooking(Map.of("Dune", new Screening()));
+System.out.println(controller.book("Dune", 2));
+System.out.println(controller.book("Dune", 2));
+```
+
+```text
+Total: 18
+No seats
+```
+
+The controller finds the screening and asks. The rule about how many fit belongs to `Screening`, which is the expert.
+
+<Explica concepto="controlador-hinchado">
+
+A **bloated controller** does by itself the work it should ask others to do: it computes, checks rules, saves. It is on its way to becoming a god class, and its rules cannot be used without
+it. The signs: it has many `if` statements on other objects' data, and the domain classes only have `get` and `set`.
+
+It is fixed by **delegating**: each rule, to its expert. And if it handles too many different operations, by splitting it by use cases.
+
+</Explica>
+
+## Pure fabrication
+
+<Explica concepto="fabricacion-pura">
+
+When the expert would lead to low cohesion or high coupling, we **invent** a class that does not exist in the real world and give it that responsibility. It is a **pure
+fabrication**: `BookingRepository`, `TicketPrinter`, `EmailSender`.
+
+Nobody at the cinema talks about a "booking repository", and even so it is a good class: a single task, reusable and separate from the domain.
+
+</Explica>
+
+The danger is going too far. If all the classes are calculators, managers and validators, and those in the domain are left without methods, the data has been separated from the
+behaviour once again.
+
+<Explica concepto="proteger-lo-que-varia">
+
+Two GRASP patterns explain why almost all those that come later work:
+
+- **Indirection:** an object is put in between so that two do not know each other. `Bookings` talks to `Notice`, and `Notice` to the email.
+- **Protected variations:** we look for what may change and surround it with a stable interface, so that the change does not get out.
+
+Indirection is the means and protection, the end. An object in between that protects from nothing is only in the way.
+
+</Explica>
+
+## Sharing out a use case
+
+<Explica concepto="repartir-un-caso-de-uso">
+
+To go from "the customer cancels a booking" to a design:
+
+1. Write the **message** that reaches the system: `cancel(code)`.
+2. Choose the **controller** that receives it.
+3. For each thing that has to be done, ask **who has the information** and send it a message.
+4. For each object that is born, choose its **creator**.
+5. What belongs to nobody in the domain, to a **pure fabrication**.
+6. Check: does any class talk to strangers? Does any class do everything?
+
+It is drawn in a sequence diagram while deciding, and the methods in the class diagram come from it.
+
+</Explica>
+
+<Diagrama nombre="tema-7/cancelar" />
+
+- The controller receives the message and coordinates. It changes no data.
+- `Repository` is a pure fabrication: it knows how to find and save.
+- `Booking` knows how many seats it had, so it is the one that gives them back to its screening. The controller does not know `Screening`.
+
+There are almost always several correct ways of sharing out. They are compared by the coupling and cohesion they leave, not by which one comes up first.

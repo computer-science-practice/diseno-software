@@ -1,0 +1,10 @@
+nombre: { es: "Controlador", en: "Controller" }
+tipo: definicion
+definicion:
+  es: "Primer objeto que recibe, detrás de la pantalla, lo que pide el usuario. Coordina y no hace el trabajo. Puede ser uno para todo (de fachada) o uno por caso de uso."
+  en: "First object that receives, behind the screen, what the user asks for. It coordinates and does not do the work. There can be one for everything (facade controller) or one for each use case."
+ejemplo:
+  es: "HacerReserva busca la sesión, le pide que ocupe butacas y devuelve el total."
+  en: "MakeBooking finds the screening, asks it to take seats and returns the total."
+alias: { es: ["Controlador de caso de uso"], en: ["Use case controller"] }
+relacionados: [grasp, controlador-hinchado, { id: ingenieria-software/operacion-del-sistema, nombre: { es: "Operación del sistema", en: "System operation" } }]

@@ -1,0 +1,12 @@
+nombre: { es: "Fabricación pura", en: "Pure fabrication" }
+tipo: definicion
+definicion:
+  es: "Clase inventada, que no existe en el mundo real, a la que se da una responsabilidad que en el dominio dejaría poca cohesión o mucho acoplamiento."
+  en: "Invented class, which does not exist in the real world, given a responsibility that would leave low cohesion or high coupling in the domain."
+ejemplo:
+  es: "RepositorioReservas guarda y busca reservas."
+  en: "BookingRepository saves and finds bookings."
+relacionados: [grasp, cohesion, experto-en-informacion]
+errores:
+  - es: "Inventar una para cada verbo y dejar el dominio sin comportamiento."
+    en: "Inventing one for each verb and leaving the domain without behaviour."

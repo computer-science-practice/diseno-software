@@ -1,0 +1,10 @@
+nombre: { es: "Variaciones protegidas", en: "Protected variations" }
+tipo: regla
+definicion:
+  es: "Se rodea lo que puede cambiar con una interfaz estable. Suele hacerse con una indirección: un objeto en medio para que dos no se conozcan."
+  en: "What may change is surrounded with a stable interface. It is usually done with an indirection: an object in between so that two do not know each other."
+ejemplo:
+  es: "La interfaz Aviso protege a Reservas del cambio de correo a móvil."
+  en: "The interface Notice protects Bookings from the change from email to mobile phone."
+alias: { es: ["Indirección"], en: ["Indirection"] }
+relacionados: [abierto-cerrado, inversion-de-dependencias, ocultacion-de-informacion]

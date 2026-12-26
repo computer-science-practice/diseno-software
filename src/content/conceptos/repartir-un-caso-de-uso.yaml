@@ -1,0 +1,9 @@
+nombre: { es: "Repartir un caso de uso", en: "Sharing out a use case" }
+tipo: metodo
+definicion:
+  es: "Se escribe el mensaje que llega, se elige el controlador, se busca el experto de cada paso y el creador de cada objeto, y lo que sobra va a una fabricación pura."
+  en: "We write the message that arrives, choose the controller, find the expert for each step and the creator of each object, and what is left goes to a pure fabrication."
+ejemplo:
+  es: "cancelar(codigo): el repositorio busca, la reserva se cancela y libera sus butacas."
+  en: "cancel(code): the repository finds, the booking cancels itself and releases its seats."
+relacionados: [grasp, diagrama-de-secuencia, controlador]

@@ -1,0 +1,9 @@
+nombre: { es: "Creador", en: "Creator" }
+tipo: regla
+definicion:
+  es: "El new de un objeto se da a la clase que ya lo contiene, lo guarda, lo usa mucho o tiene los datos para inicializarlo."
+  en: "The new of an object is given to the class that already contains it, keeps it, uses it a lot or has the data to initialise it."
+ejemplo:
+  es: "Reserva crea sus entradas."
+  en: "Booking creates its tickets."
+relacionados: [grasp, acoplamiento]

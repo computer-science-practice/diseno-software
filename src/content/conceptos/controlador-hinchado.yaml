@@ -1,0 +1,9 @@
+nombre: { es: "Controlador hinchado", en: "Bloated controller" }
+tipo: definicion
+definicion:
+  es: "Controlador que hace el trabajo en lugar de pedirlo. Se arregla llevando cada regla a su experto o partiéndolo por casos de uso."
+  en: "Controller that does the work instead of asking for it. It is fixed by taking each rule to its expert or splitting it by use cases."
+ejemplo:
+  es: "Comprueba el aforo, calcula el descuento y escribe en la base de datos."
+  en: "It checks the capacity, computes the discount and writes to the database."
+relacionados: [controlador, clase-dios, experto-en-informacion]
