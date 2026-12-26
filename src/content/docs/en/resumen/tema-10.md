@@ -10,8 +10,8 @@ sidebar:
 
 | Pattern | Inside it has | What for |
 |---|---|---|
-| [[patron-compuesto|Composite]] | Several | Treating a piece and a group alike |
-| [[decorador|Decorator]] | One | Adding functions that can be combined |
+| [[patron-compuesto\|Composite]] | Several | Treating a piece and a group alike |
+| [[decorador\|Decorator]] | One | Adding functions that can be combined |
 
 - [[recorrido-de-un-compuesto|Traversal]]: the call goes down to the leaves and the answers go up.
 - [[donde-va-anadir|Adding elements]]: better only in the composite.

@@ -10,8 +10,8 @@ sidebar:
 
 | Patrón | Dentro tiene | Para qué |
 |---|---|---|
-| [[patron-compuesto|Compuesto]] | Varios | Tratar igual una pieza y un grupo |
-| [[decorador|Decorador]] | Uno | Añadir funciones combinables |
+| [[patron-compuesto\|Compuesto]] | Varios | Tratar igual una pieza y un grupo |
+| [[decorador\|Decorador]] | Uno | Añadir funciones combinables |
 
 - [[recorrido-de-un-compuesto|Recorrido]]: la llamada baja hasta las hojas y las respuestas suben.
 - [[donde-va-anadir|Añadir elementos]]: mejor solo en el compuesto.

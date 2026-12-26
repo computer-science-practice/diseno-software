@@ -13,11 +13,11 @@ sidebar:
 
 | Pattern | Who gets it |
 |---|---|
-| [[experto-en-informacion|Expert]] | Whoever has the information |
-| [[creador|Creator]] | The `new`, to whoever already contains, keeps or uses the object, or has its data |
-| [[controlador|Controller]] | What the user asks for, to an object behind the screen that only coordinates |
-| [[fabricacion-pura|Pure fabrication]] | An invented class, if the expert would turn out badly |
-| [[proteger-lo-que-varia|Indirection and protected variations]] | An object in between, behind a stable interface |
+| [[experto-en-informacion\|Expert]] | Whoever has the information |
+| [[creador\|Creator]] | The `new`, to whoever already contains, keeps or uses the object, or has its data |
+| [[controlador\|Controller]] | What the user asks for, to an object behind the screen that only coordinates |
+| [[fabricacion-pura\|Pure fabrication]] | An invented class, if the expert would turn out badly |
+| [[proteger-lo-que-varia\|Indirection and protected variations]] | An object in between, behind a stable interface |
 
 - When in doubt: the option with less coupling and more cohesion.
 - [[repartir-un-caso-de-uso|Method]]: message, controller, experts, creators, fabrications and review.

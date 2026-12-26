@@ -10,9 +10,9 @@ sidebar:
 
 | Pattern | Changes | With |
 |---|---|---|
-| [[estrategia|Strategy]] | The whole algorithm | An object inside |
-| [[metodo-plantilla|Template method]] | Some steps | A subclass |
-| [[patron-estado|State]] | What is done according to the moment | An object inside, which is replaced by itself |
+| [[estrategia\|Strategy]] | The whole algorithm | An object inside |
+| [[metodo-plantilla\|Template method]] | Some steps | A subclass |
+| [[patron-estado\|State]] | What is done according to the moment | An object inside, which is replaced by itself |
 
 - [[estrategia-con-lambda|With a lambda]]: if the interface has a single method and the calculation is short.
 - [[tabla-de-estados|State table]]: each row is a class, and each column, a method.

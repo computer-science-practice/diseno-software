@@ -16,7 +16,7 @@ sidebar:
 - [[registro-activo|Active record]]: the object saves itself. Short, but it mixes.
 - [[unidad-de-trabajo|Unit of work]]: all together or nothing, in a transaction.
 
-| [[herencia-en-tablas|Inheritance in tables]] | The bad side |
+| [[herencia-en-tablas\|Inheritance in tables]] | The bad side |
 |---|---|
 | All in one table | Empty columns |
 | One for each class | Joining tables |

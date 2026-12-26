@@ -10,10 +10,10 @@ sidebar:
 
 | Pattern | What there is no need to know |
 |---|---|
-| [[observador|Observer]] | Who is interested in a change |
-| [[iterador|Iterator]] | How a collection is kept |
-| [[patron-orden|Command]] | What a request does and when it will be done |
-| [[objeto-nulo|Null object]] | Whether the object is there or not |
+| [[observador\|Observer]] | Who is interested in a change |
+| [[iterador\|Iterator]] | How a collection is kept |
+| [[patron-orden\|Command]] | What a request does and when it will be done |
+| [[objeto-nulo\|Null object]] | Whether the object is there or not |
 
 - [[empujar-o-tirar|The notification]] carries the data, or only says there is a change.
 - [[cuidados-del-observador|Precautions]]: signing off, not relying on the order, not causing chains.

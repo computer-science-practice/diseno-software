@@ -13,13 +13,13 @@ sidebar:
 
 | Si ves… | Patrón |
 |---|---|
-| Un número que necesita "¿de qué?" | [[cantidad|Cantidad]]: valor y unidad |
-| Importes | [[dinero|Dinero]]: céntimos enteros y repartos que cuadran |
-| "Desde… hasta…" | [[rango|Rango]] |
-| La misma palabra para el modelo y para cada uno | [[tipo-y-ejemplar|Tipo y ejemplar]] |
-| Un todo que contiene otros todos | [[objeto-compuesto-en-el-dominio|Objeto compuesto]] |
-| "¿Cuánto valía aquel día?" | [[asociacion-historica|Asociación histórica]] |
-| "¿Cuánto se pagó?" | [[copia-del-momento|Copia del momento]] |
+| Un número que necesita "¿de qué?" | [[cantidad\|Cantidad]]: valor y unidad |
+| Importes | [[dinero\|Dinero]]: céntimos enteros y repartos que cuadran |
+| "Desde… hasta…" | [[rango\|Rango]] |
+| La misma palabra para el modelo y para cada uno | [[tipo-y-ejemplar\|Tipo y ejemplar]] |
+| Un todo que contiene otros todos | [[objeto-compuesto-en-el-dominio\|Objeto compuesto]] |
+| "¿Cuánto valía aquel día?" | [[asociacion-historica\|Asociación histórica]] |
+| "¿Cuánto se pagó?" | [[copia-del-momento\|Copia del momento]] |
 
 - [[solape-de-rangos|Solape]]: cada uno empieza antes de que acabe el otro.
 - [[conversion-de-unidades|Conversiones]]: como datos, y con fecha si cambian.

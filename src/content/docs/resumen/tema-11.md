@@ -10,9 +10,9 @@ sidebar:
 
 | Patrón | Cambia | Con |
 |---|---|---|
-| [[estrategia|Estrategia]] | El algoritmo entero | Un objeto dentro |
-| [[metodo-plantilla|Método plantilla]] | Algunos pasos | Una subclase |
-| [[patron-estado|Estado]] | Lo que se hace según el momento | Un objeto dentro, que se sustituye solo |
+| [[estrategia\|Estrategia]] | El algoritmo entero | Un objeto dentro |
+| [[metodo-plantilla\|Método plantilla]] | Algunos pasos | Una subclase |
+| [[patron-estado\|Estado]] | Lo que se hace según el momento | Un objeto dentro, que se sustituye solo |
 
 - [[estrategia-con-lambda|Con lambda]]: si la interfaz tiene un solo método y la cuenta es corta.
 - [[tabla-de-estados|Tabla de estados]]: cada fila es una clase, y cada columna, un método.

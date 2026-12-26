@@ -10,9 +10,9 @@ sidebar:
 
 | Pattern | Problem | Interface |
 |---|---|---|
-| [[adaptador|Adapter]] | Somebody else's class does not fit | Another one: it translates |
-| [[fachada|Facade]] | A complicated set, used from many places | New and simpler |
-| [[representante|Proxy]] | The access to an object has to be controlled | The same one |
+| [[adaptador\|Adapter]] | Somebody else's class does not fit | Another one: it translates |
+| [[fachada\|Facade]] | A complicated set, used from many places | New and simpler |
+| [[representante\|Proxy]] | The access to an object has to be controlled | The same one |
 
 - [[tipos-de-representante|Proxies]]: virtual (creates late), protection (permissions), remote (another computer) and caching.
 - [[distinguir-envoltorios|Telling them apart]]: by what they do with the interface, not by the drawing.

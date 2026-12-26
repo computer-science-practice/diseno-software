@@ -10,7 +10,7 @@ sidebar:
 
 [[inyeccion-de-dependencias|Inyectar]] es recibir desde fuera los objetos con los que se trabaja.
 
-| [[formas-de-inyectar|Por]] | Para |
+| [[formas-de-inyectar\|Por]] | Para |
 |---|---|
 | Constructor | Lo que hace falta siempre |
 | Método | Lo opcional o cambiante |

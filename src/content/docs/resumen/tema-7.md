@@ -13,11 +13,11 @@ sidebar:
 
 | Patrón | A quién se le da |
 |---|---|
-| [[experto-en-informacion|Experto]] | A quien tiene la información |
-| [[creador|Creador]] | El `new`, a quien ya contiene, guarda o usa el objeto, o tiene sus datos |
-| [[controlador|Controlador]] | Lo que pide el usuario, a un objeto detrás de la pantalla que solo coordina |
-| [[fabricacion-pura|Fabricación pura]] | A una clase inventada, si el experto saldría mal |
-| [[proteger-lo-que-varia|Indirección y variaciones protegidas]] | A un objeto en medio, detrás de una interfaz estable |
+| [[experto-en-informacion\|Experto]] | A quien tiene la información |
+| [[creador\|Creador]] | El `new`, a quien ya contiene, guarda o usa el objeto, o tiene sus datos |
+| [[controlador\|Controlador]] | Lo que pide el usuario, a un objeto detrás de la pantalla que solo coordina |
+| [[fabricacion-pura\|Fabricación pura]] | A una clase inventada, si el experto saldría mal |
+| [[proteger-lo-que-varia\|Indirección y variaciones protegidas]] | A un objeto en medio, detrás de una interfaz estable |
 
 - Con dudas: el reparto con menos acoplamiento y más cohesión.
 - [[repartir-un-caso-de-uso|Método]]: mensaje, controlador, expertos, creadores, fabricaciones y repaso.

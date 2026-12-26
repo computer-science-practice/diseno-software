@@ -10,10 +10,10 @@ sidebar:
 
 | Patrón | Qué evita saber |
 |---|---|
-| [[observador|Observador]] | Quién está interesado en un cambio |
-| [[iterador|Iterador]] | Cómo está guardada una colección |
-| [[patron-orden|Orden]] | Qué hace una petición y cuándo se hará |
-| [[objeto-nulo|Objeto nulo]] | Si el objeto está o no |
+| [[observador\|Observador]] | Quién está interesado en un cambio |
+| [[iterador\|Iterador]] | Cómo está guardada una colección |
+| [[patron-orden\|Orden]] | Qué hace una petición y cuándo se hará |
+| [[objeto-nulo\|Objeto nulo]] | Si el objeto está o no |
 
 - [[empujar-o-tirar|El aviso]] lleva los datos, o solo dice que hay un cambio.
 - [[cuidados-del-observador|Cuidados]]: desapuntarse, no contar con el orden, no provocar cadenas.

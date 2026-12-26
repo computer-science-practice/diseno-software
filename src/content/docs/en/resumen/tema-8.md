@@ -12,11 +12,11 @@ sidebar:
 
 | Way | When |
 |---|---|
-| [[metodo-de-creacion|Creation method]] | A `static` with a clear name: `Price.fromEuros(9)` |
-| [[factoria-simple|Simple factory]] | A piece of data decides the variant: the `if`, in a single place |
-| [[metodo-factoria|Factory method]] | Common work in the superclass; each subclass creates its product |
-| [[fabrica-abstracta|Abstract factory]] | Families of objects that go together |
-| [[instancia-unica|Singleton]] | There cannot be two |
+| [[metodo-de-creacion\|Creation method]] | A `static` with a clear name: `Price.fromEuros(9)` |
+| [[factoria-simple\|Simple factory]] | A piece of data decides the variant: the `if`, in a single place |
+| [[metodo-factoria\|Factory method]] | Common work in the superclass; each subclass creates its product |
+| [[fabrica-abstracta\|Abstract factory]] | Families of objects that go together |
+| [[instancia-unica\|Singleton]] | There cannot be two |
 
 - [[elegir-como-crear|Choosing]]: we start with the simplest.
 - [[problemas-de-la-instancia-unica|Problems of the singleton]]: it is global, hides dependencies and gets in the way of tests.

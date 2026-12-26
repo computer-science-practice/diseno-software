@@ -10,7 +10,7 @@ sidebar:
 
 [[inyeccion-de-dependencias|Injecting]] is receiving from outside the objects one works with.
 
-| [[formas-de-inyectar|Through]] | For |
+| [[formas-de-inyectar\|Through]] | For |
 |---|---|
 | Constructor | What is always needed |
 | Method | What is optional or changes |

@@ -16,7 +16,7 @@ sidebar:
 - [[registro-activo|Registro activo]]: el objeto se guarda solo. Corto, pero mezcla.
 - [[unidad-de-trabajo|Unidad de trabajo]]: todo junto o nada, en una transacción.
 
-| [[herencia-en-tablas|Herencia en tablas]] | Lo malo |
+| [[herencia-en-tablas\|Herencia en tablas]] | Lo malo |
 |---|---|
 | Todo en una tabla | Columnas vacías |
 | Una por clase | Combinar tablas |

@@ -21,11 +21,11 @@ A [[senal-de-mal-diseno|sign]] tells where to look; it is not an error.
 
 | Sign | Fix |
 |---|---|
-| [[clase-dios|God class]] and data class | Taking each method to where its data is |
-| [[envidia-de-datos|Feature envy]] | Moving the method |
-| [[cirugia-dispersa|Shotgun surgery]] | Bringing together what changes together |
-| [[cirugia-dispersa|Divergent change]] | Splitting the class |
-| [[obsesion-por-los-primitivos|Primitive obsession]] | A class with the data and its rules |
+| [[clase-dios\|God class]] and data class | Taking each method to where its data is |
+| [[envidia-de-datos\|Feature envy]] | Moving the method |
+| [[cirugia-dispersa\|Shotgun surgery]] | Bringing together what changes together |
+| [[cirugia-dispersa\|Divergent change]] | Splitting the class |
+| [[obsesion-por-los-primitivos\|Primitive obsession]] | A class with the data and its rules |
 
 ## Typical mistakes
 

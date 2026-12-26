@@ -21,11 +21,11 @@ Una [[senal-de-mal-diseno|señal]] dice dónde mirar; no es un error.
 
 | Señal | Arreglo |
 |---|---|
-| [[clase-dios|Clase dios]] y clase de datos | Llevar cada método a donde están sus datos |
-| [[envidia-de-datos|Envidia de datos]] | Mover el método |
-| [[cirugia-dispersa|Cirugía dispersa]] | Juntar lo que cambia junto |
-| [[cirugia-dispersa|Cambio divergente]] | Partir la clase |
-| [[obsesion-por-los-primitivos|Obsesión por los primitivos]] | Una clase con el dato y sus reglas |
+| [[clase-dios\|Clase dios]] y clase de datos | Llevar cada método a donde están sus datos |
+| [[envidia-de-datos\|Envidia de datos]] | Mover el método |
+| [[cirugia-dispersa\|Cirugía dispersa]] | Juntar lo que cambia junto |
+| [[cirugia-dispersa\|Cambio divergente]] | Partir la clase |
+| [[obsesion-por-los-primitivos\|Obsesión por los primitivos]] | Una clase con el dato y sus reglas |
 
 ## Errores típicos
 

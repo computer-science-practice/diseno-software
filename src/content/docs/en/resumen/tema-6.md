@@ -13,13 +13,13 @@ sidebar:
 
 | If you see… | Pattern |
 |---|---|
-| A number that needs "of what?" | [[cantidad|Quantity]]: value and unit |
-| Amounts of money | [[dinero|Money]]: whole cents and splits that add up |
-| "From… to…" | [[rango|Range]] |
-| The same word for the model and for each one | [[tipo-y-ejemplar|Type and instance]] |
-| A whole that contains other wholes | [[objeto-compuesto-en-el-dominio|Composite object]] |
-| "How much was it that day?" | [[asociacion-historica|Historical association]] |
-| "How much was paid?" | [[copia-del-momento|Copy of the moment]] |
+| A number that needs "of what?" | [[cantidad\|Quantity]]: value and unit |
+| Amounts of money | [[dinero\|Money]]: whole cents and splits that add up |
+| "From… to…" | [[rango\|Range]] |
+| The same word for the model and for each one | [[tipo-y-ejemplar\|Type and instance]] |
+| A whole that contains other wholes | [[objeto-compuesto-en-el-dominio\|Composite object]] |
+| "How much was it that day?" | [[asociacion-historica\|Historical association]] |
+| "How much was paid?" | [[copia-del-momento\|Copy of the moment]] |
 
 - [[solape-de-rangos|Overlap]]: each one starts before the other ends.
 - [[conversion-de-unidades|Conversions]]: as data, and with a date if they change.

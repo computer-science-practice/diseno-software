@@ -10,9 +10,9 @@ sidebar:
 
 | Patrón | Problema | Interfaz |
 |---|---|---|
-| [[adaptador|Adaptador]] | Una clase ajena no encaja | Otra: traduce |
-| [[fachada|Fachada]] | Un conjunto complicado, usado desde muchos sitios | Nueva y más sencilla |
-| [[representante|Representante]] | Hay que controlar el acceso a un objeto | La misma |
+| [[adaptador\|Adaptador]] | Una clase ajena no encaja | Otra: traduce |
+| [[fachada\|Fachada]] | Un conjunto complicado, usado desde muchos sitios | Nueva y más sencilla |
+| [[representante\|Representante]] | Hay que controlar el acceso a un objeto | La misma |
 
 - [[tipos-de-representante|Representantes]]: virtual (crea tarde), de protección (permisos), remoto (otro ordenador) y con memoria.
 - [[distinguir-envoltorios|Distinguirlos]]: por lo que hacen con la interfaz, no por el dibujo.
