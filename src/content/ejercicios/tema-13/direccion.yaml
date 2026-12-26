@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: En una arquitectura en capas, ¿hacia dónde van las dependencias?
+  en: In a layered architecture, which way do dependencies go?
+opciones:
+- texto:
+    es: Hacia abajo
+    en: Downwards
+  correcta: true
+  porque:
+    es: Cada capa usa la de debajo.
+    en: Each layer uses the one below.
+- texto:
+    es: En los dos sentidos
+    en: Both ways
+  porque:
+    es: Sería una dependencia circular.
+    en: It would be a circular dependency.
+- texto:
+    es: Hacia arriba
+    en: Upwards
+  porque:
+    es: La de abajo no sabe que existe la de arriba.
+    en: The lower one does not know the upper one exists.
+- texto:
+    es: No hay dependencias
+    en: There are none
+  porque:
+    es: La pantalla necesita las reglas.
+    en: The screen needs the rules.
+pistas:
+- es: ¿Quién usa a quién?
+  en: Who uses whom?
+explicacion:
+  es: Así se puede cambiar la pantalla sin tocar lo demás ([[regla-de-las-capas]]).
+  en: That way the screen can be changed without touching the rest ([[regla-de-las-capas|rule of the layers]]).

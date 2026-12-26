@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: '¿Qué fila tiene la capa equivocada?
+
+
+    | Fila | Responsabilidad | Capa |
+
+    |---|---|---|
+
+    | 1 | Ordenar la lista al pulsar una columna | Presentación |
+
+    | 2 | Decidir si una factura está vencida | Presentación |
+
+    | 3 | Leer las facturas de un archivo | Datos |
+
+    | 4 | Calcular los intereses de demora | Dominio |'
+  en: 'Which row has the wrong layer?
+
+
+    | Row | Responsibility | Layer |
+
+    |---|---|---|
+
+    | 1 | Sorting the list when a column is pressed | Presentation |
+
+    | 2 | Deciding whether an invoice is overdue | Presentation |
+
+    | 3 | Reading the invoices from a file | Data |
+
+    | 4 | Working out late interest | Domain |'
+opciones:
+- texto:
+    es: La 4
+    en: Row 4
+  porque:
+    es: Es una regla del negocio.
+    en: It is a rule of the business.
+- texto:
+    es: La 3
+    en: Row 3
+  porque:
+    es: Depende de cómo se guarda.
+    en: It depends on how it is stored.
+- texto:
+    es: La 2
+    en: Row 2
+  correcta: true
+  porque:
+    es: 'Es una regla: va en el dominio.'
+    en: 'It is a rule: it goes in the domain.'
+- texto:
+    es: La 1
+    en: Row 1
+  porque:
+    es: Es cómo se enseña la lista.
+    en: It is how the list is shown.
+pistas:
+- es: ¿Cuál seguiría igual con otra pantalla?
+  en: Which one would stay the same with another screen?
+explicacion:
+  es: '"Vencida" lo decide el negocio ([[que-va-en-cada-capa]]).'
+  en: '"Overdue" is decided by the business ([[que-va-en-cada-capa|what goes in each layer]]).'

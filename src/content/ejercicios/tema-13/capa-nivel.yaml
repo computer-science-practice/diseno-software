@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capas-y-niveles
+enunciado:
+  es: ¿Verdadero o falso? Tres capas significan siempre tres ordenadores.
+  en: True or false? Three layers always mean three computers.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Puede un programa de escritorio tener capas?
+  en: Can a desktop program have layers?
+explicacion:
+  es: Las capas dividen el código; los niveles son ordenadores ([[capas-y-niveles]]).
+  en: Layers divide the code; tiers are computers ([[capas-y-niveles|layer and tier]]).

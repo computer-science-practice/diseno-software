@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: Un programa hexagonal guarda en una base de datos, cobra con un banco y manda correos. ¿Cuántos
+    puertos define como mínimo el dominio para esas tres cosas, si no se mezclan entre ellas?
+  en: A hexagonal program stores in a database, charges through a bank and sends emails. How many ports
+    does the domain define at least for those three things, if they are not mixed?
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Una interfaz por cada necesidad.
+  en: One interface for each need.
+explicacion:
+  es: Guardar, cobrar y avisar, con un adaptador cada uno ([[dominio-en-el-centro]]).
+  en: Storing, charging and notifying, with one adapter each ([[dominio-en-el-centro|domain at the centre]]).

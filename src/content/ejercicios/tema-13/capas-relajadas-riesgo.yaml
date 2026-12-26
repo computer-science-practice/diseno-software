@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: Con capas relajadas, la pantalla de anular pedidos llama a `datos.borrarPedido(n)`. ¿Qué puede salir
+    mal?
+  en: With relaxed layers, the screen for cancelling orders calls `data.deleteOrder(n)`. What can go wrong?
+opciones:
+- texto:
+    es: Que se borre un pedido ya enviado, sin comprobar la regla
+    en: That an order already shipped is deleted, without checking the rule
+  correcta: true
+  porque:
+    es: Saltarse el dominio es saltarse sus reglas.
+    en: Skipping the domain means skipping its rules.
+- texto:
+    es: Que la capa de datos no sepa borrar si la llama una pantalla
+    en: That the data layer cannot delete if a screen calls it
+  porque:
+    es: No distingue quién llama.
+    en: It does not tell who is calling.
+- texto:
+    es: Que haya un método de más en la capa del dominio
+    en: That there is one method too many in the domain layer
+  porque:
+    es: Lo que falta es usarlo.
+    en: What is missing is using it.
+- texto:
+    es: Que la flecha vaya hacia arriba, de los datos a la pantalla
+    en: That the arrow goes upwards, from the data to the screen
+  porque:
+    es: Va hacia abajo.
+    en: It goes downwards.
+pistas:
+- es: ¿Quién sabe qué pedidos se pueden anular?
+  en: Who knows which orders can be cancelled?
+explicacion:
+  es: Leer saltándose una capa es discutible; cambiar datos, peligroso ([[regla-de-las-capas]]).
+  en: Reading by skipping a layer is debatable; changing data, dangerous ([[regla-de-las-capas|rule of
+    the layers]]).

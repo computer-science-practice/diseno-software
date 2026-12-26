@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: '`Pedido` solo tiene atributos y sus métodos para leerlos y cambiarlos. Todas las reglas están en
+    `ServicioPedidos`, de 2000 líneas. ¿Qué es lo que falla?'
+  en: '`Order` only has attributes and the methods to read and change them. All the rules are in `OrderService`,
+    with 2000 lines. What is wrong?'
+opciones:
+- texto:
+    es: El servicio tendría que estar en la capa de presentación
+    en: The service should be in the presentation layer
+  porque:
+    es: Empeoraría.
+    en: It would get worse.
+- texto:
+    es: Faltan objetos de transferencia entre las dos clases
+    en: Data transfer objects between the two classes are missing
+  porque:
+    es: '`Pedido` ya parece uno.'
+    en: '`Order` already looks like one.'
+- texto:
+    es: Las reglas se han alejado de los datos que usan
+    en: The rules have moved away from the data they use
+  correcta: true
+  porque:
+    es: El servicio pregunta y decide por todos.
+    en: The service asks and decides for everybody.
+- texto:
+    es: Los pedidos no tendrían que tener ningún atributo
+    en: Orders should not have any attributes
+  porque:
+    es: Son sus datos.
+    en: They are its data.
+pistas:
+- es: ¿Quién debería saber si un pedido se puede enviar?
+  en: Who should know whether an order can be shipped?
+explicacion:
+  es: 'Se llama dominio anémico: objetos sin comportamiento ([[capa-de-aplicacion]], [[experto-en-informacion]]).'
+  en: 'It is called an anaemic domain: objects without behaviour ([[capa-de-aplicacion|application layer]],
+    [[experto-en-informacion|information expert]]).'

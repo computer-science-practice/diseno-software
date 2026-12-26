@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: Una reserva puede fallar por tres motivos y hay que enseñar el mensaje en dos idiomas. ¿Qué devuelve
+    el dominio?
+  en: A booking may fail for three reasons and the message has to be shown in two languages. What does
+    the domain return?
+opciones:
+- texto:
+    es: El mensaje en español, y la pantalla lo traduce
+    en: The message in Spanish, and the screen translates it
+  porque:
+    es: La pantalla tendría que leer textos.
+    en: The screen would have to read texts.
+- texto:
+    es: Los seis mensajes juntos en una lista
+    en: The six messages together in a list
+  porque:
+    es: El dominio sabría de idiomas.
+    en: The domain would know about languages.
+- texto:
+    es: El motivo, por ejemplo con un `enum`
+    en: The reason, for example with an `enum`
+  correcta: true
+  porque:
+    es: La pantalla elige el texto y el idioma.
+    en: The screen chooses the text and the language.
+- texto:
+    es: Un `boolean`, sin decir por qué ha fallado
+    en: A `boolean`, without saying why it failed
+  porque:
+    es: La pantalla no podría explicarlo.
+    en: The screen could not explain it.
+pistas:
+- es: ¿Qué sabe el dominio y qué sabe la pantalla?
+  en: What does the domain know and what does the screen know?
+explicacion:
+  es: El motivo es dominio; el texto, presentación ([[que-va-en-cada-capa]]).
+  en: The reason is domain; the text, presentation ([[que-va-en-cada-capa|what goes in each layer]]).

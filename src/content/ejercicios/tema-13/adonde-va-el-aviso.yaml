@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: Al acabarse un producto, el dominio tiene que hacer que la ventana abierta cambie. ¿Cómo se hace
+    sin romper la regla?
+  en: When a product runs out, the domain has to make the open window change. How is it done without breaking
+    the rule?
+opciones:
+- texto:
+    es: El producto hereda de la ventana, para poder dibujarse él mismo
+    en: The product inherits from the window, so that it can draw itself
+  porque:
+    es: Un producto no es una ventana.
+    en: A product is not a window.
+- texto:
+    es: La ventana se mete en el paquete del dominio, junto al producto
+    en: The window is put in the domain package, next to the product
+  porque:
+    es: Se mezclan las dos capas.
+    en: The two layers are mixed.
+- texto:
+    es: El dominio importa la clase de la ventana y llama a su método
+    en: The domain imports the window's class and calls its method
+  porque:
+    es: La flecha iría hacia arriba.
+    en: The arrow would go upwards.
+- texto:
+    es: La ventana se apunta como observador de una interfaz del dominio
+    en: The window signs up as an observer through a domain interface
+  correcta: true
+  porque:
+    es: El dominio solo conoce su interfaz.
+    en: The domain only knows its own interface.
+pistas:
+- es: ¿Qué patrón avisa sin conocer?
+  en: Which pattern notifies without knowing?
+explicacion:
+  es: Llamar hacia arriba con una interfaz de abajo ([[regla-de-las-capas]], [[observador]]).
+  en: Calling upwards through an interface from below ([[regla-de-las-capas|rule of the layers]], [[observador|observer]]).

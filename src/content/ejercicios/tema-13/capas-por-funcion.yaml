@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-de-software
+enunciado:
+  es: Un programa enorme tiene los paquetes `pantallas`, `reglas` y `datos`, con 300 clases cada uno.
+    Cada cambio en "facturas" toca los tres. ¿Qué organización ayudaría?
+  en: A huge program has the packages `screens`, `rules` and `data`, with 300 classes each. Each change
+    in "invoices" touches all three. Which organisation would help?
+opciones:
+- texto:
+    es: Dividir los paquetes por orden alfabético del nombre de la clase
+    en: Dividing the packages alphabetically by class name
+  porque:
+    es: No tiene que ver con los cambios.
+    en: It has nothing to do with the changes.
+- texto:
+    es: Juntar los tres paquetes en uno solo con las novecientas clases
+    en: Joining the three packages into one with the nine hundred classes
+  porque:
+    es: Se pierde el orden.
+    en: The order is lost.
+- texto:
+    es: Pasar todas las reglas de las facturas a las pantallas de facturas
+    en: Moving all the invoice rules to the invoice screens
+  porque:
+    es: Sería una fuga.
+    en: It would be a leak.
+- texto:
+    es: Dividir antes por temas (facturas, clientes…) y, dentro, por capas
+    en: Dividing first by subject (invoices, customers…) and, inside, by layers
+  correcta: true
+  porque:
+    es: Lo que cambia junto está junto.
+    en: What changes together is together.
+pistas:
+- es: ¿Qué clases cambian a la vez?
+  en: Which classes change at once?
+explicacion:
+  es: Cohesión a lo grande ([[arquitectura-de-software]], [[cohesion]]).
+  en: Cohesion on a large scale ([[arquitectura-de-software|software architecture]], [[cohesion]]).

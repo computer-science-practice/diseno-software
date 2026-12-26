@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- precio-de-las-capas
+enunciado:
+  es: Un programa de ochenta líneas convierte grados en radianes. ¿Qué arquitectura le va?
+  en: An eighty-line program converts degrees into radians. Which architecture suits it?
+opciones:
+- texto:
+    es: Cuatro capas con interfaces entre todas
+    en: Four layers with interfaces between them all
+  porque:
+    es: Habría más capas que programa.
+    en: There would be more layers than program.
+- texto:
+    es: Una sola clase con todo dentro de `main`
+    en: A single class with everything inside `main`
+  porque:
+    es: Separar cálculo y pantalla cuesta poco.
+    en: Separating calculation and screen costs little.
+- texto:
+    es: Tres niveles en tres ordenadores
+    en: Three tiers on three computers
+  porque:
+    es: Sería absurdo.
+    en: It would be absurd.
+- texto:
+    es: Un par de clases bien separadas
+    en: A couple of well-separated classes
+  correcta: true
+  porque:
+    es: No hace falta más.
+    en: No more is needed.
+pistas:
+- es: ¿Qué va a crecer?
+  en: What is going to grow?
+explicacion:
+  es: La arquitectura crece con el programa ([[precio-de-las-capas]], [[sencillez]]).
+  en: Architecture grows with the program ([[precio-de-las-capas|price of the layers]], [[sencillez|simplicity]]).

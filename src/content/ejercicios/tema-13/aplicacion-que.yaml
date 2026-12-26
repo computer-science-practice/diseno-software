@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: ¿Qué hay en la capa de aplicación?
+  en: What is there in the application layer?
+opciones:
+- texto:
+    es: Los botones y las ventanas del programa
+    en: The buttons and windows of the program
+  porque:
+    es: Son de la presentación.
+    en: They belong to the presentation.
+- texto:
+    es: Las reglas del negocio, con todas sus excepciones
+    en: The rules of the business, with all their exceptions
+  porque:
+    es: Van en el dominio.
+    en: They go in the domain.
+- texto:
+    es: Las tablas y las consultas de la base de datos
+    en: The tables and queries of the database
+  porque:
+    es: Son de los datos.
+    en: They belong to the data layer.
+- texto:
+    es: Un método por caso de uso, que reparte el trabajo
+    en: One method for each use case, which shares out the work
+  correcta: true
+  porque:
+    es: Pide, encarga y manda guardar.
+    en: It asks, hands over and has things saved.
+pistas:
+- es: Está entre la presentación y el dominio.
+  en: It is between presentation and domain.
+explicacion:
+  es: También se llama capa de servicios ([[capa-de-aplicacion]]).
+  en: It is also called service layer ([[capa-de-aplicacion|application layer]]).

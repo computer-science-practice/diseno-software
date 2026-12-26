@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: '"Un socio no puede tener más de tres libros prestados." ¿En qué capa va?'
+  en: '"A member cannot have more than three books on loan." Which layer does it go in?'
+opciones:
+- texto:
+    es: En ninguna
+    en: In none
+  porque:
+    es: Alguien tiene que comprobarla.
+    en: Somebody has to check it.
+- texto:
+    es: Presentación
+    en: Presentation
+  porque:
+    es: Seguiría valiendo con otra pantalla.
+    en: It would still hold with another screen.
+- texto:
+    es: Datos
+    en: Data
+  porque:
+    es: Seguiría valiendo con otra base de datos.
+    en: It would still hold with another database.
+- texto:
+    es: Dominio
+    en: Domain
+  correcta: true
+  porque:
+    es: Es una regla de la biblioteca.
+    en: It is a rule of the library.
+pistas:
+- es: ¿Cambia con la pantalla o con la base de datos?
+  en: Does it change with the screen or with the database?
+explicacion:
+  es: Sigue en los dos casos ([[que-va-en-cada-capa]]).
+  en: It stays in both cases ([[que-va-en-cada-capa|what goes in each layer]]).

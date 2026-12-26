@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: ¿Verdadero o falso? En una arquitectura en capas, el dominio puede llamar a una ventana para que
+    enseñe un mensaje.
+  en: True or false? In a layered architecture, the domain may call a window to show a message.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Está la ventana por encima o por debajo?
+  en: Is the window above or below?
+explicacion:
+  es: Devuelve el resultado, o avisa con un observador ([[regla-de-las-capas]]).
+  en: It returns the result, or notifies through an observer ([[regla-de-las-capas|rule of the layers]]).

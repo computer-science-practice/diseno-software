@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: La web comprueba que la clave tenga ocho letras antes de enviarla, y el dominio lo vuelve a comprobar.
+    ¿Está mal?
+  en: The website checks that the password has eight letters before sending it, and the domain checks
+    it again. Is that wrong?
+opciones:
+- texto:
+    es: 'Sí: nunca se puede comprobar lo mismo dos veces'
+    en: 'Yes: the same thing can never be checked twice'
+  porque:
+    es: Aquí hay un buen motivo.
+    en: Here there is a good reason.
+- texto:
+    es: 'No: cuantas más veces se compruebe, mejor'
+    en: 'No: the more often it is checked, the better'
+  porque:
+    es: Cada copia hay que mantenerla.
+    en: Each copy has to be maintained.
+- texto:
+    es: 'No: la primera es una ayuda, y la que manda es la segunda'
+    en: 'No: the first is a help, and the second is the one that counts'
+  correcta: true
+  porque:
+    es: Otra pantalla podría olvidarla.
+    en: Another screen might forget it.
+- texto:
+    es: 'Sí: basta con la de la web, que avisa antes'
+    en: 'Yes: the website''s is enough, as it warns earlier'
+  porque:
+    es: Se puede entrar sin pasar por la web.
+    en: One can get in without the website.
+pistas:
+- es: ¿Qué pasa si alguien no usa esa página?
+  en: What if somebody does not use that page?
+explicacion:
+  es: El dominio nunca se fía de la pantalla ([[fuga-entre-capas]]).
+  en: The domain never trusts the screen ([[fuga-entre-capas|leak between layers]]).

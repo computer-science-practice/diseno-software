@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: En "puertos y adaptadores", ¿qué es un puerto?
+  en: In "ports and adapters", what is a port?
+opciones:
+- texto:
+    es: Un número para conectar por la red
+    en: A number for connecting over the network
+  porque:
+    es: Es otro significado de la palabra.
+    en: That is another meaning of the word.
+- texto:
+    es: Una interfaz que define el dominio
+    en: An interface defined by the domain
+  correcta: true
+  porque:
+    es: Dice lo que necesita.
+    en: It says what it needs.
+- texto:
+    es: Una clase que habla con la base de datos
+    en: A class that talks to the database
+  porque:
+    es: Eso es un adaptador.
+    en: That is an adapter.
+- texto:
+    es: Una tabla con los datos del dominio
+    en: A table with the domain's data
+  porque:
+    es: Es un detalle de fuera.
+    en: It is an outside detail.
+pistas:
+- es: El adaptador se enchufa en él.
+  en: The adapter plugs into it.
+explicacion:
+  es: Un adaptador por cada cosa de fuera ([[dominio-en-el-centro]], [[adaptador]]).
+  en: One adapter for each outside thing ([[dominio-en-el-centro|domain at the centre]], [[adaptador|adapter]]).

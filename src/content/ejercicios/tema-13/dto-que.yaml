@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-de-transferencia
+enunciado:
+  es: ¿Qué tiene un objeto de transferencia?
+  en: What does a data transfer object have?
+opciones:
+- texto:
+    es: Datos, y ninguna regla
+    en: Data, and no rules
+  correcta: true
+  porque:
+    es: Solo lleva información de un sitio a otro.
+    en: It only carries information from one place to another.
+- texto:
+    es: La conexión con la base de datos
+    en: The connection to the database
+  porque:
+    es: Es de la capa de datos.
+    en: It belongs to the data layer.
+- texto:
+    es: Datos y las reglas del negocio
+    en: Data and the rules of the business
+  porque:
+    es: Eso es un objeto del dominio.
+    en: That is a domain object.
+- texto:
+    es: Reglas, y ningún dato
+    en: Rules, and no data
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+pistas:
+- es: Es como un sobre.
+  en: It is like an envelope.
+explicacion:
+  es: En inglés, DTO ([[objeto-de-transferencia]]).
+  en: Also called DTO ([[objeto-de-transferencia|data transfer object]]).

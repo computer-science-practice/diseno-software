@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface AvisoStock {\n    void agotado(String producto);\n}\n\nclass Almacen {\n    private\
+      \ Map<String, Integer> stock = new TreeMap<>(Map.of(\"pan\", 2, \"sal\", 1));\n    private AvisoStock\
+      \ aviso;\n\n    Almacen(AvisoStock aviso) {\n        this.aviso = aviso;\n    }\n\n    void sacar(String\
+      \ producto) {\n        int quedan = stock.get(producto) - 1;\n        stock.put(producto, quedan);\n\
+      \        if (quedan == 0) {\n            aviso.agotado(producto);\n        }\n    }\n}\n\nclass\
+      \ Ventana implements AvisoStock {\n    public void agotado(String producto) {\n        System.out.println(\"\
+      ! \" + producto);\n    }\n}\n\nAlmacen almacen = new Almacen(new Ventana());\nalmacen.sacar(\"pan\"\
+      );\nalmacen.sacar(\"sal\");\nalmacen.sacar(\"pan\");\n"
+    en: "interface StockNotice {\n    void soldOut(String product);\n}\n\nclass Warehouse {\n    private\
+      \ Map<String, Integer> stock = new TreeMap<>(Map.of(\"bread\", 2, \"salt\", 1));\n    private StockNotice\
+      \ notice;\n\n    Warehouse(StockNotice notice) {\n        this.notice = notice;\n    }\n\n    void\
+      \ takeOut(String product) {\n        int left = stock.get(product) - 1;\n        stock.put(product,\
+      \ left);\n        if (left == 0) {\n            notice.soldOut(product);\n        }\n    }\n}\n\n\
+      class Window implements StockNotice {\n    public void soldOut(String product) {\n        System.out.println(\"\
+      ! \" + product);\n    }\n}\n\nWarehouse warehouse = new Warehouse(new Window());\nwarehouse.takeOut(\"\
+      bread\");\nwarehouse.takeOut(\"salt\");\nwarehouse.takeOut(\"bread\");"
+opciones:
+- texto:
+    es: '`! pan / ! sal / ! pan`'
+    en: '`! bread / ! salt / ! bread`'
+  porque:
+    es: Solo avisa al llegar a 0.
+    en: It only notifies on reaching 0.
+- texto:
+    es: '`! pan / ! sal`'
+    en: '`! bread / ! salt`'
+  porque:
+    es: Tras el primer pan aún queda uno.
+    en: After the first bread one is still left.
+- texto:
+    es: '`! sal`'
+    en: '`! salt`'
+  porque:
+    es: El segundo pan también lo acaba.
+    en: The second bread runs out too.
+- texto:
+    es: '`! sal / ! pan`'
+    en: '`! salt / ! bread`'
+  correcta: true
+  porque:
+    es: La sal se acaba antes.
+    en: Salt runs out first.
+pistas:
+- es: Lleva la cuenta de cada producto.
+  en: Keep count of each product.
+explicacion:
+  es: '`Almacen` avisa a la ventana sin conocerla ([[regla-de-las-capas]], [[observador]]).'
+  en: '`Warehouse` notifies the window without knowing it ([[regla-de-las-capas|rule of the layers]],
+    [[observador|observer]]).'

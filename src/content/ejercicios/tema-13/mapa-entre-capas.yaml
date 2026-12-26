@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- precio-de-las-capas
+enunciado:
+  es: En un programa de cuatro capas, cada una tiene su propia clase `Cliente`, y se copia de una a otra.
+    En una consulta el dato pasa de la base de datos a la pantalla atravesando las cuatro clases. ¿Cuántas
+    copias se hacen entre ellas?
+  en: In a four-layer program, each layer has its own `Customer` class, and one is copied into another.
+    In a query the data goes from the database to the screen through the four classes. How many copies
+    are made between them?
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Cuenta los pasos entre cuatro clases.
+  en: Count the steps between four classes.
+explicacion:
+  es: De la 1 a la 2, de la 2 a la 3 y de la 3 a la 4 ([[precio-de-las-capas]], [[objeto-de-transferencia]]).
+  en: From 1 to 2, from 2 to 3 and from 3 to 4 ([[precio-de-las-capas|price of the layers]], [[objeto-de-transferencia|data
+    transfer object]]).

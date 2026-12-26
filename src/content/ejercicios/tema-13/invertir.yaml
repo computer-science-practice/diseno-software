@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: '`Facturas` (dominio) usa `FacturasMySql` (datos). ¿Cómo se pone el dominio en el centro?'
+  en: '`Invoices` (domain) uses `MySqlInvoices` (data). How is the domain put at the centre?'
+opciones:
+- texto:
+    es: Haciendo que `FacturasMySql` herede de la clase `Facturas`
+    en: Making `MySqlInvoices` inherit from the class `Invoices`
+  porque:
+    es: No es una especie de facturas.
+    en: It is not a kind of invoices.
+- texto:
+    es: Con una interfaz en la capa de datos, que `Facturas` cumple
+    en: With an interface in the data layer, which `Invoices` fulfils
+  porque:
+    es: El dominio seguiría dependiendo de los datos.
+    en: The domain would still depend on the data.
+- texto:
+    es: Con una interfaz en el dominio, que `FacturasMySql` cumple
+    en: With an interface in the domain, which `MySqlInvoices` fulfils
+  correcta: true
+  porque:
+    es: La flecha se da la vuelta.
+    en: The arrow is turned round.
+- texto:
+    es: Moviendo `FacturasMySql` al paquete del dominio, sin cambiarla
+    en: Moving `MySqlInvoices` to the domain package, unchanged
+  porque:
+    es: El dominio tendría SQL dentro.
+    en: The domain would have SQL inside.
+pistas:
+- es: ¿Quién define lo que hace falta?
+  en: Who defines what is needed?
+explicacion:
+  es: La interfaz es de quien la necesita ([[dominio-en-el-centro]], [[inversion-de-dependencias]]).
+  en: The interface belongs to whoever needs it ([[dominio-en-el-centro|domain at the centre]], [[inversion-de-dependencias|dependency
+    inversion]]).

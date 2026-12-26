@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- precio-de-las-capas
+enunciado:
+  es: Un programa tiene pantalla, servicio, objeto de transferencia, objeto del dominio, clase de datos
+    y tabla. Se añade el correo del cliente, que se escribe, se guarda y se enseña. El servicio pasa el
+    objeto entero y no nombra ningún campo. ¿Cuántas de esas seis piezas se tocan?
+  en: 'A program has a screen, a service, a data transfer object, a domain object, a data class and a
+    table. The customer''s email is added: it is typed, stored and shown. The service passes the whole
+    object and names no field. How many of those six pieces are touched?'
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: ¿Cuál no nombra los campos?
+  en: Which one does not name the fields?
+explicacion:
+  es: Todas menos el servicio ([[precio-de-las-capas]]).
+  en: All except the service ([[precio-de-las-capas|price of the layers]]).

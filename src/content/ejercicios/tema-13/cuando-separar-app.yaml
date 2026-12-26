@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: El mismo caso de uso, "dar de alta a un socio", se lanza desde la web, desde el móvil y desde un
+    archivo que llega cada noche. ¿Qué lo evita repetir?
+  en: The same use case, "register a member", is launched from the website, from the phone and from a
+    file that arrives every night. What avoids repeating it?
+opciones:
+- texto:
+    es: Que el móvil y el archivo pulsen el botón de la web
+    en: That the phone and the file press the website's button
+  porque:
+    es: Dependerían de una pantalla.
+    en: They would depend on a screen.
+- texto:
+    es: Que cada entrada escriba directamente en la base de datos
+    en: That each entry writes directly to the database
+  porque:
+    es: Se saltarían las reglas.
+    en: They would skip the rules.
+- texto:
+    es: Un método de la capa de aplicación al que llaman los tres
+    en: One method in the application layer called by all three
+  correcta: true
+  porque:
+    es: Los pasos quedan escritos una vez.
+    en: The steps are written once.
+- texto:
+    es: Una copia de los pasos en cada una de las tres entradas
+    en: A copy of the steps in each of the three entries
+  porque:
+    es: Es justo lo que hay que evitar.
+    en: That is exactly what has to be avoided.
+pistas:
+- es: ¿Qué tienen en común los tres?
+  en: What do all three have in common?
+explicacion:
+  es: Tres presentaciones, una aplicación ([[capa-de-aplicacion]]).
+  en: Three presentations, one application ([[capa-de-aplicacion|application layer]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: '"Los domingos no se cobra el envío." El dominio llama a `LocalDate.now()`. ¿Qué diría la arquitectura
+    hexagonal?'
+  en: '"Shipping is free on Sundays." The domain calls `LocalDate.now()`. What would hexagonal architecture
+    say?'
+opciones:
+- texto:
+    es: Que la fecha es del dominio y no hay que tocar nada
+    en: That the date belongs to the domain and nothing should be touched
+  porque:
+    es: La regla sí; saber qué hora es, no.
+    en: The rule does; knowing what time it is does not.
+- texto:
+    es: 'Que el reloj también es algo de fuera: pide un puerto'
+    en: 'That the clock is also something outside: it calls for a port'
+  correcta: true
+  porque:
+    es: Así se prueba un domingo cualquier día.
+    en: That way a Sunday can be tested any day.
+- texto:
+    es: Que hay que guardar la fecha en la base de datos
+    en: That the date has to be stored in the database
+  porque:
+    es: No resuelve nada.
+    en: It solves nothing.
+- texto:
+    es: Que la regla tiene que ir en la presentación
+    en: That the rule has to go in the presentation
+  porque:
+    es: Es una regla del negocio.
+    en: It is a rule of the business.
+pistas:
+- es: ¿Cómo se prueba la regla un martes?
+  en: How is the rule tested on a Tuesday?
+explicacion:
+  es: Otra opción es pasar la fecha como parámetro ([[dominio-en-el-centro]]).
+  en: Another option is passing the date as a parameter ([[dominio-en-el-centro|domain at the centre]]).

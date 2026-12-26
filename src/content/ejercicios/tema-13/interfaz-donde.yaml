@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: La interfaz `AlmacenPedidos` está en el paquete `datos`, junto a la clase que la cumple, y `Pedidos`
+    (dominio) la usa. ¿Se ha invertido la dependencia?
+  en: The interface `OrderStore` is in the package `data`, next to the class that fulfils it, and `Orders`
+    (domain) uses it. Has the dependency been inverted?
+opciones:
+- texto:
+    es: 'No: habría que quitar la interfaz y usar la clase'
+    en: 'No: the interface should be removed and the class used'
+  porque:
+    es: Empeora.
+    en: It gets worse.
+- texto:
+    es: 'Sí: la clase que la cumple depende de la interfaz'
+    en: 'Yes: the class that fulfils it depends on the interface'
+  porque:
+    es: Pero las dos están en los datos.
+    en: But both are in the data layer.
+- texto:
+    es: 'No: el dominio sigue dependiendo del paquete `datos`'
+    en: 'No: the domain still depends on the package `data`'
+  correcta: true
+  porque:
+    es: La interfaz tiene que estar en el dominio.
+    en: The interface has to be in the domain.
+- texto:
+    es: 'Sí: con que haya una interfaz ya es suficiente'
+    en: 'Yes: having an interface is enough'
+  porque:
+    es: Importa de quién es.
+    en: What matters is whose it is.
+pistas:
+- es: ¿Qué `import` hay en `Pedidos`?
+  en: Which `import` is there in `Orders`?
+explicacion:
+  es: Mira hacia dónde va el `import` ([[dominio-en-el-centro]]).
+  en: Look at where the `import` goes ([[dominio-en-el-centro|domain at the centre]]).

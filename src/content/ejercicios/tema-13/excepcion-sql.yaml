@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: La capa de datos deja escapar una `SQLException`, y la pantalla la captura. ¿Qué problema hay?
+  en: The data layer lets an `SQLException` out, and the screen catches it. What is the problem?
+opciones:
+- texto:
+    es: La pantalla no debe saber nunca que algo ha fallado
+    en: The screen must never know that something failed
+  porque:
+    es: Tiene que poder decirlo.
+    en: It has to be able to say so.
+- texto:
+    es: Las excepciones van siempre hacia las capas de abajo
+    en: Exceptions always go to the lower layers
+  porque:
+    es: Suben hacia quien llamó.
+    en: They go up to the caller.
+- texto:
+    es: La pantalla sabe que debajo hay una base de datos
+    en: The screen knows there is a database underneath
+  correcta: true
+  porque:
+    es: Si se cambia por archivos, hay que tocarla.
+    en: If it is changed for files, it has to be touched.
+- texto:
+    es: Una excepción no puede pasar de una clase a otra
+    en: An exception cannot go from one class to another
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Qué palabra de SQL aparece en la pantalla?
+  en: Which SQL word appears on the screen?
+explicacion:
+  es: Los datos la convierten en un error propio, sin SQL ([[fuga-entre-capas]]).
+  en: The data layer turns it into an error of its own, without SQL ([[fuga-entre-capas|leak between layers]]).

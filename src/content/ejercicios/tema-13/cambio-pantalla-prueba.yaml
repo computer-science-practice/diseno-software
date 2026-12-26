@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: Para comprobar si las capas están bien separadas, se imagina una versión del programa que se maneja
+    escribiendo órdenes, sin ventanas. ¿Qué tendría que cambiar?
+  en: To check whether the layers are well separated, we imagine a version of the program run by typing
+    commands, without windows. What should have to change?
+opciones:
+- texto:
+    es: La presentación y los datos
+    en: The presentation and the data
+  porque:
+    es: Se guarda lo mismo.
+    en: The same things are stored.
+- texto:
+    es: Solo la presentación
+    en: Only the presentation
+  correcta: true
+  porque:
+    es: Lo demás no sabe de ventanas.
+    en: The rest knows nothing about windows.
+- texto:
+    es: Las tres capas
+    en: All three layers
+  porque:
+    es: Entonces no estarían separadas.
+    en: Then they would not be separated.
+- texto:
+    es: La presentación y las reglas
+    en: The presentation and the rules
+  porque:
+    es: Las reglas son las mismas.
+    en: The rules are the same.
+pistas:
+- es: ¿Quién habla con el usuario?
+  en: Who talks to the user?
+explicacion:
+  es: Es una prueba mental muy útil ([[arquitectura-en-capas]], [[que-va-en-cada-capa]]).
+  en: It is a very useful mental test ([[arquitectura-en-capas|layered architecture]], [[que-va-en-cada-capa|what
+    goes in each layer]]).

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- capas-y-niveles
+enunciado:
+  es: El navegador de cada persona, un servidor con el programa y otro con la base de datos. ¿Cuántos
+    **niveles** hay?
+  en: Each person's browser, a server with the program and another with the database. How many **tiers**
+    are there?
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Cuenta los tipos de ordenador.
+  en: Count the kinds of computer.
+explicacion:
+  es: Navegador, servidor y base de datos ([[capas-y-niveles]]).
+  en: Browser, server and database ([[capas-y-niveles|layer and tier]]).

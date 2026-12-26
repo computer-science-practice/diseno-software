@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: Una pantalla que solo lista los países llama directamente a la capa de datos. ¿Qué opinas?
+  en: A screen that only lists the countries calls the data layer directly. What do you think?
+opciones:
+- texto:
+    es: 'Vale con capas relajadas: no hay ninguna regla que saltarse'
+    en: 'Fine with relaxed layers: there is no rule to skip'
+  correcta: true
+  porque:
+    es: Ahorra un método de paso.
+    en: It saves a pass-through method.
+- texto:
+    es: Está mal porque la flecha va hacia arriba, de los datos a la pantalla
+    en: It is wrong because the arrow goes upwards, from the data to the screen
+  porque:
+    es: Va hacia abajo.
+    en: It goes downwards.
+- texto:
+    es: Está mal siempre, aunque el equipo haya elegido capas relajadas
+    en: It is always wrong, even if the team has chosen relaxed layers
+  porque:
+    es: Relajadas significa eso.
+    en: That is what relaxed means.
+- texto:
+    es: Vale siempre, también si la pantalla tuviera que aplicar descuentos
+    en: It is always fine, even if the screen had to apply discounts
+  porque:
+    es: Entonces sí se saltaría reglas.
+    en: Then it would skip rules.
+pistas:
+- es: ¿Se pierde alguna regla del negocio?
+  en: Is any business rule lost?
+explicacion:
+  es: Lo importante es que el equipo lo decida y se cumpla ([[regla-de-las-capas]]).
+  en: What matters is that the team decides it and sticks to it ([[regla-de-las-capas|rule of the layers]]).

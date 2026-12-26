@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: ¿Qué ventaja da que el dominio no conozca la pantalla?
+  en: What advantage does it give that the domain does not know the screen?
+opciones:
+- texto:
+    es: La pantalla no necesita al dominio
+    en: The screen does not need the domain
+  porque:
+    es: Sí lo necesita.
+    en: It does need it.
+- texto:
+    es: El programa tarda menos en arrancar
+    en: The program takes less time to start
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Las reglas no cambian nunca más
+    en: The rules never change again
+  porque:
+    es: Cambian con el negocio.
+    en: They change with the business.
+- texto:
+    es: Se cambia la pantalla sin tocar las reglas
+    en: The screen is changed without touching the rules
+  correcta: true
+  porque:
+    es: Y probar las reglas sin pantalla.
+    en: And the rules can be tested without a screen.
+pistas:
+- es: Piensa en la web y en el móvil.
+  en: Think of the website and the phone.
+explicacion:
+  es: Cada capa cambia por sus motivos ([[arquitectura-en-capas]]).
+  en: Each layer changes for its own reasons ([[arquitectura-en-capas|layered architecture]]).

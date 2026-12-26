@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- objeto-de-transferencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Cuenta {\n    private int saldo = 40;\n\n    void ingresar(int cantidad) {\n        saldo\
+      \ += cantidad;\n    }\n\n    DatosCuenta datos() {\n        return new DatosCuenta(saldo);\n   \
+      \ }\n}\n\nclass DatosCuenta {\n    final int saldo;\n\n    DatosCuenta(int saldo) {\n        this.saldo\
+      \ = saldo;\n    }\n}\n\nCuenta cuenta = new Cuenta();\nDatosCuenta datos = cuenta.datos();\ncuenta.ingresar(5);\n\
+      System.out.println(datos.saldo + cuenta.datos().saldo);\n"
+    en: "class Account {\n    private int balance = 40;\n\n    void deposit(int quantity) {\n        balance\
+      \ += quantity;\n    }\n\n    AccountData data() {\n        return new AccountData(balance);\n  \
+      \  }\n}\n\nclass AccountData {\n    final int balance;\n\n    AccountData(int balance) {\n     \
+      \   this.balance = balance;\n    }\n}\n\nAccount account = new Account();\nAccountData data = account.data();\n\
+      account.deposit(5);\nSystem.out.println(data.balance + account.data().balance);"
+respuestas:
+  es:
+  - '85'
+  en:
+  - '85'
+pistas:
+- es: El primer objeto es una copia de antes.
+  en: The first object is an earlier copy.
+explicacion:
+  es: '40 + 45 = 85: el objeto de transferencia no se entera de los cambios ([[objeto-de-transferencia]]).'
+  en: '40 + 45 = 85: the data transfer object does not find out about changes ([[objeto-de-transferencia|data
+    transfer object]]).'

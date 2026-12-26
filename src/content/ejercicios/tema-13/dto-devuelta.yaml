@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-de-transferencia
+enunciado:
+  es: La pantalla cambia un objeto de transferencia (pone `precio = 0`) y lo devuelve. ¿Qué tiene que
+    hacer la capa de aplicación?
+  en: The screen changes a data transfer object (it sets `price = 0`) and sends it back. What does the
+    application layer have to do?
+opciones:
+- texto:
+    es: 'No fiarse: comprobar los datos con las reglas del dominio'
+    en: 'Not trust it: check the data with the domain rules'
+  correcta: true
+  porque:
+    es: El objeto no lleva reglas que lo protejan.
+    en: The object carries no rules to protect it.
+- texto:
+    es: 'Nada: el objeto rechaza solo los valores imposibles'
+    en: 'Nothing: the object rejects impossible values by itself'
+  porque:
+    es: No tiene reglas.
+    en: It has no rules.
+- texto:
+    es: Pasárselo directamente a la capa de datos para que lo guarde
+    en: Pass it straight to the data layer to be saved
+  porque:
+    es: Se saltaría las reglas.
+    en: It would skip the rules.
+- texto:
+    es: Guardarlo tal cual, porque viene de una pantalla nuestra
+    en: Save it as it is, because it comes from one of our screens
+  porque:
+    es: Cualquiera puede enviar otro.
+    en: Anybody can send another one.
+pistas:
+- es: ¿Quién protege un objeto sin reglas?
+  en: Who protects an object without rules?
+explicacion:
+  es: El precio, además, no tendría que venir de la pantalla ([[objeto-de-transferencia]]).
+  en: Besides, the price should not come from the screen ([[objeto-de-transferencia|data transfer object]]).

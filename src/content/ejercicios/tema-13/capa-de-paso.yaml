@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- precio-de-las-capas
+enunciado:
+  es: De 40 métodos de la capa de servicios, 38 solo hacen `return datos.x(…);`. ¿Qué indica?
+  en: Of 40 methods in the service layer, 38 only do `return data.x(…);`. What does it show?
+opciones:
+- texto:
+    es: Que la capa apenas aporta nada
+    en: That the layer hardly contributes anything
+  correcta: true
+  porque:
+    es: Se paga en cada cambio sin recibir a cambio.
+    en: It is paid for at each change with nothing in return.
+- texto:
+    es: Que la base de datos es demasiado lenta
+    en: That the database is too slow
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Que la capa está perfectamente hecha
+    en: That the layer is perfectly made
+  porque:
+    es: No tener reglas está bien; no hacer nada, no.
+    en: Having no rules is fine; doing nothing is not.
+- texto:
+    es: Que faltan más capas intermedias
+    en: That more middle layers are missing
+  porque:
+    es: Habría más código de paso.
+    en: There would be more pass-through code.
+pistas:
+- es: ¿Qué pasaría si se quitara?
+  en: What would happen if it were removed?
+explicacion:
+  es: Se puede quitar, o dejar que la presentación se la salte al consultar ([[precio-de-las-capas]]).
+  en: It can be removed, or the presentation can skip it for queries ([[precio-de-las-capas|price of the
+    layers]]).

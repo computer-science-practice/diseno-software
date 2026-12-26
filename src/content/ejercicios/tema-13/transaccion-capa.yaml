@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: '"Vender" tiene que guardar la venta y restar las existencias, y las dos cosas o ninguna. ¿Dónde
+    se decide dónde empieza y acaba ese "todo o nada"?'
+  en: '"Selling" has to save the sale and reduce the stock, and both or neither. Where is it decided where
+    that "all or nothing" starts and ends?'
+opciones:
+- texto:
+    es: En el objeto `Venta`, que es quien tiene los datos de la venta
+    en: In the object `Sale`, which has the sale's data
+  porque:
+    es: El dominio no sabe cómo se guarda.
+    en: The domain does not know how things are saved.
+- texto:
+    es: En la pantalla, que sabe cuándo se pulsa el botón de vender
+    en: On the screen, which knows when the sell button is pressed
+  porque:
+    es: No sabe qué pasos hay detrás.
+    en: It does not know the steps behind it.
+- texto:
+    es: En la clase que guarda ventas, que es la primera en trabajar
+    en: In the class that saves sales, which is the first to work
+  porque:
+    es: No sabe nada de las existencias.
+    en: It knows nothing about stock.
+- texto:
+    es: En la capa de aplicación, que conoce el caso de uso entero
+    en: In the application layer, which knows the whole use case
+  correcta: true
+  porque:
+    es: Sabe qué pasos van juntos.
+    en: It knows which steps go together.
+pistas:
+- es: ¿Quién ve los dos pasos?
+  en: Who sees both steps?
+explicacion:
+  es: Un caso de uso suele ser una transacción ([[capa-de-aplicacion]]).
+  en: A use case is usually a transaction ([[capa-de-aplicacion|application layer]]).

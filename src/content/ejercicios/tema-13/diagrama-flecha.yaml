@@ -1,0 +1,77 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: '`VentanaPedido` es de presentación, `Pedido` es de dominio y `TablaPedidos`, de datos. ¿Qué flecha
+    rompe la regla de las capas?'
+  en: '`OrderWindow` is presentation, `Order` is domain and `OrderTable` is data. Which arrow breaks the
+    rule of the layers?'
+figura:
+  diagrama:
+    entidades:
+      VentanaPedido:
+        nombre: VentanaPedido|OrderWindow
+        en:
+        - 0.0
+        - 0.0
+      Pedido:
+        nombre: Pedido|Order
+        en:
+        - 0.0
+        - 1.0
+      TablaPedidos:
+        nombre: TablaPedidos|OrderTable
+        en:
+        - 1.0
+        - 1.0
+      Impresora:
+        nombre: Impresora|Printer
+        en:
+        - 1.0
+        - 0.0
+    relaciones:
+    - de: VentanaPedido
+      a: Pedido
+      flecha: a
+    - de: Pedido
+      a: TablaPedidos
+      flecha: a
+    - de: VentanaPedido
+      a: Impresora
+      tipo: dependencia
+    - de: TablaPedidos
+      a: VentanaPedido
+      tipo: dependencia
+opciones:
+- texto:
+    es: De `Pedido` a `TablaPedidos`
+    en: From `Order` to `OrderTable`
+  porque:
+    es: Va hacia abajo en las capas clásicas.
+    en: It goes downwards in the classic layers.
+- texto:
+    es: De `VentanaPedido` a `Pedido`
+    en: From `OrderWindow` to `Order`
+  porque:
+    es: Va hacia abajo.
+    en: It goes downwards.
+- texto:
+    es: De `VentanaPedido` a `Impresora`
+    en: From `OrderWindow` to `Printer`
+  porque:
+    es: No cambia de capa hacia arriba.
+    en: It does not go up a layer.
+- texto:
+    es: De `TablaPedidos` a `VentanaPedido`
+    en: From `OrderTable` to `OrderWindow`
+  correcta: true
+  porque:
+    es: La capa de abajo conoce la de arriba.
+    en: The lower layer knows the upper one.
+pistas:
+- es: Busca la que sube.
+  en: Look for the one that goes up.
+explicacion:
+  es: Si los datos tienen que avisar, un observador ([[regla-de-las-capas]]).
+  en: If the data layer has to notify, an observer ([[regla-de-las-capas|rule of the layers]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: ¿De quién depende el dominio en una arquitectura hexagonal?
+  en: What does the domain depend on in a hexagonal architecture?
+opciones:
+- texto:
+    es: De la base de datos
+    en: On the database
+  porque:
+    es: Es lo que se quería evitar.
+    en: That is what was to be avoided.
+- texto:
+    es: De la presentación
+    en: On the presentation
+  porque:
+    es: Tampoco en las capas clásicas.
+    en: Not in the classic layers either.
+- texto:
+    es: De seis piezas, una por lado
+    en: On six pieces, one for each side
+  porque:
+    es: El seis no significa nada.
+    en: The six means nothing.
+- texto:
+    es: De nadie
+    en: On nobody
+  correcta: true
+  porque:
+    es: Los demás dependen de él.
+    en: The rest depend on it.
+pistas:
+- es: Es el centro.
+  en: It is the centre.
+explicacion:
+  es: Define interfaces y los de fuera las cumplen ([[dominio-en-el-centro]]).
+  en: It defines interfaces and those outside fulfil them ([[dominio-en-el-centro|domain at the centre]]).

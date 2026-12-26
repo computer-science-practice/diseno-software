@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Datos {\n    int leer(int numero) {\n        System.out.print(\"d \");\n        return\
+      \ numero * 10;\n    }\n}\n\nclass Reglas {\n    private Datos datos = new Datos();\n\n    int precio(int\
+      \ numero) {\n        System.out.print(\"r \");\n        int precio = datos.leer(numero);\n     \
+      \   return precio > 25 ? precio - 5 : precio;\n    }\n}\n\nclass Vista {\n    private Reglas reglas\
+      \ = new Reglas();\n\n    void ver(int numero) {\n        System.out.print(\"v \");\n        System.out.println(reglas.precio(numero));\n\
+      \    }\n}\n\nnew Vista().ver(2);\nnew Vista().ver(3);\n"
+    en: "class Data {\n    int read(int number) {\n        System.out.print(\"d \");\n        return number\
+      \ * 10;\n    }\n}\n\nclass Rules {\n    private Data data = new Data();\n\n    int price(int number)\
+      \ {\n        System.out.print(\"r \");\n        int price = data.read(number);\n        return price\
+      \ > 25 ? price - 5 : price;\n    }\n}\n\nclass View {\n    private Rules rules = new Rules();\n\n\
+      \    void watch(int number) {\n        System.out.print(\"v \");\n        System.out.println(rules.price(number));\n\
+      \    }\n}\n\nnew View().watch(2);\nnew View().watch(3);"
+opciones:
+- texto:
+    es: '`v r d 15 / v r d 25`'
+    en: '`v r d 15 / v r d 25`'
+  porque:
+    es: 20 no pasa de 25.
+    en: 20 is not over 25.
+- texto:
+    es: '`v r d 20 / v r d 25`'
+    en: '`v r d 20 / v r d 25`'
+  correcta: true
+  porque:
+    es: 30 pasa de 25 y baja a 25.
+    en: 30 is over 25 and goes down to 25.
+- texto:
+    es: '`d r v 20 / d r v 25`'
+    en: '`d r v 20 / d r v 25`'
+  porque:
+    es: Se empieza por arriba.
+    en: It starts from the top.
+- texto:
+    es: '`v r d 20 / v r d 30`'
+    en: '`v r d 20 / v r d 30`'
+  porque:
+    es: La regla resta 5.
+    en: The rule subtracts 5.
+pistas:
+- es: La llamada baja y el dato sube.
+  en: The call goes down and the data comes up.
+explicacion:
+  es: Presentación, dominio y datos, en ese orden ([[arquitectura-en-capas]]).
+  en: Presentation, domain and data, in that order ([[arquitectura-en-capas|layered architecture]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: ¿De qué se encarga la capa de presentación?
+  en: What is the presentation layer in charge of?
+opciones:
+- texto:
+    es: De guardar y recuperar los datos
+    en: Saving and retrieving the data
+  porque:
+    es: Es la capa de datos.
+    en: That is the data layer.
+- texto:
+    es: De hablar con el usuario
+    en: Talking to the user
+  correcta: true
+  porque:
+    es: Pantallas, botones y mensajes.
+    en: Screens, buttons and messages.
+- texto:
+    es: De aplicar las reglas del negocio
+    en: Applying the rules of the business
+  porque:
+    es: Es el dominio.
+    en: That is the domain.
+- texto:
+    es: De compilar las otras dos capas
+    en: Compiling the other two layers
+  porque:
+    es: Lo hace el compilador.
+    en: The compiler does that.
+pistas:
+- es: ¿Qué se ve?
+  en: What can be seen?
+explicacion:
+  es: Es la capa de arriba ([[arquitectura-en-capas]]).
+  en: It is the top layer ([[arquitectura-en-capas|layered architecture]]).

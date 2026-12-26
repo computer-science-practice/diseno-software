@@ -1,0 +1,79 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: En este diagrama, `Alquiler` es del dominio. ¿Dónde tiene que estar `Avisador` para que el dominio
+    no dependa de nadie?
+  en: In this diagram, `Rental` belongs to the domain. Where does `Notifier` have to be for the domain
+    to depend on nobody?
+figura:
+  diagrama:
+    entidades:
+      Alquiler:
+        nombre: Alquiler|Rental
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+devolver(): void|+refund(): void'
+      Avisador:
+        nombre: Avisador|Notifier
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+avisar(texto: String): void|+notify(text: String): void'
+        estereotipo: interface
+      AvisadorMovil:
+        nombre: AvisadorMovil|PhoneNotifier
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+avisar(texto: String): void|+notify(text: String): void'
+    relaciones:
+    - de: Alquiler
+      a: Avisador
+      flecha: a
+    jerarquias:
+    - general: Avisador
+      especificas:
+      - AvisadorMovil
+      realizacion: true
+opciones:
+- texto:
+    es: 'Da igual: es una interfaz'
+    en: 'It does not matter: it is an interface'
+  porque:
+    es: Una interfaz también se importa.
+    en: An interface is also imported.
+- texto:
+    es: En el dominio, con `Alquiler`
+    en: In the domain, with `Rental`
+  correcta: true
+  porque:
+    es: La interfaz es de quien la necesita.
+    en: The interface belongs to whoever needs it.
+- texto:
+    es: Con `AvisadorMovil`, fuera
+    en: With `PhoneNotifier`, outside
+  porque:
+    es: El dominio dependería de lo de fuera.
+    en: The domain would depend on the outside.
+- texto:
+    es: En la presentación
+    en: In the presentation
+  porque:
+    es: Tampoco puede depender de ella.
+    en: It cannot depend on that either.
+pistas:
+- es: La flecha sale de `Alquiler`.
+  en: The arrow goes out of `Rental`.
+explicacion:
+  es: '`Avisador` es el puerto, y `AvisadorMovil`, el adaptador ([[dominio-en-el-centro]]).'
+  en: '`Notifier` is the port, and `PhoneNotifier`, the adapter ([[dominio-en-el-centro|domain at the
+    centre]]).'

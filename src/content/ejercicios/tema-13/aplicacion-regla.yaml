@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: ¿Qué línea de `VenderEntradas.vender` tendría que estar en otra clase?
+  en: Which line of `SellTickets.sell` should be in another class?
+figura:
+  java:
+    es: "Sesion sesion = sesiones.buscar(numero);\nif (sesion.ocupadas() + cantidad > sesion.aforo())\
+      \ {\n    return false;\n}\nsesion.ocupar(cantidad);\nsesiones.guardar(sesion);\nreturn true;\n"
+    en: "Screening screening = screenings.find(number);\nif (screening.taken() + quantity > screening.capacity())\
+      \ {\n    return false;\n}\nscreening.occupy(quantity);\nscreenings.save(screening);\nreturn true;"
+opciones:
+- texto:
+    es: La que compara con el aforo
+    en: The one that compares with the capacity
+  correcta: true
+  porque:
+    es: La regla es de `Sesion`.
+    en: The rule belongs to `Screening`.
+- texto:
+    es: La que llama a `ocupar`
+    en: The one that calls `occupy`
+  porque:
+    es: Encarga el trabajo al dominio.
+    en: It hands the work to the domain.
+- texto:
+    es: La que manda guardar
+    en: The one that has it saved
+  porque:
+    es: Es trabajo de la capa de aplicación.
+    en: It is the application layer's job.
+- texto:
+    es: La que busca la sesión
+    en: The one that looks for the screening
+  porque:
+    es: Es trabajo de la capa de aplicación.
+    en: It is the application layer's job.
+pistas:
+- es: ¿Quién sabe cuántos caben?
+  en: Who knows how many fit?
+explicacion:
+  es: Mejor `if (!sesion.ocupar(cantidad))` ([[capa-de-aplicacion]], [[experto-en-informacion]]).
+  en: '`if (!screening.occupy(quantity))` is better ([[capa-de-aplicacion|application layer]], [[experto-en-informacion|information
+    expert]]).'

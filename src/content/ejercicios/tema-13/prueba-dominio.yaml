@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Existencias {\n    int quedan(String producto);\n}\n\nclass Tienda {\n    private Existencias\
+      \ existencias;\n\n    Tienda(Existencias existencias) {\n        this.existencias = existencias;\n\
+      \    }\n\n    boolean sirve(String producto, int cantidad) {\n        return existencias.quedan(producto)\
+      \ >= cantidad;\n    }\n}\n\nclass ExistenciasDeMentira implements Existencias {\n    public int\
+      \ quedan(String producto) {\n        return producto.length();\n    }\n}\n\nTienda tienda = new\
+      \ Tienda(new ExistenciasDeMentira());\nSystem.out.println(tienda.sirve(\"lana\", 4));\nSystem.out.println(tienda.sirve(\"\
+      lana\", 5));\n"
+    en: "interface Stock {\n    int left(String product);\n}\n\nclass Shop {\n    private Stock stock;\n\
+      \n    Shop(Stock stock) {\n        this.stock = stock;\n    }\n\n    boolean canServe(String product,\
+      \ int quantity) {\n        return stock.left(product) >= quantity;\n    }\n}\n\nclass FakeStock\
+      \ implements Stock {\n    public int left(String product) {\n        return product.length();\n\
+      \    }\n}\n\nShop shop = new Shop(new FakeStock());\nSystem.out.println(shop.canServe(\"wool\",\
+      \ 4));\nSystem.out.println(shop.canServe(\"wool\", 5));"
+opciones:
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: 4 es mayor o igual que 4.
+    en: 4 is greater than or equal to 4.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: 4 no llega a 5.
+    en: 4 does not reach 5.
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: '"lana" tiene 4 letras.'
+    en: '"wool" has 4 letters.'
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: La clase de mentira devuelve la longitud.
+  en: The fake class returns the length.
+explicacion:
+  es: El dominio se prueba sin base de datos ([[dominio-en-el-centro]]).
+  en: The domain is tested without a database ([[dominio-en-el-centro|domain at the centre]]).

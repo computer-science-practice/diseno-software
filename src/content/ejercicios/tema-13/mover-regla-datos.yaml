@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: Para ir más deprisa, la regla "los clientes con deuda no pueden comprar" se escribe en la consulta
+    SQL. ¿Qué se pierde?
+  en: To go faster, the rule "customers in debt cannot buy" is written in the SQL query. What is lost?
+opciones:
+- texto:
+    es: La regla queda escondida fuera del dominio
+    en: The rule is hidden outside the domain
+  correcta: true
+  porque:
+    es: Quien lea las reglas no la verá.
+    en: Whoever reads the rules will not see it.
+- texto:
+    es: La consulta deja de funcionar
+    en: The query stops working
+  porque:
+    es: Funciona, y a veces compensa.
+    en: It works, and sometimes it is worth it.
+- texto:
+    es: La pantalla tiene que repetir la regla
+    en: The screen has to repeat the rule
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Los clientes con deuda se borran
+    en: Customers in debt are deleted
+  porque:
+    es: Solo no aparecen.
+    en: They just do not appear.
+pistas:
+- es: ¿Dónde la buscaría un compañero?
+  en: Where would a colleague look for it?
+explicacion:
+  es: Si se hace por velocidad, que sea a sabiendas y con una prueba ([[que-va-en-cada-capa]]).
+  en: If it is done for speed, let it be on purpose and with a test ([[que-va-en-cada-capa|what goes in
+    each layer]]).

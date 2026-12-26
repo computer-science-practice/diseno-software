@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: '"`SELECT titulo FROM libros WHERE id = ?`" ¿En qué capa va?'
+  en: '"`SELECT title FROM books WHERE id = ?`" Which layer does it go in?'
+opciones:
+- texto:
+    es: Datos
+    en: Data
+  correcta: true
+  porque:
+    es: Depende de cómo se guarda.
+    en: It depends on how it is stored.
+- texto:
+    es: Dominio
+    en: Domain
+  porque:
+    es: Las reglas no saben de tablas.
+    en: Rules know nothing about tables.
+- texto:
+    es: Presentación
+    en: Presentation
+  porque:
+    es: La pantalla no pide a la base de datos.
+    en: The screen does not ask the database.
+- texto:
+    es: En las tres
+    en: In all three
+  porque:
+    es: En una sola, para poder cambiarla.
+    en: In just one, so that it can be changed.
+pistas:
+- es: ¿Qué pasa si se guarda en archivos?
+  en: What if it is stored in files?
+explicacion:
+  es: Al cambiar de base de datos, cambia esto ([[que-va-en-cada-capa]]).
+  en: When the database changes, this changes ([[que-va-en-cada-capa|what goes in each layer]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: ¿Qué patrón se parece más a lo que hace la capa de aplicación para la presentación?
+  en: Which pattern is most like what the application layer does for the presentation?
+opciones:
+- texto:
+    es: La instancia única
+    en: The singleton
+  porque:
+    es: No limita cuántas hay.
+    en: It does not limit how many there are.
+- texto:
+    es: El método plantilla
+    en: The template method
+  porque:
+    es: No hay subclases con pasos.
+    en: There are no subclasses with steps.
+- texto:
+    es: El iterador
+    en: The iterator
+  porque:
+    es: No recorre una colección.
+    en: It does not go through a collection.
+- texto:
+    es: La fachada
+    en: The facade
+  correcta: true
+  porque:
+    es: Unos pocos métodos sencillos delante de un conjunto.
+    en: A few simple methods in front of a set.
+pistas:
+- es: ¿Qué tiene que conocer una pantalla?
+  en: What does a screen need to know?
+explicacion:
+  es: Y sus métodos son controladores de caso de uso ([[capa-de-aplicacion]], [[fachada]]).
+  en: And its methods are use case controllers ([[capa-de-aplicacion|application layer]], [[fachada|facade]]).

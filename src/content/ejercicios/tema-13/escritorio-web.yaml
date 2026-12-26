@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- capas-y-niveles
+enunciado:
+  es: Un programa de escritorio con tres capas guarda en una base de datos del propio ordenador. Ahora
+    la base de datos pasa a un servidor. ¿Qué cambia?
+  en: A desktop program with three layers stores in a database on the same computer. Now the database
+    moves to a server. What changes?
+opciones:
+- texto:
+    es: Ninguna de las dos
+    en: Neither
+  porque:
+    es: Ahora hay otro ordenador.
+    en: Now there is another computer.
+- texto:
+    es: 'Los niveles: de uno a dos'
+    en: 'The tiers: from one to two'
+  correcta: true
+  porque:
+    es: Las capas siguen siendo tres.
+    en: There are still three layers.
+- texto:
+    es: 'Las capas: de tres a cuatro'
+    en: 'The layers: from three to four'
+  porque:
+    es: El código se divide igual.
+    en: The code is divided the same way.
+- texto:
+    es: 'Las dos cosas: tres y tres'
+    en: 'Both: three and three'
+  porque:
+    es: Hay dos ordenadores.
+    en: There are two computers.
+pistas:
+- es: ¿Cambia el código o dónde se ejecuta?
+  en: Does the code change, or where it runs?
+explicacion:
+  es: Capa es código; nivel, ordenador ([[capas-y-niveles]]).
+  en: Layer is code; tier is computer ([[capas-y-niveles|layer and tier]]).

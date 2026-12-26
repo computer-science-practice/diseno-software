@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: '`dominio` importa `util`, `util` importa `presentacion` y `presentacion` importa `dominio`. ¿Qué
+    pasa?'
+  en: '`domain` imports `util`, `util` imports `presentation` and `presentation` imports `domain`. What
+    is the matter?'
+opciones:
+- texto:
+    es: El dominio depende de la presentación a través de `util`
+    en: The domain depends on the presentation through `util`
+  correcta: true
+  porque:
+    es: Es un ciclo de tres.
+    en: It is a cycle of three.
+- texto:
+    es: '`presentacion` no puede importar el paquete `dominio`'
+    en: '`presentation` cannot import the package `domain`'
+  porque:
+    es: Es la única flecha que baja.
+    en: It is the only arrow that goes down.
+- texto:
+    es: 'Nada: ningún `import` va del dominio a la presentación'
+    en: 'Nothing: no `import` goes from the domain to the presentation'
+  porque:
+    es: Va, pero dando un rodeo.
+    en: It does, but by a detour.
+- texto:
+    es: 'No compila: Java prohíbe los ciclos entre paquetes'
+    en: 'It does not compile: Java forbids cycles between packages'
+  porque:
+    es: Los permite.
+    en: It allows them.
+pistas:
+- es: Sigue las flechas desde `dominio`.
+  en: Follow the arrows from `domain`.
+explicacion:
+  es: Hay que sacar de `util` lo que es de la presentación ([[regla-de-las-capas]], [[dependencia-circular]]).
+  en: Whatever belongs to the presentation has to be taken out of `util` ([[regla-de-las-capas|rule of
+    the layers]], [[dependencia-circular|circular dependency]]).

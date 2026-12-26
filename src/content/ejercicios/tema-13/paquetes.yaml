@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: Hay un paquete de Java por capa. ¿Dónde se ve si alguien se ha saltado la regla?
+  en: There is one Java package for each layer. Where can we see whether somebody has broken the rule?
+opciones:
+- texto:
+    es: En los `import`
+    en: In the `import` lines
+  correcta: true
+  porque:
+    es: Dicen de qué paquetes depende cada clase.
+    en: They say which packages each class depends on.
+- texto:
+    es: En los constructores vacíos
+    en: In the empty constructors
+  porque:
+    es: No dicen nada.
+    en: They say nothing.
+- texto:
+    es: En los nombres de las variables
+    en: In the names of the variables
+  porque:
+    es: No son dependencias.
+    en: They are not dependencies.
+- texto:
+    es: En los comentarios
+    en: In the comments
+  porque:
+    es: No obligan a nada.
+    en: They force nothing.
+pistas:
+- es: ¿Dónde se nombran las otras clases?
+  en: Where are other classes named?
+explicacion:
+  es: Un `import` de la presentación en el dominio es un error ([[regla-de-las-capas]]).
+  en: An `import` from the presentation in the domain is a mistake ([[regla-de-las-capas|rule of the layers]]).

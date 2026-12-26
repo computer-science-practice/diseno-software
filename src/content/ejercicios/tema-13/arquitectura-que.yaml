@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-de-software
+enunciado:
+  es: ¿Qué decide la arquitectura de un programa?
+  en: What does the architecture of a program decide?
+opciones:
+- texto:
+    es: Sus partes grandes y cuál puede depender de cuál
+    en: Its large parts and which may depend on which
+  correcta: true
+  porque:
+    es: Es un orden por encima de las clases.
+    en: It is an order above the classes.
+- texto:
+    es: El color y la letra de cada una de las pantallas
+    en: The colour and font of each of the screens
+  porque:
+    es: Es diseño gráfico.
+    en: That is graphic design.
+- texto:
+    es: El nombre de cada variable y de cada método
+    en: The name of each variable and each method
+  porque:
+    es: Es un detalle de cada clase.
+    en: It is a detail of each class.
+- texto:
+    es: El sueldo y el horario de cada programador
+    en: The salary and timetable of each programmer
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: Piensa en el plano de un edificio.
+  en: Think of the plan of a building.
+explicacion:
+  es: Es lo que más cuesta cambiar después ([[arquitectura-de-software]]).
+  en: It is what is hardest to change later ([[arquitectura-de-software|software architecture]]).

@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: ¿Cuántas fugas entre capas tiene esta clase del **dominio**?
+  en: How many leaks between layers does this **domain** class have?
+figura:
+  java:
+    es: "class Pedido {\n    int total() {\n        String sql = \"SELECT SUM(precio) FROM lineas WHERE\
+      \ pedido = \" + numero;\n        return datos.consultar(sql);\n    }\n\n    String resumen() {\n\
+      \        return \"<b>\" + total() + \"</b>\";\n    }\n\n    boolean gratis() {\n        return total()\
+      \ > 50;\n    }\n}\n"
+    en: "class Order {\n    int total() {\n        String sql = \"SELECT SUM(precio) FROM lineas WHERE\
+      \ pedido = \" + number;\n        return data.query(sql);\n    }\n\n    String summary() {\n    \
+      \    return \"<b>\" + total() + \"</b>\";\n    }\n\n    boolean isFree() {\n        return total()\
+      \ > 50;\n    }\n}"
+opciones:
+- texto:
+    es: 'Dos: el SQL y las etiquetas `<b>`'
+    en: 'Two: the SQL and the `<b>` tags'
+  correcta: true
+  porque:
+    es: Una es de los datos y otra de la presentación.
+    en: One belongs to the data and the other to the presentation.
+- texto:
+    es: 'Ninguna: todo habla de pedidos'
+    en: 'None: it is all about orders'
+  porque:
+    es: Hay detalles de guardar y de enseñar.
+    en: There are details of storing and showing.
+- texto:
+    es: 'Tres: también lo es comparar con 50'
+    en: 'Three: comparing with 50 is one too'
+  porque:
+    es: 'Es una regla del negocio: está en su sitio.'
+    en: 'It is a rule of the business: it is in the right place.'
+- texto:
+    es: 'Una: solo el SQL'
+    en: 'One: only the SQL'
+  porque:
+    es: '`<b>` es de una página web.'
+    en: '`<b>` belongs to a web page.'
+pistas:
+- es: Prueba a cambiar la base de datos y luego la pantalla.
+  en: Try changing the database and then the screen.
+explicacion:
+  es: La regla del envío gratis sí es dominio ([[fuga-entre-capas]], [[que-va-en-cada-capa]]).
+  en: The free shipping rule is domain ([[fuga-entre-capas|leak between layers]], [[que-va-en-cada-capa|what
+    goes in each layer]]).

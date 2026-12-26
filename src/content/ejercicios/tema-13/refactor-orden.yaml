@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: Una pantalla de 900 líneas mezcla botones, reglas y SQL. No hay pruebas. ¿Por dónde se empieza?
+  en: A 900-line screen mixes buttons, rules and SQL. There are no tests. Where do we start?
+opciones:
+- texto:
+    es: Probar lo que hace ahora y sacar las piezas de una en una
+    en: Testing what it does now and taking the pieces out one by one
+  correcta: true
+  porque:
+    es: En cada paso el programa sigue funcionando.
+    en: At each step the program still works.
+- texto:
+    es: Borrarla y escribir las tres capas de nuevo desde cero
+    en: Deleting it and writing the three layers again from scratch
+  porque:
+    es: Se pierden reglas que nadie recordaba.
+    en: Rules nobody remembered are lost.
+- texto:
+    es: Pasarla entera a la capa del dominio, tal como está
+    en: Moving it whole to the domain layer, as it is
+  porque:
+    es: Las mezclas siguen dentro.
+    en: The mixture is still inside.
+- texto:
+    es: Dividirla en tres archivos de trescientas líneas seguidas
+    en: Splitting it into three files of three hundred lines in a row
+  porque:
+    es: No separa responsabilidades.
+    en: It does not separate responsibilities.
+pistas:
+- es: ¿Cómo se sabe que no se ha roto nada?
+  en: How do we know nothing has been broken?
+explicacion:
+  es: Cambios pequeños y comprobados ([[fuga-entre-capas]]).
+  en: Small, checked changes ([[fuga-entre-capas|leak between layers]]).

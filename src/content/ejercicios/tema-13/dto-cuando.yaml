@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-de-transferencia
+enunciado:
+  es: Una pantalla enseña el nombre de un cliente y cuántos pedidos tiene. ¿Qué se gana con un objeto
+    de transferencia frente a pasarle el objeto `Cliente`?
+  en: A screen shows a customer's name and how many orders they have. What is gained with a data transfer
+    object compared with passing it the `Customer` object?
+opciones:
+- texto:
+    es: Hay menos clases en el programa
+    en: There are fewer classes in the program
+  porque:
+    es: Hay una más.
+    en: There is one more.
+- texto:
+    es: Las reglas del cliente pasan a la pantalla
+    en: The customer's rules move to the screen
+  porque:
+    es: No lleva reglas.
+    en: It carries no rules.
+- texto:
+    es: La pantalla no puede cambiar al cliente ni depende de él
+    en: The screen cannot change the customer and does not depend on it
+  correcta: true
+  porque:
+    es: Solo recibe dos datos.
+    en: It only receives two pieces of data.
+- texto:
+    es: El cliente se guarda solo en la base de datos
+    en: The customer is saved in the database by itself
+  porque:
+    es: No guarda nada.
+    en: It saves nothing.
+pistas:
+- es: ¿Qué podría hacer la pantalla con un `Cliente` entero?
+  en: What could the screen do with a whole `Customer`?
+explicacion:
+  es: A cambio, hay que copiar los datos ([[objeto-de-transferencia]]).
+  en: In exchange, the data has to be copied ([[objeto-de-transferencia|data transfer object]]).

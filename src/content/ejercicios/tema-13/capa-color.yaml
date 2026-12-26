@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-va-en-cada-capa
+enunciado:
+  es: '"Los préstamos retrasados salen en rojo." ¿En qué capa va?'
+  en: '"Overdue loans are shown in red." Which layer does it go in?'
+opciones:
+- texto:
+    es: Aplicación
+    en: Application
+  porque:
+    es: No hay colores en un caso de uso.
+    en: There are no colours in a use case.
+- texto:
+    es: Presentación
+    en: Presentation
+  correcta: true
+  porque:
+    es: Es cómo se enseña.
+    en: It is how it is shown.
+- texto:
+    es: Datos
+    en: Data
+  porque:
+    es: No se guarda ningún color.
+    en: No colour is stored.
+- texto:
+    es: Dominio
+    en: Domain
+  porque:
+    es: Saber si está retrasado sí es dominio; el color, no.
+    en: Knowing whether it is overdue is domain; the colour is not.
+pistas:
+- es: ¿Valdría para un programa que lee en voz alta?
+  en: Would it work for a program that reads aloud?
+explicacion:
+  es: El rojo es cosa de la pantalla ([[que-va-en-cada-capa]]).
+  en: Red is the screen's business ([[que-va-en-cada-capa|what goes in each layer]]).

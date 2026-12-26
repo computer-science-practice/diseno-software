@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: Cinco pantallas llaman cada una a tres clases del dominio. Se pone delante del dominio una sola
+    clase de aplicación, y las pantallas solo la llaman a ella. ¿Cuántas dependencias salen ahora de las
+    pantallas?
+  en: Five screens each call three domain classes. A single application class is put in front of the domain,
+    and the screens only call it. How many dependencies now go out of the screens?
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Una por pantalla.
+  en: One for each screen.
+explicacion:
+  es: Antes eran 5 × 3 = 15 ([[capa-de-aplicacion]], [[fachada]]).
+  en: Before there were 5 × 3 = 15 ([[capa-de-aplicacion|application layer]], [[fachada|facade]]).

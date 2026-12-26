@@ -1,0 +1,38 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dominio-en-el-centro
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Almacen {\n    int leer(String clave);\n\n    void guardar(String clave, int valor);\n\
+      }\n\nclass Puntos {\n    private Almacen almacen;\n\n    Puntos(Almacen almacen) {\n        this.almacen\
+      \ = almacen;\n    }\n\n    int sumar(String socio, int euros) {\n        int puntos = almacen.leer(socio)\
+      \ + euros / 10;\n        almacen.guardar(socio, puntos);\n        return puntos;\n    }\n}\n\nclass\
+      \ EnMemoria implements Almacen {\n    private Map<String, Integer> datos = new HashMap<>();\n\n\
+      \    public int leer(String clave) {\n        return datos.getOrDefault(clave, 0);\n    }\n\n  \
+      \  public void guardar(String clave, int valor) {\n        datos.put(clave, valor);\n    }\n}\n\n\
+      Almacen almacen = new EnMemoria();\nnew Puntos(almacen).sumar(\"Ana\", 35);\nnew Puntos(almacen).sumar(\"\
+      Leo\", 90);\nSystem.out.println(new Puntos(almacen).sumar(\"Ana\", 28));\n"
+    en: "interface Warehouse {\n    int read(String key);\n\n    void save(String key, int value);\n}\n\
+      \nclass Points {\n    private Warehouse warehouse;\n\n    Points(Warehouse warehouse) {\n      \
+      \  this.warehouse = warehouse;\n    }\n\n    int add(String member, int euros) {\n        int points\
+      \ = warehouse.read(member) + euros / 10;\n        warehouse.save(member, points);\n        return\
+      \ points;\n    }\n}\n\nclass InMemory implements Warehouse {\n    private Map<String, Integer> data\
+      \ = new HashMap<>();\n\n    public int read(String key) {\n        return data.getOrDefault(key,\
+      \ 0);\n    }\n\n    public void save(String key, int value) {\n        data.put(key, value);\n \
+      \   }\n}\n\nWarehouse warehouse = new InMemory();\nnew Points(warehouse).add(\"Ana\", 35);\nnew\
+      \ Points(warehouse).add(\"Leo\", 90);\nSystem.out.println(new Points(warehouse).add(\"Ana\", 28));"
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Los tres `Puntos` comparten almacén.
+  en: The three `Points` share the store.
+explicacion:
+  es: '35 / 10 = 3 y 28 / 10 = 2: 5 puntos ([[dominio-en-el-centro]]).'
+  en: '35 / 10 = 3 and 28 / 10 = 2: 5 points ([[dominio-en-el-centro|domain at the centre]]).'

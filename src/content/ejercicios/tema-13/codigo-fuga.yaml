@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: ¿Qué línea es una fuga?
+  en: Which line is a leak?
+figura:
+  java:
+    es: "class Precios {\n    int precio(int edad) {\n        return edad < 12 ? 6 : 9;\n    }\n}\n\n\
+      class PantallaVenta {\n    private Precios precios = new Precios();\n\n    void pulsarVender(int\
+      \ edad, String dia) {\n        int precio = precios.precio(edad);\n        if (dia.equals(\"lunes\"\
+      )) {\n            precio = precio - 2;\n        }\n        System.out.println(\"Precio: \" + precio);\n\
+      \    }\n}\n"
+    en: "class Prices {\n    int price(int age) {\n        return age < 12 ? 6 : 9;\n    }\n}\n\nclass\
+      \ SaleScreen {\n    private Prices prices = new Prices();\n\n    void pressSell(int age, String\
+      \ day) {\n        int price = prices.price(age);\n        if (day.equals(\"monday\")) {\n      \
+      \      price = price - 2;\n        }\n        System.out.println(\"Price: \" + price);\n    }\n}"
+opciones:
+- texto:
+    es: '`return edad < 12 ? 6 : 9;`'
+    en: '`return age < 12 ? 6 : 9;`'
+  porque:
+    es: Está en el dominio, como debe.
+    en: It is in the domain, as it should be.
+- texto:
+    es: '`precio = precio - 2;`'
+    en: '`price = price - 2;`'
+  correcta: true
+  porque:
+    es: El descuento del lunes es una regla.
+    en: The Monday discount is a rule.
+- texto:
+    es: '`System.out.println(…);`'
+    en: '`System.out.println(…);`'
+  porque:
+    es: Enseñar es su trabajo.
+    en: Showing is its job.
+- texto:
+    es: '`int precio = precios.precio(edad);`'
+    en: '`int price = prices.price(age);`'
+  porque:
+    es: La pantalla pregunta al dominio.
+    en: The screen asks the domain.
+pistas:
+- es: ¿Qué se olvidaría al hacer la versión para el móvil?
+  en: What would be forgotten when making the phone version?
+explicacion:
+  es: Toda la cuenta tiene que ir en `Precios` ([[fuga-entre-capas]]).
+  en: The whole calculation has to go in `Prices` ([[fuga-entre-capas|leak between layers]]).

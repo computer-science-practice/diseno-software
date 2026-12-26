@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: En el método de un botón se lee `if (edad < 12) { precio = 6; }`. ¿Qué es?
+  en: In a button's method we read `if (age < 12) { price = 6; }`. What is it?
+opciones:
+- texto:
+    es: 'Una fuga: una regla del dominio en la pantalla'
+    en: 'A leak: a domain rule on the screen'
+  correcta: true
+  porque:
+    es: Otra pantalla tendría que repetirla.
+    en: Another screen would have to repeat it.
+- texto:
+    es: 'Lo correcto: la pantalla calcula los precios'
+    en: 'The right thing: the screen works out prices'
+  porque:
+    es: Solo tiene que enseñarlos.
+    en: It only has to show them.
+- texto:
+    es: Un objeto de transferencia mal escrito
+    en: A badly written data transfer object
+  porque:
+    es: No hay ninguno.
+    en: There is none.
+- texto:
+    es: 'Una fuga: algo de los datos en el dominio'
+    en: 'A leak: something from the data in the domain'
+  porque:
+    es: No hay nada de guardar.
+    en: There is nothing about saving.
+pistas:
+- es: ¿Quién debería saber lo que paga un niño?
+  en: Who should know what a child pays?
+explicacion:
+  es: La pantalla pregunta y enseña ([[fuga-entre-capas]]).
+  en: The screen asks and shows ([[fuga-entre-capas|leak between layers]]).

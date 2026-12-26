@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fuga-entre-capas
+enunciado:
+  es: 'Una clase del dominio devuelve `"Total: 18 €"`. ¿Qué sería mejor?'
+  en: 'A domain class returns `"Total: 18 €"`. What would be better?'
+opciones:
+- texto:
+    es: Que lo devuelva también en inglés
+    en: That it also returns it in English
+  porque:
+    es: El idioma es de la presentación.
+    en: Language belongs to the presentation.
+- texto:
+    es: Que lo escriba ella misma por la pantalla
+    en: That it prints it on the screen itself
+  porque:
+    es: Es una fuga peor.
+    en: It is a worse leak.
+- texto:
+    es: Que devuelva 18, y la pantalla le dé formato
+    en: That it returns 18, and the screen formats it
+  correcta: true
+  porque:
+    es: Otra pantalla puede quererlo distinto.
+    en: Another screen may want it differently.
+- texto:
+    es: Que lo guarde así en la base de datos
+    en: That it stores it like that in the database
+  porque:
+    es: Se guardaría un texto en lugar de un número.
+    en: A text would be stored instead of a number.
+pistas:
+- es: ¿Quién sabe cómo se enseña un precio?
+  en: Who knows how a price is shown?
+explicacion:
+  es: El formato es de la presentación ([[fuga-entre-capas]]).
+  en: Formatting belongs to the presentation ([[fuga-entre-capas|leak between layers]]).

@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: En este diagrama, `p` es de presentación, `s` de aplicación, `c` de dominio y `d` de datos. ¿Son
+    capas estrictas?
+  en: In this diagram, `p` is presentation, `s` application, `c` domain and `d` data. Are the layers strict?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      p: :PantallaCurso|:CourseScreen
+      s: :Matriculas|:Enrolments
+      c: :Curso|:Course
+      d: :DatosCursos|:CourseData
+    mensajes:
+    - de: p
+      a: s
+      texto: matricular(7)|enrol(7)
+    - de: s
+      a: d
+      texto: buscar(7)|find(7)
+    - de: d
+      a: s
+      texto: c|c
+      tipo: respuesta
+    - de: s
+      a: c
+      texto: ocuparPlaza()|takePlace()
+    - de: s
+      a: d
+      texto: guardar(c)|save(c)
+opciones:
+- texto:
+    es: 'No: `p` se salta la capa de aplicación'
+    en: 'No: `p` skips the application layer'
+  porque:
+    es: '`p` solo llama a `s`.'
+    en: '`p` only calls `s`.'
+- texto:
+    es: 'Sí: todas las flechas van hacia abajo'
+    en: 'Yes: all the arrows go downwards'
+  porque:
+    es: 'No basta: tienen que ir a la siguiente.'
+    en: 'That is not enough: they have to go to the next one.'
+- texto:
+    es: 'Sí: hay cuatro capas distintas'
+    en: 'Yes: there are four different layers'
+  porque:
+    es: El número no dice nada.
+    en: The number says nothing.
+- texto:
+    es: 'No: `s` llega a los datos sin pasar por `c`'
+    en: 'No: `s` reaches the data without going through `c`'
+  correcta: true
+  porque:
+    es: Son relajadas, y es lo habitual.
+    en: They are relaxed, and that is usual.
+pistas:
+- es: ¿A qué capas llama `s`?
+  en: Which layers does `s` call?
+explicacion:
+  es: Hacia abajo, pero saltando una ([[regla-de-las-capas]], [[capa-de-aplicacion]]).
+  en: Downwards, but skipping one ([[regla-de-las-capas|rule of the layers]], [[capa-de-aplicacion|application
+    layer]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- precio-de-las-capas
+enunciado:
+  es: ¿Qué inconveniente tienen las capas?
+  en: What drawback do layers have?
+opciones:
+- texto:
+    es: Añadir un dato obliga a tocar varias
+    en: Adding a piece of data means touching several
+  correcta: true
+  porque:
+    es: Pantalla, dominio y tabla.
+    en: Screen, domain and table.
+- texto:
+    es: Impiden usar patrones de diseño
+    en: They prevent using design patterns
+  porque:
+    es: Se usan dentro de ellas.
+    en: They are used inside them.
+- texto:
+    es: Solo sirven para páginas web
+    en: They are only for websites
+  porque:
+    es: Valen para cualquier programa.
+    en: They work for any program.
+- texto:
+    es: No se pueden probar por separado
+    en: They cannot be tested separately
+  porque:
+    es: Es una de sus ventajas.
+    en: That is one of their advantages.
+pistas:
+- es: Quieres guardar el teléfono de cada cliente.
+  en: You want to store each customer's phone number.
+explicacion:
+  es: Más orden, más código ([[precio-de-las-capas]]).
+  en: More order, more code ([[precio-de-las-capas|price of the layers]]).

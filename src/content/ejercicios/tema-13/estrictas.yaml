@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-las-capas
+enunciado:
+  es: En capas **estrictas**, ¿puede la presentación llamar a la capa de datos?
+  en: In **strict** layers, may the presentation call the data layer?
+opciones:
+- texto:
+    es: 'No: solo puede llamar a la de encima'
+    en: 'No: it can only call the one above'
+  porque:
+    es: No hay ninguna encima.
+    en: There is none above.
+- texto:
+    es: Sí, pero solo para guardar
+    en: Yes, but only to save
+  porque:
+    es: Tampoco.
+    en: Not that either.
+- texto:
+    es: 'Sí: está por debajo'
+    en: 'Yes: it is below'
+  porque:
+    es: Eso se admite en capas relajadas.
+    en: That is allowed in relaxed layers.
+- texto:
+    es: 'No: solo a la inmediatamente inferior'
+    en: 'No: only the one immediately below'
+  correcta: true
+  porque:
+    es: Tiene que pasar por el dominio.
+    en: It has to go through the domain.
+pistas:
+- es: ¿Cuál está justo debajo?
+  en: Which one is right below?
+explicacion:
+  es: En capas relajadas sí se puede saltar ([[regla-de-las-capas]]).
+  en: In relaxed layers it can be skipped ([[regla-de-las-capas|rule of the layers]]).

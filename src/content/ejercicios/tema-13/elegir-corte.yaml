@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-de-software
+enunciado:
+  es: ¿Cuál es una decisión de **arquitectura**?
+  en: Which one is an **architecture** decision?
+opciones:
+- texto:
+    es: Que la aplicación del móvil hable solo con el servidor, nunca con la base de datos
+    en: That the phone application talks only to the server, never to the database
+  correcta: true
+  porque:
+    es: Afecta a todo y es caro de cambiar.
+    en: It affects everything and is expensive to change.
+- texto:
+    es: Que la clase `Cliente` guarde el nombre y los apellidos en dos atributos separados
+    en: That the class `Customer` keeps first name and surname in two separate attributes
+  porque:
+    es: Es un detalle de una clase.
+    en: It is a detail of a class.
+- texto:
+    es: Que el botón de guardar esté a la derecha del de cancelar en todas las ventanas
+    en: That the save button is to the right of the cancel one in all windows
+  porque:
+    es: Es diseño de la interfaz.
+    en: It is interface design.
+- texto:
+    es: Que el método `sumar` use un `for` en lugar de un `while` para recorrer la lista
+    en: That the method `add` uses a `for` instead of a `while` to go through the list
+  porque:
+    es: Se cambia en un minuto.
+    en: It is changed in a minute.
+pistas:
+- es: ¿Cuál costaría meses deshacer?
+  en: Which one would take months to undo?
+explicacion:
+  es: Partes grandes y quién habla con quién ([[arquitectura-de-software]]).
+  en: Large parts and who talks to whom ([[arquitectura-de-software|software architecture]]).
