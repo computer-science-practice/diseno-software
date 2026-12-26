@@ -1,0 +1,240 @@
+---
+title: 'Tema 9. Conectar piezas: adaptador, fachada y representante'
+description: 'Tres patrones que ponen un objeto delante de otro: el adaptador cambia su interfaz, la fachada simplifica un conjunto y el representante controla el acceso, y cómo distinguirlos.'
+sidebar:
+  label: '9. Conectar piezas: adaptador, fachada y representante'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un programa casi nunca está solo: usa bibliotecas, aparatos y servicios que han hecho otros. Los tres patrones de este tema ponen **un objeto delante** de otro. El dibujo se parece; el motivo, no.
+
+## Adaptador
+
+<Explica concepto="adaptador">
+
+**Problema:** hay una clase que hace lo que hace falta, pero su **interfaz no encaja**: otros nombres, otros parámetros, otras unidades. Y no se puede, o no se quiere, cambiar.
+
+**Solución:** una clase que cumple la interfaz que espera el programa y **traduce** cada llamada a la clase ajena.
+
+| Papel | Qué es |
+|---|---|
+| Objetivo | La interfaz que usa el programa |
+| Adaptado | La clase ajena, que no se toca |
+| Adaptador | Cumple el objetivo y tiene dentro un adaptado |
+
+**Consecuencias:** el programa no conoce la clase ajena, y cambiar de proveedor es escribir otro adaptador. A cambio, hay una clase y una llamada más.
+
+</Explica>
+
+El cine cobra con la interfaz `Cobro`, en euros. La empresa del datáfono da una clase que trabaja en céntimos y contesta con un número:
+
+```java
+interface Cobro {
+    boolean cobrar(int euros);
+}
+
+class DatafonoNorte {
+    int sendPayment(int cents) {
+        System.out.println("Datáfono: " + cents);
+        return cents <= 5000 ? 0 : 7;
+    }
+}
+
+class AdaptadorNorte implements Cobro {
+    private DatafonoNorte datafono;
+
+    AdaptadorNorte(DatafonoNorte datafono) {
+        this.datafono = datafono;
+    }
+
+    public boolean cobrar(int euros) {
+        return datafono.sendPayment(euros * 100) == 0;
+    }
+}
+
+class Taquilla {
+    String vender(Cobro cobro, int euros) {
+        return cobro.cobrar(euros) ? "Pagado" : "Rechazado";
+    }
+}
+
+Cobro cobro = new AdaptadorNorte(new DatafonoNorte());
+System.out.println(new Taquilla().vender(cobro, 18));
+System.out.println(new Taquilla().vender(cobro, 90));
+```
+
+```text
+Datáfono: 1800
+Pagado
+Datáfono: 9000
+Rechazado
+```
+
+<Diagrama nombre="tema-9/adaptador" />
+
+El adaptador traduce tres cosas: el nombre del método, los euros a céntimos y el `0` a `true`. **No añade reglas** del cine. Un adaptador que decide descuentos ha dejado de ser un adaptador.
+
+También se puede adaptar **heredando** de la clase ajena, en lugar de tenerla dentro. Se usa menos: gasta la única superclase y hereda todo lo que tiene.
+
+## Fachada
+
+<Explica concepto="fachada">
+
+**Problema:** para hacer algo habitual hay que conocer **muchas clases** de un conjunto y llamarlas en el orden correcto. Y eso se repite en varios sitios.
+
+**Solución:** una clase con unos pocos métodos sencillos, que conoce el conjunto por dentro y lo pone en marcha.
+
+**Consecuencias:** quien la usa depende de una clase en lugar de cinco, y el orden está en un solo sitio. El conjunto **sigue accesible** para quien necesite algo especial. El riesgo es que la fachada crezca hasta ser una clase dios.
+
+</Explica>
+
+```java
+class Luces {
+    void bajar() {
+        System.out.println("Luces bajas");
+    }
+}
+
+class Sonido {
+    void volumen(int nivel) {
+        System.out.println("Volumen " + nivel);
+    }
+}
+
+class Proyector {
+    void proyectar(String titulo) {
+        System.out.println("Proyecta " + titulo);
+    }
+}
+
+class CabinaSala {
+    private Luces luces = new Luces();
+    private Sonido sonido = new Sonido();
+    private Proyector proyector = new Proyector();
+
+    void empezar(String titulo) {
+        luces.bajar();
+        sonido.volumen(7);
+        proyector.proyectar(titulo);
+    }
+}
+
+new CabinaSala().empezar("Dune");
+```
+
+```text
+Luces bajas
+Volumen 7
+Proyecta Dune
+```
+
+<Diagrama nombre="tema-9/fachada" />
+
+La fachada y el controlador de fachada del tema 7 se parecen: los dos dan una entrada única. El controlador recibe lo que pide el **usuario**; la fachada simplifica un conjunto para **otro código**.
+
+## Representante
+
+<Explica concepto="representante">
+
+**Problema:** hace falta controlar el **acceso** a un objeto: es caro de crear, está en otro ordenador, no lo puede usar cualquiera.
+
+**Solución** (en inglés, *proxy*): un objeto con la **misma interfaz** que el real, que se pone en su lugar. Recibe las llamadas y decide cuándo, y si, se las pasa.
+
+**Consecuencias:** quien lo usa no nota la diferencia. A cambio, no se ve en el código que una llamada sencilla puede tardar o ser rechazada.
+
+</Explica>
+
+<Explica concepto="tipos-de-representante">
+
+Según lo que controla:
+
+- **Virtual:** crea el objeto real solo cuando hace falta de verdad.
+- **De protección:** comprueba si quien llama tiene permiso.
+- **Remoto:** el objeto está en otro ordenador, y él se encarga de la comunicación.
+- **Con memoria** (*caché*): guarda la última respuesta y no la vuelve a pedir.
+
+</Explica>
+
+El tráiler pesa mucho, y la mayoría de la gente no lo ve. El representante virtual lo carga la primera vez que se pide:
+
+```java
+interface Trailer {
+    String titulo();
+
+    String ver();
+}
+
+class TrailerReal implements Trailer {
+    private String titulo;
+
+    TrailerReal(String titulo) {
+        this.titulo = titulo;
+        System.out.println("Cargando " + titulo);
+    }
+
+    public String titulo() {
+        return titulo;
+    }
+
+    public String ver() {
+        return "Vídeo de " + titulo;
+    }
+}
+
+class TrailerPerezoso implements Trailer {
+    private String titulo;
+    private Trailer real;
+
+    TrailerPerezoso(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String titulo() {
+        return titulo;
+    }
+
+    public String ver() {
+        if (real == null) {
+            real = new TrailerReal(titulo);
+        }
+        return real.ver();
+    }
+}
+
+Trailer trailer = new TrailerPerezoso("Momo");
+System.out.println(trailer.titulo());
+System.out.println(trailer.ver());
+System.out.println(trailer.ver());
+```
+
+```text
+Momo
+Cargando Momo
+Vídeo de Momo
+Vídeo de Momo
+```
+
+El título se sabe sin cargar nada, y el vídeo se carga una sola vez.
+
+<Diagrama nombre="tema-9/representante" />
+
+## Cuál es cuál
+
+<Explica concepto="distinguir-envoltorios">
+
+Los tres tienen un objeto delante de otro, así que se distinguen por **lo que hacen con la interfaz**:
+
+| | Interfaz hacia fuera | Detrás hay | Para qué |
+|---|---|---|---|
+| Adaptador | **Otra**, la que espera el programa | Un objeto que no encaja | Que encajen |
+| Fachada | **Una nueva**, más sencilla | Varios objetos | Usarlos sin conocerlos |
+| Representante | **La misma** | El objeto real | Controlar el acceso |
+
+El decorador, del tema 10, también tiene la misma interfaz, pero su motivo es **añadir** funciones.
+
+</Explica>
+
+Los tres sirven además de protección: si lo de detrás cambia, el cambio se queda en ellos.

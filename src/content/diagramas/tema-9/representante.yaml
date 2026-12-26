@@ -1,0 +1,49 @@
+entidades:
+  Cartelera:
+    nombre: Cartelera|Listings
+    en:
+    - 0.0
+    - 0.0
+  Trailer:
+    nombre: Trailer|Trailer
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+titulo(): String|+title(): String'
+    - '+ver(): String|+watch(): String'
+    estereotipo: interface
+  TrailerPerezoso:
+    nombre: TrailerPerezoso|LazyTrailer
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '-titulo: String|-title: String'
+    operaciones: []
+  TrailerReal:
+    nombre: TrailerReal|RealTrailer
+    en:
+    - 2.0
+    - 1.0
+    atributos:
+    - '-titulo: String|-title: String'
+    operaciones: []
+relaciones:
+- de: Cartelera
+  a: Trailer
+  tipo: dependencia
+- de: TrailerPerezoso
+  a: TrailerReal
+  flecha: a
+  m:
+  - '1'
+  - 0..1
+  nombre: real|real
+jerarquias:
+- general: Trailer
+  especificas:
+  - TrailerPerezoso
+  - TrailerReal
+  realizacion: true

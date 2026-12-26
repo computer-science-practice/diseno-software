@@ -1,0 +1,10 @@
+nombre: { es: "Representante", en: "Proxy" }
+tipo: definicion
+definicion:
+  es: "Patrón de estructura: un objeto con la misma interfaz que el real ocupa su lugar y controla el acceso a él."
+  en: "Structural pattern: an object with the same interface as the real one takes its place and controls access to it."
+ejemplo:
+  es: "TrailerPerezoso carga el vídeo solo cuando alguien lo ve."
+  en: "LazyTrailer loads the video only when somebody watches it."
+alias: { es: ["Proxy"], en: ["Surrogate"] }
+relacionados: [tipos-de-representante, distinguir-envoltorios]

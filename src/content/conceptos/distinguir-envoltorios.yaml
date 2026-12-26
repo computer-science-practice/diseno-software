@@ -1,0 +1,9 @@
+nombre: { es: "Distinguir adaptador, fachada y representante", en: "Telling adapter, facade and proxy apart" }
+tipo: metodo
+definicion:
+  es: "Se mira la interfaz: el adaptador la cambia por la que se espera, la fachada da una nueva y más sencilla, y el representante tiene la misma."
+  en: "We look at the interface: the adapter changes it into the expected one, the facade gives a new and simpler one, and the proxy has the same one."
+ejemplo:
+  es: "Misma interfaz y pide permiso: representante."
+  en: "Same interface and asks for permission: proxy."
+relacionados: [adaptador, fachada, representante, elegir-un-patron]

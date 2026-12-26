@@ -1,0 +1,13 @@
+nombre: { es: "Adaptador", en: "Adapter" }
+tipo: definicion
+definicion:
+  es: "Patrón de estructura: una clase cumple la interfaz que espera el programa y traduce cada llamada a una clase ajena que no encaja."
+  en: "Structural pattern: a class fulfils the interface the program expects and translates each call to another class that does not fit."
+ejemplo:
+  es: "AdaptadorNorte cobra en euros y llama al datáfono en céntimos."
+  en: "NorthAdapter charges in euros and calls the card terminal in cents."
+alias: { es: ["Adapter", "envoltorio"], en: ["Wrapper"] }
+relacionados: [distinguir-envoltorios, fachada, proteger-lo-que-varia]
+errores:
+  - es: "Añadirle reglas del negocio: solo traduce."
+    en: "Adding business rules to it: it only translates."

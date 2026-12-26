@@ -1,0 +1,10 @@
+nombre: { es: "Tipos de representante", en: "Types of proxy" }
+tipo: teorema
+definicion:
+  es: "Virtual (crea el objeto real cuando hace falta), de protección (comprueba permisos), remoto (habla con otro ordenador) y con memoria (guarda respuestas)."
+  en: "Virtual (creates the real object when needed), protection (checks permissions), remote (talks to another computer) and caching (keeps answers)."
+ejemplo:
+  es: "Uno que pide la contraseña antes de abrir la caja es de protección."
+  en: "One that asks for the password before opening the till is a protection proxy."
+alias: { es: ["Carga perezosa", "caché"], en: ["Lazy loading", "cache"] }
+relacionados: [representante]

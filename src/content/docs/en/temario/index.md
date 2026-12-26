@@ -24,7 +24,7 @@ A full explanation of each topic in the subject.
 ## Design patterns
 
 8. [Creating objects: factories and singleton](tema-8/)
-9. Connecting pieces: adapter, facade and proxy
+9. [Connecting pieces: adapter, facade and proxy](tema-9/)
 10. Composing objects: composite and decorator
 11. Changing behaviour: strategy, template method and state
 12. Communicating objects: observer, iterator, command and null object

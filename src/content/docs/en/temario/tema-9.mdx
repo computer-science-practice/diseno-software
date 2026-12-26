@@ -1,0 +1,240 @@
+---
+title: 'Topic 9. Connecting pieces: adapter, facade and proxy'
+description: 'Three patterns that put one object in front of another: the adapter changes its interface, the facade simplifies a set and the proxy controls access, and how to tell them apart.'
+sidebar:
+  label: '9. Connecting pieces: adapter, facade and proxy'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A program is hardly ever alone: it uses libraries, devices and services made by others. The three patterns in this topic put **one object in front** of another. The drawing is similar; the reason is not.
+
+## Adapter
+
+<Explica concepto="adaptador">
+
+**Problem:** there is a class that does what is needed, but its **interface does not fit**: other names, other parameters, other units. And it cannot be changed, or we do not want to.
+
+**Solution:** a class that fulfils the interface the program expects and **translates** each call to the other class.
+
+| Role | What it is |
+|---|---|
+| Target | The interface the program uses |
+| Adaptee | The other class, which is not touched |
+| Adapter | Fulfils the target and has an adaptee inside |
+
+**Consequences:** the program does not know the other class, and changing supplier means writing another adapter. In exchange, there is one more class and one more call.
+
+</Explica>
+
+The cinema charges with the interface `Charging`, in euros. The card terminal company provides a class that works in cents and answers with a number:
+
+```java
+interface Charging {
+    boolean charge(int euros);
+}
+
+class NorthTerminal {
+    int sendPayment(int cents) {
+        System.out.println("Terminal: " + cents);
+        return cents <= 5000 ? 0 : 7;
+    }
+}
+
+class NorthAdapter implements Charging {
+    private NorthTerminal terminal;
+
+    NorthAdapter(NorthTerminal terminal) {
+        this.terminal = terminal;
+    }
+
+    public boolean charge(int euros) {
+        return terminal.sendPayment(euros * 100) == 0;
+    }
+}
+
+class BoxOffice {
+    String sell(Charging charging, int euros) {
+        return charging.charge(euros) ? "Paid" : "Rejected";
+    }
+}
+
+Charging charging = new NorthAdapter(new NorthTerminal());
+System.out.println(new BoxOffice().sell(charging, 18));
+System.out.println(new BoxOffice().sell(charging, 90));
+```
+
+```text
+Terminal: 1800
+Paid
+Terminal: 9000
+Rejected
+```
+
+<Diagrama nombre="tema-9/adaptador" />
+
+The adapter translates three things: the name of the method, the euros into cents and the `0` into `true`. It **adds no rules** of the cinema. An adapter that decides discounts is no longer an adapter.
+
+It is also possible to adapt by **inheriting** from the other class, instead of having it inside. It is used less: it uses up the only superclass and inherits everything it has.
+
+## Facade
+
+<Explica concepto="fachada">
+
+**Problem:** to do something usual we have to know **many classes** in a set and call them in the right order. And that is repeated in several places.
+
+**Solution:** a class with a few simple methods, which knows the inside of the set and sets it in motion.
+
+**Consequences:** whoever uses it depends on one class instead of five, and the order is in a single place. The set is **still accessible** to whoever needs something special. The risk is for the facade to grow into a god class.
+
+</Explica>
+
+```java
+class Lights {
+    void lower() {
+        System.out.println("Lights down");
+    }
+}
+
+class Sound {
+    void volume(int level) {
+        System.out.println("Volume " + level);
+    }
+}
+
+class Projector {
+    void project(String title) {
+        System.out.println("Shows " + title);
+    }
+}
+
+class RoomBooth {
+    private Lights lights = new Lights();
+    private Sound sound = new Sound();
+    private Projector projector = new Projector();
+
+    void start(String title) {
+        lights.lower();
+        sound.volume(7);
+        projector.project(title);
+    }
+}
+
+new RoomBooth().start("Dune");
+```
+
+```text
+Lights down
+Volume 7
+Shows Dune
+```
+
+<Diagrama nombre="tema-9/fachada" />
+
+The facade and the facade controller of topic 7 are alike: both give a single entrance. The controller receives what the **user** asks for; the facade simplifies a set for **other code**.
+
+## Proxy
+
+<Explica concepto="representante">
+
+**Problem:** the **access** to an object has to be controlled: it is expensive to create, it is on another computer, not everybody may use it.
+
+**Solution:** an object with the **same interface** as the real one, which takes its place. It receives the calls and decides when, and whether, to pass them on.
+
+**Consequences:** whoever uses it does not notice the difference. In exchange, the code does not show that a simple call may take long or be rejected.
+
+</Explica>
+
+<Explica concepto="tipos-de-representante">
+
+According to what it controls:
+
+- **Virtual:** it creates the real object only when it is really needed.
+- **Protection:** it checks whether the caller has permission.
+- **Remote:** the object is on another computer, and the proxy takes care of the communication.
+- **Caching:** it keeps the last answer and does not ask for it again.
+
+</Explica>
+
+The trailer is heavy, and most people do not watch it. The virtual proxy loads it the first time it is asked for:
+
+```java
+interface Trailer {
+    String title();
+
+    String watch();
+}
+
+class RealTrailer implements Trailer {
+    private String title;
+
+    RealTrailer(String title) {
+        this.title = title;
+        System.out.println("Loading " + title);
+    }
+
+    public String title() {
+        return title;
+    }
+
+    public String watch() {
+        return "Video of " + title;
+    }
+}
+
+class LazyTrailer implements Trailer {
+    private String title;
+    private Trailer real;
+
+    LazyTrailer(String title) {
+        this.title = title;
+    }
+
+    public String title() {
+        return title;
+    }
+
+    public String watch() {
+        if (real == null) {
+            real = new RealTrailer(title);
+        }
+        return real.watch();
+    }
+}
+
+Trailer trailer = new LazyTrailer("Momo");
+System.out.println(trailer.title());
+System.out.println(trailer.watch());
+System.out.println(trailer.watch());
+```
+
+```text
+Momo
+Loading Momo
+Video of Momo
+Video of Momo
+```
+
+The title is known without loading anything, and the video is loaded only once.
+
+<Diagrama nombre="tema-9/representante" />
+
+## Which is which
+
+<Explica concepto="distinguir-envoltorios">
+
+All three have one object in front of another, so they are told apart by **what they do with the interface**:
+
+| | Interface outwards | Behind there is | What for |
+|---|---|---|---|
+| Adapter | **Another one**, the one the program expects | An object that does not fit | Making them fit |
+| Facade | **A new one**, simpler | Several objects | Using them without knowing them |
+| Proxy | **The same one** | The real object | Controlling access |
+
+The decorator, in topic 10, also has the same interface, but its reason is to **add** functions.
+
+</Explica>
+
+All three are also a protection: if what is behind changes, the change stays in them.

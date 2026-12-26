@@ -1,0 +1,46 @@
+entidades:
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+vender(c: Cobro, euros: int): String|+sell(c: Charging, euros: int): String'
+  Cobro:
+    nombre: Cobro|Charging
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+cobrar(euros: int): boolean|+charge(euros: int): boolean'
+    estereotipo: interface
+  AdaptadorNorte:
+    nombre: AdaptadorNorte|NorthAdapter
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+cobrar(euros: int): boolean|+charge(euros: int): boolean'
+  DatafonoNorte:
+    nombre: DatafonoNorte|NorthTerminal
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+sendPayment(cents: int): int|+sendPayment(cents: int): int'
+relaciones:
+- de: Taquilla
+  a: Cobro
+  tipo: dependencia
+- de: AdaptadorNorte
+  a: DatafonoNorte
+  flecha: a
+jerarquias:
+- general: Cobro
+  especificas:
+  - AdaptadorNorte
+  realizacion: true

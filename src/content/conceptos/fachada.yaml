@@ -1,0 +1,13 @@
+nombre: { es: "Fachada", en: "Facade" }
+tipo: definicion
+definicion:
+  es: "Patrón de estructura: una clase con pocos métodos sencillos esconde un conjunto de clases y el orden en que se usan."
+  en: "Structural pattern: a class with a few simple methods hides a set of classes and the order in which they are used."
+ejemplo:
+  es: "CabinaSala.empezar() baja las luces, pone el sonido y proyecta."
+  en: "RoomBooth.start() lowers the lights, sets the sound and shows the film."
+alias: { es: ["Facade"], en: ["Façade"] }
+relacionados: [distinguir-envoltorios, adaptador, controlador]
+errores:
+  - es: "Creer que impide usar las clases de detrás: solo evita necesitarlas."
+    en: "Believing that it prevents using the classes behind: it only avoids needing them."

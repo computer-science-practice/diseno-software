@@ -1,0 +1,22 @@
+tipo: secuencia
+participantes:
+  o:
+    nombre: Operador|Operator
+    actor: true
+  c: :CabinaSala|:RoomBooth
+  l: :Luces|:Lights
+  s: :Sonido|:Sound
+  p: :Proyector|:Projector
+mensajes:
+- de: o
+  a: c
+  texto: empezar("Dune")|start("Dune")
+- de: c
+  a: l
+  texto: bajar()|lower()
+- de: c
+  a: s
+  texto: volumen(7)|volume(7)
+- de: c
+  a: p
+  texto: proyectar("Dune")|project("Dune")
