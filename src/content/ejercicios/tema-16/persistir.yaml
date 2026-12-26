@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repositorio
+enunciado:
+  es: ¿Qué es hacer que un objeto persista?
+  en: What is making an object persistent?
+opciones:
+- texto:
+    es: Impedir que se puedan cambiar sus atributos
+    en: Preventing its attributes from being changed
+  porque:
+    es: Eso es ser inmutable.
+    en: That is being immutable.
+- texto:
+    es: Hacer que solo exista uno en el programa
+    en: Making only one exist in the program
+  porque:
+    es: Eso es la instancia única.
+    en: That is the singleton.
+- texto:
+    es: Guardarlo para que dure al cerrar el programa
+    en: Saving it so that it lasts when the program is closed
+  correcta: true
+  porque:
+    es: En un archivo o en una base de datos.
+    en: In a file or in a database.
+- texto:
+    es: Crear una copia suya cada vez que se usa
+    en: Creating a copy of it each time it is used
+  porque:
+    es: No hace que dure.
+    en: That does not make it last.
+pistas:
+- es: ¿Qué pasa con los objetos al apagar?
+  en: What happens to objects on switching off?
+explicacion:
+  es: La memoria se vacía ([[repositorio]]).
+  en: Memory is emptied ([[repositorio|repository]]).

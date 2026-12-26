@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: Un objeto `Libro` tiene una referencia a su `Editorial`. ¿Cómo se guarda en tablas?
+  en: A `Book` object has a reference to its `Publisher`. How is it stored in tables?
+opciones:
+- texto:
+    es: Con una copia de la editorial en cada libro
+    en: With a copy of the publisher in each book
+  porque:
+    es: Se repetirían los datos.
+    en: The data would be repeated.
+- texto:
+    es: Con una clave foránea en la tabla de libros
+    en: With a foreign key in the table of books
+  correcta: true
+  porque:
+    es: Guarda el número de la editorial.
+    en: It keeps the publisher's number.
+- texto:
+    es: No se puede guardar
+    en: It cannot be stored
+  porque:
+    es: Es de lo más normal.
+    en: It is quite ordinary.
+- texto:
+    es: Con la dirección de memoria de la editorial
+    en: With the publisher's memory address
+  porque:
+    es: Cambia cada vez.
+    en: It changes every time.
+pistas:
+- es: ¿Cómo apunta una fila a otra?
+  en: How does one row point to another?
+explicacion:
+  es: Referencia en objetos, clave en tablas ([[desajuste-objeto-relacional]]).
+  en: Reference in objects, key in tables ([[desajuste-objeto-relacional|object-relational mismatch]]).

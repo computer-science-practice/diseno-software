@@ -37,3 +37,4 @@ slash (" / ") separates the lines.
 13. [Layered architecture](tema-13/) · [exam](tema-13/examen/)
 14. [Model, view and controller](tema-14/) · [exam](tema-14/examen/)
 15. [Dependency injection](tema-15/) · [exam](tema-15/examen/)
+16. [Saving objects: repositories and persistence](tema-16/) · [exam](tema-16/examen/)

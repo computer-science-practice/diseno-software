@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- herencia-en-tablas
+enunciado:
+  es: '`Empleado` tiene tres subclases, cada una con doce datos propios y distintos. Se busca casi siempre
+    en una sola de ellas. ¿Qué manera deja **más** columnas vacías?'
+  en: '`Employee` has three subclasses, each with twelve different pieces of data of its own. Searches
+    are almost always in just one of them. Which way leaves the **most** empty columns?'
+opciones:
+- texto:
+    es: Una tabla por clase
+    en: One table for each class
+  porque:
+    es: Cada dato va en la suya.
+    en: Each piece of data goes in its own.
+- texto:
+    es: Una tabla por clase concreta
+    en: One table for each concrete class
+  porque:
+    es: Cada una tiene solo lo suyo.
+    en: Each one has only its own.
+- texto:
+    es: Todo en una tabla
+    en: All in one table
+  correcta: true
+  porque:
+    es: Cada fila deja vacías las 24 de las otras dos.
+    en: Each row leaves empty the 24 of the other two.
+- texto:
+    es: Las tres igual
+    en: All three the same
+  porque:
+    es: Solo una las mezcla.
+    en: Only one mixes them.
+pistas:
+- es: ¿Dónde conviven filas de tipos distintos?
+  en: Where do rows of different types live together?
+explicacion:
+  es: Para pocos datos propios sí compensa ([[herencia-en-tablas]]).
+  en: It is worth it when there is little data of their own ([[herencia-en-tablas|inheritance in tables]]).

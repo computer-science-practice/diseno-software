@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: 'Un equipo pone en sus clases del dominio las anotaciones de un ORM: `@Entity`, `@Column(name =
+    "nom_cli")`. ¿Qué cambio de diseño supone?'
+  en: 'A team puts an ORM''s annotations on its domain classes: `@Entity`, `@Column(name = "nom_cli")`.
+    What design change does it mean?'
+opciones:
+- texto:
+    es: El dominio deja de tener reglas propias por completo
+    en: The domain stops having rules of its own altogether
+  porque:
+    es: Las sigue teniendo.
+    en: It still has them.
+- texto:
+    es: El dominio pasa a depender del framework y de las tablas
+    en: The domain comes to depend on the framework and the tables
+  correcta: true
+  porque:
+    es: A cambio, se ahorra mucha traducción.
+    en: In exchange, a lot of translation is saved.
+- texto:
+    es: Las tablas pasan a depender de las reglas del negocio
+    en: The tables come to depend on the rules of the business
+  porque:
+    es: Las tablas no saben de clases.
+    en: Tables know nothing about classes.
+- texto:
+    es: 'Ninguno: una anotación es solo un comentario para leer'
+    en: 'None: an annotation is only a comment to be read'
+  porque:
+    es: Lleva un `import`, y el ORM la usa.
+    en: It has an `import`, and the ORM uses it.
+pistas:
+- es: ¿Qué aparece en los `import` y en los textos?
+  en: What appears in the `import` lines and in the texts?
+explicacion:
+  es: Muchos equipos lo aceptan a sabiendas ([[desajuste-objeto-relacional]], [[dominio-en-el-centro]]).
+  en: Many teams accept it knowingly ([[desajuste-objeto-relacional|object-relational mismatch]], [[dominio-en-el-centro|domain
+    at the centre]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: ¿Cómo se arregla el problema N + 1?
+  en: How is the N + 1 problem fixed?
+opciones:
+- texto:
+    es: Lanzando las consultas dos veces seguidas
+    en: Launching the queries twice in a row
+  porque:
+    es: Habría el doble.
+    en: There would be twice as many.
+- texto:
+    es: Trayendo las dos cosas en una sola consulta
+    en: Fetching both things in a single query
+  correcta: true
+  porque:
+    es: Con un JOIN.
+    en: With a JOIN.
+- texto:
+    es: Guardando los objetos en una pila
+    en: Keeping the objects in a stack
+  porque:
+    es: No cambia cuántas hay.
+    en: It does not change how many there are.
+- texto:
+    es: Poniendo el bucle en otra clase
+    en: Putting the loop in another class
+  porque:
+    es: Lanzaría las mismas.
+    en: It would launch the same ones.
+pistas:
+- es: ¿Qué sabe hacer una base de datos con dos tablas?
+  en: What can a database do with two tables?
+explicacion:
+  es: Un viaje en lugar de muchos ([[consultas-n-mas-1]]).
+  en: One trip instead of many ([[consultas-n-mas-1|N + 1 problem]]).

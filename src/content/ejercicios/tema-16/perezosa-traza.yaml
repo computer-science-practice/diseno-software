@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- carga-perezosa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Base {\n    static String leer(String que) {\n        System.out.print(que + \" \");\n\
+      \        return que.toUpperCase();\n    }\n}\n\nclass Pedido {\n    private final int numero;\n\
+      \    private String cliente;\n\n    Pedido(int numero) {\n        this.numero = numero;\n      \
+      \  Base.leer(\"p\" + numero);\n    }\n\n    String cliente() {\n        if (cliente == null) {\n\
+      \            cliente = Base.leer(\"c\" + numero);\n        }\n        return cliente;\n    }\n}\n\
+      \nPedido uno = new Pedido(1);\nPedido dos = new Pedido(2);\nuno.cliente();\nSystem.out.println(uno.cliente());\n"
+    en: "class Base {\n    static String read(String matching) {\n        System.out.print(matching +\
+      \ \" \");\n        return matching.toUpperCase();\n    }\n}\n\nclass Order {\n    private final\
+      \ int number;\n    private String customer;\n\n    Order(int number) {\n        this.number = number;\n\
+      \        Base.read(\"p\" + number);\n    }\n\n    String customer() {\n        if (customer == null)\
+      \ {\n            customer = Base.read(\"c\" + number);\n        }\n        return customer;\n  \
+      \  }\n}\n\nOrder one = new Order(1);\nOrder two = new Order(2);\none.customer();\nSystem.out.println(one.customer());"
+opciones:
+- texto:
+    es: '`p1 p2 C1`'
+    en: '`p1 p2 C1`'
+  porque:
+    es: La primera vez hay que leerlo.
+    en: The first time it has to be read.
+- texto:
+    es: '`p1 c1 p2 c2 C1`'
+    en: '`p1 c1 p2 c2 C1`'
+  porque:
+    es: Eso sería carga inmediata.
+    en: That would be eager loading.
+- texto:
+    es: '`p1 p2 c1 c1 C1`'
+    en: '`p1 p2 c1 c1 C1`'
+  porque:
+    es: La segunda vez ya está guardado.
+    en: The second time it is already kept.
+- texto:
+    es: '`p1 p2 c1 C1`'
+    en: '`p1 p2 c1 C1`'
+  correcta: true
+  porque:
+    es: El cliente 1 se lee una vez, y el 2, nunca.
+    en: Customer 1 is read once, and 2, never.
+pistas:
+- es: ¿Cuándo se llama a `Base.leer("c…")`?
+  en: When is `Base.read("c…")` called?
+explicacion:
+  es: Lee solo lo que se pide ([[carga-perezosa]]).
+  en: It reads only what is asked for ([[carga-perezosa|lazy loading]]).

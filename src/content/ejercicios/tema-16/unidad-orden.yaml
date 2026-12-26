@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: Una unidad de trabajo tiene apuntados una línea nueva y el pedido nuevo al que pertenece. ¿En qué
+    orden los tiene que guardar?
+  en: A unit of work has written down a new line and the new order it belongs to. In which order does
+    it have to save them?
+opciones:
+- texto:
+    es: En el orden en que se apuntaron siempre
+    en: Always in the order they were written down
+  porque:
+    es: La línea se apuntó antes.
+    en: The line was written down first.
+- texto:
+    es: Primero la línea y después el pedido
+    en: First the line and then the order
+  porque:
+    es: Apuntaría a un pedido que no está.
+    en: It would point to an order that is not there.
+- texto:
+    es: Da igual, porque van en una transacción
+    en: It does not matter, because they go in a transaction
+  porque:
+    es: Lo normal es comprobar la clave en cada orden.
+    en: The key is normally checked at each statement.
+- texto:
+    es: Primero el pedido y después la línea
+    en: First the order and then the line
+  correcta: true
+  porque:
+    es: La clave foránea necesita que exista el pedido.
+    en: The foreign key needs the order to exist.
+pistas:
+- es: ¿Quién apunta a quién?
+  en: Who points to whom?
+explicacion:
+  es: Al borrar, al revés ([[unidad-de-trabajo]]).
+  en: On deleting, the other way round ([[unidad-de-trabajo|unit of work]]).

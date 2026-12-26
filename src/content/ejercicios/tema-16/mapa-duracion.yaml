@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mapa-de-identidad
+enunciado:
+  es: Un mapa de identidad compartido vive mientras el servidor está encendido. ¿Qué problema aparece?
+  en: A shared identity map lives as long as the server is on. Which problem appears?
+opciones:
+- texto:
+    es: No deja leer dos veces la misma fila
+    en: It does not let the same row be read twice
+  porque:
+    es: Es su ventaja, no un problema.
+    en: That is its advantage, not a problem.
+- texto:
+    es: Obliga a usar una sola tabla
+    en: It forces the use of a single table
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Crea dos objetos para una misma clave
+    en: It creates two objects for the same key
+  porque:
+    es: Es lo que evita.
+    en: That is what it avoids.
+- texto:
+    es: Devuelve datos viejos y crece sin parar
+    en: It returns old data and grows endlessly
+  correcta: true
+  porque:
+    es: Otro programa puede haber cambiado la fila.
+    en: Another program may have changed the row.
+pistas:
+- es: ¿Cuánto debería durar la memoria de lo leído?
+  en: How long should the memory of what was read last?
+explicacion:
+  es: Uno por caso de uso, junto con la unidad de trabajo ([[mapa-de-identidad]], [[ciclo-de-vida-de-los-objetos]]).
+  en: One for each use case, together with the unit of work ([[mapa-de-identidad|identity map]], [[ciclo-de-vida-de-los-objetos|how
+    many objects]]).

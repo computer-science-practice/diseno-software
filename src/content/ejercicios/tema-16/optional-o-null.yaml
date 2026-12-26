@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- repositorio
+enunciado:
+  es: ¿Por qué `buscar` devuelve un `Optional<Cliente>` y no un `Cliente` o `null`?
+  en: Why does `find` return an `Optional<Customer>` and not a `Customer` or `null`?
+opciones:
+- texto:
+    es: Porque obliga a pensar en que puede no estar
+    en: Because it makes one think it may not be there
+  correcta: true
+  porque:
+    es: Está escrito en el tipo.
+    en: It is written in the type.
+- texto:
+    es: Porque ocupa menos memoria que `null`
+    en: Because it takes less memory than `null`
+  porque:
+    es: Ocupa más.
+    en: It takes more.
+- texto:
+    es: Porque así nunca falta el cliente
+    en: Because that way the customer is never missing
+  porque:
+    es: Puede faltar igual.
+    en: It may still be missing.
+- texto:
+    es: Porque la base de datos lo exige
+    en: Because the database demands it
+  porque:
+    es: No sabe de Java.
+    en: It knows nothing about Java.
+pistas:
+- es: ¿Qué se olvida fácilmente con `null`?
+  en: What is easily forgotten with `null`?
+explicacion:
+  es: Un objeto nulo escondería que no existe ([[repositorio]], [[objeto-nulo]]).
+  en: A null object would hide that it does not exist ([[repositorio|repository]], [[objeto-nulo|null
+    object]]).

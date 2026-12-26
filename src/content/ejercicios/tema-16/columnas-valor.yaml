@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: Un `Hotel` tiene un nombre, un objeto valor `Direccion` (calle, ciudad y código postal) y un objeto
+    valor `Dinero` (cantidad y moneda) con el precio. Se guarda todo en su tabla, con una clave numérica.
+    ¿Cuántas columnas tiene?
+  en: A `Hotel` has a name, a value object `Address` (street, city and postcode) and a value object `Money`
+    (amount and currency) with the price. Everything is stored in its table, with a numeric key. How many
+    columns does it have?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Cada dato de un objeto valor es una columna.
+  en: Each piece of data in a value object is a column.
+explicacion:
+  es: Clave, nombre, tres de la dirección y dos del dinero ([[desajuste-objeto-relacional]], [[objeto-valor]]).
+  en: Key, name, three for the address and two for the money ([[desajuste-objeto-relacional|object-relational
+    mismatch]], [[objeto-valor|value object]]).

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: ¿Cuántas veces se escribe `sql`?
+  en: How many times is `sql` printed?
+figura:
+  java:
+    es: "class Datos {\n    List<Integer> pedidos() {\n        System.out.println(\"sql\");\n        return\
+      \ List.of(11, 12, 13, 14);\n    }\n\n    String cliente(int pedido) {\n        System.out.println(\"\
+      sql\");\n        return \"c\" + pedido;\n    }\n}\n\nDatos datos = new Datos();\nString lista =\
+      \ \"\";\nfor (int pedido : datos.pedidos()) {\n    lista += datos.cliente(pedido);\n}\n"
+    en: "class Data {\n    List<Integer> orders() {\n        System.out.println(\"sql\");\n        return\
+      \ List.of(11, 12, 13, 14);\n    }\n\n    String customer(int order) {\n        System.out.println(\"\
+      sql\");\n        return \"c\" + order;\n    }\n}\n\nData data = new Data();\nString list = \"\"\
+      ;\nfor (int order : data.orders()) {\n    list += data.customer(order);\n}"
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Una por la lista y una por vuelta.
+  en: One for the list and one for each round.
+explicacion:
+  es: 1 + 4 = 5 ([[consultas-n-mas-1]]).
+  en: 1 + 4 = 5 ([[consultas-n-mas-1|N + 1 problem]]).

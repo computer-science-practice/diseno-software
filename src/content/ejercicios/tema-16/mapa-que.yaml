@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mapa-de-identidad
+enunciado:
+  es: Se busca dos veces el cliente 5. ¿Qué garantiza un mapa de identidad?
+  en: Customer 5 is looked up twice. What does an identity map guarantee?
+opciones:
+- texto:
+    es: Que las dos veces sale el mismo objeto
+    en: That the same object comes out both times
+  correcta: true
+  porque:
+    es: Los cambios se ven en todas partes.
+    en: Changes are seen everywhere.
+- texto:
+    es: Que la segunda vez sale una copia nueva
+    en: That a new copy comes out the second time
+  porque:
+    es: Es lo que evita.
+    en: That is what it avoids.
+- texto:
+    es: Que el cliente no se puede modificar
+    en: That the customer cannot be modified
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: Que no hay dos clientes con el mismo nombre
+    en: That no two customers have the same name
+  porque:
+    es: Mira la clave, no el nombre.
+    en: It looks at the key, not the name.
+pistas:
+- es: Un objeto por cada clave.
+  en: One object for each key.
+explicacion:
+  es: Recuerda lo ya leído ([[mapa-de-identidad]]).
+  en: It remembers what has been read ([[mapa-de-identidad|identity map]]).

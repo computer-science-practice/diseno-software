@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- repositorio
+enunciado:
+  es: Un programa usa la interfaz `RepositorioVentas` en 30 clases, y se pasa a otra base de datos. ¿Qué
+    se escribe y qué se toca?
+  en: A program uses the interface `SaleRepository` in 30 classes, and moves to another database. What
+    is written and what is touched?
+opciones:
+- texto:
+    es: Una clase que cumple la interfaz, y la raíz de composición
+    en: One class that fulfils the interface, and the composition root
+  correcta: true
+  porque:
+    es: Las 30 siguen igual.
+    en: The 30 stay the same.
+- texto:
+    es: Una interfaz nueva, y las 30 clases que la usan
+    en: A new interface, and the 30 classes that use it
+  porque:
+    es: La interfaz no cambia.
+    en: The interface does not change.
+- texto:
+    es: Treinta clases nuevas, una por cada una de las que hay
+    en: Thirty new classes, one for each existing one
+  porque:
+    es: Con una basta.
+    en: One is enough.
+- texto:
+    es: 'Nada: el repositorio encuentra solo la base nueva'
+    en: 'Nothing: the repository finds the new database by itself'
+  porque:
+    es: Alguien tiene que hablar con ella.
+    en: Somebody has to talk to it.
+pistas:
+- es: ¿Qué sabe de la base de datos cada clase?
+  en: What does each class know about the database?
+explicacion:
+  es: Es lo que se gana al esconderla ([[repositorio]], [[raiz-de-composicion]]).
+  en: It is what is gained by hiding it ([[repositorio|repository]], [[raiz-de-composicion|composition
+    root]]).

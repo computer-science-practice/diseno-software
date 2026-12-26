@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia-en-tablas
+enunciado:
+  es: '`Coche` y `Moto` heredan de `Vehiculo`, y todo se guarda en una sola tabla. ¿Qué columna extra
+    hace falta?'
+  en: '`Car` and `Motorbike` inherit from `Vehicle`, and everything is stored in a single table. Which
+    extra column is needed?'
+opciones:
+- texto:
+    es: Una que diga de qué tipo es cada fila
+    en: One saying which type each row is
+  correcta: true
+  porque:
+    es: Para saber qué objeto crear.
+    en: To know which object to create.
+- texto:
+    es: Una con el nombre de la tabla
+    en: One with the name of the table
+  porque:
+    es: Es siempre la misma.
+    en: It is always the same one.
+- texto:
+    es: Una con el número de columnas
+    en: One with the number of columns
+  porque:
+    es: No sirve para nada.
+    en: It is no use.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: No se sabría qué es cada fila.
+    en: We would not know what each row is.
+pistas:
+- es: Al leer una fila, ¿qué clase se crea?
+  en: On reading a row, which class is created?
+explicacion:
+  es: Y quedan vacías las columnas que no le tocan ([[herencia-en-tablas]]).
+  en: And the columns that do not concern it are left empty ([[herencia-en-tablas|inheritance in tables]]).

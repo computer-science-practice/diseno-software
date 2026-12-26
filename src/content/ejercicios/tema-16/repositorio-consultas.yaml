@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodos-del-repositorio
+enunciado:
+  es: '`RepositorioPedidos` tiene ya 45 métodos del tipo `deClienteEntreFechasConDescuento(…)`. ¿Qué ayuda?'
+  en: '`OrderRepository` already has 45 methods like `ofCustomerBetweenDatesWithDiscount(…)`. What helps?'
+opciones:
+- texto:
+    es: Un método que reciba un objeto con las condiciones del dominio
+    en: One method that receives an object with the domain's conditions
+  correcta: true
+  porque:
+    es: Se combinan sin escribir un método por mezcla.
+    en: They are combined without writing one method for each mixture.
+- texto:
+    es: Un repositorio distinto por cada uno de los métodos
+    en: A different repository for each of the methods
+  porque:
+    es: Habría 45 clases.
+    en: There would be 45 classes.
+- texto:
+    es: Un método que traiga todos los pedidos y los filtre fuera
+    en: One method that fetches all the orders and filters outside
+  porque:
+    es: Traería demasiados.
+    en: It would fetch too many.
+- texto:
+    es: Un método que reciba el trozo de SQL con las condiciones
+    en: One method that receives the piece of SQL with the conditions
+  porque:
+    es: El dominio sabría de SQL.
+    en: The domain would know about SQL.
+pistas:
+- es: ¿Qué pasaba con una subclase por combinación?
+  en: What happened with one subclass for each combination?
+explicacion:
+  es: Las condiciones pueden ser objetos que se combinan ([[metodos-del-repositorio]], [[patron-compuesto]]).
+  en: Conditions can be objects that are combined ([[metodos-del-repositorio|methods of a repository]],
+    [[patron-compuesto|composite]]).

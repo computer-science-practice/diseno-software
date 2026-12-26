@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: Se guarda la venta, falla la red y no se guardan las butacas ocupadas. ¿Qué queda?
+  en: The sale is saved, the network fails and the seats taken are not saved. What is left?
+opciones:
+- texto:
+    es: 'Nada: si falla algo, todo se deshace por sí solo'
+    en: 'Nothing: if something fails, everything is undone by itself'
+  porque:
+    es: Solo dentro de una transacción.
+    en: Only within a transaction.
+- texto:
+    es: Unas butacas ocupadas sin ninguna venta que las pague
+    en: Some seats taken without any sale paying for them
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Una venta cobrada sobre butacas que siguen libres
+    en: A sale charged for seats that are still free
+  correcta: true
+  porque:
+    es: Se pueden vender otra vez.
+    en: They can be sold again.
+- texto:
+    es: 'Todo correcto: la red lo guarda cuando vuelve'
+    en: 'All correct: the network saves it when it is back'
+  porque:
+    es: Nadie lo reintenta.
+    en: Nobody tries again.
+pistas:
+- es: ¿Qué se guardó antes del fallo?
+  en: What was saved before the failure?
+explicacion:
+  es: Las dos cosas van en la misma unidad ([[unidad-de-trabajo]]).
+  en: Both things go in the same unit ([[unidad-de-trabajo|unit of work]]).

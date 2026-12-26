@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repositorio
+enunciado:
+  es: Un repositorio en memoria pasa todas las pruebas, pero con la base de datos real falla al guardar
+    un nombre de 300 letras. ¿Qué enseña esto?
+  en: An in-memory repository passes all the tests, but with the real database it fails on saving a 300-letter
+    name. What does this show?
+opciones:
+- texto:
+    es: Que hay que escribir el SQL dentro de cada una de las pruebas
+    en: That the SQL has to be written inside each of the tests
+  porque:
+    es: No es el problema.
+    en: That is not the problem.
+- texto:
+    es: Que hacen falta también algunas pruebas con la base de datos
+    en: That some tests with the database are also needed
+  correcta: true
+  porque:
+    es: El doble no tiene sus límites.
+    en: The double does not have its limits.
+- texto:
+    es: Que el dominio tiene que conocer el tamaño de las columnas
+    en: That the domain has to know the size of the columns
+  porque:
+    es: Sería una fuga.
+    en: It would be a leak.
+- texto:
+    es: Que los repositorios en memoria no sirven para probar nada
+    en: That in-memory repositories are no use for testing anything
+  porque:
+    es: Prueban las reglas, y rápido.
+    en: They test the rules, and fast.
+pistas:
+- es: ¿Qué prueba cada tipo de prueba?
+  en: What does each kind of test check?
+explicacion:
+  es: Muchas rápidas para las reglas y pocas para la unión ([[repositorio]], [[doble-de-prueba]]).
+  en: Many fast ones for the rules and a few for the join ([[repositorio|repository]], [[doble-de-prueba|test
+    double]]).

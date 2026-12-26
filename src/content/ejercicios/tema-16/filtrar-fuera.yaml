@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodos-del-repositorio
+enunciado:
+  es: '`repositorio.todos().stream().filter(c -> c.debe() > 0)` funciona en las pruebas. ¿Qué pasará con
+    dos millones de clientes?'
+  en: '`repository.all().stream().filter(c -> c.owes() > 0)` works in tests. What will happen with two
+    million customers?'
+opciones:
+- texto:
+    es: Se borrarán los que no tienen deuda
+    en: Those without debt will be deleted
+  porque:
+    es: Solo se filtran.
+    en: They are only filtered.
+- texto:
+    es: Dará un resultado equivocado
+    en: It will give a wrong result
+  porque:
+    es: Es correcto, pero carísimo.
+    en: It is correct, but very expensive.
+- texto:
+    es: La base de datos filtrará por su cuenta
+    en: The database will filter by itself
+  porque:
+    es: No sabe qué se quiere.
+    en: It does not know what is wanted.
+- texto:
+    es: Se traerán todos para quedarse con unos pocos
+    en: All will be fetched to keep just a few
+  correcta: true
+  porque:
+    es: Mejor `conDeuda()`, que filtra en la base de datos.
+    en: '`withDebt()`, which filters in the database, is better.'
+pistas:
+- es: ¿Cuántos objetos se crean?
+  en: How many objects are created?
+explicacion:
+  es: Las consultas van dentro ([[metodos-del-repositorio]]).
+  en: Queries go inside ([[metodos-del-repositorio|methods of a repository]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodos-del-repositorio
+enunciado:
+  es: ¿Qué método encaja en la interfaz de un repositorio de alumnos?
+  en: Which method fits in the interface of a student repository?
+opciones:
+- texto:
+    es: '`pintarTabla()`'
+    en: '`paintTable()`'
+  porque:
+    es: Es de la presentación.
+    en: It belongs to the presentation.
+- texto:
+    es: '`delCurso(String curso)`'
+    en: '`ofCourse(String course)`'
+  correcta: true
+  porque:
+    es: Habla del negocio.
+    en: It talks about the business.
+- texto:
+    es: '`consultar(String sql)`'
+    en: '`query(String sql)`'
+  porque:
+    es: Enseña que hay SQL.
+    en: It shows that there is SQL.
+- texto:
+    es: '`abrirConexion()`'
+    en: '`openConnection()`'
+  porque:
+    es: Es un detalle de la base de datos.
+    en: It is a database detail.
+pistas:
+- es: ¿Cuál entendería el director del colegio?
+  en: Which one would the head of the school understand?
+explicacion:
+  es: Palabras del dominio ([[metodos-del-repositorio]]).
+  en: Words from the domain ([[metodos-del-repositorio|methods of a repository]]).

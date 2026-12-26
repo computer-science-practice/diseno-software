@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: Ana y Leo abren la misma ficha. Ana guarda; después guarda Leo, sin haber visto lo de Ana. ¿Cómo
+    se detecta sin bloquear la ficha mientras la miran?
+  en: Ana and Leo open the same record. Ana saves; then Leo saves, without having seen Ana's changes.
+    How is it detected without locking the record while they look at it?
+opciones:
+- texto:
+    es: Con un número de versión, que se compara al guardar
+    en: With a version number, compared on saving
+  correcta: true
+  porque:
+    es: Leo tiene la 4, y ya va por la 5.
+    en: Leo has 4, and it is already at 5.
+- texto:
+    es: Con la carga perezosa de todos los datos de la ficha
+    en: With lazy loading of all the record's data
+  porque:
+    es: No detecta cambios.
+    en: It does not detect changes.
+- texto:
+    es: Con una transacción abierta mientras miran la ficha
+    en: With a transaction open while they look at the record
+  porque:
+    es: La tendría bloqueada mucho rato.
+    en: It would keep it locked for a long time.
+- texto:
+    es: Con un mapa de identidad en el ordenador de cada uno
+    en: With an identity map on each one's computer
+  porque:
+    es: Son dos programas distintos.
+    en: They are two different programs.
+pistas:
+- es: ¿Cómo sabría el programa que la ficha ha cambiado?
+  en: How would the program know that the record has changed?
+explicacion:
+  es: Al segundo se le avisa en lugar de borrar lo del primero ([[unidad-de-trabajo]]).
+  en: The second one is warned instead of wiping out the first one's changes ([[unidad-de-trabajo|unit
+    of work]]).

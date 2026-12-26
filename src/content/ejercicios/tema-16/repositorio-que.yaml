@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repositorio
+enunciado:
+  es: ¿A qué se parece un repositorio, visto desde el dominio?
+  en: What does a repository look like, seen from the domain?
+opciones:
+- texto:
+    es: A una colección de objetos en memoria
+    en: A collection of objects in memory
+  correcta: true
+  porque:
+    es: Se añade, se busca y se quita.
+    en: Things are added, looked up and removed.
+- texto:
+    es: A una pantalla con una lista
+    en: A screen with a list
+  porque:
+    es: No enseña nada.
+    en: It shows nothing.
+- texto:
+    es: A una tabla de la base de datos
+    en: A database table
+  porque:
+    es: El dominio no sabe de tablas.
+    en: The domain knows nothing about tables.
+- texto:
+    es: A un archivo de texto
+    en: A text file
+  porque:
+    es: No se sabe dónde guarda.
+    en: Where it saves is not known.
+pistas:
+- es: ¿Qué métodos tiene?
+  en: Which methods does it have?
+explicacion:
+  es: Esconde dónde se guardan ([[repositorio]]).
+  en: It hides where they are saved ([[repositorio|repository]]).

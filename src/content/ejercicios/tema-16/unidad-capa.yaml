@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: ¿Qué capa abre y cierra la unidad de trabajo?
+  en: Which layer opens and closes the unit of work?
+opciones:
+- texto:
+    es: La base de datos
+    en: The database
+  porque:
+    es: No conoce el caso de uso.
+    en: It does not know the use case.
+- texto:
+    es: Cada objeto del dominio
+    en: Each domain object
+  porque:
+    es: No sabe que se guarda.
+    en: It does not know it is saved.
+- texto:
+    es: La de presentación
+    en: The presentation one
+  porque:
+    es: No sabe qué se guarda.
+    en: It does not know what is saved.
+- texto:
+    es: La de aplicación
+    en: The application one
+  correcta: true
+  porque:
+    es: Conoce el caso de uso entero.
+    en: It knows the whole use case.
+pistas:
+- es: ¿Quién sabe qué pasos van juntos?
+  en: Who knows which steps go together?
+explicacion:
+  es: Un caso de uso, una transacción ([[unidad-de-trabajo]], [[capa-de-aplicacion]]).
+  en: One use case, one transaction ([[unidad-de-trabajo|unit of work]], [[capa-de-aplicacion|application
+    layer]]).

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repositorio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Notas {\n    private final Map<String, Integer> notas = new HashMap<>();\n\n    void guardar(String\
+      \ alumno, int nota) {\n        notas.put(alumno, nota);\n    }\n\n    Optional<Integer> buscar(String\
+      \ alumno) {\n        return Optional.ofNullable(notas.get(alumno));\n    }\n}\n\nNotas notas = new\
+      \ Notas();\nnotas.guardar(\"Ana\", 6);\nnotas.guardar(\"Ana\", 9);\nSystem.out.println(notas.buscar(\"\
+      Ana\").get());\nSystem.out.println(notas.buscar(\"Leo\").isPresent());\n"
+    en: "class Ratings {\n    private final Map<String, Integer> ratings = new HashMap<>();\n\n    void\
+      \ save(String student, int rating) {\n        ratings.put(student, rating);\n    }\n\n    Optional<Integer>\
+      \ find(String student) {\n        return Optional.ofNullable(ratings.get(student));\n    }\n}\n\n\
+      Ratings ratings = new Ratings();\nratings.save(\"Ana\", 6);\nratings.save(\"Ana\", 9);\nSystem.out.println(ratings.find(\"\
+      Ana\").get());\nSystem.out.println(ratings.find(\"Leo\").isPresent());"
+opciones:
+- texto:
+    es: '`6 / false`'
+    en: '`6 / false`'
+  porque:
+    es: La última nota pisa la primera.
+    en: The last mark overwrites the first.
+- texto:
+    es: '`15 / false`'
+    en: '`15 / false`'
+  porque:
+    es: No se suman.
+    en: They are not added.
+- texto:
+    es: '`9 / false`'
+    en: '`9 / false`'
+  correcta: true
+  porque:
+    es: Guardar otra vez sustituye.
+    en: Saving again replaces.
+- texto:
+    es: '`9 / true`'
+    en: '`9 / true`'
+  porque:
+    es: Leo no está.
+    en: Leo is not there.
+pistas:
+- es: La misma clave, dos veces.
+  en: The same key, twice.
+explicacion:
+  es: '`Optional` dice que puede no estar ([[repositorio]]).'
+  en: '`Optional` says it may not be there ([[repositorio|repository]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-activo
+enunciado:
+  es: ¿En qué se reconoce un registro activo?
+  en: How is an active record recognised?
+opciones:
+- texto:
+    es: El objeto tiene métodos para guardarse y buscarse
+    en: The object has methods to save itself and look itself up
+  correcta: true
+  porque:
+    es: '`reserva.guardar()`.'
+    en: '`booking.save()`.'
+- texto:
+    es: El objeto apunta los cambios de los demás
+    en: The object writes down the others' changes
+  porque:
+    es: Eso es una unidad de trabajo.
+    en: That is a unit of work.
+- texto:
+    es: El objeto avisa a las vistas cuando se guarda
+    en: The object notifies the views when saved
+  porque:
+    es: Eso es un observador.
+    en: That is an observer.
+- texto:
+    es: El objeto no sabe que se guarda en ningún sitio
+    en: The object does not know it is saved anywhere
+  porque:
+    es: Eso es con un repositorio.
+    en: That is with a repository.
+pistas:
+- es: ¿Quién hace el trabajo de guardar?
+  en: Who does the job of saving?
+explicacion:
+  es: Datos, reglas y SQL en la misma clase ([[registro-activo]]).
+  en: Data, rules and SQL in the same class ([[registro-activo|active record]]).

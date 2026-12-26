@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- registro-activo
+enunciado:
+  es: Una agenda personal tiene tres tablas, ninguna regla complicada y un solo programador. ¿Qué encaja
+    mejor?
+  en: A personal diary has three tables, no complicated rules and a single programmer. What fits best?
+opciones:
+- texto:
+    es: Una tabla nueva por cada cita
+    en: A new table for each appointment
+  porque:
+    es: No tiene sentido.
+    en: It makes no sense.
+- texto:
+    es: Registro activo
+    en: Active record
+  correcta: true
+  porque:
+    es: Es corto y basta.
+    en: It is short and enough.
+- texto:
+    es: SQL en los botones de la pantalla
+    en: SQL in the screen's buttons
+  porque:
+    es: Mezcla capas sin ganar nada.
+    en: It mixes layers without gaining anything.
+- texto:
+    es: Repositorios, unidad de trabajo y mapa de identidad a mano
+    en: Repositories, unit of work and identity map by hand
+  porque:
+    es: Demasiado para tan poco.
+    en: Too much for so little.
+pistas:
+- es: ¿Cuánto cuesta cada opción y qué da?
+  en: What does each option cost and what does it give?
+explicacion:
+  es: Con más reglas, el repositorio ([[registro-activo]], [[sencillez]]).
+  en: With more rules, the repository ([[registro-activo|active record]], [[sencillez|simplicity]]).

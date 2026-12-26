@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- herencia-en-tablas
+enunciado:
+  es: Con todo en una tabla, ¿por qué no se puede poner `NOT NULL` en la columna `cilindrada`, que solo
+    tienen las motos?
+  en: With everything in one table, why can `NOT NULL` not be put on the column `displacement`, which
+    only motorbikes have?
+opciones:
+- texto:
+    es: Las motos no necesitan ese dato
+    en: Motorbikes do not need that data
+  porque:
+    es: Es obligatorio para ellas.
+    en: It is compulsory for them.
+- texto:
+    es: La columna del tipo ya lo comprueba
+    en: The type column already checks it
+  porque:
+    es: Solo dice el tipo.
+    en: It only says the type.
+- texto:
+    es: Las filas de los coches la tienen vacía
+    en: The rows for cars have it empty
+  correcta: true
+  porque:
+    es: La regla tendría que ser "solo si es una moto".
+    en: The rule should be "only if it is a motorbike".
+- texto:
+    es: SQL no permite `NOT NULL` en números
+    en: SQL does not allow `NOT NULL` on numbers
+  porque:
+    es: Lo permite.
+    en: It does.
+pistas:
+- es: ¿Qué filas hay en la tabla?
+  en: Which rows are there in the table?
+explicacion:
+  es: Otro inconveniente de juntarlo todo ([[herencia-en-tablas]]).
+  en: Another drawback of putting everything together ([[herencia-en-tablas|inheritance in tables]]).

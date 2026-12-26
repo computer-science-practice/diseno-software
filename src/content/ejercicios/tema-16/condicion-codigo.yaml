@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodos-del-repositorio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Condicion {\n    boolean cumple(int precio);\n}\n\nclass Entre implements Condicion\
+      \ {\n    private final int minimo;\n    private final int maximo;\n\n    Entre(int minimo, int maximo)\
+      \ {\n        this.minimo = minimo;\n        this.maximo = maximo;\n    }\n\n    public boolean cumple(int\
+      \ precio) {\n        return precio >= minimo && precio <= maximo;\n    }\n}\n\nclass No implements\
+      \ Condicion {\n    private final Condicion otra;\n\n    No(Condicion otra) {\n        this.otra\
+      \ = otra;\n    }\n\n    public boolean cumple(int precio) {\n        return !otra.cumple(precio);\n\
+      \    }\n}\n\nclass PreciosEnMemoria {\n    private final List<Integer> precios = List.of(4, 8, 12,\
+      \ 15, 20);\n\n    List<Integer> que(Condicion condicion) {\n        return precios.stream().filter(p\
+      \ -> condicion.cumple(p)).toList();\n    }\n}\n\nPreciosEnMemoria precios = new PreciosEnMemoria();\n\
+      System.out.println(precios.que(new Entre(8, 15)));\nSystem.out.println(precios.que(new No(new Entre(5,\
+      \ 15))));\n"
+    en: "interface Condition {\n    boolean accepts(int price);\n}\n\nclass Between implements Condition\
+      \ {\n    private final int minimum;\n    private final int maximum;\n\n    Between(int minimum,\
+      \ int maximum) {\n        this.minimum = minimum;\n        this.maximum = maximum;\n    }\n\n  \
+      \  public boolean accepts(int price) {\n        return price >= minimum && price <= maximum;\n \
+      \   }\n}\n\nclass Not implements Condition {\n    private final Condition other;\n\n    Not(Condition\
+      \ other) {\n        this.other = other;\n    }\n\n    public boolean accepts(int price) {\n    \
+      \    return !other.accepts(price);\n    }\n}\n\nclass InMemoryPrices {\n    private final List<Integer>\
+      \ prices = List.of(4, 8, 12, 15, 20);\n\n    List<Integer> matching(Condition condition) {\n   \
+      \     return prices.stream().filter(p -> condition.accepts(p)).toList();\n    }\n}\n\nInMemoryPrices\
+      \ prices = new InMemoryPrices();\nSystem.out.println(prices.matching(new Between(8, 15)));\nSystem.out.println(prices.matching(new\
+      \ Not(new Between(5, 15))));"
+opciones:
+- texto:
+    es: '`[8, 12, 15] / [4, 20]`'
+    en: '`[8, 12, 15] / [4, 20]`'
+  correcta: true
+  porque:
+    es: Los extremos entran, y la segunda da la vuelta.
+    en: The ends are included, and the second one is reversed.
+- texto:
+    es: '`[8, 12, 15] / [4, 15, 20]`'
+    en: '`[8, 12, 15] / [4, 15, 20]`'
+  porque:
+    es: 15 está entre 5 y 15.
+    en: 15 is between 5 and 15.
+- texto:
+    es: '`[8, 12, 15] / [8, 12, 15]`'
+    en: '`[8, 12, 15] / [8, 12, 15]`'
+  porque:
+    es: '`No` niega la condición.'
+    en: '`Not` negates the condition.'
+- texto:
+    es: '`[12] / [4, 20]`'
+    en: '`[12] / [4, 20]`'
+  porque:
+    es: 8 y 15 cumplen.
+    en: 8 and 15 are included.
+pistas:
+- es: '`>=` y `<=` incluyen los extremos.'
+  en: '`>=` and `<=` include the ends.'
+explicacion:
+  es: Una clase de datos puede traducir la condición a SQL ([[metodos-del-repositorio]]).
+  en: A data class can translate the condition into SQL ([[metodos-del-repositorio|methods of a repository]]).

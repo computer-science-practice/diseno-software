@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Unidad {\n    private final Map<String, Integer> guardado;\n    private final Map<String,\
+      \ Integer> cambios = new TreeMap<>();\n\n    Unidad(Map<String, Integer> guardado) {\n        this.guardado\
+      \ = guardado;\n    }\n\n    void poner(String clave, int valor) {\n        cambios.put(clave, valor);\n\
+      \    }\n\n    void confirmar() {\n        guardado.putAll(cambios);\n        cambios.clear();\n\
+      \    }\n\n    void descartar() {\n        cambios.clear();\n    }\n}\n\nMap<String, Integer> guardado\
+      \ = new TreeMap<>(Map.of(\"a\", 1));\nUnidad unidad = new Unidad(guardado);\nunidad.poner(\"a\"\
+      , 5);\nunidad.poner(\"b\", 6);\nunidad.descartar();\nunidad.poner(\"c\", 7);\nunidad.confirmar();\n\
+      System.out.println(guardado);\n"
+    en: "class Unit {\n    private final Map<String, Integer> saved;\n    private final Map<String, Integer>\
+      \ changes = new TreeMap<>();\n\n    Unit(Map<String, Integer> saved) {\n        this.saved = saved;\n\
+      \    }\n\n    void put(String key, int value) {\n        changes.put(key, value);\n    }\n\n   \
+      \ void confirm() {\n        saved.putAll(changes);\n        changes.clear();\n    }\n\n    void\
+      \ discard() {\n        changes.clear();\n    }\n}\n\nMap<String, Integer> saved = new TreeMap<>(Map.of(\"\
+      a\", 1));\nUnit unit = new Unit(saved);\nunit.put(\"a\", 5);\nunit.put(\"b\", 6);\nunit.discard();\n\
+      unit.put(\"c\", 7);\nunit.confirm();\nSystem.out.println(saved);"
+opciones:
+- texto:
+    es: '`{c=7}`'
+    en: '`{c=7}`'
+  porque:
+    es: Lo que ya estaba se queda.
+    en: What was already there stays.
+- texto:
+    es: '`{a=1}`'
+    en: '`{a=1}`'
+  porque:
+    es: El último cambio sí se confirma.
+    en: The last change is confirmed.
+- texto:
+    es: '`{a=1, c=7}`'
+    en: '`{a=1, c=7}`'
+  correcta: true
+  porque:
+    es: Los dos primeros cambios se descartan juntos.
+    en: The first two changes are discarded together.
+- texto:
+    es: '`{a=5, b=6, c=7}`'
+    en: '`{a=5, b=6, c=7}`'
+  porque:
+    es: Descartar vacía lo apuntado.
+    en: Discarding empties what was written down.
+pistas:
+- es: ¿Qué queda apuntado al confirmar?
+  en: What is written down when confirming?
+explicacion:
+  es: Todos los cambios de un caso de uso o ninguno ([[unidad-de-trabajo]]).
+  en: All the changes in a use case or none ([[unidad-de-trabajo|unit of work]]).

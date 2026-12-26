@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entidad-e-identidad
+enunciado:
+  es: '`Socio` compara por `numero`, y el número lo pone la base de datos al guardar; antes vale 0. Se
+    crean dos socios nuevos, sin guardar, y se meten en un `Set`. ¿Qué pasa?'
+  en: '`Member` compares by `number`, and the database gives the number on saving; before that it is 0.
+    Two new members are created, without saving, and put in a `Set`. What happens?'
+opciones:
+- texto:
+    es: 'Solo entra uno: los dos tienen el número 0'
+    en: 'Only one gets in: both have number 0'
+  correcta: true
+  porque:
+    es: Aún no tienen identidad.
+    en: They have no identity yet.
+- texto:
+    es: Salta una excepción por la clave repetida
+    en: An exception is thrown for the repeated key
+  porque:
+    es: El `Set` solo rechaza el segundo.
+    en: The `Set` only rejects the second one.
+- texto:
+    es: 'Entran los dos: son objetos distintos en memoria'
+    en: 'Both get in: they are different objects in memory'
+  porque:
+    es: '`equals` mira el número.'
+    en: '`equals` looks at the number.'
+- texto:
+    es: 'No entra ninguno: falta guardarlos antes'
+    en: 'Neither gets in: they have to be saved first'
+  porque:
+    es: El `Set` no lo comprueba.
+    en: The `Set` does not check it.
+pistas:
+- es: ¿Qué compara `equals`?
+  en: What does `equals` compare?
+explicacion:
+  es: Se arregla dando la identidad al crear el objeto ([[entidad-e-identidad]]).
+  en: It is fixed by giving the identity when creating the object ([[entidad-e-identidad|entity and identity]]).

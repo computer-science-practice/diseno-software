@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: ¿Qué hace un ORM?
+  en: What does an ORM do?
+opciones:
+- texto:
+    es: Dibuja las tablas en la pantalla
+    en: It draws the tables on the screen
+  porque:
+    es: No es de presentación.
+    en: It does not belong to presentation.
+- texto:
+    es: Comprueba las reglas del negocio
+    en: It checks the rules of the business
+  porque:
+    es: Son del dominio.
+    en: They belong to the domain.
+- texto:
+    es: Sustituye a la base de datos
+    en: It replaces the database
+  porque:
+    es: La usa por debajo.
+    en: It uses it underneath.
+- texto:
+    es: Traduce entre objetos y tablas
+    en: It translates between objects and tables
+  correcta: true
+  porque:
+    es: Se le dice qué clase va a cada tabla.
+    en: It is told which class goes to each table.
+pistas:
+- es: Las siglas hablan de objetos y de relaciones.
+  en: The initials speak of objects and relations.
+explicacion:
+  es: Es un framework ([[desajuste-objeto-relacional]]).
+  en: It is a framework ([[desajuste-objeto-relacional|object-relational mismatch]]).

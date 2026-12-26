@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repositorio
+enunciado:
+  es: ¿En qué capa está la **interfaz** de un repositorio, si el dominio no depende de nadie?
+  en: Which layer is a repository's **interface** in, if the domain depends on nobody?
+opciones:
+- texto:
+    es: En el dominio
+    en: In the domain
+  correcta: true
+  porque:
+    es: Es de quien la necesita.
+    en: It belongs to whoever needs it.
+- texto:
+    es: En la presentación
+    en: In the presentation
+  porque:
+    es: No guarda objetos.
+    en: It does not save objects.
+- texto:
+    es: En la de datos
+    en: In the data one
+  porque:
+    es: Ahí está la clase que la cumple.
+    en: The class that fulfils it is there.
+- texto:
+    es: En la base de datos
+    en: In the database
+  porque:
+    es: No tiene interfaces de Java.
+    en: It has no Java interfaces.
+pistas:
+- es: ¿Quién dice lo que hace falta?
+  en: Who says what is needed?
+explicacion:
+  es: La de datos la cumple ([[repositorio]], [[dominio-en-el-centro]]).
+  en: The data one fulfils it ([[repositorio|repository]], [[dominio-en-el-centro|domain at the centre]]).

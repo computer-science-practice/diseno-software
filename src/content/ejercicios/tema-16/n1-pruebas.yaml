@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: ¿Por qué el problema N + 1 no se suele ver en las pruebas?
+  en: Why is the N + 1 problem not usually seen in tests?
+opciones:
+- texto:
+    es: Porque el compilador lo arregla
+    en: Because the compiler fixes it
+  porque:
+    es: No sabe de consultas.
+    en: It knows nothing about queries.
+- texto:
+    es: Porque hay pocas filas y todo va rápido
+    en: Because there are few rows and everything is fast
+  correcta: true
+  porque:
+    es: Con tres filas son cuatro consultas.
+    en: With three rows there are four queries.
+- texto:
+    es: Porque el resultado es distinto
+    en: Because the result is different
+  porque:
+    es: El resultado es correcto.
+    en: The result is correct.
+- texto:
+    es: Porque las pruebas no ejecutan bucles
+    en: Because tests do not run loops
+  porque:
+    es: Los ejecutan.
+    en: They do.
+pistas:
+- es: ¿De qué depende el número de consultas?
+  en: What does the number of queries depend on?
+explicacion:
+  es: Se ve con muchos datos o contando las consultas ([[consultas-n-mas-1]]).
+  en: It is seen with a lot of data or by counting the queries ([[consultas-n-mas-1|N + 1 problem]]).

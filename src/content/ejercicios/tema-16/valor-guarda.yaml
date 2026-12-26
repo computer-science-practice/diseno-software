@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-e-identidad
+enunciado:
+  es: ¿Dónde se guarda normalmente un objeto valor, como el precio de un libro?
+  en: Where is a value object, such as the price of a book, usually stored?
+opciones:
+- texto:
+    es: No se guarda
+    en: It is not stored
+  porque:
+    es: El libro se quedaría sin precio.
+    en: The book would be left without a price.
+- texto:
+    es: En un repositorio de precios
+    en: In a price repository
+  porque:
+    es: Los repositorios son de entidades.
+    en: Repositories are for entities.
+- texto:
+    es: En columnas de la tabla del libro
+    en: In columns of the book's table
+  correcta: true
+  porque:
+    es: No tiene vida propia.
+    en: It has no life of its own.
+- texto:
+    es: En su propia tabla, con una clave
+    en: In its own table, with a key
+  porque:
+    es: No tiene identidad.
+    en: It has no identity.
+pistas:
+- es: ¿Alguien busca "el precio número 7"?
+  en: Does anybody look for "price number 7"?
+explicacion:
+  es: Va dentro de su entidad ([[entidad-e-identidad]], [[objeto-valor]]).
+  en: It goes inside its entity ([[entidad-e-identidad|entity and identity]], [[objeto-valor|value object]]).

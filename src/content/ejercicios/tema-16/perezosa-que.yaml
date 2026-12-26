@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carga-perezosa
+enunciado:
+  es: ¿Qué hace la carga perezosa?
+  en: What does lazy loading do?
+opciones:
+- texto:
+    es: Trae los datos más despacio a propósito
+    en: It fetches data more slowly on purpose
+  porque:
+    es: No es lento por gusto.
+    en: It is not slow on purpose.
+- texto:
+    es: Trae lo relacionado solo cuando se pide
+    en: It fetches related things only when asked for
+  correcta: true
+  porque:
+    es: Evita leer de más.
+    en: It avoids reading too much.
+- texto:
+    es: No guarda los cambios hasta mañana
+    en: It does not save changes until tomorrow
+  porque:
+    es: No trata de guardar.
+    en: It is not about saving.
+- texto:
+    es: Lo trae todo de una vez al principio
+    en: It fetches everything at once at the start
+  porque:
+    es: Eso es la carga inmediata.
+    en: That is eager loading.
+pistas:
+- es: No trabaja hasta que no hay más remedio.
+  en: It does not work until there is no other choice.
+explicacion:
+  es: Es un representante virtual ([[carga-perezosa]]).
+  en: It is a virtual proxy ([[carga-perezosa|lazy loading]]).

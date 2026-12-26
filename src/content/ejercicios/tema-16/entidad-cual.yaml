@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-e-identidad
+enunciado:
+  es: ¿Cuál es una **entidad**?
+  en: Which one is an **entity**?
+opciones:
+- texto:
+    es: Un paciente con su número
+    en: A patient with their number
+  correcta: true
+  porque:
+    es: Sigue siendo él aunque cambie de dirección.
+    en: They are still the same person even if they change address.
+- texto:
+    es: El color rojo
+    en: The colour red
+  porque:
+    es: Es un valor.
+    en: It is a value.
+- texto:
+    es: Una temperatura de 37 grados justos
+    en: A temperature of exactly 37 degrees
+  porque:
+    es: Es un valor.
+    en: It is a value.
+- texto:
+    es: Un precio de 12 euros
+    en: A price of 12 euros
+  porque:
+    es: Es un valor.
+    en: It is a value.
+pistas:
+- es: ¿Cuál se reconoce por un número?
+  en: Which one is recognised by a number?
+explicacion:
+  es: Tiene identidad propia ([[entidad-e-identidad]]).
+  en: It has an identity of its own ([[entidad-e-identidad|entity and identity]]).

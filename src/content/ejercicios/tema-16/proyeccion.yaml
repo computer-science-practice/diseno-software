@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- carga-perezosa
+enunciado:
+  es: Una lista enseña solo el número y la fecha de 5000 pedidos. Cada pedido, entero, tiene 40 datos
+    y sus líneas. ¿Qué es lo más razonable?
+  en: A list shows only the number and date of 5000 orders. Each whole order has 40 pieces of data and
+    its lines. What is most reasonable?
+opciones:
+- texto:
+    es: Guardar los 5000 pedidos en un atributo `static` al arrancar
+    en: Keeping the 5000 orders in a `static` attribute on starting
+  porque:
+    es: Quedarían viejos.
+    en: They would become out of date.
+- texto:
+    es: Leer los pedidos de uno en uno, según se baja por la pantalla
+    en: Reading the orders one by one, as the screen is scrolled down
+  porque:
+    es: 5000 viajes.
+    en: 5000 trips.
+- texto:
+    es: Una consulta que traiga solo esos dos datos a un objeto sencillo
+    en: One query that fetches just those two pieces of data into a simple object
+  correcta: true
+  porque:
+    es: 'No se van a aplicar reglas: solo se enseña.'
+    en: 'No rules will be applied: it is only shown.'
+- texto:
+    es: Leer los 5000 pedidos enteros con carga inmediata de las líneas
+    en: Reading the 5000 whole orders with eager loading of the lines
+  porque:
+    es: Se leería muchísimo de más.
+    en: Far too much would be read.
+pistas:
+- es: ¿Qué se va a hacer con cada pedido?
+  en: What is going to be done with each order?
+explicacion:
+  es: Para consultar no siempre hacen falta entidades ([[carga-perezosa]], [[objeto-de-transferencia]]).
+  en: Entities are not always needed for queries ([[carga-perezosa|lazy loading]], [[objeto-de-transferencia|data
+    transfer object]]).

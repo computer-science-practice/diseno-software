@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: ¿Qué hace una unidad de trabajo?
+  en: What does a unit of work do?
+opciones:
+- texto:
+    es: Apunta los cambios y los guarda todos juntos
+    en: It writes down the changes and saves them all together
+  correcta: true
+  porque:
+    es: O todos o ninguno.
+    en: Either all or none.
+- texto:
+    es: Guarda cada cambio en cuanto se hace
+    en: It saves each change as soon as it is made
+  porque:
+    es: Espera al final.
+    en: It waits until the end.
+- texto:
+    es: Mide cuánto trabaja cada programador
+    en: It measures how much each programmer works
+  porque:
+    es: No va de personas.
+    en: It is not about people.
+- texto:
+    es: Reparte las consultas entre varios ordenadores
+    en: It shares the queries among several computers
+  porque:
+    es: No es su función.
+    en: That is not its function.
+pistas:
+- es: 'Vender: guardar la venta y ocupar la butaca.'
+  en: 'Selling: saving the sale and taking the seat.'
+explicacion:
+  es: Termina en una transacción ([[unidad-de-trabajo]]).
+  en: It ends in a transaction ([[unidad-de-trabajo|unit of work]]).

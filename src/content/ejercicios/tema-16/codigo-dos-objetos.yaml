@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- mapa-de-identidad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Producto {\n    final int numero;\n    int stock;\n\n    Producto(int numero, int stock)\
+      \ {\n        this.numero = numero;\n        this.stock = stock;\n    }\n}\n\nclass Productos {\n\
+      \    private final Map<Integer, Integer> filas = new HashMap<>(Map.of(1, 10));\n\n    Producto buscar(int\
+      \ numero) {\n        return new Producto(numero, filas.get(numero));\n    }\n\n    void guardar(Producto\
+      \ producto) {\n        filas.put(producto.numero, producto.stock);\n    }\n}\n\nProductos productos\
+      \ = new Productos();\nProducto a = productos.buscar(1);\nProducto c = productos.buscar(1);\na.stock\
+      \ -= 3;\nc.stock -= 4;\nproductos.guardar(a);\nproductos.guardar(c);\nSystem.out.println(productos.buscar(1).stock);\n"
+    en: "class Product {\n    final int number;\n    int stock;\n\n    Product(int number, int stock)\
+      \ {\n        this.number = number;\n        this.stock = stock;\n    }\n}\n\nclass Products {\n\
+      \    private final Map<Integer, Integer> rows = new HashMap<>(Map.of(1, 10));\n\n    Product find(int\
+      \ number) {\n        return new Product(number, rows.get(number));\n    }\n\n    void save(Product\
+      \ product) {\n        rows.put(product.number, product.stock);\n    }\n}\n\nProducts products =\
+      \ new Products();\nProduct a = products.find(1);\nProduct c = products.find(1);\na.stock -= 3;\n\
+      c.stock -= 4;\nproducts.save(a);\nproducts.save(c);\nSystem.out.println(products.find(1).stock);"
+opciones:
+- texto:
+    es: '`10`: no se ha guardado nada'
+    en: '`10`: nothing has been saved'
+  porque:
+    es: Se guarda dos veces.
+    en: It is saved twice.
+- texto:
+    es: '`3`: se restan los dos cambios'
+    en: '`3`: both changes are subtracted'
+  porque:
+    es: Eso pasaría con un solo objeto.
+    en: That would happen with a single object.
+- texto:
+    es: '`6`: el segundo pisa al primero'
+    en: '`6`: the second overwrites the first'
+  correcta: true
+  porque:
+    es: 10 − 4, porque cada uno partía de 10.
+    en: 10 − 4, because each one started from 10.
+- texto:
+    es: '`7`: solo cuenta el primero'
+    en: '`7`: only the first counts'
+  porque:
+    es: El segundo se guarda después.
+    en: The second is saved later.
+pistas:
+- es: ¿Son `a` y `c` el mismo objeto?
+  en: Are `a` and `c` the same object?
+explicacion:
+  es: Con un mapa de identidad quedarían 3 ([[mapa-de-identidad]]).
+  en: With an identity map 3 would be left ([[mapa-de-identidad|identity map]]).

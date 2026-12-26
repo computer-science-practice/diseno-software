@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- registro-activo
+enunciado:
+  es: '`Prestamo` tiene la regla de los retrasos y también `guardar()` con su SQL. ¿Qué cuesta más que
+    con un repositorio?'
+  en: '`Loan` has the rule for overdue loans and also `save()` with its SQL. What is harder than with
+    a repository?'
+opciones:
+- texto:
+    es: Entender qué columna es cada atributo
+    en: Understanding which column each attribute is
+  porque:
+    es: Son casi iguales.
+    en: They are almost the same.
+- texto:
+    es: Escribir el programa la primera vez
+    en: Writing the program the first time
+  porque:
+    es: Suele ser más corto.
+    en: It is usually shorter.
+- texto:
+    es: Crear un préstamo con `new`
+    en: Creating a loan with `new`
+  porque:
+    es: Es igual.
+    en: It is the same.
+- texto:
+    es: Probar la regla sin base de datos
+    en: Testing the rule without a database
+  correcta: true
+  porque:
+    es: La clase está unida a ella.
+    en: The class is joined to it.
+pistas:
+- es: ¿Qué lleva pegado la regla?
+  en: What is the rule stuck to?
+explicacion:
+  es: Dos responsabilidades en una clase ([[registro-activo]], [[responsabilidad-unica]]).
+  en: Two responsibilities in one class ([[registro-activo|active record]], [[responsabilidad-unica|single
+    responsibility]]).

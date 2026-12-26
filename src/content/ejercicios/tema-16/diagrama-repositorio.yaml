@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- repositorio
+enunciado:
+  es: En este diagrama, ¿qué clase se usa en las pruebas para no necesitar base de datos?
+  en: In this diagram, which class is used in tests so as not to need a database?
+figura:
+  diagrama:
+    entidades:
+      Inscribir:
+        nombre: Inscribir|Enrol
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+inscribir(numero: int): void|+enrol(number: int): void'
+      Cursos:
+        nombre: Cursos|Courses
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+buscar(numero: int): Curso|+find(number: int): Course'
+        estereotipo: interface
+      CursosJdbc:
+        nombre: CursosJdbc|JdbcCourses
+        en:
+        - 0.0
+        - 1.0
+      CursosEnMapa:
+        nombre: CursosEnMapa|MapCourses
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Inscribir
+      a: Cursos
+      flecha: a
+    jerarquias:
+    - general: Cursos
+      especificas:
+      - CursosJdbc
+      - CursosEnMapa
+      realizacion: true
+opciones:
+- texto:
+    es: '`CursosJdbc`'
+    en: '`JdbcCourses`'
+  porque:
+    es: Habla con la base de datos.
+    en: It talks to the database.
+- texto:
+    es: '`Cursos`'
+    en: '`Courses`'
+  porque:
+    es: Es la interfaz.
+    en: It is the interface.
+- texto:
+    es: '`CursosEnMapa`'
+    en: '`MapCourses`'
+  correcta: true
+  porque:
+    es: Guarda en un `Map`.
+    en: It keeps things in a `Map`.
+- texto:
+    es: '`Inscribir`'
+    en: '`Enrol`'
+  porque:
+    es: Es lo que se prueba.
+    en: It is what is tested.
+pistas:
+- es: ¿Cuál cumple la interfaz sin salir de la memoria?
+  en: Which one fulfils the interface without leaving memory?
+explicacion:
+  es: Es un doble simplificado ([[repositorio]], [[doble-de-prueba]]).
+  en: It is a simplified double ([[repositorio|repository]], [[doble-de-prueba|test double]]).

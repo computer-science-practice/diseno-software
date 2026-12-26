@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: Un `Alumno` tiene una lista de `Curso`, y un `Curso`, una lista de `Alumno`. ¿Cuántas tablas hacen
+    falta para guardar las dos clases y su relación?
+  en: An `Student` has a list of `Course`, and a `Course`, a list of `Student`. How many tables are needed
+    to store the two classes and their relation?
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: La relación es de muchos a muchos.
+  en: It is a many-to-many relation.
+explicacion:
+  es: Alumnos, cursos y una tabla intermedia ([[desajuste-objeto-relacional]]).
+  en: Students, courses and a table in between ([[desajuste-objeto-relacional|object-relational mismatch]]).

@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: Se leen 60 reservas con una consulta y, en un bucle, la película de cada una. Solo hay 8 películas
+    distintas, y hay un mapa de identidad vacío al empezar. ¿Cuántas consultas se hacen?
+  en: 60 bookings are read with one query and, in a loop, the film of each. There are only 8 different
+    films, and an identity map that is empty at the start. How many queries are made?
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: Cada película se lee una sola vez.
+  en: Each film is read only once.
+explicacion:
+  es: '1 + 8 = 9: el mapa alivia el problema, pero no lo quita ([[consultas-n-mas-1]], [[mapa-de-identidad]]).'
+  en: '1 + 8 = 9: the map eases the problem, but does not remove it ([[consultas-n-mas-1|N + 1 problem]],
+    [[mapa-de-identidad|identity map]]).'

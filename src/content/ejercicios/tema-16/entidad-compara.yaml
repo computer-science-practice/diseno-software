@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-e-identidad
+enunciado:
+  es: ¿Cómo se sabe si dos objetos `Factura` son la misma factura?
+  en: How do we know whether two `Invoice` objects are the same invoice?
+opciones:
+- texto:
+    es: Por su fecha
+    en: By their date
+  porque:
+    es: Puede haber varias el mismo día.
+    en: There may be several on the same day.
+- texto:
+    es: Por su número
+    en: By their number
+  correcta: true
+  porque:
+    es: Es su identidad.
+    en: It is their identity.
+- texto:
+    es: Comparando todos sus atributos
+    en: By comparing all their attributes
+  porque:
+    es: Así se comparan los valores.
+    en: That is how values are compared.
+- texto:
+    es: Por su total
+    en: By their total
+  porque:
+    es: Dos facturas pueden sumar lo mismo.
+    en: Two invoices may add up to the same.
+pistas:
+- es: ¿Qué no cambia nunca en una factura?
+  en: What never changes in an invoice?
+explicacion:
+  es: En la base de datos es la clave primaria ([[entidad-e-identidad]]).
+  en: In the database it is the primary key ([[entidad-e-identidad|entity and identity]]).

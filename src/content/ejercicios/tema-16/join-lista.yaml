@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: Para evitar N + 1 se hace un JOIN de 10 pedidos con sus líneas, y cada pedido tiene 5. ¿Cuántas
+    filas vuelven?
+  en: To avoid N + 1, 10 orders are joined with their lines, and each order has 5. How many rows come
+    back?
+respuestas:
+  es:
+  - '50'
+  en:
+  - '50'
+pistas:
+- es: Una fila por cada línea.
+  en: One row for each line.
+explicacion:
+  es: '10 × 5 = 50: los datos del pedido se repiten, y hay que juntarlos en 10 objetos ([[consultas-n-mas-1]]).'
+  en: '10 × 5 = 50: the order''s data is repeated, and has to be put together into 10 objects ([[consultas-n-mas-1|N
+    + 1 problem]]).'

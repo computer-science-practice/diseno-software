@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodos-del-repositorio
+enunciado:
+  es: Un equipo crea `RepositorioLineas` para guardar las líneas de los pedidos por separado. ¿Qué riesgo
+    hay?
+  en: A team creates `LineRepository` to save order lines separately. What is the risk?
+opciones:
+- texto:
+    es: Que cada línea necesite una base de datos propia
+    en: That each line needs a database of its own
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Que el pedido se quede sin número
+    en: That the order is left without a number
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Que se cambie una línea sin que el pedido lo sepa
+    en: That a line is changed without the order knowing
+  correcta: true
+  porque:
+    es: El total o los límites quedarían mal.
+    en: The total or the limits would be wrong.
+- texto:
+    es: Que las líneas no se puedan guardar en tablas
+    en: That lines cannot be stored in tables
+  porque:
+    es: Tienen su tabla.
+    en: They have their table.
+pistas:
+- es: ¿Quién comprueba las reglas de un pedido?
+  en: Who checks the rules of an order?
+explicacion:
+  es: Se entra siempre por el objeto principal ([[metodos-del-repositorio]]).
+  en: We always go in through the main object ([[metodos-del-repositorio|methods of a repository]]).

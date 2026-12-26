@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desajuste-objeto-relacional
+enunciado:
+  es: Un `Pedido` tiene una lista de líneas. ¿Cómo se guarda la lista en una base de datos relacional?
+  en: A `Order` has a list of lines. How is the list stored in a relational database?
+opciones:
+- texto:
+    es: En una base de datos distinta por pedido
+    en: In a different database for each order
+  porque:
+    es: Sería inmanejable.
+    en: It would be unmanageable.
+- texto:
+    es: En una columna nueva por cada línea
+    en: In a new column for each line
+  porque:
+    es: No se sabe cuántas hay.
+    en: We do not know how many there are.
+- texto:
+    es: En otra tabla, que apunta al pedido
+    en: In another table, which points to the order
+  correcta: true
+  porque:
+    es: Una fila por línea.
+    en: One row for each line.
+- texto:
+    es: En una columna con todas las líneas juntas
+    en: In a column with all the lines together
+  porque:
+    es: No se podría buscar en ellas.
+    en: They could not be searched.
+pistas:
+- es: ¿Cuántas líneas puede tener un pedido?
+  en: How many lines can an order have?
+explicacion:
+  es: La clave foránea está en la tabla de líneas ([[desajuste-objeto-relacional]]).
+  en: The foreign key is in the table of lines ([[desajuste-objeto-relacional|object-relational mismatch]]).

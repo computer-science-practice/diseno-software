@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-e-identidad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Socio {\n    private final int numero;\n    private final String nombre;\n\n    Socio(int\
+      \ numero, String nombre) {\n        this.numero = numero;\n        this.nombre = nombre;\n    }\n\
+      \n    public boolean equals(Object otro) {\n        return otro instanceof Socio && ((Socio) otro).numero\
+      \ == numero;\n    }\n\n    public int hashCode() {\n        return numero;\n    }\n}\n\nSocio antes\
+      \ = new Socio(3, \"Ana Gil\");\nSocio despues = new Socio(3, \"Ana G. Ruiz\");\nSocio otra = new\
+      \ Socio(8, \"Ana Gil\");\nSystem.out.println(antes.equals(despues) + \" \" + antes.equals(otra));\n\
+      System.out.println(new HashSet<>(List.of(antes, otra)).size());\n"
+    en: "class Member {\n    private final int number;\n    private final String name;\n\n    Member(int\
+      \ number, String name) {\n        this.number = number;\n        this.name = name;\n    }\n\n  \
+      \  public boolean equals(Object other) {\n        return other instanceof Member && ((Member) other).number\
+      \ == number;\n    }\n\n    public int hashCode() {\n        return number;\n    }\n}\n\nMember before\
+      \ = new Member(3, \"Ana Gil\");\nMember later = new Member(3, \"Ana G. Ruiz\");\nMember other =\
+      \ new Member(8, \"Ana Gil\");\nSystem.out.println(before.equals(later) + \" \" + before.equals(other));\n\
+      System.out.println(new HashSet<>(List.of(before, other)).size());"
+opciones:
+- texto:
+    es: '`true false / 2`'
+    en: '`true false / 2`'
+  correcta: true
+  porque:
+    es: Cuenta el número, no el nombre.
+    en: The number counts, not the name.
+- texto:
+    es: '`true false / 1`'
+    en: '`true false / 1`'
+  porque:
+    es: 3 y 8 son socias distintas.
+    en: 3 and 8 are different members.
+- texto:
+    es: '`false true / 1`'
+    en: '`false true / 1`'
+  porque:
+    es: El nombre no se compara.
+    en: The name is not compared.
+- texto:
+    es: '`false false / 2`'
+    en: '`false false / 2`'
+  porque:
+    es: Las dos primeras son la número 3.
+    en: The first two are number 3.
+pistas:
+- es: Mira qué compara `equals`.
+  en: Look at what `equals` compares.
+explicacion:
+  es: Una entidad se reconoce por su identidad ([[entidad-e-identidad]]).
+  en: An entity is recognised by its identity ([[entidad-e-identidad|entity and identity]]).

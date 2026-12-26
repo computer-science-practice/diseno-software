@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- repositorio
+enunciado:
+  es: ¿Qué línea del **dominio** delata que conoce la base de datos?
+  en: Which line in the **domain** gives away that it knows the database?
+opciones:
+- texto:
+    es: '`clientes.donde("edad_cli > 18")`'
+    en: '`customers.where("edad_cli > 18")`'
+  correcta: true
+  porque:
+    es: Es un trozo de SQL.
+    en: It is a piece of SQL.
+- texto:
+    es: '`clientes.mayoresDe(18).stream().toList()`'
+    en: '`customers.olderThan(18).stream().toList()`'
+  porque:
+    es: Habla del negocio.
+    en: It talks about the business.
+- texto:
+    es: '`clientes.guardar(ana)`'
+    en: '`customers.save(ana)`'
+  porque:
+    es: No dice dónde.
+    en: It does not say where.
+- texto:
+    es: '`clientes.buscar(7)`'
+    en: '`customers.find(7)`'
+  porque:
+    es: Busca por identidad.
+    en: It looks up by identity.
+pistas:
+- es: ¿Cuál no funcionaría con un repositorio en memoria?
+  en: Which one would not work with an in-memory repository?
+explicacion:
+  es: La interfaz habla el idioma del dominio ([[metodos-del-repositorio]], [[fuga-entre-capas]]).
+  en: The interface speaks the language of the domain ([[metodos-del-repositorio|methods of a repository]],
+    [[fuga-entre-capas|leak between layers]]).

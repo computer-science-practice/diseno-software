@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- herencia-en-tablas
+enunciado:
+  es: La consulta más frecuente es "todos los productos, por precio", sean del tipo que sean, y las subclases
+    tienen un solo dato propio cada una. ¿Qué manera conviene?
+  en: The most frequent query is "all the products, by price", whatever their type, and the subclasses
+    have only one piece of data of their own each. Which way is best?
+opciones:
+- texto:
+    es: Una por clase concreta, porque no deja huecos
+    en: One for each concrete class, because it leaves no gaps
+  porque:
+    es: Habría que juntar varias y ordenar.
+    en: Several would have to be put together and sorted.
+- texto:
+    es: 'Todo en una tabla: una consulta, y pocos huecos'
+    en: 'All in one table: one query, and few gaps'
+  correcta: true
+  porque:
+    es: Los huecos son pocas columnas.
+    en: The gaps are few columns.
+- texto:
+    es: Una por clase, porque así se combinan las tablas
+    en: One for each class, because that way the tables are joined
+  porque:
+    es: Combinar es justo su precio.
+    en: Joining is precisely its price.
+- texto:
+    es: Una base de datos por cada tipo de producto
+    en: One database for each type of product
+  porque:
+    es: Sería lo peor para pedir todos.
+    en: It would be the worst for asking for all.
+pistas:
+- es: ¿Qué se hace más veces?
+  en: What is done most often?
+explicacion:
+  es: Se elige por lo que se consulta ([[herencia-en-tablas]]).
+  en: It is chosen by what is queried ([[herencia-en-tablas|inheritance in tables]]).

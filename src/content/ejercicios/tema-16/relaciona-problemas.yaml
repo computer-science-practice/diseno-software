@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repositorio
+enunciado:
+  es: 'Empareja en orden: **(1)** las reglas saben SQL; **(2)** se guarda la mitad; **(3)** 301 consultas
+    para una lista. ¿Qué ayuda en cada caso?'
+  en: 'Match in order: **(1)** the rules know SQL; **(2)** half is saved; **(3)** 301 queries for a list.
+    What helps in each case?'
+opciones:
+- texto:
+    es: Repositorio, JOIN, unidad de trabajo
+    en: Repository, JOIN, unit of work
+  porque:
+    es: Lo de "todo o nada" es la unidad de trabajo.
+    en: '"All or nothing" is the unit of work.'
+- texto:
+    es: Repositorio, unidad de trabajo, JOIN
+    en: Repository, unit of work, JOIN
+  correcta: true
+  porque:
+    es: Esconder, juntar y traer de una vez.
+    en: Hiding, putting together and fetching at once.
+- texto:
+    es: Unidad de trabajo, repositorio, JOIN
+    en: Unit of work, repository, JOIN
+  porque:
+    es: Esconder el SQL es del repositorio.
+    en: Hiding SQL belongs to the repository.
+- texto:
+    es: Registro activo, unidad de trabajo, carga perezosa
+    en: Active record, unit of work, lazy loading
+  porque:
+    es: La carga perezosa es la que causa las 301.
+    en: Lazy loading is what causes the 301.
+pistas:
+- es: Esconder, todo o nada, un solo viaje.
+  en: Hiding, all or nothing, a single trip.
+explicacion:
+  es: Cada pieza resuelve un problema ([[repositorio]], [[unidad-de-trabajo]], [[consultas-n-mas-1]]).
+  en: Each piece solves one problem ([[repositorio|repository]], [[unidad-de-trabajo|unit of work]], [[consultas-n-mas-1|N
+    + 1 problem]]).

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: ¿Qué falta en este diagrama para que la venta no quede a medias?
+  en: What is missing in this diagram so that the sale is not left halfway?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      a: :Vender|:Sell
+      v: :Ventas|:Sales
+      s: :Sesiones|:Screenings
+    mensajes:
+    - de: a
+      a: v
+      texto: guardar(venta)|save(sale)
+    - de: a
+      a: s
+      texto: guardar(sesion)|save(screening)
+opciones:
+- texto:
+    es: Que `a` guarde cada cosa dos veces
+    en: That `a` saves each thing twice
+  porque:
+    es: No arregla un fallo.
+    en: It does not fix a failure.
+- texto:
+    es: Que `s` se guarde antes que `v`
+    en: That `s` is saved before `v`
+  porque:
+    es: Quedaría a medias al revés.
+    en: It would be left halfway the other way round.
+- texto:
+    es: Que `v` llame a `s` para guardar
+    en: That `v` calls `s` to save
+  porque:
+    es: Un repositorio no tiene que conocer otro.
+    en: One repository does not need to know another.
+- texto:
+    es: Que las dos vayan en una misma transacción
+    en: That both go in the same transaction
+  correcta: true
+  porque:
+    es: Si falla la segunda, se deshace la primera.
+    en: If the second fails, the first is undone.
+pistas:
+- es: ¿Qué pasa si la segunda flecha falla?
+  en: What if the second arrow fails?
+explicacion:
+  es: La unidad de trabajo se abre antes y se cierra después ([[unidad-de-trabajo]]).
+  en: The unit of work is opened before and closed after ([[unidad-de-trabajo|unit of work]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registro-activo
+enunciado:
+  es: '`Factura` es un registro activo con 15 reglas. ¿Cuál es el primer paso sensato para separarla?'
+  en: '`Invoice` is an active record with 15 rules. What is the first sensible step to separate it?'
+opciones:
+- texto:
+    es: Poner una interfaz delante con los mismos métodos de la factura
+    en: Putting an interface in front with the same methods as the invoice
+  porque:
+    es: No separa nada.
+    en: It separates nothing.
+- texto:
+    es: Borrar la clase y dejar que el ORM genere otra a partir de la tabla
+    en: Deleting the class and letting the ORM generate another from the table
+  porque:
+    es: Se perderían las reglas.
+    en: The rules would be lost.
+- texto:
+    es: Llevar `guardar` y `buscar` a otra clase, sin tocar las reglas
+    en: Moving `save` and `find` to another class, without touching the rules
+  correcta: true
+  porque:
+    es: Quien los usa pasa a llamar a la nueva.
+    en: Whoever uses them starts calling the new one.
+- texto:
+    es: Llevar las 15 reglas a la pantalla, sin tocar el SQL de la clase
+    en: Moving the 15 rules to the screen, without touching the class's SQL
+  porque:
+    es: Crearía fugas.
+    en: It would create leaks.
+pistas:
+- es: ¿Cuál de las dos responsabilidades es más fácil de mover?
+  en: Which of the two responsibilities is easier to move?
+explicacion:
+  es: Después, una interfaz en el dominio ([[registro-activo]], [[repositorio]]).
+  en: Afterwards, an interface in the domain ([[registro-activo|active record]], [[repositorio|repository]]).

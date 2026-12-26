@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- herencia-en-tablas
+enunciado:
+  es: Una clase abstracta tiene 4 subclases concretas. ¿Cuántas tablas hay con "una por clase", contando
+    la de la clase abstracta?
+  en: An abstract class has 4 concrete subclasses. How many tables are there with "one for each class",
+    counting the abstract class's one?
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: La de arriba guarda lo común.
+  en: The upper one keeps the common part.
+explicacion:
+  es: Con "una por clase concreta" serían 4 ([[herencia-en-tablas]]).
+  en: With "one for each concrete class" there would be 4 ([[herencia-en-tablas|inheritance in tables]]).

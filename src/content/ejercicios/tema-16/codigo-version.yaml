@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unidad-de-trabajo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Fila {\n    int version = 1;\n    String texto = \"a\";\n}\n\nclass Tabla {\n    private\
+      \ final Fila fila = new Fila();\n\n    int version() {\n        return fila.version;\n    }\n\n\
+      \    boolean guardar(String texto, int version) {\n        if (version != fila.version) {\n    \
+      \        return false;\n        }\n        fila.texto = texto;\n        fila.version++;\n      \
+      \  return true;\n    }\n\n    String texto() {\n        return fila.texto;\n    }\n}\n\nTabla tabla\
+      \ = new Tabla();\nint deAna = tabla.version();\nint deLeo = tabla.version();\nSystem.out.println(tabla.guardar(\"\
+      b\", deAna));\nSystem.out.println(tabla.guardar(\"c\", deLeo));\nSystem.out.println(tabla.guardar(\"\
+      d\", tabla.version()));\nSystem.out.println(tabla.texto() + tabla.version());\n"
+    en: "class Row {\n    int version = 1;\n    String text = \"a\";\n}\n\nclass Table {\n    private\
+      \ final Row row = new Row();\n\n    int version() {\n        return row.version;\n    }\n\n    boolean\
+      \ save(String text, int version) {\n        if (version != row.version) {\n            return false;\n\
+      \        }\n        row.text = text;\n        row.version++;\n        return true;\n    }\n\n  \
+      \  String text() {\n        return row.text;\n    }\n}\n\nTable table = new Table();\nint deAna\
+      \ = table.version();\nint deLeo = table.version();\nSystem.out.println(table.save(\"b\", deAna));\n\
+      System.out.println(table.save(\"c\", deLeo));\nSystem.out.println(table.save(\"d\", table.version()));\n\
+      System.out.println(table.text() + table.version());"
+opciones:
+- texto:
+    es: '`true / false / false / b2`'
+    en: '`true / false / false / b2`'
+  porque:
+    es: El tercero lee antes la versión actual.
+    en: The third one reads the current version first.
+- texto:
+    es: '`true / false / true / d3`'
+    en: '`true / false / true / d3`'
+  correcta: true
+  porque:
+    es: Leo tenía la versión 1, y ya era la 2.
+    en: Leo had version 1, and it was already 2.
+- texto:
+    es: '`true / true / true / d4`'
+    en: '`true / true / true / d4`'
+  porque:
+    es: La de Leo se rechaza.
+    en: Leo's is rejected.
+- texto:
+    es: '`true / false / true / d2`'
+    en: '`true / false / true / d2`'
+  porque:
+    es: 'Se ha guardado dos veces: 1, 2, 3.'
+    en: 'It has been saved twice: 1, 2, 3.'
+pistas:
+- es: Solo sube la versión cuando se guarda.
+  en: The version only goes up on saving.
+explicacion:
+  es: Quien llega tarde tiene que volver a leer ([[unidad-de-trabajo]]).
+  en: Whoever comes late has to read again ([[unidad-de-trabajo|unit of work]]).

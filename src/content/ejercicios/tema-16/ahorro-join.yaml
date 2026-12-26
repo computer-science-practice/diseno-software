@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: Cada consulta tarda 4 milisegundos. Se enseñan 200 facturas con su cliente, todos distintos, con
+    el problema N + 1. ¿Cuántos milisegundos se **ahorran** con una sola consulta que también tarde 4?
+  en: Each query takes 4 milliseconds. 200 invoices are shown with their customer, all different, with
+    the N + 1 problem. How many milliseconds are **saved** with a single query that also takes 4?
+respuestas:
+  es:
+  - '800'
+  en:
+  - '800'
+pistas:
+- es: 201 consultas frente a 1.
+  en: 201 queries versus 1.
+explicacion:
+  es: 201 × 4 − 4 = 800 ([[consultas-n-mas-1]]).
+  en: 201 × 4 − 4 = 800 ([[consultas-n-mas-1|N + 1 problem]]).

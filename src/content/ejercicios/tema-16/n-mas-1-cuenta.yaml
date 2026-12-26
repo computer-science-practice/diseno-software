@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- consultas-n-mas-1
+enunciado:
+  es: Una consulta trae 25 pedidos, y un bucle lanza otra por cada uno para leer su cliente. ¿Cuántas
+    consultas hay en total?
+  en: One query fetches 25 orders, and a loop launches another for each one to read its customer. How
+    many queries are there in total?
+respuestas:
+  es:
+  - '26'
+  en:
+  - '26'
+pistas:
+- es: La primera y una por pedido.
+  en: The first one and one for each order.
+explicacion:
+  es: 1 + 25 = 26 ([[consultas-n-mas-1]]).
+  en: 1 + 25 = 26 ([[consultas-n-mas-1|N + 1 problem]]).

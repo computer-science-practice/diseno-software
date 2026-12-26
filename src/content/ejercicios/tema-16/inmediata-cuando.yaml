@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- carga-perezosa
+enunciado:
+  es: Una pantalla enseña siempre el pedido con su cliente y sus líneas. ¿Qué carga conviene ahí?
+  en: A screen always shows the order with its customer and its lines. Which loading is best there?
+opciones:
+- texto:
+    es: 'Inmediata: todo se va a usar'
+    en: 'Eager: everything is going to be used'
+  correcta: true
+  porque:
+    es: Un viaje en lugar de varios.
+    en: One trip instead of several.
+- texto:
+    es: 'Perezosa: siempre es más rápida'
+    en: 'Lazy: it is always faster'
+  porque:
+    es: Aquí haría más viajes.
+    en: Here it would make more trips.
+- texto:
+    es: 'Ninguna: el pedido va sin líneas'
+    en: 'None: the order goes without lines'
+  porque:
+    es: La pantalla las enseña.
+    en: The screen shows them.
+- texto:
+    es: 'Perezosa: evita repetir datos'
+    en: 'Lazy: it avoids repeating data'
+  porque:
+    es: No trata de eso.
+    en: It is not about that.
+pistas:
+- es: ¿Se va a pedir lo demás seguro?
+  en: Will the rest certainly be asked for?
+explicacion:
+  es: Depende de lo que use cada caso ([[carga-perezosa]]).
+  en: It depends on what each case uses ([[carga-perezosa|lazy loading]]).

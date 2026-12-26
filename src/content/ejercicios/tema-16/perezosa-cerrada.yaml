@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- carga-perezosa
+enunciado:
+  es: La capa de aplicación lee un pedido con carga perezosa, cierra la conexión y se lo da a la pantalla,
+    que pide `pedido.lineas()`. ¿Qué pasa?
+  en: The application layer reads an order with lazy loading, closes the connection and gives it to the
+    screen, which asks for `order.lines()`. What happens?
+opciones:
+- texto:
+    es: Sale una lista vacía, porque el pedido no tiene líneas
+    en: An empty list comes out, because the order has no lines
+  porque:
+    es: Sí tiene, pero no se han leído.
+    en: It does, but they have not been read.
+- texto:
+    es: 'Falla: las líneas se intentan leer con la conexión cerrada'
+    en: 'It fails: the lines are read with the connection closed'
+  correcta: true
+  porque:
+    es: Se piden demasiado tarde.
+    en: They are asked for too late.
+- texto:
+    es: La pantalla abre otra conexión por su cuenta y sigue
+    en: The screen opens another connection by itself and goes on
+  porque:
+    es: No sabe de conexiones.
+    en: It knows nothing about connections.
+- texto:
+    es: Salen las líneas, porque ya se leyeron con el pedido
+    en: The lines come out, because they were read with the order
+  porque:
+    es: Eso sería carga inmediata.
+    en: That would be eager loading.
+pistas:
+- es: ¿Cuándo se leen de verdad las líneas?
+  en: When are the lines really read?
+explicacion:
+  es: Hay que leerlas antes, o pasar un objeto de transferencia ([[carga-perezosa]], [[objeto-de-transferencia]]).
+  en: They have to be read before, or a data transfer object passed ([[carga-perezosa|lazy loading]],
+    [[objeto-de-transferencia|data transfer object]]).

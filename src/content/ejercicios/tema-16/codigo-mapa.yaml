@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- mapa-de-identidad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Ficha {\n    final int numero;\n    String nombre;\n\n    Ficha(int numero, String nombre)\
+      \ {\n        this.numero = numero;\n        this.nombre = nombre;\n    }\n}\n\nclass Fichas {\n\
+      \    private final Map<Integer, Ficha> leidas = new HashMap<>();\n    int consultas = 0;\n\n   \
+      \ Ficha buscar(int numero) {\n        if (!leidas.containsKey(numero)) {\n            consultas++;\n\
+      \            leidas.put(numero, new Ficha(numero, \"n\" + numero));\n        }\n        return leidas.get(numero);\n\
+      \    }\n}\n\nFichas fichas = new Fichas();\nfichas.buscar(4).nombre = \"Eva\";\nfichas.buscar(5);\n\
+      System.out.println(fichas.buscar(4).nombre + fichas.consultas);\n"
+    en: "class Card {\n    final int number;\n    String name;\n\n    Card(int number, String name) {\n\
+      \        this.number = number;\n        this.name = name;\n    }\n}\n\nclass Cards {\n    private\
+      \ final Map<Integer, Card> known = new HashMap<>();\n    int queries = 0;\n\n    Card find(int number)\
+      \ {\n        if (!known.containsKey(number)) {\n            queries++;\n            known.put(number,\
+      \ new Card(number, \"n\" + number));\n        }\n        return known.get(number);\n    }\n}\n\n\
+      Cards cards = new Cards();\ncards.find(4).name = \"Eva\";\ncards.find(5);\nSystem.out.println(cards.find(4).name\
+      \ + cards.queries);"
+opciones:
+- texto:
+    es: '`Eva2`'
+    en: '`Eva2`'
+  correcta: true
+  porque:
+    es: El 4 se lee una vez y conserva el cambio.
+    en: 4 is read once and keeps the change.
+- texto:
+    es: '`n43`'
+    en: '`n43`'
+  porque:
+    es: Ni se vuelve a leer ni se pierde el nombre.
+    en: It is neither read again nor is the name lost.
+- texto:
+    es: '`n42`'
+    en: '`n42`'
+  porque:
+    es: Sale el mismo objeto, ya cambiado.
+    en: The same object comes out, already changed.
+- texto:
+    es: '`Eva3`'
+    en: '`Eva3`'
+  porque:
+    es: La segunda búsqueda del 4 no consulta.
+    en: The second search for 4 does not query.
+pistas:
+- es: ¿Cuántas claves distintas hay?
+  en: How many different keys are there?
+explicacion:
+  es: Un objeto por clave, y menos consultas ([[mapa-de-identidad]]).
+  en: One object for each key, and fewer queries ([[mapa-de-identidad|identity map]]).
