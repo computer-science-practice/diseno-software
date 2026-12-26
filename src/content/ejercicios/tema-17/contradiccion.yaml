@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: 'Requisito 3: "un pedido enviado no se puede cambiar". Requisito 9: "el cliente puede corregir la
+    dirección hasta que recibe el pedido". ¿Qué se hace?'
+  en: 'Requirement 3: "an order that has been sent cannot be changed". Requirement 9: "the customer can
+    correct the address until they receive the order". What should be done?'
+opciones:
+- texto:
+    es: Hacer caso al último, porque se escribió después
+    en: Following the last one, because it was written later
+  porque:
+    es: El orden del texto no decide.
+    en: The order of the text does not decide.
+- texto:
+    es: Enseñar los dos a quien los pidió y que decida
+    en: Showing both to whoever asked for them, so they decide
+  correcta: true
+  porque:
+    es: Se contradicen entre el envío y la entrega.
+    en: They contradict each other between sending and delivery.
+- texto:
+    es: Programar los dos y que gane el que se ejecute antes
+    en: Programming both and letting the first one run win
+  porque:
+    es: El resultado dependería del azar.
+    en: The result would depend on chance.
+- texto:
+    es: Hacer caso al primero, porque es más sencillo
+    en: Following the first one, because it is simpler
+  porque:
+    es: Quizá la dirección sea lo importante.
+    en: The address may be what matters.
+pistas:
+- es: ¿Qué pasa con un pedido en camino?
+  en: What happens to an order on its way?
+explicacion:
+  es: El diseño no puede arreglar unos requisitos que chocan ([[leer-los-requisitos]]).
+  en: Design cannot fix requirements that clash ([[leer-los-requisitos|reading requirements]]).

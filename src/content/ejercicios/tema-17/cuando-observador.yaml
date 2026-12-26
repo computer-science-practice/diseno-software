@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: Al cerrar una venta se avisa al almacén. Se había elegido una interfaz con un solo aviso. Ahora
+    también quieren enterarse estadísticas y fidelización, y vendrán más. ¿Qué decisión se revisa?
+  en: When a sale is closed, the warehouse is notified. An interface with a single notice had been chosen.
+    Now statistics and loyalty also want to find out, and there will be more. Which decision is reviewed?
+opciones:
+- texto:
+    es: 'El guardado: hacen falta tres repositorios'
+    en: 'Saving: three repositories are needed'
+  porque:
+    es: Guardar no ha cambiado.
+    en: Saving has not changed.
+- texto:
+    es: 'Ninguna: las decisiones apuntadas no se cambian'
+    en: 'None: decisions written down are not changed'
+  porque:
+    es: Se apunta el porqué para saber cuándo deja de valer.
+    en: The reason is written down to know when it is no longer valid.
+- texto:
+    es: 'El aviso: ahora sí compensa un observador'
+    en: 'The notice: an observer is now worth it'
+  correcta: true
+  porque:
+    es: Hay varios interesados y crecen.
+    en: There are several interested parties, and growing.
+- texto:
+    es: 'La venta: tiene que heredar de los tres'
+    en: 'The sale: it has to inherit from all three'
+  porque:
+    es: La venta no es ninguno de ellos.
+    en: The sale is none of them.
+pistas:
+- es: ¿Por qué se descartó antes?
+  en: Why was it ruled out before?
+explicacion:
+  es: El motivo era "solo hay uno", y ya no es verdad ([[decision-de-diseno]], [[observador]]).
+  en: The reason was "there is only one", and it is no longer true ([[decision-de-diseno|design decision]],
+    [[observador|observer]]).

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- efectos-externos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Hucha {\n    private int euros = 10;\n\n    void sacar(int cantidad) {\n        if (cantidad\
+      \ > euros) {\n            throw new IllegalStateException(\"no\");\n        }\n        euros -=\
+      \ cantidad;\n    }\n\n    int euros() {\n        return euros;\n    }\n}\n\nclass Pagar {\n    private\
+      \ final Hucha hucha;\n\n    Pagar(Hucha hucha) {\n        this.hucha = hucha;\n    }\n\n    void\
+      \ pagar(int cantidad) {\n        System.out.println(\"aviso \" + cantidad);\n        hucha.sacar(cantidad);\n\
+      \    }\n}\n\nHucha hucha = new Hucha();\nPagar caso = new Pagar(hucha);\ntry {\n    caso.pagar(6);\n\
+      \    caso.pagar(7);\n} catch (IllegalStateException error) {\n    System.out.println(error.getMessage());\n\
+      }\nSystem.out.println(hucha.euros());\n"
+    en: "class MoneyBox {\n    private int euros = 10;\n\n    void takeOut(int quantity) {\n        if\
+      \ (quantity > euros) {\n            throw new IllegalStateException(\"no\");\n        }\n      \
+      \  euros -= quantity;\n    }\n\n    int euros() {\n        return euros;\n    }\n}\n\nclass Pay\
+      \ {\n    private final MoneyBox moneyBox;\n\n    Pay(MoneyBox moneyBox) {\n        this.moneyBox\
+      \ = moneyBox;\n    }\n\n    void pay(int quantity) {\n        System.out.println(\"notice \" + quantity);\n\
+      \        moneyBox.takeOut(quantity);\n    }\n}\n\nMoneyBox moneyBox = new MoneyBox();\nPay useCase\
+      \ = new Pay(moneyBox);\ntry {\n    useCase.pay(6);\n    useCase.pay(7);\n} catch (IllegalStateException\
+      \ error) {\n    System.out.println(error.getMessage());\n}\nSystem.out.println(moneyBox.euros());"
+opciones:
+- texto:
+    es: '`aviso 6 / no / 4`'
+    en: '`notice 6 / no / 4`'
+  porque:
+    es: El aviso va antes de comprobar.
+    en: The notice comes before checking.
+- texto:
+    es: '`aviso 6 / aviso 7 / no / 10`'
+    en: '`notice 6 / notice 7 / no / 10`'
+  porque:
+    es: El primer pago sí se hizo.
+    en: The first payment was made.
+- texto:
+    es: '`aviso 6 / aviso 7 / -3`'
+    en: '`notice 6 / notice 7 / -3`'
+  porque:
+    es: Con 4 euros no deja sacar 7.
+    en: With 4 euros it does not allow taking 7.
+- texto:
+    es: '`aviso 6 / aviso 7 / no / 4`'
+    en: '`notice 6 / notice 7 / no / 4`'
+  correcta: true
+  porque:
+    es: Se avisa del 7, que no se llega a pagar.
+    en: It notifies about 7, which never gets paid.
+pistas:
+- es: Mira el orden dentro de `pagar`.
+  en: Look at the order inside `pay`.
+explicacion:
+  es: El aviso tenía que ir al final ([[efectos-externos]]).
+  en: The notice should have come at the end ([[efectos-externos|what goes outside]]).

@@ -1,0 +1,65 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- caso-de-cambio
+enunciado:
+  es: En este diseño se quiere avisar también por teléfono en lugar de por correo. Sin contar la raíz
+    de composición, ¿cuántas de las clases **dibujadas** hay que modificar?
+  en: In this design, notices are to be sent by phone instead of by email. Not counting the composition
+    root, how many of the **drawn** classes have to be modified?
+figura:
+  diagrama:
+    entidades:
+      Alquilar:
+        nombre: Alquilar|Rent
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+alquilar(): void|+rent(): void'
+      Avisos:
+        nombre: Avisos|Notices
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+avisar(): void|+notify(): void'
+        estereotipo: interface
+      Alquiler:
+        nombre: Alquiler|Rental
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+total(): int|+total(): int'
+      AvisosPorCorreo:
+        nombre: AvisosPorCorreo|EmailNotices
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Alquilar
+      a: Avisos
+      flecha: a
+    - de: Alquilar
+      a: Alquiler
+      flecha: a
+    jerarquias:
+    - general: Avisos
+      especificas:
+      - AvisosPorCorreo
+      realizacion: true
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: ¿Se modifica algo o se añade?
+  en: Is something modified or added?
+explicacion:
+  es: Se añade una clase que cumple `Avisos` ([[caso-de-cambio]], [[abierto-cerrado]]).
+  en: A class that fulfils `Notices` is added ([[caso-de-cambio|change case]], [[abierto-cerrado|open/closed]]).

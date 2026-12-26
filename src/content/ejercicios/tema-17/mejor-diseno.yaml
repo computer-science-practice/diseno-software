@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: 'Dos diseños cumplen lo mismo. **A**: 9 clases, y un cambio probable toca 1. **B**: 26 clases, y
+    ese mismo cambio toca también 1. ¿Cuál se prefiere?'
+  en: 'Two designs do the same. **A**: 9 classes, and a likely change touches 1. **B**: 26 classes, and
+    that same change also touches 1. Which one is preferred?'
+opciones:
+- texto:
+    es: 'B: cuantas más clases, más desacoplado está todo'
+    en: 'B: the more classes, the more decoupled everything is'
+  porque:
+    es: Puede haber muchas y muy unidas.
+    en: There may be many, closely joined.
+- texto:
+    es: 'Da igual: solo importa que el programa funcione'
+    en: 'It does not matter: only that the program works'
+  porque:
+    es: También hay que mantenerlo.
+    en: It also has to be maintained.
+- texto:
+    es: 'A: aguanta igual el cambio y hay menos que entender'
+    en: 'A: it takes the change just as well and there is less to understand'
+  correcta: true
+  porque:
+    es: Las 17 de más no dan nada.
+    en: The extra 17 give nothing.
+- texto:
+    es: 'B: seguro que tiene más patrones, y eso es mejor'
+    en: 'B: it surely has more patterns, and that is better'
+  porque:
+    es: Los patrones no puntúan.
+    en: Patterns do not score points.
+pistas:
+- es: ¿Qué se gana con las clases de más?
+  en: What is gained with the extra classes?
+explicacion:
+  es: Lo más sencillo que aguante lo probable ([[revisar-un-diseno]], [[exceso-de-patrones]]).
+  en: The simplest thing that takes what is likely ([[revisar-un-diseno|reviewing a design]], [[exceso-de-patrones|too
+    many patterns]]).

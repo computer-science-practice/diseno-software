@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- lo-que-cambia
+enunciado:
+  es: La regla "se puede cancelar hasta el día anterior" se escribe con `LocalDate.now()` dentro de `Reserva`.
+    ¿Qué problema da?
+  en: The rule "it can be cancelled until the day before" is written with `LocalDate.now()` inside `Booking`.
+    What problem does it cause?
+opciones:
+- texto:
+    es: Hace falta una base de datos para tener la fecha
+    en: A database is needed to have the date
+  porque:
+    es: La da el ordenador.
+    en: The computer gives it.
+- texto:
+    es: '`LocalDate` no sabe restar días'
+    en: '`LocalDate` cannot subtract days'
+  porque:
+    es: Sí sabe.
+    en: It can.
+- texto:
+    es: La prueba depende del día en que se ejecute
+    en: The test depends on the day it is run
+  correcta: true
+  porque:
+    es: Mejor recibir la fecha.
+    en: It is better to receive the date.
+- texto:
+    es: La regla deja de estar en el dominio
+    en: The rule is no longer in the domain
+  porque:
+    es: Sigue en `Reserva`.
+    en: It is still in `Booking`.
+pistas:
+- es: ¿Cómo se prueba "el día anterior"?
+  en: How is "the day before" tested?
+explicacion:
+  es: El reloj viene de fuera ([[lo-que-cambia]], [[inyeccion-de-dependencias]]).
+  en: The clock comes from outside ([[lo-que-cambia|looking for what changes]], [[inyeccion-de-dependencias|dependency
+    injection]]).

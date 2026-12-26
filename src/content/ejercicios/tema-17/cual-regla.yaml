@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: ¿Qué frase contiene una **regla** del negocio?
+  en: Which sentence contains a **rule** of the business?
+opciones:
+- texto:
+    es: '"No se pueden tener más de dos pistas"'
+    en: '"No more than two courts can be held"'
+  correcta: true
+  porque:
+    es: Es un límite que alguien comprueba.
+    en: It is a limit that somebody checks.
+- texto:
+    es: '"El programa se escribirá en Java"'
+    en: '"The program will be written in Java"'
+  porque:
+    es: Es una decisión técnica.
+    en: It is a technical decision.
+- texto:
+    es: '"La pantalla será de color verde"'
+    en: '"The screen will be green"'
+  porque:
+    es: Es de presentación.
+    en: It belongs to presentation.
+- texto:
+    es: '"El club tiene socios y pistas"'
+    en: '"The club has members and courts"'
+  porque:
+    es: Solo nombra cosas.
+    en: It only names things.
+pistas:
+- es: Busca "no puede", "hasta", "solo si".
+  en: Look for "cannot", "up to", "only if".
+explicacion:
+  es: Las reglas van al dominio ([[leer-los-requisitos]]).
+  en: Rules go into the domain ([[leer-los-requisitos|reading requirements]]).

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: En un aparcamiento, los coches pagan 2 € por hora; las motos, 1 €; y los camiones, 4 €. Todos se
+    calculan igual. ¿Qué es lo más sencillo?
+  en: In a car park, cars pay €2 per hour; motorbikes, €1; and lorries, €4. They are all calculated in
+    the same way. What is simplest?
+opciones:
+- texto:
+    es: Un decorador por cada euro de más
+    en: A decorator for each extra euro
+  porque:
+    es: No tiene sentido.
+    en: It makes no sense.
+- texto:
+    es: Una estrategia para cada tipo de vehículo
+    en: A strategy for each type of vehicle
+  porque:
+    es: Serían tres clases iguales con otro número.
+    en: They would be three identical classes with another number.
+- texto:
+    es: Un método plantilla con tres subclases
+    en: A template method with three subclasses
+  porque:
+    es: No hay pasos distintos.
+    en: There are no different steps.
+- texto:
+    es: Un atributo con el precio por hora
+    en: An attribute with the price per hour
+  correcta: true
+  porque:
+    es: Solo cambia un número.
+    en: Only a number changes.
+pistas:
+- es: ¿Cambia la forma de calcular?
+  en: Does the way of calculating change?
+explicacion:
+  es: Los datos no necesitan clases nuevas ([[decision-de-diseno]], [[exceso-de-patrones]]).
+  en: Data does not need new classes ([[decision-de-diseno|design decision]], [[exceso-de-patrones|too
+    many patterns]]).

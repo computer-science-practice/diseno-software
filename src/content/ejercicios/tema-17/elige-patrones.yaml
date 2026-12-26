@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: 'Un editor de música tiene que: **(1)** deshacer; **(2)** agrupar pistas dentro de grupos, que pueden
+    tener otros grupos; **(3)** guardar con una biblioteca ajena de métodos raros. ¿Qué patrones, en orden?'
+  en: 'A music editor has to: **(1)** undo; **(2)** group tracks into groups, which may hold other groups;
+    **(3)** save with somebody else''s library with odd methods. Which patterns, in order?'
+opciones:
+- texto:
+    es: Estado, objeto compuesto y adaptador
+    en: State, composite and adapter
+  porque:
+    es: Deshacer pide recordar cada acción.
+    en: Undoing requires remembering each action.
+- texto:
+    es: Observador, decorador y representante
+    en: Observer, decorator and proxy
+  porque:
+    es: Ninguno resuelve el suyo.
+    en: None solves its own.
+- texto:
+    es: Orden, objeto compuesto y adaptador
+    en: Command, composite and adapter
+  correcta: true
+  porque:
+    es: Un problema, un patrón.
+    en: One problem, one pattern.
+- texto:
+    es: Orden, decorador y fachada
+    en: Command, decorator and facade
+  porque:
+    es: Un grupo tiene varios hijos, y hay que traducir.
+    en: A group has several children, and translation is needed.
+pistas:
+- es: Acción guardada, árbol, traducción.
+  en: Stored action, tree, translation.
+explicacion:
+  es: Cada problema tiene el suyo ([[decision-de-diseno]], [[patron-orden]], [[patron-compuesto]], [[adaptador]]).
+  en: Each problem has its own ([[decision-de-diseno|design decision]], [[patron-orden|command]], [[patron-compuesto|composite]],
+    [[adaptador|adapter]]).

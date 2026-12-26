@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: '"Se admite hasta las 20:00, incluida". ¿Qué escribe este programa?'
+  en: '"Entry is allowed until 20:00, inclusive". What does this program print?'
+figura:
+  java:
+    es: "class Puerta {\n    private final LocalTime cierre;\n\n    Puerta(LocalTime cierre) {\n     \
+      \   this.cierre = cierre;\n    }\n\n    boolean admite(LocalTime hora) {\n        return hora.isBefore(cierre);\n\
+      \    }\n}\n\nPuerta puerta = new Puerta(LocalTime.of(20, 0));\nSystem.out.println(puerta.admite(LocalTime.of(19,\
+      \ 59)));\nSystem.out.println(puerta.admite(LocalTime.of(20, 0)));\nSystem.out.println(puerta.admite(LocalTime.of(20,\
+      \ 1)));\n"
+    en: "class Door {\n    private final LocalTime closing;\n\n    Door(LocalTime closing) {\n       \
+      \ this.closing = closing;\n    }\n\n    boolean allows(LocalTime hour) {\n        return hour.isBefore(closing);\n\
+      \    }\n}\n\nDoor door = new Door(LocalTime.of(20, 0));\nSystem.out.println(door.allows(LocalTime.of(19,\
+      \ 59)));\nSystem.out.println(door.allows(LocalTime.of(20, 0)));\nSystem.out.println(door.allows(LocalTime.of(20,\
+      \ 1)));"
+opciones:
+- texto:
+    es: '`true / true / true`: no cumple el requisito'
+    en: '`true / true / true`: it does not meet the requirement'
+  porque:
+    es: Las 20:01 no están antes.
+    en: 20:01 is not before.
+- texto:
+    es: '`false / true / false`: no cumple el requisito'
+    en: '`false / true / false`: it does not meet the requirement'
+  porque:
+    es: Las 19:59 sí están antes.
+    en: 19:59 is before.
+- texto:
+    es: '`true / true / false`: cumple el requisito'
+    en: '`true / true / false`: it meets the requirement'
+  porque:
+    es: Eso daría `!hora.isAfter(cierre)`.
+    en: '`!hour.isAfter(closing)` would give that.'
+- texto:
+    es: '`true / false / false`: no cumple el requisito'
+    en: '`true / false / false`: it does not meet the requirement'
+  correcta: true
+  porque:
+    es: '`isBefore` deja fuera las 20:00.'
+    en: '`isBefore` leaves out 20:00.'
+pistas:
+- es: ¿Son las 20:00 anteriores a las 20:00?
+  en: Is 20:00 before 20:00?
+explicacion:
+  es: Los extremos se preguntan y se prueban ([[leer-los-requisitos]]).
+  en: The ends are asked about and tested ([[leer-los-requisitos|reading requirements]]).

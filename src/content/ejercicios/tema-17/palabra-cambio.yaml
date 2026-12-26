@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-cambia
+enunciado:
+  es: ¿Qué palabra de un requisito avisa de que algo va a cambiar?
+  en: Which word in a requirement warns that something is going to change?
+opciones:
+- texto:
+    es: '"El cliente **pide** platos"'
+    en: '"The customer **orders** dishes"'
+  porque:
+    es: Es una operación.
+    en: It is an operation.
+- texto:
+    es: '"**Siempre** se imprime un recibo"'
+    en: '"A receipt is **always** printed"'
+  porque:
+    es: Dice que es fijo.
+    en: It says it is fixed.
+- texto:
+    es: '"**De momento**, se paga en efectivo"'
+    en: '"**For now**, payment is in cash"'
+  correcta: true
+  porque:
+    es: Anuncia otras formas de pago.
+    en: It announces other forms of payment.
+- texto:
+    es: '"**Cada** mesa tiene un número"'
+    en: '"**Each** table has a number"'
+  porque:
+    es: Describe el dominio.
+    en: It describes the domain.
+pistas:
+- es: ¿Cuál tiene fecha de caducidad?
+  en: Which one has an expiry date?
+explicacion:
+  es: Ahí conviene una interfaz ([[lo-que-cambia]]).
+  en: An interface is a good idea there ([[lo-que-cambia|looking for what changes]]).

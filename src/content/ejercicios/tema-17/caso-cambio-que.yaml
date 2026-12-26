@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caso-de-cambio
+enunciado:
+  es: ¿Qué es un caso de cambio?
+  en: What is a change case?
+opciones:
+- texto:
+    es: Un requisito que el cliente ha retirado
+    en: A requirement the customer has withdrawn
+  porque:
+    es: Es uno que podría llegar.
+    en: It is one that might arrive.
+- texto:
+    es: Una prueba automática que ya no funciona
+    en: An automatic test that no longer works
+  porque:
+    es: No se ejecuta.
+    en: It is not run.
+- texto:
+    es: La pregunta "si pidieran esto, ¿qué tocaría?"
+    en: The question "if they asked for this, what would I touch?"
+  correcta: true
+  porque:
+    es: Prueba el diseño sin escribir código.
+    en: It tests the design without writing code.
+- texto:
+    es: Una clase que guarda los cambios de otra
+    en: A class that keeps the changes of another
+  porque:
+    es: No es una clase.
+    en: It is not a class.
+pistas:
+- es: Es una pregunta sobre el futuro.
+  en: It is a question about the future.
+explicacion:
+  es: Cuantas menos clases, mejor ([[caso-de-cambio]]).
+  en: The fewer classes, the better ([[caso-de-cambio|change case]]).

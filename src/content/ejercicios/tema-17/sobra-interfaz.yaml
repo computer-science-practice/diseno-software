@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: 'Al repasar, nadie sabe para qué está la interfaz `Calculable`: tiene una sola clase, no se usa
+    en las pruebas y no se espera otra. ¿Qué se hace?'
+  en: 'When reviewing, nobody knows what the interface `Calculable` is for: it has a single class, it
+    is not used in tests and no other is expected. What should be done?'
+opciones:
+- texto:
+    es: Convertirla en una instancia única
+    en: Turn it into a singleton
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Crear una segunda clase para que tenga sentido
+    en: Create a second class so that it makes sense
+  porque:
+    es: Sería añadir más código sin motivo.
+    en: It would be adding more code for no reason.
+- texto:
+    es: Dejarla, porque una interfaz nunca molesta
+    en: Leave it, because an interface never gets in the way
+  porque:
+    es: Hay que leerla y mantenerla.
+    en: It has to be read and maintained.
+- texto:
+    es: Quitarla
+    en: Remove it
+  correcta: true
+  porque:
+    es: No resuelve ningún problema.
+    en: It solves no problem.
+pistas:
+- es: ¿Qué problema resuelve?
+  en: What problem does it solve?
+explicacion:
+  es: Lo que nadie necesita, sobra ([[revisar-un-diseno]]).
+  en: What nobody needs should go ([[revisar-un-diseno|reviewing a design]]).

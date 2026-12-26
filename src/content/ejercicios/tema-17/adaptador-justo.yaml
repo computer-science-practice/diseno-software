@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: La empresa de transporte da una clase con el método `alta(double kilos, String destino)`, y nuestro
+    dominio trabaja en gramos. ¿Qué se pone entre los dos?
+  en: The transport company provides a class with the method `enter(double kilos, String post)`, and our
+    domain works in grams. What is put between them?
+opciones:
+- texto:
+    es: Un observador que avisa a la empresa del paquete
+    en: An observer that notifies the company about the parcel
+  porque:
+    es: No arregla las unidades.
+    en: It does not fix the units.
+- texto:
+    es: Una interfaz nuestra y un adaptador que la cumple
+    en: An interface of our own and an adapter that fulfils it
+  correcta: true
+  porque:
+    es: Traduce el nombre y las unidades.
+    en: It translates the name and the units.
+- texto:
+    es: Un decorador que añade los kilos al paquete
+    en: A decorator that adds the kilos to the parcel
+  porque:
+    es: 'No se añade nada: se traduce.'
+    en: 'Nothing is added: it is translated.'
+- texto:
+    es: 'Nada: el dominio pasa a trabajar en kilos'
+    en: 'Nothing: the domain starts working in kilos'
+  porque:
+    es: Otra empresa podría usar libras.
+    en: Another company might use pounds.
+pistas:
+- es: ¿Qué patrón traduce?
+  en: Which pattern translates?
+explicacion:
+  es: Lo de fuera no cambia nuestro dominio ([[decision-de-diseno]], [[adaptador]]).
+  en: What is outside does not change our domain ([[decision-de-diseno|design decision]], [[adaptador|adapter]]).

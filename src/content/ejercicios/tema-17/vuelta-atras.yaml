@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-los-requisitos-al-diseno
+enunciado:
+  es: ¿Verdadero o falso? Si al escribir el código se ve un fallo en el diseño, hay que terminar el código
+    igualmente y no tocar el diseño.
+  en: True or false? If a mistake in the design is seen while writing the code, the code must be finished
+    anyway without touching the design.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Los pasos se hacen una sola vez?
+  en: Are the steps done only once?
+explicacion:
+  es: Se vuelve atrás y se corrige ([[de-los-requisitos-al-diseno]]).
+  en: We go back and correct it ([[de-los-requisitos-al-diseno|from requirements to design]]).

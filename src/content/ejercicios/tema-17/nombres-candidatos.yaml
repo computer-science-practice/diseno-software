@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: '"Cada **socio** tiene un **carné** y puede reservar **pistas**". ¿Qué son las palabras en negrita
+    para el diseño?'
+  en: '"Each **member** has a **card** and can book **courts**". What are the words in bold for the design?'
+opciones:
+- texto:
+    es: Patrones que hay que aplicar
+    en: Patterns to be applied
+  porque:
+    es: El texto no pide patrones.
+    en: The text does not ask for patterns.
+- texto:
+    es: Operaciones de alguna clase
+    en: Operations of some class
+  porque:
+    es: Esas salen de los verbos.
+    en: Those come from verbs.
+- texto:
+    es: Reglas que hay que comprobar
+    en: Rules to be checked
+  porque:
+    es: Esas salen de las condiciones.
+    en: Those come from conditions.
+- texto:
+    es: Candidatas a clases o a atributos
+    en: Candidates for classes or attributes
+  correcta: true
+  porque:
+    es: Los nombres señalan cosas.
+    en: Nouns point to things.
+pistas:
+- es: ¿Son nombres, verbos o condiciones?
+  en: Are they nouns, verbs or conditions?
+explicacion:
+  es: El verbo es "reservar" ([[leer-los-requisitos]]).
+  en: The verb is "book" ([[leer-los-requisitos|reading requirements]]).

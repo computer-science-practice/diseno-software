@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- refactorizar-hacia-un-patron
+enunciado:
+  es: En ese mismo tipo de aparcamiento, que cobra un precio fijo por hora según el vehículo, los abonados
+    pasan a pagar por mes, sin contar horas. ¿Qué conviene ahora?
+  en: In a car park that charges a fixed price per hour depending on the vehicle, subscribers now pay
+    by the month, without counting hours. What is best now?
+opciones:
+- texto:
+    es: Preguntar por el tipo en cada sitio donde se cobra
+    en: Asking about the type in each place that charges
+  porque:
+    es: El cambio quedaría disperso.
+    en: The change would be scattered.
+- texto:
+    es: Copiar la clase entera y cambiar el cálculo
+    en: Copying the whole class and changing the calculation
+  porque:
+    es: Repite todo lo demás.
+    en: It repeats everything else.
+- texto:
+    es: Refactorizar hacia una estrategia de cobro
+    en: Refactoring towards a charging strategy
+  correcta: true
+  porque:
+    es: Ya hay dos formas de calcular.
+    en: There are now two ways of calculating.
+- texto:
+    es: Poner a los abonados un precio por hora de 0
+    en: Giving subscribers a price per hour of 0
+  porque:
+    es: No cobraría el mes.
+    en: It would not charge for the month.
+pistas:
+- es: ¿Qué ha dejado de ser igual para todos?
+  en: What is no longer the same for everybody?
+explicacion:
+  es: Ha llegado el cambio que pide el patrón ([[refactorizar-hacia-un-patron]]).
+  en: The change that calls for the pattern has arrived ([[refactorizar-hacia-un-patron|refactoring towards
+    a pattern]]).

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refactorizar-hacia-un-patron
+enunciado:
+  es: Se mueve un cálculo de `Tarifa` a una estrategia y, a la vez, se corrige un redondeo y se añade
+    otra tarifa. Falla una prueba. ¿Qué se hizo mal?
+  en: A calculation is moved from `Rate` to a strategy and, at the same time, a rounding is corrected
+    and another rate is added. A test fails. What was done wrong?
+opciones:
+- texto:
+    es: 'Usar una estrategia: con ella siempre fallan las pruebas'
+    en: 'Using a strategy: tests always fail with it'
+  porque:
+    es: Mover sin cambiar no rompe nada.
+    en: Moving without changing breaks nothing.
+- texto:
+    es: 'Tener pruebas: al refactorizar hay que quitarlas'
+    en: 'Having tests: they have to be removed on refactoring'
+  porque:
+    es: Son las que han avisado.
+    en: They are what gave the warning.
+- texto:
+    es: 'Juntar tres cambios: no se sabe cuál la ha roto'
+    en: 'Mixing three changes: we do not know which one broke it'
+  correcta: true
+  porque:
+    es: Cada paso, con sus pruebas.
+    en: Each step, with its tests.
+- texto:
+    es: 'Corregir el redondeo: los errores se dejan como estaban'
+    en: 'Correcting the rounding: errors are left as they were'
+  porque:
+    es: Se corrige, pero aparte.
+    en: It is corrected, but separately.
+pistas:
+- es: ¿Cuántas cosas cambiaron entre una prueba y otra?
+  en: How many things changed between one test and the next?
+explicacion:
+  es: Refactorizar es no cambiar el resultado ([[refactorizar-hacia-un-patron]]).
+  en: Refactoring means not changing the result ([[refactorizar-hacia-un-patron|refactoring towards a
+    pattern]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-cambia
+enunciado:
+  es: ¿Dónde merece la pena poner una interfaz desde el principio?
+  en: Where is it worth putting an interface from the start?
+opciones:
+- texto:
+    es: Ante cada una de las clases del programa
+    en: In front of each class in the program
+  porque:
+    es: Sería el doble de archivos por nada.
+    en: It would be twice the files for nothing.
+- texto:
+    es: Ante la clase `Direccion`, que solo tiene datos
+    en: In front of the class `Address`, which only has data
+  porque:
+    es: No va a haber dos.
+    en: There will not be two.
+- texto:
+    es: Ante la empresa que envía los paquetes
+    en: In front of the company that ships the parcels
+  correcta: true
+  porque:
+    es: Viene de fuera y puede cambiar.
+    en: It comes from outside and may change.
+- texto:
+    es: Ante la clase `String` de Java
+    en: In front of Java's class `String`
+  porque:
+    es: Es estable.
+    en: It is stable.
+pistas:
+- es: ¿Qué no depende de nosotros?
+  en: What does not depend on us?
+explicacion:
+  es: Lo de fuera y lo que cambia ([[lo-que-cambia]]).
+  en: What is outside and what changes ([[lo-que-cambia|looking for what changes]]).

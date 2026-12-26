@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: El requisito dice "se cobra **solo si** queda sitio". ¿Qué le falta a este diagrama?
+  en: The requirement says "payment is taken **only if** there is room". What is missing from this diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      a:
+        nombre: Ana|Ana
+        actor: true
+      i: :Inscribir|:Enrol
+      c: :Curso|:Course
+      p: :Cobros|:Payments
+    mensajes:
+    - de: a
+      a: i
+      texto: inscribir()|enrol()
+    - de: i
+      a: c
+      texto: quedaSitio()|hasRoom()
+    - de: c
+      a: i
+      texto: respuesta|answer
+      tipo: respuesta
+    - de: i
+      a: p
+      texto: cobrar(40)|charge(40)
+    - de: i
+      a: a
+      texto: respuesta|answer
+      tipo: respuesta
+opciones:
+- texto:
+    es: Un marco `opt` alrededor de `cobrar(40)`
+    en: An `opt` frame around `charge(40)`
+  correcta: true
+  porque:
+    es: El cobro depende de la respuesta.
+    en: The payment depends on the answer.
+- texto:
+    es: Un marco `loop` alrededor de `quedaSitio()`
+    en: A `loop` frame around `hasRoom()`
+  porque:
+    es: Se pregunta una vez.
+    en: It is asked once.
+- texto:
+    es: Que Ana llame a `Curso`
+    en: Ana calling `Course`
+  porque:
+    es: Se saltaría el caso de uso.
+    en: It would skip the use case.
+- texto:
+    es: Que `Cobros` pregunte a `Curso`
+    en: '`Payments` asking `Course`'
+  porque:
+    es: Los cobros no saben de cursos.
+    en: Payments know nothing about courses.
+pistas:
+- es: ¿Se cobra siempre en el dibujo?
+  en: Is payment always taken in the drawing?
+explicacion:
+  es: El diagrama tiene que contar lo mismo que el requisito ([[revisar-un-diseno]], [[marcos-de-secuencia]]).
+  en: The diagram has to say the same as the requirement ([[revisar-un-diseno|reviewing a design]], [[marcos-de-secuencia|sequence
+    frames]]).

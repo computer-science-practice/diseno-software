@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refactorizar-hacia-un-patron
+enunciado:
+  es: Antes de refactorizar, `cuota(8, true)` daba 6 y `cuota(8, false)` daba 8. ¿Está bien hecho el cambio?
+  en: Before refactoring, `fee(8, true)` gave 6 and `fee(8, false)` gave 8. Has the change been made correctly?
+figura:
+  java:
+    es: "interface Descuento {\n    int aplicar(int euros);\n}\n\nclass Joven implements Descuento {\n\
+      \    public int aplicar(int euros) {\n        return euros * 3 / 4;\n    }\n}\n\nclass SinDescuento\
+      \ implements Descuento {\n    public int aplicar(int euros) {\n        return euros;\n    }\n}\n\
+      \nclass Club {\n    int cuota(int euros, Descuento descuento) {\n        return descuento.aplicar(euros);\n\
+      \    }\n}\n\nClub club = new Club();\nSystem.out.println(club.cuota(8, new Joven()) + \" \" + club.cuota(8,\
+      \ new SinDescuento()));\n"
+    en: "interface Discount {\n    int apply(int euros);\n}\n\nclass Young implements Discount {\n   \
+      \ public int apply(int euros) {\n        return euros * 3 / 4;\n    }\n}\n\nclass WithoutDiscount\
+      \ implements Discount {\n    public int apply(int euros) {\n        return euros;\n    }\n}\n\n\
+      class Club {\n    int fee(int euros, Discount discount) {\n        return discount.apply(euros);\n\
+      \    }\n}\n\nClub club = new Club();\nSystem.out.println(club.fee(8, new Young()) + \" \" + club.fee(8,\
+      \ new WithoutDiscount()));"
+opciones:
+- texto:
+    es: 'Sí: da los mismos resultados y ya no hay `boolean`'
+    en: 'Yes: it gives the same results and there is no `boolean` left'
+  correcta: true
+  porque:
+    es: Sale `6 8`.
+    en: It prints `6 8`.
+- texto:
+    es: 'No: ahora los dos pagan lo mismo que antes el joven'
+    en: 'No: now both pay what the young person used to'
+  porque:
+    es: El segundo paga 8.
+    en: The second one pays 8.
+- texto:
+    es: 'No: refactorizar tiene que cambiar algún resultado'
+    en: 'No: refactoring has to change some result'
+  porque:
+    es: Es justo al revés.
+    en: It is just the opposite.
+- texto:
+    es: 'No: el descuento de los jóvenes ya no se aplica'
+    en: 'No: the discount for young people is no longer applied'
+  porque:
+    es: 8 × 3 / 4 = 6.
+    en: 8 × 3 / 4 = 6.
+pistas:
+- es: Calcula las dos cuotas.
+  en: Work out both fees.
+explicacion:
+  es: Además, un descuento nuevo ya no toca `Club` ([[refactorizar-hacia-un-patron]], [[estrategia]]).
+  en: Besides, a new discount no longer touches `Club` ([[refactorizar-hacia-un-patron|refactoring towards
+    a pattern]], [[estrategia|strategy]]).

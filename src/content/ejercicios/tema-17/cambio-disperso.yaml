@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- caso-de-cambio
+enunciado:
+  es: 'Se pregunta "¿y si cambia el IVA?", y la respuesta es: la factura, el tique, la pantalla de la
+    cesta y dos consultas SQL. ¿Qué dice eso del diseño?'
+  en: 'We ask "what if the VAT changes?", and the answer is: the invoice, the receipt, the basket screen
+    and two SQL queries. What does that say about the design?'
+opciones:
+- texto:
+    es: Falta un patrón observador que avise a las cinco
+    en: An observer pattern to notify all five is missing
+  porque:
+    es: Seguiría repetido.
+    en: It would still be repeated.
+- texto:
+    es: 'Está bien repartido: cada parte tiene su propio IVA'
+    en: 'It is well shared out: each part has its own VAT'
+  porque:
+    es: Es el mismo dato cinco veces.
+    en: It is the same data five times.
+- texto:
+    es: 'La regla está repetida: falta un solo sitio que la sepa'
+    en: 'The rule is repeated: a single place that knows it is missing'
+  correcta: true
+  porque:
+    es: Es cirugía dispersa.
+    en: It is shotgun surgery.
+- texto:
+    es: El IVA no puede cambiar, así que no importa
+    en: The VAT cannot change, so it does not matter
+  porque:
+    es: Ha cambiado más de una vez.
+    en: It has changed more than once.
+pistas:
+- es: Un cambio probable, ¿en cuántos sitios?
+  en: A likely change, in how many places?
+explicacion:
+  es: Un caso de cambio lo descubre a tiempo ([[caso-de-cambio]], [[cirugia-dispersa]]).
+  en: A change case finds it in time ([[caso-de-cambio|change case]], [[cirugia-dispersa|shotgun surgery]]).

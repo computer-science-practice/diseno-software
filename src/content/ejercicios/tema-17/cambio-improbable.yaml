@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- caso-de-cambio
+enunciado:
+  es: Un compañero propone preparar la clínica veterinaria para funcionar algún día como hotel. Costaría
+    tres semanas, y nadie lo ha pedido. ¿Qué se contesta?
+  en: A colleague suggests getting the veterinary clinic's program ready to work as a hotel some day.
+    It would take three weeks, and nobody has asked for it. What do we answer?
+opciones:
+- texto:
+    es: Que sí, pero sin decírselo al cliente
+    en: Yes, but without telling the customer
+  porque:
+    es: Lo pagaría sin saberlo.
+    en: They would pay for it unknowingly.
+- texto:
+    es: 'Que no: nunca se piensa en los cambios'
+    en: 'No: changes are never thought about'
+  porque:
+    es: En los probables, sí.
+    en: In the likely ones, they are.
+- texto:
+    es: Que se prepara para lo probable, y lo demás se verá
+    en: We prepare for what is likely; the rest can wait
+  correcta: true
+  porque:
+    es: El coste es seguro, y el beneficio, no.
+    en: The cost is certain, and the benefit is not.
+- texto:
+    es: 'Que sí: un buen diseño aguanta cualquier cambio'
+    en: 'Yes: a good design withstands any change'
+  porque:
+    es: Ninguno lo hace.
+    en: None does.
+pistas:
+- es: ¿Qué cambios merece la pena probar?
+  en: Which changes are worth trying?
+explicacion:
+  es: Un caso de cambio tiene que ser probable ([[caso-de-cambio]], [[sencillez]]).
+  en: A change case has to be likely ([[caso-de-cambio|change case]], [[sencillez|simplicity]]).

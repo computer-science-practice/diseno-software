@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: Los requisitos dicen "los mayores pagan menos", sin decir la edad ni cuánto. ¿Qué se hace?
+  en: The requirements say "older people pay less", without saying the age or how much. What should be
+    done?
+opciones:
+- texto:
+    es: Preguntarlo
+    en: Ask about it
+  correcta: true
+  porque:
+    es: Es una regla del negocio, no del programador.
+    en: It is a rule of the business, not the programmer's.
+- texto:
+    es: Quitar esa frase
+    en: Remove that sentence
+  porque:
+    es: El descuento hace falta.
+    en: The discount is needed.
+- texto:
+    es: Poner 65 años y la mitad
+    en: Put 65 years and half
+  porque:
+    es: Es inventarse la regla.
+    en: That is making up the rule.
+- texto:
+    es: Crear una clase por cada edad
+    en: Create a class for each age
+  porque:
+    es: No resuelve la duda.
+    en: It does not solve the doubt.
+pistas:
+- es: ¿Quién sabe la respuesta?
+  en: Who knows the answer?
+explicacion:
+  es: Lo que no está claro se pregunta ([[leer-los-requisitos]]).
+  en: What is not clear is asked about ([[leer-los-requisitos|reading requirements]]).

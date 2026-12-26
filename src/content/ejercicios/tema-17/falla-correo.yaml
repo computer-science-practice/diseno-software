@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- efectos-externos
+enunciado:
+  es: Tras guardar una reserva, falla el envío del correo de confirmación. ¿Qué es lo más sensato?
+  en: After saving a booking, sending the confirmation email fails. What is most sensible?
+opciones:
+- texto:
+    es: Enviar siempre el correo antes de guardar la reserva
+    en: Always sending the email before saving the booking
+  porque:
+    es: Podría confirmar algo que no existe.
+    en: It could confirm something that does not exist.
+- texto:
+    es: Borrar la reserva y pedir al cliente que empiece otra vez
+    en: Deleting the booking and asking the customer to start again
+  porque:
+    es: Se pierde algo que estaba bien.
+    en: Something that was fine is lost.
+- texto:
+    es: Repetir el caso de uso entero hasta que salga el correo
+    en: Repeating the whole use case until the email goes out
+  porque:
+    es: Haría varias reservas.
+    en: It would make several bookings.
+- texto:
+    es: Mantener la reserva y apuntar el correo para reintentarlo
+    en: Keeping the booking and writing down the email to try again
+  correcta: true
+  porque:
+    es: La reserva es válida sin él.
+    en: The booking is valid without it.
+pistas:
+- es: ¿Qué importa más, la reserva o el correo?
+  en: What matters more, the booking or the email?
+explicacion:
+  es: Lo menos importante no estropea lo demás ([[efectos-externos]]).
+  en: The least important thing does not spoil the rest ([[efectos-externos|what goes outside]]).

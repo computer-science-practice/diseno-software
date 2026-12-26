@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-los-requisitos-al-diseno
+enunciado:
+  es: Se va a diseñar un programa para una clínica veterinaria. ¿Por dónde se empieza?
+  en: A program for a veterinary clinic is going to be designed. Where do we start?
+opciones:
+- texto:
+    es: Por dibujar los botones de la pantalla
+    en: By drawing the screen's buttons
+  porque:
+    es: Es lo que más cambia.
+    en: It is what changes most.
+- texto:
+    es: Por elegir tres o cuatro patrones
+    en: By choosing three or four patterns
+  porque:
+    es: Un patrón resuelve un problema, y aún no hay ninguno.
+    en: A pattern solves a problem, and there is none yet.
+- texto:
+    es: Por leer qué necesita la clínica
+    en: By reading what the clinic needs
+  correcta: true
+  porque:
+    es: Sin eso no se sabe qué problemas hay.
+    en: Without it we do not know what problems there are.
+- texto:
+    es: Por crear las tablas de la base de datos
+    en: By creating the database tables
+  porque:
+    es: El dominio va antes.
+    en: The domain comes first.
+pistas:
+- es: ¿De dónde salen las clases?
+  en: Where do the classes come from?
+explicacion:
+  es: Primero, los requisitos ([[de-los-requisitos-al-diseno]]).
+  en: First, the requirements ([[de-los-requisitos-al-diseno|from requirements to design]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- refactorizar-hacia-un-patron
+enunciado:
+  es: Al refactorizar hacia una estrategia, ¿qué se hace primero?
+  en: When refactoring towards a strategy, what is done first?
+opciones:
+- texto:
+    es: Añadir el cálculo nuevo
+    en: Adding the new calculation
+  porque:
+    es: Va después, con sitio ya hecho.
+    en: It comes later, once there is room for it.
+- texto:
+    es: Borrar las pruebas que había
+    en: Deleting the existing tests
+  porque:
+    es: Son las que avisan de un error.
+    en: They are what warns of a mistake.
+- texto:
+    es: Llevar el cálculo a una clase
+    en: Moving the calculation to a class
+  correcta: true
+  porque:
+    es: El programa sigue haciendo lo mismo.
+    en: The program still does the same.
+- texto:
+    es: Cambiar la pantalla
+    en: Changing the screen
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: Un paso pequeño que no cambia el resultado.
+  en: A small step that does not change the result.
+explicacion:
+  es: Primero, mover; después, añadir ([[refactorizar-hacia-un-patron]]).
+  en: First move, then add ([[refactorizar-hacia-un-patron|refactoring towards a pattern]]).

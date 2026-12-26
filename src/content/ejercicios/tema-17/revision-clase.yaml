@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: ¿Qué es lo **más grave** al repasar esta clase del dominio?
+  en: What is the **most serious** thing when reviewing this domain class?
+figura:
+  java:
+    es: "class Pedido {\n    private final List<Linea> lineas = new ArrayList<>();\n    private final\
+      \ PagoRapido pago = new PagoRapido();\n\n    void cerrar(String tarjeta) {\n        int total =\
+      \ lineas.stream().mapToInt(l -> l.importe()).sum();\n        pago.abono(total, tarjeta);\n    }\n\
+      }\n"
+    en: "class Order {\n    private final List<Line> lines = new ArrayList<>();\n    private final PagoRapido\
+      \ payment = new PagoRapido();\n\n    void close(String card) {\n        int total = lines.stream().mapToInt(l\
+      \ -> l.amount()).sum();\n        payment.credit(total, card);\n    }\n}"
+opciones:
+- texto:
+    es: Crea ella misma la clase de otra empresa
+    en: It creates another company's class itself
+  correcta: true
+  porque:
+    es: Ni se puede probar sin pagar ni cambiar de empresa.
+    en: It cannot be tested without paying, nor the company changed.
+- texto:
+    es: Calcula el total con un `stream`
+    en: It calculates the total with a `stream`
+  porque:
+    es: 'Es la experta: está bien.'
+    en: 'It is the expert: that is fine.'
+- texto:
+    es: Tiene la lista de líneas `private`
+    en: It has the list of lines `private`
+  porque:
+    es: Es lo correcto.
+    en: That is right.
+- texto:
+    es: No tiene una interfaz `Pedidos`
+    en: It has no interface `Orders`
+  porque:
+    es: El pedido no la necesita.
+    en: The order does not need it.
+pistas:
+- es: Busca un `new` de algo de fuera.
+  en: Look for a `new` of something from outside.
+explicacion:
+  es: Pagar es del caso de uso, por una interfaz ([[revisar-un-diseno]], [[new-y-acoplamiento]]).
+  en: Paying belongs to the use case, through an interface ([[revisar-un-diseno|reviewing a design]],
+    [[new-y-acoplamiento|new and coupling]]).

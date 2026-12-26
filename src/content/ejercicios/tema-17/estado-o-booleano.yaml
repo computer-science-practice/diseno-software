@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: Una entrada solo puede estar "válida" o "devuelta", y solo cambia `devolver`. ¿Qué se decide sobre
+    el patrón estado?
+  en: A ticket can only be "valid" or "returned", and only `refund` changes. What is decided about the
+    state pattern?
+opciones:
+- texto:
+    es: 'Usarlo ya: cualquier objeto con estados tiene que llevarlo'
+    en: 'To use it now: any object with states has to have it'
+  porque:
+    es: Dos clases más para un `if`.
+    en: Two more classes for one `if`.
+- texto:
+    es: 'No usarlo: basta un `boolean`, y se revisa si crecen los estados'
+    en: 'Not to use it: a `boolean` is enough, reviewed if states grow'
+  correcta: true
+  porque:
+    es: Son dos casos y un método.
+    en: There are two cases and one method.
+- texto:
+    es: 'Usarlo ya: así la entrada no necesita comprobar nada'
+    en: 'To use it now: that way the ticket need not check anything'
+  porque:
+    es: Lo comprobaría cada estado.
+    en: Each state would check it.
+- texto:
+    es: 'No usarlo nunca: con más estados el `boolean` sirve igual'
+    en: 'Never to use it: with more states the `boolean` still works'
+  porque:
+    es: Un `boolean` solo distingue dos.
+    en: A `boolean` only tells two apart.
+pistas:
+- es: ¿Cuántos estados y cuántos métodos cambian?
+  en: How many states and how many methods change?
+explicacion:
+  es: Se apunta el motivo para saber cuándo revisarlo ([[decision-de-diseno]], [[patron-estado]]).
+  en: The reason is written down to know when to review it ([[decision-de-diseno|design decision]], [[patron-estado|state]]).

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- caso-de-cambio
+enunciado:
+  es: Un informe se hace en `Informe`, y lo usan `Pantalla`, `Correo` e `Impresora`, que llaman a `informe.texto()`.
+    Se pide añadir una línea al final de **todos** los informes. ¿Cuántas de esas cuatro clases hay que
+    modificar?
+  en: A report is made in `Report`, and it is used by `Screen`, `Email` and `Printer`, which call `report.text()`.
+    A line has to be added at the end of **all** reports. How many of those four classes have to be modified?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: ¿Dónde se hace el texto?
+  en: Where is the text made?
+explicacion:
+  es: 'Solo `Informe`: los demás reciben el texto ya hecho ([[caso-de-cambio]], [[ocultacion-de-informacion]]).'
+  en: 'Only `Report`: the others receive the text already made ([[caso-de-cambio|change case]], [[ocultacion-de-informacion|information
+    hiding]]).'

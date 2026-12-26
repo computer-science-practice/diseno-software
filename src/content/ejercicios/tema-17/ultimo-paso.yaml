@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- efectos-externos
+enunciado:
+  es: Un caso de uso comprueba los datos, guarda el pedido y envía un correo. ¿Qué va lo **último**?
+  en: A use case checks the data, saves the order and sends an email. What comes **last**?
+opciones:
+- texto:
+    es: Da igual
+    en: It does not matter
+  porque:
+    es: Un correo enviado no se recupera.
+    en: An email that has been sent cannot be recovered.
+- texto:
+    es: Guardar el pedido
+    en: Saving the order
+  porque:
+    es: Si falla, no hay que haber avisado.
+    en: If it fails, nobody should have been notified.
+- texto:
+    es: Enviar el correo
+    en: Sending the email
+  correcta: true
+  porque:
+    es: No se puede deshacer, y es lo menos importante.
+    en: It cannot be undone, and it is the least important.
+- texto:
+    es: Comprobar los datos
+    en: Checking the data
+  porque:
+    es: Va lo primero.
+    en: It comes first.
+pistas:
+- es: ¿Qué no se puede borrar una vez hecho?
+  en: What cannot be deleted once done?
+explicacion:
+  es: Comprobar, guardar y avisar ([[efectos-externos]]).
+  en: Check, save and notify ([[efectos-externos|what goes outside]]).

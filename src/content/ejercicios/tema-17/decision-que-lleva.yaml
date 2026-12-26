@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decision-de-diseno
+enunciado:
+  es: ¿Qué se apunta de una decisión de diseño?
+  en: What is written down about a design decision?
+opciones:
+- texto:
+    es: Quién tuvo la idea y a qué hora
+    en: Who had the idea and at what time
+  porque:
+    es: No ayuda a entenderla.
+    en: It does not help to understand it.
+- texto:
+    es: El problema, las opciones y el motivo
+    en: The problem, the options and the reason
+  correcta: true
+  porque:
+    es: Así no se vuelve a discutir.
+    en: That way it is not discussed again.
+- texto:
+    es: El código completo de cada opción
+    en: The complete code of each option
+  porque:
+    es: El código ya está en el programa.
+    en: The code is already in the program.
+- texto:
+    es: Solo el nombre del patrón elegido
+    en: Only the name of the chosen pattern
+  porque:
+    es: No dice para qué.
+    en: It does not say what for.
+pistas:
+- es: ¿Qué querría saber quien llegue dentro de un año?
+  en: What would someone arriving in a year want to know?
+explicacion:
+  es: Dos o tres líneas bastan ([[decision-de-diseno]]).
+  en: Two or three lines are enough ([[decision-de-diseno|design decision]]).

@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-los-requisitos-al-diseno
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Curso {\n    private final int plazas;\n    private final List<String> dentro = new ArrayList<>();\n\
+      \    private final List<String> espera = new ArrayList<>();\n\n    Curso(int plazas) {\n       \
+      \ this.plazas = plazas;\n    }\n\n    boolean apuntar(String persona) {\n        if (dentro.size()\
+      \ == plazas) {\n            espera.add(persona);\n            return false;\n        }\n       \
+      \ dentro.add(persona);\n        return true;\n    }\n\n    Optional<String> salir(String persona)\
+      \ {\n        if (!dentro.remove(persona) || espera.isEmpty()) {\n            return Optional.empty();\n\
+      \        }\n        String entra = espera.remove(0);\n        dentro.add(entra);\n        return\
+      \ Optional.of(entra);\n    }\n}\n\nCurso curso = new Curso(2);\nfor (String persona : List.of(\"\
+      Ana\", \"Leo\", \"Eva\", \"Teo\")) {\n    curso.apuntar(persona);\n}\nSystem.out.println(curso.salir(\"\
+      Eva\").orElse(\"-\"));\nSystem.out.println(curso.salir(\"Ana\").orElse(\"-\"));\nSystem.out.println(curso.salir(\"\
+      Eva\").orElse(\"-\"));\nSystem.out.println(curso.salir(\"Leo\").orElse(\"-\"));\n"
+    en: "class Course {\n    private final int places;\n    private final List<String> inner = new ArrayList<>();\n\
+      \    private final List<String> waitingList = new ArrayList<>();\n\n    Course(int places) {\n \
+      \       this.places = places;\n    }\n\n    boolean note(String person) {\n        if (inner.size()\
+      \ == places) {\n            waitingList.add(person);\n            return false;\n        }\n   \
+      \     inner.add(person);\n        return true;\n    }\n\n    Optional<String> exit(String person)\
+      \ {\n        if (!inner.remove(person) || waitingList.isEmpty()) {\n            return Optional.empty();\n\
+      \        }\n        String entering = waitingList.remove(0);\n        inner.add(entering);\n   \
+      \     return Optional.of(entering);\n    }\n}\n\nCourse course = new Course(2);\nfor (String person\
+      \ : List.of(\"Ana\", \"Leo\", \"Eva\", \"Teo\")) {\n    course.note(person);\n}\nSystem.out.println(course.exit(\"\
+      Eva\").orElse(\"-\"));\nSystem.out.println(course.exit(\"Ana\").orElse(\"-\"));\nSystem.out.println(course.exit(\"\
+      Eva\").orElse(\"-\"));\nSystem.out.println(course.exit(\"Leo\").orElse(\"-\"));"
+opciones:
+- texto:
+    es: '`- / Eva / Teo / Ana`'
+    en: '`- / Eva / Teo / Ana`'
+  porque:
+    es: Ana salió y no volvió a la lista.
+    en: Ana left and did not go back to the list.
+- texto:
+    es: '`- / Eva / - / Teo`'
+    en: '`- / Eva / - / Teo`'
+  porque:
+    es: Al salir Eva entra Teo.
+    en: When Eva leaves, Teo gets in.
+- texto:
+    es: '`- / Eva / Teo / -`'
+    en: '`- / Eva / Teo / -`'
+  correcta: true
+  porque:
+    es: La primera vez, Eva aún esperaba.
+    en: The first time, Eva was still waiting.
+- texto:
+    es: '`Teo / Eva / - / -`'
+    en: '`Teo / Eva / - / -`'
+  porque:
+    es: Eva no está dentro al principio.
+    en: Eva is not in at the start.
+pistas:
+- es: Apunta quién está dentro y quién espera.
+  en: Write down who is in and who is waiting.
+explicacion:
+  es: La regla de la espera está en el dominio, sin avisos ni tablas ([[de-los-requisitos-al-diseno]]).
+  en: The waiting rule is in the domain, without notices or tables ([[de-los-requisitos-al-diseno|from
+    requirements to design]]).

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: 'Empareja en orden con su capa: **(1)** "una multa crece 1 € al día"; **(2)** "el importe se enseña
+    en rojo"; **(3)** "buscar el préstamo, calcular la multa, guardarla".'
+  en: 'Match in order with their layer: **(1)** "a fine grows by €1 a day"; **(2)** "the amount is shown
+    in red"; **(3)** "find the loan, calculate the fine, save it".'
+opciones:
+- texto:
+    es: Dominio, aplicación, datos
+    en: Domain, application, data
+  porque:
+    es: El color es de la presentación.
+    en: The colour belongs to presentation.
+- texto:
+    es: Aplicación, presentación, datos
+    en: Application, presentation, data
+  porque:
+    es: La regla es del dominio, y los pasos no son SQL.
+    en: The rule belongs to the domain, and the steps are not SQL.
+- texto:
+    es: Presentación, dominio, aplicación
+    en: Presentation, domain, application
+  porque:
+    es: Las dos primeras están cambiadas.
+    en: The first two are swapped.
+- texto:
+    es: Dominio, presentación, aplicación
+    en: Domain, presentation, application
+  correcta: true
+  porque:
+    es: Regla, aspecto y pasos.
+    en: Rule, appearance and steps.
+pistas:
+- es: Regla, aspecto, pasos.
+  en: Rule, appearance, steps.
+explicacion:
+  es: Cada cosa en su sitio ([[revisar-un-diseno]], [[que-va-en-cada-capa]]).
+  en: Each thing in its place ([[revisar-un-diseno|reviewing a design]], [[que-va-en-cada-capa|what goes
+    in each layer]]).

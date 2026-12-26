@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: ¿Qué descripción de una clase es mala señal?
+  en: Which description of a class is a bad sign?
+opciones:
+- texto:
+    es: '"Calcula el sueldo y además lo envía al banco"'
+    en: '"It calculates the salary and also sends it to the bank"'
+  correcta: true
+  porque:
+    es: Son dos trabajos.
+    en: They are two jobs.
+- texto:
+    es: '"Traduce al idioma del banco"'
+    en: '"It translates into the bank''s language"'
+  porque:
+    es: Es un adaptador.
+    en: It is an adapter.
+- texto:
+    es: '"Guarda y busca empleados por su número"'
+    en: '"It saves and looks up employees by number"'
+  porque:
+    es: 'Es un repositorio: un solo asunto.'
+    en: 'It is a repository: a single matter.'
+- texto:
+    es: '"Calcula el sueldo de cada empleado del mes"'
+    en: '"It calculates the salary of each employee"'
+  porque:
+    es: Es uno solo.
+    en: It is just one.
+pistas:
+- es: Busca "y además".
+  en: Look for "and also".
+explicacion:
+  es: Una clase, una frase ([[revisar-un-diseno]], [[responsabilidad-unica]]).
+  en: One class, one sentence ([[revisar-un-diseno|reviewing a design]], [[responsabilidad-unica|single
+    responsibility]]).

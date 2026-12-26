@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-los-requisitos-al-diseno
+enunciado:
+  es: ¿Qué clase es la que **sigue los pasos** (buscar, pedir, guardar, avisar) sin calcular nada?
+  en: Which class **follows the steps** (find, ask, save, notify) without calculating anything?
+opciones:
+- texto:
+    es: El repositorio
+    en: The repository
+  porque:
+    es: Solo busca y guarda.
+    en: It only looks up and saves.
+- texto:
+    es: La del caso de uso
+    en: The use case's one
+  correcta: true
+  porque:
+    es: Se lee como el requisito.
+    en: It reads like the requirement.
+- texto:
+    es: La entidad principal del dominio
+    en: The main entity of the domain
+  porque:
+    es: Tiene las reglas, no los pasos.
+    en: It has the rules, not the steps.
+- texto:
+    es: La raíz de composición
+    en: The composition root
+  porque:
+    es: Solo crea y une los objetos.
+    en: It only creates and joins the objects.
+pistas:
+- es: ¿Cómo se llama la clase `DevolverEntrada`?
+  en: What kind of class is `RefundTicket`?
+explicacion:
+  es: Coordina y no decide ([[de-los-requisitos-al-diseno]], [[capa-de-aplicacion]]).
+  en: It coordinates and does not decide ([[de-los-requisitos-al-diseno|from requirements to design]],
+    [[capa-de-aplicacion|application layer]]).

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- efectos-externos
+enunciado:
+  es: Trasladar a un paciente cambia la habitación vieja y la nueva, y después avisa a la familia. ¿Cómo
+    se organiza?
+  en: Moving a patient changes the old room and the new one, and then the family is notified. How is it
+    organised?
+opciones:
+- texto:
+    es: El aviso primero y, si la familia contesta, las habitaciones
+    en: The notice first and, if the family replies, the rooms
+  porque:
+    es: No lo pide nadie.
+    en: Nobody asks for that.
+- texto:
+    es: Una transacción para cada habitación y, entre las dos, el aviso
+    en: One transaction for each room and, between them, the notice
+  porque:
+    es: Podría quedar a medias.
+    en: It could be left halfway.
+- texto:
+    es: El aviso y las dos habitaciones, todo en la misma transacción
+    en: The notice and both rooms, all in the same transaction
+  porque:
+    es: El aviso no se deshace.
+    en: The notice is not undone.
+- texto:
+    es: Las dos habitaciones en una transacción y, después, el aviso
+    en: Both rooms in one transaction and, afterwards, the notice
+  correcta: true
+  porque:
+    es: Nunca queda en dos sitios ni en ninguno.
+    en: The patient is never in two places or none.
+pistas:
+- es: ¿Qué se puede deshacer y qué no?
+  en: What can be undone and what cannot?
+explicacion:
+  es: Todo o nada dentro; lo de fuera, al final ([[efectos-externos]], [[unidad-de-trabajo]]).
+  en: All or nothing inside; what is outside, at the end ([[efectos-externos|what goes outside]], [[unidad-de-trabajo|unit
+    of work]]).

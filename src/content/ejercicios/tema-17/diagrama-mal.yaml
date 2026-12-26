@@ -1,0 +1,78 @@
+tipo: test
+dificultad: media
+conceptos:
+- revisar-un-diseno
+enunciado:
+  es: ¿Qué flecha de este diseño está al revés de lo que conviene?
+  en: Which arrow in this design goes the opposite way from what is best?
+figura:
+  diagrama:
+    entidades:
+      Pedido:
+        nombre: Pedido|Order
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-total: int|-total: int'
+        operaciones:
+        - '+cerrar(): void|+close(): void'
+      PedidosSql:
+        nombre: PedidosSql|SqlOrders
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+guardar(p: Pedido): void|+save(p: Order): void'
+      Producto:
+        nombre: Producto|Product
+        en:
+        - 0.0
+        - 1.0
+        atributos:
+        - '-precio: int|-price: int'
+        operaciones: []
+    relaciones:
+    - de: Pedido
+      a: PedidosSql
+      flecha: a
+    - de: Pedido
+      a: Producto
+      flecha: a
+      m:
+      - '*'
+      - '*'
+opciones:
+- texto:
+    es: Ninguna
+    en: Neither
+  porque:
+    es: Una sale del dominio hacia los datos.
+    en: One goes from the domain to the data.
+- texto:
+    es: '`Pedido` hacia `Producto`'
+    en: '`Order` to `Product`'
+  porque:
+    es: Las dos son del dominio.
+    en: Both belong to the domain.
+- texto:
+    es: Las dos
+    en: Both of them
+  porque:
+    es: Una es correcta.
+    en: One is correct.
+- texto:
+    es: '`Pedido` hacia `PedidosSql`'
+    en: '`Order` to `SqlOrders`'
+  correcta: true
+  porque:
+    es: El dominio no debe conocer la base de datos.
+    en: The domain should not know the database.
+pistas:
+- es: ¿Qué clase es de otra capa?
+  en: Which class belongs to another layer?
+explicacion:
+  es: Las dependencias apuntan al dominio ([[revisar-un-diseno]], [[dominio-en-el-centro]]).
+  en: Dependencies point to the domain ([[revisar-un-diseno|reviewing a design]], [[dominio-en-el-centro|domain
+    at the centre]]).

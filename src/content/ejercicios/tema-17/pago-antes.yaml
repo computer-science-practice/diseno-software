@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- efectos-externos
+enunciado:
+  es: Un caso de uso devuelve el dinero por una empresa externa y **después** guarda que la entrada está
+    devuelta. El guardado falla y el usuario lo intenta otra vez. ¿Qué pasa?
+  en: A use case refunds the money through an external company and **then** saves that the ticket is returned.
+    Saving fails and the user tries again. What happens?
+opciones:
+- texto:
+    es: La transacción anula el primer pago
+    en: The transaction cancels the first payment
+  porque:
+    es: La base de datos no llega a la otra empresa.
+    en: The database does not reach the other company.
+- texto:
+    es: Se devuelve el dinero dos veces
+    en: The money is refunded twice
+  correcta: true
+  porque:
+    es: No quedó constancia de la primera.
+    en: There was no record of the first time.
+- texto:
+    es: El segundo intento dice "ya devuelta"
+    en: The second attempt says "already returned"
+  porque:
+    es: Eso no se llegó a guardar.
+    en: That was never saved.
+- texto:
+    es: No se devuelve nada
+    en: Nothing is refunded
+  porque:
+    es: El primer pago salió.
+    en: The first payment went out.
+pistas:
+- es: ¿Qué recuerda la base de datos?
+  en: What does the database remember?
+explicacion:
+  es: Por eso se guarda antes ([[efectos-externos]], [[unidad-de-trabajo]]).
+  en: That is why we save first ([[efectos-externos|what goes outside]], [[unidad-de-trabajo|unit of work]]).

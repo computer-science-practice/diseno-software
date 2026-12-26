@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-los-requisitos
+enunciado:
+  es: '"Un préstamo se puede ampliar una vez, si el libro no está pedido por otra persona". `Prestamo`
+    sabe si ya se amplió, y `Libro`, si está pedido. ¿Cómo se reparte la regla?'
+  en: '"A loan can be extended once, if the book has not been requested by someone else". `Loan` knows
+    whether it was already extended, and `Book`, whether it is requested. How is the rule shared out?'
+opciones:
+- texto:
+    es: '`Prestamo` mira lo suyo y pregunta a su `Libro`'
+    en: '`Loan` checks its own part and asks its `Book`'
+  correcta: true
+  porque:
+    es: Cada uno contesta de lo que sabe.
+    en: Each one answers about what it knows.
+- texto:
+    es: El repositorio no devuelve los no ampliables
+    en: The repository does not return those not extendable
+  porque:
+    es: Escondería la regla en una consulta.
+    en: It would hide the rule in a query.
+- texto:
+    es: La pantalla pide los dos datos y decide
+    en: The screen asks for both pieces of data and decides
+  porque:
+    es: La regla se escaparía del dominio.
+    en: The rule would leak out of the domain.
+- texto:
+    es: '`Libro` guarda cuántas veces se amplió'
+    en: '`Book` keeps how many times it was extended'
+  porque:
+    es: Es un dato del préstamo.
+    en: It is a piece of data about the loan.
+pistas:
+- es: ¿Quién tiene cada dato?
+  en: Who has each piece of data?
+explicacion:
+  es: Experto en información ([[leer-los-requisitos]], [[experto-en-informacion]]).
+  en: Information expert ([[leer-los-requisitos|reading requirements]], [[experto-en-informacion|information
+    expert]]).
