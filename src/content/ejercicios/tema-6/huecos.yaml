@@ -3,7 +3,8 @@ dificultad: media
 conceptos:
 - asociacion-historica
 enunciado:
-  es: En ese historial solo se guarda el "desde". ¿Qué situación **no** se puede representar?
+  es: Un historial solo guarda el "desde" de cada valor, y cada uno acaba cuando empieza el siguiente.
+    ¿Qué situación **no** se puede representar?
   en: A history keeps only the "from" of each value, and each one ends when the next one starts. Which
     situation **cannot** be represented?
 opciones:
