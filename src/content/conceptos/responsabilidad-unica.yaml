@@ -1,0 +1,13 @@
+nombre: { es: "Responsabilidad única", en: "Single responsibility" }
+tipo: regla
+definicion:
+  es: "Una clase debe tener un solo motivo para cambiar: que solo una persona o departamento pueda pedir cambios en ella."
+  en: "A class should have a single reason to change: only one person or department can ask for changes in it."
+ejemplo:
+  es: "Entrada calcula el precio e ImpresoraEntradas decide cómo se imprime."
+  en: "Ticket computes the price and TicketPrinter decides how it is printed."
+alias: { es: ["SRP", "principio de responsabilidad única"], en: ["SRP", "single responsibility principle"] }
+relacionados: [cohesion, separacion-de-intereses, solid]
+errores:
+  - es: "Entenderlo como que una clase solo puede tener un método."
+    en: "Taking it to mean that a class can only have one method."

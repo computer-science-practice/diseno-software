@@ -1,0 +1,13 @@
+nombre: { es: "Sustitución de Liskov", en: "Liskov substitution" }
+tipo: regla
+definicion:
+  es: "Donde se espera un objeto de una clase, uno de cualquier subclase tiene que funcionar igual de bien: no pide más, no promete menos y no lanza excepciones inesperadas."
+  en: "Where an object of a class is expected, one of any subclass has to work just as well: it does not ask for more, does not promise less and does not throw unexpected exceptions."
+ejemplo:
+  es: "Una tarjeta regalo que no se puede recargar no puede heredar de un monedero recargable."
+  en: "A gift card that cannot be topped up cannot inherit from a rechargeable wallet."
+alias: { es: ["LSP", "principio de sustitución"], en: ["LSP", "substitution principle"] }
+relacionados: [contrato-de-un-metodo, solid, { id: programacion-orientada-objetos/cuando-heredar, nombre: { es: "Cuándo heredar", en: "When to inherit" } }]
+errores:
+  - es: "Creer que basta con que compile."
+    en: "Believing that compiling is enough."

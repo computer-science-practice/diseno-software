@@ -1,0 +1,21 @@
+entidades:
+  Reservas:
+    nombre: Reservas|Bookings
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+reservar(butaca: int): void|+book(seat: int): void'
+  Correo:
+    nombre: Correo|Email
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+enviar(texto: String): void|+send(text: String): void'
+relaciones:
+- de: Reservas
+  a: Correo
+  flecha: a

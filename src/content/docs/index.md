@@ -38,7 +38,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 1. [Qué es diseñar bien: acoplamiento y cohesión](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. [Diagramas de diseño: clases y secuencia](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
-3. Principios SOLID
+3. [Principios SOLID](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
 4. Otros principios y señales de mal diseño
 5. Qué es un patrón y cómo se elige
 

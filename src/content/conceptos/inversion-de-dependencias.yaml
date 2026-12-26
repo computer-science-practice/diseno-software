@@ -1,0 +1,13 @@
+nombre: { es: "Inversión de dependencias", en: "Dependency inversion" }
+tipo: regla
+definicion:
+  es: "Las reglas importantes no dependen de los detalles técnicos: los dos dependen de una abstracción, que define quien la necesita."
+  en: "The important rules do not depend on the technical details: both depend on an abstraction, defined by whoever needs it."
+ejemplo:
+  es: "Reservas usa la interfaz Aviso; Correo y Movil la cumplen."
+  en: "Bookings uses the interface Notice; Email and Mobile fulfil it."
+alias: { es: ["DIP", "principio de inversión de dependencias"], en: ["DIP", "dependency inversion principle"] }
+relacionados: [solid, medir-dependencias, { id: programacion-orientada-objetos/depender-de-interfaces, nombre: { es: "Depender de interfaces", en: "Depending on interfaces" } }]
+errores:
+  - es: "Poner una interfaz delante de clases que no cambian, como String."
+    en: "Putting an interface in front of classes that do not change, such as String."

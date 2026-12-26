@@ -1,0 +1,28 @@
+entidades:
+  Maquina:
+    nombre: Maquina|Machine
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+venderEntrada(): void|+sellTicket(): void'
+    - '+leerTarjeta(): void|+readCard(): void'
+    - '+servirPalomitas(): void|+servePopcorn(): void'
+    estereotipo: interface
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 0.0
+    - 1.0
+  MaquinaBar:
+    nombre: MaquinaBar|BarMachine
+    en:
+    - 1.0
+    - 1.0
+jerarquias:
+- general: Maquina
+  especificas:
+  - Taquilla
+  - MaquinaBar
+  realizacion: true

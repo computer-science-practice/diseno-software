@@ -1,0 +1,10 @@
+nombre: { es: "Segregación de interfaces", en: "Interface segregation" }
+tipo: regla
+definicion:
+  es: "Nadie debe depender de métodos que no usa: mejor varias interfaces pequeñas, pensadas para quien las usa, que una grande."
+  en: "Nobody should depend on methods they do not use: better several small interfaces, designed for whoever uses them, than a large one."
+ejemplo:
+  es: "La máquina del bar no tiene por qué saber vender entradas."
+  en: "The bar machine does not have to know how to sell tickets."
+alias: { es: ["ISP", "interfaces pequeñas"], en: ["ISP", "small interfaces"] }
+relacionados: [solid, sustitucion-de-liskov]

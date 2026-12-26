@@ -38,7 +38,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 1. [What good design is: coupling and cohesion](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. [Design diagrams: class and sequence](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
-3. SOLID principles
+3. [SOLID principles](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
 4. Other principles and signs of bad design
 5. What a pattern is and how to choose one
 

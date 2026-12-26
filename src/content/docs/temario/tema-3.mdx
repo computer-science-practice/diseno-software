@@ -1,0 +1,389 @@
+---
+title: 'Tema 3. Principios SOLID'
+description: 'Los cinco principios SOLID uno por uno, con código que los incumple y su arreglo: responsabilidad única, abierto y cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias, y cuándo no merece la pena aplicarlos.'
+sidebar:
+  label: '3. Principios SOLID'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Poco acoplamiento y mucha cohesión son el objetivo, pero no dicen qué hacer un lunes por la mañana. Los
+principios SOLID bajan un escalón: cinco consejos concretos para clases e interfaces, que se reconocen
+mirando el código.
+
+<Explica concepto="solid">
+
+**SOLID** son las iniciales en inglés de cinco principios:
+
+| | Principio | En una frase |
+|---|---|---|
+| **S** | Responsabilidad única (*single responsibility*) | Una clase, un motivo para cambiar. |
+| **O** | Abierto y cerrado (*open-closed*) | Se añade sin tocar lo que ya funciona. |
+| **L** | Sustitución de Liskov (*Liskov substitution*) | Una subclase sirve donde se espera la clase. |
+| **I** | Segregación de interfaces (*interface segregation*) | Nadie depende de métodos que no usa. |
+| **D** | Inversión de dependencias (*dependency inversion*) | Se depende de abstracciones, no de detalles. |
+
+No son leyes ni se cumplen al cien por cien. Sirven para señalar el sitio donde un cambio va a doler y para
+tener una forma conocida de arreglarlo.
+
+</Explica>
+
+## Responsabilidad única
+
+<Explica concepto="responsabilidad-unica">
+
+Una clase debe tener **un solo motivo para cambiar**. El motivo es alguien que pide cambios: contabilidad, quien
+diseña la web, quien lleva las salas. Si dos personas distintas pueden pedir cambios en la misma clase por razones
+que no tienen que ver, la clase tiene dos responsabilidades.
+
+No quiere decir "un solo método" ni "hacer una sola cosa muy pequeña". `Sala` puede tener diez métodos sobre sus
+butacas y seguir teniendo una responsabilidad.
+
+</Explica>
+
+Esta entrada calcula su precio y también decide cómo se imprime:
+
+```java
+class Entrada {
+    private String titulo;
+    private int precio;
+
+    Entrada(String titulo, int precio) {
+        this.titulo = titulo;
+        this.precio = precio;
+    }
+
+    int precioConIva() {
+        return precio * 110 / 100;
+    }
+
+    String enPapel() {
+        return "*** " + titulo + " ***";
+    }
+}
+
+Entrada entrada = new Entrada("Momo", 10);
+System.out.println(entrada.precioConIva());
+System.out.println(entrada.enPapel());
+```
+
+```text
+11
+*** Momo ***
+```
+
+Contabilidad cambia el IVA y la imprenta cambia los asteriscos: dos motivos. Se separan llevando la impresión a
+otra clase, que le pide a la entrada lo que necesita:
+
+```java
+class Entrada {
+    private String titulo;
+    private int precio;
+
+    Entrada(String titulo, int precio) {
+        this.titulo = titulo;
+        this.precio = precio;
+    }
+
+    String getTitulo() {
+        return titulo;
+    }
+
+    int precioConIva() {
+        return precio * 110 / 100;
+    }
+}
+
+class ImpresoraEntradas {
+    String enPapel(Entrada entrada) {
+        return "*** " + entrada.getTitulo() + " ***";
+    }
+}
+
+Entrada entrada = new Entrada("Momo", 10);
+System.out.println(new ImpresoraEntradas().enPapel(entrada));
+```
+
+```text
+*** Momo ***
+```
+
+## Abierto y cerrado
+
+<Explica concepto="abierto-cerrado">
+
+Un módulo debe estar **abierto a añadir** comportamiento y **cerrado a cambiar** lo que ya tiene. Dicho de otro
+modo: para la próxima tarifa se escribe una clase nueva, y no se abre ninguna de las que ya están probadas.
+
+Se consigue poniendo una **abstracción** (una interfaz o una clase abstracta) justo en lo que va a variar. El código que
+la usa no sabe cuántas variantes hay.
+
+La señal de que falta es un `switch` o una cadena de `if` sobre un tipo que **se repite** en varios sitios: cada
+variante nueva obliga a buscarlos todos.
+
+</Explica>
+
+```java
+class Caja {
+    int cobrar(String tipo, int precio) {
+        switch (tipo) {
+            case "infantil":
+                return precio / 2;
+            case "socio":
+                return precio - 2;
+            default:
+                return precio;
+        }
+    }
+}
+
+Caja caja = new Caja();
+System.out.println(caja.cobrar("socio", 9));
+```
+
+```text
+7
+```
+
+Cada tarifa nueva abre `Caja`. Con una interfaz, `Caja` se queda como está:
+
+```java
+interface Tarifa {
+    int aplicar(int precio);
+}
+
+class TarifaInfantil implements Tarifa {
+    public int aplicar(int precio) {
+        return precio / 2;
+    }
+}
+
+class TarifaSocio implements Tarifa {
+    public int aplicar(int precio) {
+        return precio - 2;
+    }
+}
+
+class Caja {
+    int cobrar(Tarifa tarifa, int precio) {
+        return tarifa.aplicar(precio);
+    }
+}
+
+class TarifaEstreno implements Tarifa {
+    public int aplicar(int precio) {
+        return precio + 3;
+    }
+}
+
+Caja caja = new Caja();
+System.out.println(caja.cobrar(new TarifaSocio(), 9));
+System.out.println(caja.cobrar(new TarifaEstreno(), 9));
+```
+
+```text
+7
+12
+```
+
+`TarifaEstreno` llegó la última y nadie se enteró. En algún sitio hay que elegir qué tarifa se crea, y ahí sí puede
+quedar un `if`: lo que se busca es que quede **en uno solo**.
+
+Nada está cerrado a todos los cambios. Si mañana la tarifa depende de la hora, la interfaz `Tarifa` tiene que cambiar,
+y con ella todas las clases. Se elige el cambio que se espera y se cierra la clase a ese.
+
+## Sustitución de Liskov
+
+<Explica concepto="contrato-de-un-metodo">
+
+Una cabecera dice los tipos, pero no todo lo que se promete. El **contrato** de un método tiene dos partes:
+
+- La **precondición**: lo que tiene que cumplir quien lo llama. "La cantidad es positiva."
+- La **postcondición**: lo que el método garantiza al terminar. "El saldo ha subido en esa cantidad."
+
+Java comprueba los tipos y nada más. El resto del contrato está en el nombre, en los comentarios, en las pruebas y en
+lo que espera quien lo usa.
+
+</Explica>
+
+<Explica concepto="sustitucion-de-liskov">
+
+Donde el programa espera un objeto de una clase, tiene que poder recibir uno de cualquier subclase **y seguir
+funcionando**. Lleva el nombre de Barbara Liskov, que lo formuló. No basta con que compile: la subclase tiene que
+cumplir el **contrato** de la clase.
+
+Una subclase, al sobrescribir un método:
+
+- No puede **pedir más**. Si la clase aceptaba cualquier cantidad positiva, la subclase no puede exigir un mínimo de 5.
+- No puede **prometer menos**. Si la clase garantizaba que el saldo sube, la subclase no puede dejarlo igual.
+- No puede lanzar **excepciones** que quien llama no espera.
+
+Sí puede pedir menos y prometer más.
+
+</Explica>
+
+Un monedero acepta recargas. Una tarjeta regalo se compra con un importe y no se puede recargar. Heredar parece cómodo:
+
+```java
+class Monedero {
+    protected int saldo;
+
+    void recargar(int cantidad) {
+        saldo += cantidad;
+    }
+
+    int getSaldo() {
+        return saldo;
+    }
+}
+
+class TarjetaRegalo extends Monedero {
+    TarjetaRegalo(int importe) {
+        saldo = importe;
+    }
+
+    void recargar(int cantidad) {
+        throw new UnsupportedOperationException();
+    }
+}
+
+class Promocion {
+    void regalar(List<Monedero> monederos) {
+        for (Monedero monedero : monederos) {
+            monedero.recargar(5);
+            System.out.println(monedero.getSaldo());
+        }
+    }
+}
+
+new Promocion().regalar(List.of(new Monedero(), new TarjetaRegalo(20)));
+```
+
+```text
+5
+```
+
+El programa escribe el primer saldo y se para. `Promocion` está bien escrita: es `TarjetaRegalo` la que no cumple lo que promete
+un `Monedero`. Añadir a `Promocion` un `if` con `instanceof` tapa el problema y además incumple el principio anterior.
+
+La solución es no heredar lo que no se puede cumplir. Lo común a los dos es **tener saldo**; recargar es solo de uno:
+
+<Diagrama nombre="tema-3/saldo" />
+
+`Promocion` recibe una `List<Monedero>`, y ahora el compilador no deja meter ahí una tarjeta regalo.
+
+La herencia se juzga por lo que los objetos **hacen**, no por lo que son en la calle. "Una tarjeta regalo es una especie de monedero"
+suena bien, y aun así no puede sustituirlo.
+
+## Segregación de interfaces
+
+<Explica concepto="segregacion-de-interfaces">
+
+Nadie debe depender de métodos que no usa. Vale más tener **varias interfaces pequeñas**, cada una pensada para quien la
+usa, que una grande que lo tenga todo.
+
+Una interfaz grande hace daño a los dos lados:
+
+- Quien la **implementa** tiene que escribir métodos que no le corresponden, muchas veces vacíos o con una excepción.
+- Quien la **usa** depende de cambios en métodos que nunca llama.
+
+Una clase puede implementar varias interfaces, así que partirlas no obliga a partir la clase.
+
+</Explica>
+
+<Diagrama nombre="tema-3/grande" />
+
+`MaquinaBar` tendría que hacer algo en `venderEntrada`, y `Taquilla` en `servirPalomitas`. Partida, cada una cumple lo suyo:
+
+<Diagrama nombre="tema-3/partida" />
+
+Un método que lanza `UnsupportedOperationException`, o que está vacío "porque aquí no se usa", avisa a la vez de dos
+principios: la interfaz es demasiado grande y la clase no puede sustituirla.
+
+## Inversión de dependencias
+
+<Explica concepto="inversion-de-dependencias">
+
+Las reglas importantes del programa no deben depender de los detalles técnicos: los dos dependen de una **abstracción**. Y
+esa abstracción la define quien la necesita, no quien la cumple.
+
+- El **alto nivel** es lo que hace especial al programa: vender, reservar, aplicar tarifas.
+- El **bajo nivel** es cómo se hace algo técnico: mandar un correo, escribir en un disco.
+
+Lo natural es que `Reservas` llame a `Correo` y dependa de ella. Con una interfaz `Aviso`, escrita pensando en lo que
+`Reservas` necesita, la flecha se **invierte**: ahora es `Correo` quien depende de `Aviso`.
+
+</Explica>
+
+<Diagrama nombre="tema-3/directa" />
+
+<Diagrama nombre="tema-3/invertida" />
+
+```java
+interface Aviso {
+    void enviar(String texto);
+}
+
+class Correo implements Aviso {
+    public void enviar(String texto) {
+        System.out.println("Correo: " + texto);
+    }
+}
+
+class AvisoFalso implements Aviso {
+    int enviados = 0;
+
+    public void enviar(String texto) {
+        enviados++;
+    }
+}
+
+class Reservas {
+    private Aviso aviso;
+
+    Reservas(Aviso aviso) {
+        this.aviso = aviso;
+    }
+
+    void reservar(int butaca) {
+        aviso.enviar("Butaca " + butaca);
+    }
+}
+
+new Reservas(new Correo()).reservar(7);
+AvisoFalso falso = new AvisoFalso();
+new Reservas(falso).reservar(7);
+System.out.println(falso.enviados);
+```
+
+```text
+Correo: Butaca 7
+1
+```
+
+`Reservas` recibe el aviso en el constructor en lugar de hacer `new Correo()`. Así se puede cambiar el correo por el
+móvil sin tocarla, y probarla con un `AvisoFalso` que solo cuenta. Pasar los objetos desde fuera se llama inyectar las dependencias y
+tiene su propio tema, el 15.
+
+No hay que poner una interfaz delante de todo. `String` y `List` son detalles, pero no cambian. Se invierte lo que es **inestable** o lo que
+estorba en las pruebas: la red, el disco, el reloj, los pagos.
+
+## Los cinco juntos
+
+<Explica concepto="cuando-aplicar-solid">
+
+Los principios se tocan entre ellos. Una interfaz bien puesta cierra la clase a los cambios (O), si sus implementaciones cumplen el
+contrato (L), si es pequeña (I) y si la define quien la usa (D). Y nada de eso se ve claro mientras la clase
+tenga tres trabajos (S).
+
+Aplicarlos tiene un coste: más clases, más saltos para seguir una llamada. Por eso:
+
+- Se aplican **donde duele**: en el sitio que ya ha cambiado dos veces por lo mismo, o que se sabe que cambiará.
+- Una interfaz con una sola implementación, sin otra a la vista ni en las pruebas, probablemente sobra.
+- Un `switch` pequeño que está en un solo sitio y no crece está bien como está.
+
+Un diseño no es bueno por cumplir muchos principios, sino porque el próximo cambio sale barato.
+
+</Explica>

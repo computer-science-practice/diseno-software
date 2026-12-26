@@ -1,0 +1,10 @@
+nombre: { es: "Principios SOLID", en: "SOLID principles" }
+tipo: regla
+definicion:
+  es: "Cinco consejos de diseño: responsabilidad única, abierto y cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias."
+  en: "Five pieces of design advice: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion."
+ejemplo:
+  es: "Una interfaz Tarifa con una clase por tarifa cumple el de abierto y cerrado."
+  en: "An interface Rate with a class for each rate follows the open-closed one."
+alias: { es: ["SOLID"], en: ["SOLID"] }
+relacionados: [responsabilidad-unica, abierto-cerrado, sustitucion-de-liskov, segregacion-de-interfaces, inversion-de-dependencias]

@@ -1,0 +1,33 @@
+entidades:
+  ConSaldo:
+    nombre: ConSaldo|WithBalance
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+getSaldo(): int|+getBalance(): int'
+    estereotipo: interface
+  Monedero:
+    nombre: Monedero|Wallet
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-saldo: int|-balance: int'
+    operaciones:
+    - '+recargar(cantidad: int): void|+topUp(quantity: int): void'
+  TarjetaRegalo:
+    nombre: TarjetaRegalo|GiftCard
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '-saldo: int|-balance: int'
+    operaciones: []
+jerarquias:
+- general: ConSaldo
+  especificas:
+  - Monedero
+  - TarjetaRegalo
+  realizacion: true

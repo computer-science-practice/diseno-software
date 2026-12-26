@@ -1,0 +1,389 @@
+---
+title: 'Topic 3. SOLID principles'
+description: 'The five SOLID principles one by one, with code that breaks them and how to fix it: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion, and when they are not worth applying.'
+sidebar:
+  label: '3. SOLID principles'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Low coupling and high cohesion are the goal, but they do not say what to do on a Monday morning. The
+SOLID principles go one step down: five concrete pieces of advice for classes and interfaces, which can be recognised by
+looking at the code.
+
+<Explica concepto="solid">
+
+**SOLID** are the initials of five principles:
+
+| | Principle | In one sentence |
+|---|---|---|
+| **S** | Single responsibility | One class, one reason to change. |
+| **O** | Open-closed | Things are added without touching what already works. |
+| **L** | Liskov substitution | A subclass is good wherever the class is expected. |
+| **I** | Interface segregation | Nobody depends on methods they do not use. |
+| **D** | Dependency inversion | We depend on abstractions, not on details. |
+
+They are not laws and are never followed one hundred per cent. They are useful to point at the place where a change is going to hurt and to
+have a well-known way of fixing it.
+
+</Explica>
+
+## Single responsibility
+
+<Explica concepto="responsabilidad-unica">
+
+A class should have **a single reason to change**. The reason is somebody who asks for changes: accounting, whoever
+designs the web, whoever runs the rooms. If two different people can ask for changes in the same class for reasons
+that are unrelated, the class has two responsibilities.
+
+It does not mean "a single method" or "doing one very small thing". `Room` can have ten methods about its
+seats and still have one responsibility.
+
+</Explica>
+
+This ticket computes its price and also decides how it is printed:
+
+```java
+class Ticket {
+    private String title;
+    private int price;
+
+    Ticket(String title, int price) {
+        this.title = title;
+        this.price = price;
+    }
+
+    int priceWithVat() {
+        return price * 110 / 100;
+    }
+
+    String onPaper() {
+        return "*** " + title + " ***";
+    }
+}
+
+Ticket ticket = new Ticket("Momo", 10);
+System.out.println(ticket.priceWithVat());
+System.out.println(ticket.onPaper());
+```
+
+```text
+11
+*** Momo ***
+```
+
+Accounting changes the VAT and the printers change the asterisks: two reasons. They are separated by taking the printing to
+another class, which asks the ticket for what it needs:
+
+```java
+class Ticket {
+    private String title;
+    private int price;
+
+    Ticket(String title, int price) {
+        this.title = title;
+        this.price = price;
+    }
+
+    String getTitle() {
+        return title;
+    }
+
+    int priceWithVat() {
+        return price * 110 / 100;
+    }
+}
+
+class TicketPrinter {
+    String onPaper(Ticket ticket) {
+        return "*** " + ticket.getTitle() + " ***";
+    }
+}
+
+Ticket ticket = new Ticket("Momo", 10);
+System.out.println(new TicketPrinter().onPaper(ticket));
+```
+
+```text
+*** Momo ***
+```
+
+## Open-closed
+
+<Explica concepto="abierto-cerrado">
+
+A module should be **open to adding** behaviour and **closed to changing** what it already has. In other
+words: for the next rate a new class is written, and none of those already tested is opened.
+
+It is achieved by putting an **abstraction** (an interface or an abstract class) exactly at what is going to vary. The code that
+uses it does not know how many variants there are.
+
+The sign that it is missing is a `switch` or a chain of `if` on a type that **is repeated** in several places: each
+new variant means finding them all.
+
+</Explica>
+
+```java
+class Till {
+    int charge(String type, int price) {
+        switch (type) {
+            case "child":
+                return price / 2;
+            case "member":
+                return price - 2;
+            default:
+                return price;
+        }
+    }
+}
+
+Till till = new Till();
+System.out.println(till.charge("member", 9));
+```
+
+```text
+7
+```
+
+Every new rate opens `Till`. With an interface, `Till` stays as it is:
+
+```java
+interface Rate {
+    int apply(int price);
+}
+
+class ChildRate implements Rate {
+    public int apply(int price) {
+        return price / 2;
+    }
+}
+
+class MemberRate implements Rate {
+    public int apply(int price) {
+        return price - 2;
+    }
+}
+
+class Till {
+    int charge(Rate rate, int price) {
+        return rate.apply(price);
+    }
+}
+
+class PremiereRate implements Rate {
+    public int apply(int price) {
+        return price + 3;
+    }
+}
+
+Till till = new Till();
+System.out.println(till.charge(new MemberRate(), 9));
+System.out.println(till.charge(new PremiereRate(), 9));
+```
+
+```text
+7
+12
+```
+
+`PremiereRate` arrived last and nobody noticed. Somewhere we have to choose which rate is created, and there an `if` may
+remain: what we want is for it to be **in a single place**.
+
+Nothing is closed to every change. If tomorrow the rate depends on the time, the interface `Rate` has to change,
+and all the classes with it. We choose the change we expect and close the class to that one.
+
+## Liskov substitution
+
+<Explica concepto="contrato-de-un-metodo">
+
+A header tells the types, but not everything that is promised. The **contract** of a method has two parts:
+
+- The **precondition**: what the caller has to fulfil. "The quantity is positive."
+- The **postcondition**: what the method guarantees when it finishes. "The balance has gone up by that quantity."
+
+Java checks the types and nothing else. The rest of the contract is in the name, in the comments, in the tests and in
+what whoever uses it expects.
+
+</Explica>
+
+<Explica concepto="sustitucion-de-liskov">
+
+Where the program expects an object of a class, it must be able to receive one of any subclass **and keep
+working**. It is named after Barbara Liskov, who stated it. Compiling is not enough: the subclass has to
+fulfil the **contract** of the class.
+
+A subclass, when overriding a method:
+
+- Cannot **ask for more**. If the class accepted any positive quantity, the subclass cannot demand a minimum of 5.
+- Cannot **promise less**. If the class guaranteed that the balance goes up, the subclass cannot leave it as it was.
+- Cannot throw **exceptions** the caller does not expect.
+
+It can ask for less and promise more.
+
+</Explica>
+
+A wallet accepts top-ups. A gift card is bought with an amount and cannot be topped up. Inheriting looks handy:
+
+```java
+class Wallet {
+    protected int balance;
+
+    void topUp(int quantity) {
+        balance += quantity;
+    }
+
+    int getBalance() {
+        return balance;
+    }
+}
+
+class GiftCard extends Wallet {
+    GiftCard(int amount) {
+        balance = amount;
+    }
+
+    void topUp(int quantity) {
+        throw new UnsupportedOperationException();
+    }
+}
+
+class Promotion {
+    void give(List<Wallet> wallets) {
+        for (Wallet wallet : wallets) {
+            wallet.topUp(5);
+            System.out.println(wallet.getBalance());
+        }
+    }
+}
+
+new Promotion().give(List.of(new Wallet(), new GiftCard(20)));
+```
+
+```text
+5
+```
+
+The program prints the first balance and stops. `Promotion` is well written: it is `GiftCard` that does not fulfil what a
+`Wallet` promises. Adding an `if` with `instanceof` to `Promotion` covers up the problem and also breaks the previous principle.
+
+The solution is not to inherit what cannot be fulfilled. What both have in common is **having a balance**; topping up belongs to only one:
+
+<Diagrama nombre="tema-3/saldo" />
+
+`Promotion` receives a `List<Wallet>`, and now the compiler does not let a gift card in there.
+
+Inheritance is judged by what the objects **do**, not by what they are out in the street. "A gift card is a kind of wallet"
+sounds right, and even so it cannot replace it.
+
+## Interface segregation
+
+<Explica concepto="segregacion-de-interfaces">
+
+Nobody should depend on methods they do not use. It is better to have **several small interfaces**, each one designed for whoever
+uses it, than a large one that has everything.
+
+A large interface harms both sides:
+
+- Whoever **implements** it has to write methods that are not theirs, often empty or with an exception.
+- Whoever **uses** it depends on changes in methods they never call.
+
+A class can implement several interfaces, so splitting them does not mean splitting the class.
+
+</Explica>
+
+<Diagrama nombre="tema-3/grande" />
+
+`BarMachine` would have to do something in `sellTicket`, and `BoxOffice` in `servePopcorn`. Once split, each one fulfils its own:
+
+<Diagrama nombre="tema-3/partida" />
+
+A method that throws `UnsupportedOperationException`, or that is empty "because it is not used here", warns about two
+principles at once: the interface is too large and the class cannot replace it.
+
+## Dependency inversion
+
+<Explica concepto="inversion-de-dependencias">
+
+The important rules of the program should not depend on the technical details: both depend on an **abstraction**. And
+that abstraction is defined by whoever needs it, not by whoever fulfils it.
+
+- The **high level** is what makes the program special: selling, booking, applying rates.
+- The **low level** is how something technical is done: sending an email, writing to a disk.
+
+The natural thing is for `Bookings` to call `Email` and depend on it. With an interface `Notice`, written with what
+`Bookings` needs in mind, the arrow is **inverted**: now it is `Email` that depends on `Notice`.
+
+</Explica>
+
+<Diagrama nombre="tema-3/directa" />
+
+<Diagrama nombre="tema-3/invertida" />
+
+```java
+interface Notice {
+    void send(String text);
+}
+
+class Email implements Notice {
+    public void send(String text) {
+        System.out.println("Email: " + text);
+    }
+}
+
+class FakeNotice implements Notice {
+    int sent = 0;
+
+    public void send(String text) {
+        sent++;
+    }
+}
+
+class Bookings {
+    private Notice notice;
+
+    Bookings(Notice notice) {
+        this.notice = notice;
+    }
+
+    void book(int seat) {
+        notice.send("Seat " + seat);
+    }
+}
+
+new Bookings(new Email()).book(7);
+FakeNotice fake = new FakeNotice();
+new Bookings(fake).book(7);
+System.out.println(fake.sent);
+```
+
+```text
+Email: Seat 7
+1
+```
+
+`Bookings` receives the notice in the constructor instead of doing `new Email()`. That way the email can be replaced by the
+mobile phone without touching it, and it can be tested with a `FakeNotice` that only counts. Passing the objects from outside is called injecting the dependencies and
+has its own topic, number 15.
+
+There is no need to put an interface in front of everything. `String` and `List` are details, but they do not change. We invert what is **unstable** or what
+gets in the way of tests: the network, the disk, the clock, payments.
+
+## All five together
+
+<Explica concepto="cuando-aplicar-solid">
+
+The principles touch each other. A well-placed interface closes the class to changes (O), if its implementations fulfil the
+contract (L), if it is small (I) and if it is defined by whoever uses it (D). And none of that is clear while the class
+has three jobs (S).
+
+Applying them has a cost: more classes, more jumps to follow a call. That is why:
+
+- They are applied **where it hurts**: at the place that has already changed twice for the same reason, or that is known to change.
+- An interface with a single implementation, with no other in sight, not even in the tests, is probably not needed.
+- A small `switch` that is in a single place and does not grow is fine as it is.
+
+A design is not good because it follows many principles, but because the next change is cheap.
+
+</Explica>

@@ -1,0 +1,10 @@
+nombre: { es: "Contrato de un método", en: "Contract of a method" }
+tipo: definicion
+definicion:
+  es: "Lo que tiene que cumplir quien lo llama (precondición) y lo que el método garantiza al terminar (postcondición). Java solo comprueba los tipos."
+  en: "What the caller has to fulfil (precondition) and what the method guarantees when it finishes (postcondition). Java only checks the types."
+ejemplo:
+  es: "recargar(cantidad): la cantidad es positiva; al terminar, el saldo ha subido en esa cantidad."
+  en: "topUp(quantity): the quantity is positive; when it finishes, the balance has gone up by that quantity."
+alias: { es: ["Precondición", "postcondición", "diseño por contrato"], en: ["Precondition", "postcondition", "design by contract"] }
+relacionados: [sustitucion-de-liskov, { id: ingenieria-software/contrato-de-una-operacion, nombre: { es: "Contrato de una operación", en: "Contract of an operation" } }]

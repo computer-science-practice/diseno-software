@@ -1,0 +1,9 @@
+nombre: { es: "Cuándo aplicar los principios", en: "When to apply the principles" }
+tipo: regla
+definicion:
+  es: "Donde un cambio ya ha dolido o se sabe que va a doler. Cada abstracción cuesta: más clases y más saltos para seguir una llamada."
+  en: "Where a change has already hurt or is known to hurt. Each abstraction has a cost: more classes and more jumps to follow a call."
+ejemplo:
+  es: "Un switch pequeño, en un solo sitio y que no crece, está bien como está."
+  en: "A small switch, in a single place and that does not grow, is fine as it is."
+relacionados: [solid, coste-del-cambio]

@@ -1,0 +1,13 @@
+nombre: { es: "Abierto y cerrado", en: "Open-closed" }
+tipo: regla
+definicion:
+  es: "Un módulo debe estar abierto a añadir comportamiento y cerrado a cambiar lo que ya tiene. Se consigue con una abstracción en lo que va a variar."
+  en: "A module should be open to adding behaviour and closed to changing what it already has. It is achieved with an abstraction at what is going to vary."
+ejemplo:
+  es: "Para la tarifa de estreno se escribe TarifaEstreno, y Caja no se toca."
+  en: "For the premiere rate, PremiereRate is written, and Till is not touched."
+alias: { es: ["OCP", "principio abierto-cerrado"], en: ["OCP", "open-closed principle"] }
+relacionados: [solid, sustitucion-de-liskov]
+errores:
+  - es: "Querer cerrar la clase a todos los cambios: se elige el que se espera."
+    en: "Wanting to close the class to every change: we choose the one we expect."

@@ -1,0 +1,51 @@
+entidades:
+  Vendedor:
+    nombre: Vendedor|Seller
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+venderEntrada(): void|+sellTicket(): void'
+    estereotipo: interface
+  Lector:
+    nombre: Lector|Reader
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+leerTarjeta(): void|+readCard(): void'
+    estereotipo: interface
+  Bar:
+    nombre: Bar|Bar
+    en:
+    - 2.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+servirPalomitas(): void|+servePopcorn(): void'
+    estereotipo: interface
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 0.0
+    - 1.0
+  MaquinaBar:
+    nombre: MaquinaBar|BarMachine
+    en:
+    - 2.0
+    - 1.0
+jerarquias:
+- general: Vendedor
+  especificas:
+  - Taquilla
+  realizacion: true
+- general: Lector
+  especificas:
+  - Taquilla
+  realizacion: true
+- general: Bar
+  especificas:
+  - MaquinaBar
+  realizacion: true

@@ -1,0 +1,38 @@
+entidades:
+  Reservas:
+    nombre: Reservas|Bookings
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+reservar(butaca: int): void|+book(seat: int): void'
+  Aviso:
+    nombre: Aviso|Notice
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+enviar(texto: String): void|+send(text: String): void'
+    estereotipo: interface
+  Correo:
+    nombre: Correo|Email
+    en:
+    - 1.0
+    - 1.0
+  Movil:
+    nombre: Movil|Mobile
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Reservas
+  a: Aviso
+  flecha: a
+jerarquias:
+- general: Aviso
+  especificas:
+  - Correo
+  - Movil
+  realizacion: true

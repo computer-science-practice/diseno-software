@@ -12,7 +12,7 @@ A condensed version of each topic, for revision.
 
 1. [What good design is: coupling and cohesion](tema-1/)
 2. [Design diagrams: class and sequence](tema-2/)
-3. SOLID principles
+3. [SOLID principles](tema-3/)
 4. Other principles and signs of bad design
 5. What a pattern is and how to choose one
 
