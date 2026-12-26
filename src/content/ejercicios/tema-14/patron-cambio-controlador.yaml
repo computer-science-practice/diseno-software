@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patrones-dentro-de-mvc
+enunciado:
+  es: Una vista cambia su controlador por otro que solo deja mirar. ¿Qué patrón es?
+  en: A view swaps its controller for another that only allows looking. Which pattern is it?
+opciones:
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: Hay dos controladores.
+    en: There are two controllers.
+- texto:
+    es: Compuesto
+    en: Composite
+  porque:
+    es: No hay grupos.
+    en: There are no groups.
+- texto:
+    es: Observador
+    en: Observer
+  porque:
+    es: No hay avisos.
+    en: There are no notifications.
+- texto:
+    es: Estrategia
+    en: Strategy
+  correcta: true
+  porque:
+    es: Dos maneras de responder al usuario.
+    en: Two ways of responding to the user.
+pistas:
+- es: Un objeto se cambia por otro con la misma interfaz.
+  en: One object is swapped for another with the same interface.
+explicacion:
+  es: La vista no nota la diferencia ([[patrones-dentro-de-mvc]]).
+  en: The view does not notice the difference ([[patrones-dentro-de-mvc|patterns inside MVC]]).

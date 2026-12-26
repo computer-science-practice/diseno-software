@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador-de-mvc-y-de-grasp
+enunciado:
+  es: ¿Cuál de estos métodos es de un controlador de **GRASP**, y no de uno de la presentación?
+  en: Which of these methods belongs to a **GRASP** controller, and not to a presentation one?
+opciones:
+- texto:
+    es: '`Recibo pagar(int pedido, int euros)`'
+    en: '`Receipt pay(int order, int euros)`'
+  correcta: true
+  porque:
+    es: No sabe si viene de un botón o de la red.
+    en: It does not know whether it comes from a button or the network.
+- texto:
+    es: '`Pagina pagar(Peticion peticion)`'
+    en: '`Page pay(Request request)`'
+  porque:
+    es: Conoce la web.
+    en: It knows the web.
+- texto:
+    es: '`void alPulsarPagar(Boton boton)`'
+    en: '`void onPressPay(Button button)`'
+  porque:
+    es: Conoce un botón.
+    en: It knows a button.
+- texto:
+    es: '`void teclear(char tecla)`'
+    en: '`void type(char typedKey)`'
+  porque:
+    es: Conoce el teclado.
+    en: It knows the keyboard.
+pistas:
+- es: Mira los tipos de los parámetros.
+  en: Look at the types of the parameters.
+explicacion:
+  es: Recibe datos del negocio ([[controlador-de-mvc-y-de-grasp]]).
+  en: It receives business data ([[controlador-de-mvc-y-de-grasp|the two controllers]]).

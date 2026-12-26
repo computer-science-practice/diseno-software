@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador-de-mvc-y-de-grasp
+enunciado:
+  es: En una web en capas, `ControladorVentas` (presentación) llama a `ServicioVentas` (aplicación), que
+    usa `Venta` (dominio). ¿Qué papel de MVC tienen `ServicioVentas` y `Venta`?
+  en: On a layered website, `SalesController` (presentation) calls `SalesService` (application), which
+    uses `Sale` (domain). Which MVC role do `SalesService` and `Sale` have?
+opciones:
+- texto:
+    es: 'Ninguno: MVC no se usa con capas'
+    en: 'None: MVC is not used with layers'
+  porque:
+    es: Se combinan a menudo.
+    en: They are often combined.
+- texto:
+    es: Controlador y vista, en ese orden
+    en: Controller and view, in that order
+  porque:
+    es: '`Venta` no enseña nada.'
+    en: '`Sale` shows nothing.'
+- texto:
+    es: Vista y modelo, en ese orden
+    en: View and model, in that order
+  porque:
+    es: Un servicio no dibuja.
+    en: A service does not draw.
+- texto:
+    es: Los dos son el modelo
+    en: Both are the model
+  correcta: true
+  porque:
+    es: Para la presentación, todo lo que hay detrás lo es.
+    en: For the presentation, everything behind it is.
+pistas:
+- es: ¿Qué queda al quitar vista y controlador?
+  en: What is left when view and controller are removed?
+explicacion:
+  es: El "modelo" puede ser varias capas ([[controlador-de-mvc-y-de-grasp]], [[mvc]]).
+  en: The "model" may be several layers ([[controlador-de-mvc-y-de-grasp|the two controllers]], [[mvc|MVC]]).

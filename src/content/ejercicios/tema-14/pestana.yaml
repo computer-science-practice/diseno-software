@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estado-de-la-vista
+enunciado:
+  es: ¿Dónde se guarda qué pestaña de la ventana está abierta?
+  en: Where do we keep which tab of the window is open?
+opciones:
+- texto:
+    es: En el modelo
+    en: In the model
+  porque:
+    es: A las reglas les da igual.
+    en: The rules do not care.
+- texto:
+    es: En ningún sitio
+    en: Nowhere
+  porque:
+    es: Alguien tiene que saberlo.
+    en: Somebody has to know.
+- texto:
+    es: En la base de datos
+    en: In the database
+  porque:
+    es: No es un dato del negocio.
+    en: It is not business data.
+- texto:
+    es: En la vista
+    en: In the view
+  correcta: true
+  porque:
+    es: Solo le importa a esa pantalla.
+    en: It only matters to that screen.
+pistas:
+- es: Si otra persona abre los mismos datos, ¿tendría que ver esa pestaña?
+  en: If another person opens the same data, should they see that tab?
+explicacion:
+  es: Es [[estado-de-la-vista|estado de la vista]].
+  en: It is [[estado-de-la-vista|view state]].

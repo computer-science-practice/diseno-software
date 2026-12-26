@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: En MVVM, ¿cómo se entera la vista de un cambio?
+  en: In MVVM, how does the view find out about a change?
+opciones:
+- texto:
+    es: El modelo guarda una referencia a cada ventana
+    en: The model keeps a reference to each window
+  porque:
+    es: No conoce ventanas.
+    en: It knows no windows.
+- texto:
+    es: No se entera hasta que se vuelve a abrir
+    en: It does not find out until it is opened again
+  porque:
+    es: Se actualiza sola.
+    en: It updates itself.
+- texto:
+    es: El usuario pulsa un botón para actualizar la pantalla
+    en: The user presses a button to refresh the screen
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Está enlazada a un objeto y el framework la actualiza
+    en: It is bound to an object and the framework updates it
+  correcta: true
+  porque:
+    es: No se escribe el aviso a mano.
+    en: The notification is not written by hand.
+pistas:
+- es: El enlace une los dos.
+  en: The binding joins both.
+explicacion:
+  es: Ese objeto es el modelo de la vista ([[mvp-y-mvvm]]).
+  en: That object is the view model ([[mvp-y-mvvm|MVP and MVVM]]).

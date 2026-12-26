@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: En modelo, vista y controlador, ¿qué hace el **modelo**?
+  en: In model, view and controller, what does the **model** do?
+opciones:
+- texto:
+    es: Traduce lo que hace el usuario
+    en: It translates what the user does
+  porque:
+    es: Es el controlador.
+    en: That is the controller.
+- texto:
+    es: Dibuja los datos en la pantalla
+    en: It draws the data on the screen
+  porque:
+    es: Es la vista.
+    en: That is the view.
+- texto:
+    es: Elige el color de los botones
+    en: It chooses the colour of the buttons
+  porque:
+    es: Es la vista.
+    en: That is the view.
+- texto:
+    es: Guarda los datos y aplica las reglas
+    en: It keeps the data and applies the rules
+  correcta: true
+  porque:
+    es: No sabe que hay una pantalla.
+    en: It does not know there is a screen.
+pistas:
+- es: Es la parte que seguiría igual sin pantalla.
+  en: It is the part that would stay the same without a screen.
+explicacion:
+  es: Los datos y sus reglas ([[mvc]]).
+  en: The data and its rules ([[mvc|MVC]]).

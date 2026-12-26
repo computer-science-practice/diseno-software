@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: '"Al pulsar F5 se vuelven a cargar los datos." ¿Quién sabe que F5 significa eso?'
+  en: '"Pressing F5 loads the data again." Who knows that F5 means that?'
+opciones:
+- texto:
+    es: El controlador
+    en: The controller
+  correcta: true
+  porque:
+    es: Traduce una tecla en una petición.
+    en: It translates a key into a request.
+- texto:
+    es: La base de datos
+    en: The database
+  porque:
+    es: Solo guarda.
+    en: It only stores.
+- texto:
+    es: El modelo
+    en: The model
+  porque:
+    es: No sabe de teclas.
+    en: It knows nothing about keys.
+- texto:
+    es: El observador
+    en: The observer
+  porque:
+    es: Recibe avisos del modelo.
+    en: It receives notifications from the model.
+pistas:
+- es: Una tecla se convierte en una operación.
+  en: A key turns into an operation.
+explicacion:
+  es: Con otra tecla cambiaría solo él ([[mvc]]).
+  en: With another key only it would change ([[mvc|MVC]]).

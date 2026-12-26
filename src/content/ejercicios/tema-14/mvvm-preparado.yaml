@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: El modelo tiene `vence` (una fecha). La vista enseña "Quedan 3 días" en rojo si quedan menos de
+    5. En MVVM, ¿qué guarda el modelo de la vista?
+  en: The model has `dueDate` (a date). The view shows "3 days left" in red if fewer than 5 are left.
+    In MVVM, what does the view model keep?
+opciones:
+- texto:
+    es: El texto ya hecho y si es urgente
+    en: The text ready-made and whether it is urgent
+  correcta: true
+  porque:
+    es: La vista solo pone color a "urgente".
+    en: The view only gives a colour to "urgent".
+- texto:
+    es: El color rojo escrito en hexadecimal
+    en: The red colour written in hexadecimal
+  porque:
+    es: El color concreto es de la vista.
+    en: The actual colour belongs to the view.
+- texto:
+    es: La fecha tal como está en el modelo
+    en: The date as it is in the model
+  porque:
+    es: La vista tendría que calcular.
+    en: The view would have to calculate.
+- texto:
+    es: Una referencia a la ventana abierta
+    en: A reference to the open window
+  porque:
+    es: No la conoce.
+    en: It does not know it.
+pistas:
+- es: ¿Qué se puede probar sin pantalla?
+  en: What can be tested without a screen?
+explicacion:
+  es: Datos preparados para enseñar, sin dibujar nada ([[mvp-y-mvvm]]).
+  en: Data prepared to be shown, without drawing anything ([[mvp-y-mvvm|MVP and MVVM]]).

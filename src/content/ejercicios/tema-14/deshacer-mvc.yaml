@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patrones-dentro-de-mvc
+enunciado:
+  es: A un editor hecho con modelo, vista y controlador se le añade "deshacer". ¿Dónde encaja el patrón
+    orden?
+  en: '"Undo" is added to an editor made with model, view and controller. Where does the command pattern
+    fit?'
+opciones:
+- texto:
+    es: La vista guarda una copia de lo que había pintado
+    en: The view keeps a copy of what it had painted
+  porque:
+    es: Repintar no deshace los datos.
+    en: Repainting does not undo the data.
+- texto:
+    es: El controlador crea órdenes que cambian el modelo
+    en: The controller creates commands that change the model
+  correcta: true
+  porque:
+    es: Y el historial las guarda.
+    en: And the history keeps them.
+- texto:
+    es: El usuario apunta en un papel lo que ha hecho
+    en: The user writes down on paper what they did
+  porque:
+    es: No lo hace el programa.
+    en: The program does not do it.
+- texto:
+    es: El modelo avisa dos veces de cada cambio
+    en: The model notifies twice of each change
+  porque:
+    es: Avisar no deshace.
+    en: Notifying does not undo.
+pistas:
+- es: ¿Quién convierte una pulsación en una petición?
+  en: Who turns a press into a request?
+explicacion:
+  es: Al deshacer, el modelo cambia y las vistas se enteran solas ([[patrones-dentro-de-mvc]], [[deshacer-con-ordenes]]).
+  en: On undoing, the model changes and the views find out by themselves ([[patrones-dentro-de-mvc|patterns
+    inside MVC]], [[deshacer-con-ordenes|undoing with commands]]).

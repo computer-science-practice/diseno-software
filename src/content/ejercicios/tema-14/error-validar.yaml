@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: El usuario escribe "doce" en la edad. ¿Quién se da cuenta de que no es un número?
+  en: The user types "twelve" as their age. Who realises that it is not a number?
+opciones:
+- texto:
+    es: La vista, al dibujar la edad
+    en: The view, when drawing the age
+  porque:
+    es: Dibuja lo que hay en el modelo.
+    en: It draws what is in the model.
+- texto:
+    es: El modelo, al aplicar sus reglas
+    en: The model, when applying its rules
+  porque:
+    es: No sabe que se ha escrito un texto.
+    en: It does not know that a text was typed.
+- texto:
+    es: El controlador, al traducir la entrada
+    en: The controller, when translating the input
+  correcta: true
+  porque:
+    es: Al modelo le llegan ya números.
+    en: The model already receives numbers.
+- texto:
+    es: La base de datos, al guardarlo
+    en: The database, when storing it
+  porque:
+    es: Demasiado tarde.
+    en: Too late.
+pistas:
+- es: ¿Quién convierte texto en datos?
+  en: Who turns text into data?
+explicacion:
+  es: Que la edad sea mayor de 16 sí es del modelo ([[mvc]]).
+  en: The age being over 16 does belong to the model ([[mvc|MVC]]).

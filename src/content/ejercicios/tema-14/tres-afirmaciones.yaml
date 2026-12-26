@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué afirmación es correcta?
+  en: Which statement is correct?
+opciones:
+- texto:
+    es: La vista puede leer el modelo, pero no cambiarlo
+    en: The view may read the model, but not change it
+  correcta: true
+  porque:
+    es: En MVC pregunta lo que enseña.
+    en: In MVC it asks for what it shows.
+- texto:
+    es: La vista puede tener reglas si son cortas
+    en: The view may have rules if they are short
+  porque:
+    es: Las reglas van en el modelo.
+    en: Rules go in the model.
+- texto:
+    es: El controlador puede dibujar si tiene prisa
+    en: The controller may draw if it is in a hurry
+  porque:
+    es: Dibuja la vista.
+    en: The view draws.
+- texto:
+    es: El modelo puede leer la vista, pero no cambiarla
+    en: The model may read the view, but not change it
+  porque:
+    es: No la conoce.
+    en: It does not know it.
+pistas:
+- es: Repasa qué hace cada parte y qué no.
+  en: Go over what each part does and does not do.
+explicacion:
+  es: Leer no estropea la separación ([[mvc]]).
+  en: Reading does not spoil the separation ([[mvc|MVC]]).

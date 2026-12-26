@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: Un controlador hace `modelo.sumar(1); vista.pintarTotal(modelo.total());` y el modelo no avisa a
+    nadie. Se abre una segunda ventana. ¿Qué pasa?
+  en: A controller does `model.add(1); view.paintTotal(model.total());` and the model notifies nobody.
+    A second window is opened. What happens?
+opciones:
+- texto:
+    es: Las dos se actualizan
+    en: Both are updated
+  porque:
+    es: El controlador solo conoce una.
+    en: The controller only knows one.
+- texto:
+    es: El total se suma dos veces
+    en: The total is added twice
+  porque:
+    es: Hay un solo modelo.
+    en: There is a single model.
+- texto:
+    es: La segunda no se actualiza
+    en: The second one is not updated
+  correcta: true
+  porque:
+    es: Solo se avisa a una.
+    en: Only one is told.
+- texto:
+    es: El programa no compila
+    en: The program does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+pistas:
+- es: ¿Quién avisa a la segunda ventana?
+  en: Who notifies the second window?
+explicacion:
+  es: Por eso avisa el modelo, y no el controlador ([[ciclo-de-mvc]]).
+  en: That is why the model notifies, and not the controller ([[ciclo-de-mvc|the path of a change]]).

@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- el-modelo-no-conoce-la-vista
+enunciado:
+  es: ¿Qué mensaje rompe el patrón?
+  en: Which message breaks the pattern?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      c: :Controlador|:Controller
+      m: :Lista|:List
+      v: :VistaLista|:ListView
+    mensajes:
+    - de: c
+      a: m
+      texto: borrar(2)|delete(2)
+    - de: m
+      a: v
+      texto: ponerColor("{{rojo||red}}")
+    - de: m
+      a: v
+      texto: cambio()|change()
+    - de: v
+      a: m
+      texto: elementos()|items()
+opciones:
+- texto:
+    es: '`ponerColor("rojo")`'
+    en: '`putColour("red")`'
+  correcta: true
+  porque:
+    es: El modelo decide cómo se dibuja.
+    en: The model decides how things are drawn.
+- texto:
+    es: '`borrar(2)`'
+    en: '`delete(2)`'
+  porque:
+    es: El controlador pide un cambio al modelo.
+    en: The controller asks the model for a change.
+- texto:
+    es: '`cambio()`'
+    en: '`change()`'
+  porque:
+    es: Es el aviso del observador.
+    en: It is the observer's notification.
+- texto:
+    es: '`elementos()`'
+    en: '`items()`'
+  porque:
+    es: La vista pregunta al modelo.
+    en: The view asks the model.
+pistas:
+- es: ¿Qué no debería saber una lista?
+  en: What should a list not know?
+explicacion:
+  es: Los colores son de la vista ([[el-modelo-no-conoce-la-vista]]).
+  en: Colours belong to the view ([[el-modelo-no-conoce-la-vista|the model does not know the view]]).

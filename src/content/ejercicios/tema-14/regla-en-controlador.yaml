@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué sobra en este controlador?
+  en: What does not belong in this controller?
+figura:
+  java:
+    es: "void pulsarSacar(String texto) {\n    int cantidad = Integer.parseInt(texto);\n    if (cuenta.saldo()\
+      \ - cantidad >= -100) {\n        cuenta.sacar(cantidad);\n    }\n}\n"
+    en: "void pressWithdraw(String text) {\n    int quantity = Integer.parseInt(text);\n    if (account.balance()\
+      \ - quantity >= -100) {\n        account.takeOut(quantity);\n    }\n}"
+opciones:
+- texto:
+    es: '`cuenta.sacar`: tiene que llamarlo la vista'
+    en: '`account.takeOut`: the view has to call it'
+  porque:
+    es: Lo llama el controlador.
+    en: The controller calls it.
+- texto:
+    es: 'Nada: el controlador está bien como está'
+    en: 'Nothing: the controller is fine as it is'
+  porque:
+    es: Decide cuánto se puede deber.
+    en: It decides how much can be owed.
+- texto:
+    es: 'La comparación con −100: es una regla del modelo'
+    en: 'The comparison with −100: it is a rule of the model'
+  correcta: true
+  porque:
+    es: Otra pantalla se la saltaría.
+    en: Another screen would skip it.
+- texto:
+    es: '`Integer.parseInt`: es trabajo de la vista'
+    en: '`Integer.parseInt`: it is the view''s job'
+  porque:
+    es: Traducir texto a número es del controlador.
+    en: Turning text into a number belongs to the controller.
+pistas:
+- es: ¿Quién sabe cuánto se puede deber?
+  en: Who knows how much can be owed?
+explicacion:
+  es: '`sacar` tendría que comprobarlo ([[mvc]]).'
+  en: '`takeOut` should check it ([[mvc|MVC]]).'

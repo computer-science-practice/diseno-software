@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Invitados {\n    private List<String> nombres = new ArrayList<>();\n    private List<Runnable>\
+      \ vistas = new ArrayList<>();\n\n    void suscribir(Runnable vista) {\n        vistas.add(vista);\n\
+      \    }\n\n    List<String> nombres() {\n        return List.copyOf(nombres);\n    }\n\n    void\
+      \ anadir(String nombre) {\n        if (!nombres.contains(nombre)) {\n            nombres.add(nombre);\n\
+      \            vistas.forEach(v -> v.run());\n        }\n    }\n}\n\nclass ControladorInvitados {\n\
+      \    private Invitados lista;\n\n    ControladorInvitados(Invitados lista) {\n        this.lista\
+      \ = lista;\n    }\n\n    void escribir(String linea) {\n        for (String nombre : linea.split(\"\
+      ,\")) {\n            lista.anadir(nombre.trim());\n        }\n    }\n}\n\nInvitados lista = new\
+      \ Invitados();\nlista.suscribir(() -> System.out.print(lista.nombres().size() + \" \"));\nnew ControladorInvitados(lista).escribir(\"\
+      Ana, Leo,Ana , Eva\");\nSystem.out.println(lista.nombres().get(2));\n"
+    en: "class Guests {\n    private List<String> names = new ArrayList<>();\n    private List<Runnable>\
+      \ views = new ArrayList<>();\n\n    void subscribe(Runnable view) {\n        views.add(view);\n\
+      \    }\n\n    List<String> names() {\n        return List.copyOf(names);\n    }\n\n    void add(String\
+      \ name) {\n        if (!names.contains(name)) {\n            names.add(name);\n            views.forEach(v\
+      \ -> v.run());\n        }\n    }\n}\n\nclass GuestController {\n    private Guests list;\n\n   \
+      \ GuestController(Guests list) {\n        this.list = list;\n    }\n\n    void write(String line)\
+      \ {\n        for (String name : line.split(\",\")) {\n            list.add(name.trim());\n     \
+      \   }\n    }\n}\n\nGuests list = new Guests();\nlist.subscribe(() -> System.out.print(list.names().size()\
+      \ + \" \"));\nnew GuestController(list).write(\"Ana, Leo,Ana , Eva\");\nSystem.out.println(list.names().get(2));"
+opciones:
+- texto:
+    es: '`3 Eva`'
+    en: '`3 Eva`'
+  porque:
+    es: Hay un aviso por cada nombre nuevo.
+    en: There is one notification for each new name.
+- texto:
+    es: '`1 2 3 Eva`'
+    en: '`1 2 3 Eva`'
+  correcta: true
+  porque:
+    es: La Ana repetida no cambia el modelo ni avisa.
+    en: The repeated Ana neither changes the model nor notifies.
+- texto:
+    es: '`1 2 2 3 Eva`'
+    en: '`1 2 2 3 Eva`'
+  porque:
+    es: Sin cambio no hay aviso.
+    en: Without a change there is no notification.
+- texto:
+    es: '`1 2 3 4 Ana`'
+    en: '`1 2 3 4 Ana`'
+  porque:
+    es: 'Los espacios se quitan: es la misma Ana.'
+    en: 'Spaces are removed: it is the same Ana.'
+pistas:
+- es: El controlador limpia, y el modelo rechaza repetidos.
+  en: The controller cleans, and the model rejects repeated ones.
+explicacion:
+  es: Quitar espacios es traducir; no repetir es una regla ([[ciclo-de-mvc]], [[mvc]]).
+  en: Removing spaces is translating; not repeating is a rule ([[ciclo-de-mvc|the path of a change]],
+    [[mvc|MVC]]).

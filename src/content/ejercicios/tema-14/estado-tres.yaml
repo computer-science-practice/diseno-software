@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estado-de-la-vista
+enunciado:
+  es: En un programa de correo, ¿qué dato **no** es estado de la vista?
+  en: In an email program, which piece of data is **not** view state?
+opciones:
+- texto:
+    es: Si un mensaje se ha contestado
+    en: Whether a message has been answered
+  correcta: true
+  porque:
+    es: Importa en cualquier pantalla.
+    en: It matters on any screen.
+- texto:
+    es: El ancho de la columna del asunto
+    en: The width of the subject column
+  porque:
+    es: Es de la pantalla.
+    en: It belongs to the screen.
+- texto:
+    es: Si el menú lateral está abierto
+    en: Whether the side menu is open
+  porque:
+    es: Es de la pantalla.
+    en: It belongs to the screen.
+- texto:
+    es: Qué mensaje está marcado con el ratón
+    en: Which message is selected with the mouse
+  porque:
+    es: Solo le importa a esta ventana.
+    en: It only matters to this window.
+pistas:
+- es: ¿Cuál tendrías que ver igual en el móvil?
+  en: Which one should you see the same way on the phone?
+explicacion:
+  es: Lo que importa en todas partes es del modelo ([[estado-de-la-vista]]).
+  en: What matters everywhere belongs to the model ([[estado-de-la-vista|view state]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estado-de-la-vista
+enunciado:
+  es: Un formulario tiene un texto a medio escribir, que aún no se ha guardado. ¿Es modelo o estado de
+    la vista?
+  en: A form has a half-written text, not saved yet. Is it model or view state?
+opciones:
+- texto:
+    es: Del controlador, que es el único que sabe qué teclas se han pulsado hasta ahora
+    en: The controller's, the only one that knows which keys have been pressed so far
+  porque:
+    es: Traduce, no guarda.
+    en: It translates, it does not keep.
+- texto:
+    es: 'De ninguno de los dos: lo que está a medias no se guarda en ningún sitio'
+    en: 'Neither: what is half done is not kept anywhere'
+  porque:
+    es: Tiene que estar en algún sitio para verse.
+    en: It has to be somewhere in order to be seen.
+- texto:
+    es: Del modelo siempre, porque lo ha escrito el usuario y no se puede perder
+    en: Always model, because the user wrote it and it cannot be lost
+  porque:
+    es: Aún no es un dato aceptado.
+    en: It is not accepted data yet.
+- texto:
+    es: De la vista, hasta que se acepta; si hay que conservarlo como borrador, del modelo
+    en: View state, until accepted; if it must be kept as a draft, model
+  correcta: true
+  porque:
+    es: Depende de si le importa a alguien más.
+    en: It depends on whether it matters to anybody else.
+pistas:
+- es: Si se abre desde el móvil, ¿tendría que aparecer?
+  en: If opened from the phone, should it appear?
+explicacion:
+  es: El mismo dato puede cambiar de sitio si cambia el requisito ([[estado-de-la-vista]]).
+  en: The same data may change place if the requirement changes ([[estado-de-la-vista|view state]]).

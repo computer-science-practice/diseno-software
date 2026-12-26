@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: El modelo guarda una fecha como `LocalDate`. Una vista la enseña "3 mar. 2026" y otra, "03/03/26".
+    ¿Dónde va el formato?
+  en: The model keeps a date as `LocalDate`. One view shows it as "3 Mar 2026" and another as "03/03/26".
+    Where does the format go?
+opciones:
+- texto:
+    es: En cada vista
+    en: In each view
+  correcta: true
+  porque:
+    es: Cada una decide cómo la enseña.
+    en: Each one decides how to show it.
+- texto:
+    es: En la fecha, como un texto
+    en: In the date, as a text
+  porque:
+    es: Ya no se podría calcular con ella.
+    en: We could no longer calculate with it.
+- texto:
+    es: En el modelo, con dos métodos
+    en: In the model, with two methods
+  porque:
+    es: Habría uno por vista.
+    en: There would be one for each view.
+- texto:
+    es: En el controlador del teclado
+    en: In the keyboard controller
+  porque:
+    es: Traduce la entrada.
+    en: It translates the input.
+pistas:
+- es: ¿Qué cambia de una vista a otra?
+  en: What changes from one view to another?
+explicacion:
+  es: El modelo guarda datos, no textos ([[mvc]]).
+  en: The model keeps data, not texts ([[mvc|MVC]]).

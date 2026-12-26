@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Marcador {\n    private int puntos = 0;\n    private List<Runnable> vistas = new ArrayList<>();\n\
+      \n    void suscribir(Runnable vista) {\n        vistas.add(vista);\n    }\n\n    int puntos() {\n\
+      \        return puntos;\n    }\n\n    void sumar(int cantidad) {\n        puntos += cantidad;\n\
+      \        for (Runnable vista : vistas) {\n            vista.run();\n        }\n    }\n}\n\nMarcador\
+      \ m = new Marcador();\nm.suscribir(() -> System.out.print(m.puntos() + \" \"));\nm.sumar(2);\nm.suscribir(()\
+      \ -> System.out.print(\"*\".repeat(m.puntos()) + \" \"));\nm.sumar(1);\n"
+    en: "class Scoreboard {\n    private int points = 0;\n    private List<Runnable> views = new ArrayList<>();\n\
+      \n    void subscribe(Runnable view) {\n        views.add(view);\n    }\n\n    int points() {\n \
+      \       return points;\n    }\n\n    void add(int quantity) {\n        points += quantity;\n   \
+      \     for (Runnable view : views) {\n            view.run();\n        }\n    }\n}\n\nScoreboard\
+      \ m = new Scoreboard();\nm.subscribe(() -> System.out.print(m.points() + \" \"));\nm.add(2);\nm.subscribe(()\
+      \ -> System.out.print(\"*\".repeat(m.points()) + \" \"));\nm.add(1);"
+opciones:
+- texto:
+    es: '`3 ***`'
+    en: '`3 ***`'
+  porque:
+    es: El primer cambio también se enseña.
+    en: The first change is also shown.
+- texto:
+    es: '`2 ** 3 ***`'
+    en: '`2 ** 3 ***`'
+  porque:
+    es: La barra aún no estaba apuntada.
+    en: The bar had not signed up yet.
+- texto:
+    es: '`2 1 *`'
+    en: '`2 1 *`'
+  porque:
+    es: Se enseña el total, no lo añadido.
+    en: The total is shown, not what was added.
+- texto:
+    es: '`2 3 ***`'
+    en: '`2 3 ***`'
+  correcta: true
+  porque:
+    es: La segunda vista se apunta después del primer cambio.
+    en: The second view signs up after the first change.
+pistas:
+- es: Hay dos cambios y la segunda vista llega tarde.
+  en: There are two changes and the second view arrives late.
+explicacion:
+  es: Cada vista pregunta al modelo al recibir el aviso ([[ciclo-de-mvc]]).
+  en: Each view asks the model on receiving the notification ([[ciclo-de-mvc|the path of a change]]).

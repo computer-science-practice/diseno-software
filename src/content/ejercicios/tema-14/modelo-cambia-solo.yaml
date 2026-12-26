@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: La temperatura de un modelo cambia porque la lee de un sensor, sin que el usuario toque nada. ¿Se
+    actualizan las vistas?
+  en: The temperature of a model changes because it is read from a sensor, without the user touching anything.
+    Are the views updated?
+opciones:
+- texto:
+    es: 'Sí: las vistas leen el sensor'
+    en: 'Yes: the views read the sensor'
+  porque:
+    es: Preguntan al modelo.
+    en: They ask the model.
+- texto:
+    es: 'Sí: el aviso sale del modelo'
+    en: 'Yes: the notification comes from the model'
+  correcta: true
+  porque:
+    es: Da igual quién lo haya cambiado.
+    en: It does not matter who changed it.
+- texto:
+    es: 'No: tiene que pasar por el controlador'
+    en: 'No: it has to go through the controller'
+  porque:
+    es: El controlador es para el usuario.
+    en: The controller is for the user.
+- texto:
+    es: 'No: hasta que el usuario pulse algo'
+    en: 'No: not until the user presses something'
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: ¿Quién avisa?
+  en: Who notifies?
+explicacion:
+  es: Es la ventaja de que avise el modelo ([[ciclo-de-mvc]]).
+  en: It is the advantage of the model being the one that notifies ([[ciclo-de-mvc|the path of a change]]).

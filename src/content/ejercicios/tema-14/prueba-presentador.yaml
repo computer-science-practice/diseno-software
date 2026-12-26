@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface VistaClave {\n    void mensaje(String texto);\n\n    void activar(boolean activo);\n\
+      }\n\nclass PresentadorClave {\n    private VistaClave vista;\n\n    PresentadorClave(VistaClave\
+      \ vista) {\n        this.vista = vista;\n    }\n\n    void escribir(String clave) {\n        boolean\
+      \ bastante = clave.length() >= 6;\n        boolean numero = clave.matches(\".*[0-9].*\");\n    \
+      \    vista.activar(bastante && numero);\n        vista.mensaje(!bastante ? \"corta\" : numero ?\
+      \ \"ok\" : \"falta numero\");\n    }\n}\n\nclass VistaApunta implements VistaClave {\n    String\
+      \ visto = \"\";\n\n    public void mensaje(String texto) {\n        visto += texto + \" \";\n  \
+      \  }\n\n    public void activar(boolean activo) {\n        visto += activo ? \"+\" : \"-\";\n  \
+      \  }\n}\n\nVistaApunta vista = new VistaApunta();\nPresentadorClave presentador = new PresentadorClave(vista);\n\
+      presentador.escribir(\"sol1\");\npresentador.escribir(\"ventana\");\npresentador.escribir(\"ventana1\"\
+      );\nSystem.out.println(vista.visto);\n"
+    en: "interface PasswordView {\n    void message(String text);\n\n    void activate(boolean active);\n\
+      }\n\nclass PasswordPresenter {\n    private PasswordView view;\n\n    PasswordPresenter(PasswordView\
+      \ view) {\n        this.view = view;\n    }\n\n    void write(String key) {\n        boolean enough\
+      \ = key.length() >= 6;\n        boolean number = key.matches(\".*[0-9].*\");\n        view.activate(enough\
+      \ && number);\n        view.message(!enough ? \"short\" : number ? \"ok\" : \"number missing\");\n\
+      \    }\n}\n\nclass RecordingView implements PasswordView {\n    String seen = \"\";\n\n    public\
+      \ void message(String text) {\n        seen += text + \" \";\n    }\n\n    public void activate(boolean\
+      \ active) {\n        seen += active ? \"+\" : \"-\";\n    }\n}\n\nRecordingView view = new RecordingView();\n\
+      PasswordPresenter presenter = new PasswordPresenter(view);\npresenter.write(\"sol1\");\npresenter.write(\"\
+      ventana\");\npresenter.write(\"ventana1\");\nSystem.out.println(view.seen);"
+opciones:
+- texto:
+    es: '`-corta -falta numero +ok`'
+    en: '`-short -number missing +ok`'
+  correcta: true
+  porque:
+    es: Se prueba sin abrir ninguna ventana.
+    en: It is tested without opening any window.
+- texto:
+    es: '`-corta +ok +ok`'
+    en: '`-short +ok +ok`'
+  porque:
+    es: '"ventana" no tiene número.'
+    en: '"ventana" has no number.'
+- texto:
+    es: '`+ok -falta numero +ok`'
+    en: '`+ok -number missing +ok`'
+  porque:
+    es: '"sol1" tiene 4 letras.'
+    en: '"sol1" has 4 characters.'
+- texto:
+    es: '`corta- falta numero- ok+`'
+    en: '`short- number missing- ok+`'
+  porque:
+    es: Primero se llama a `activar`.
+    en: '`activate` is called first.'
+pistas:
+- es: Longitud 6 o más, y al menos un número.
+  en: Length 6 or more, and at least one number.
+explicacion:
+  es: La vista de mentira apunta lo que le mandan ([[mvp-y-mvvm]]).
+  en: The fake view writes down what it is told ([[mvp-y-mvvm|MVP and MVVM]]).

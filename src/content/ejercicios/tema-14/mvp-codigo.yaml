@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: ¿Qué variante muestra este código?
+  en: Which variant does this code show?
+figura:
+  java:
+    es: "interface VistaTotal {\n    void mostrar(String texto);\n\n    void activarPagar(boolean activo);\n\
+      }\n\nclass PresentadorTotal {\n    private VistaTotal vista;\n    private int total = 0;\n\n   \
+      \ PresentadorTotal(VistaTotal vista) {\n        this.vista = vista;\n    }\n\n    void anadir(int\
+      \ euros) {\n        total += euros;\n        vista.mostrar(total + \" €\");\n        vista.activarPagar(total\
+      \ > 0);\n    }\n}\n"
+    en: "interface TotalView {\n    void show(String text);\n\n    void enablePay(boolean active);\n}\n\
+      \nclass TotalPresenter {\n    private TotalView view;\n    private int total = 0;\n\n    TotalPresenter(TotalView\
+      \ view) {\n        this.view = view;\n    }\n\n    void add(int euros) {\n        total += euros;\n\
+      \        view.show(total + \" €\");\n        view.enablePay(total > 0);\n    }\n}"
+opciones:
+- texto:
+    es: 'MVP: el presentador le dice a la vista qué hacer'
+    en: 'MVP: the presenter tells the view what to do'
+  correcta: true
+  porque:
+    es: La vista es una interfaz que obedece.
+    en: The view is an interface that obeys.
+- texto:
+    es: 'MVVM: la vista está enlazada a un objeto con los datos'
+    en: 'MVVM: the view is bound to an object with the data'
+  porque:
+    es: Las llamadas están escritas a mano.
+    en: The calls are written by hand.
+- texto:
+    es: 'Ninguna: la vista calcula el total y lo enseña'
+    en: 'None: the view works out the total and shows it'
+  porque:
+    es: Lo calcula el presentador.
+    en: The presenter works it out.
+- texto:
+    es: 'MVC: el modelo avisa a la vista con un observador'
+    en: 'MVC: the model notifies the view through an observer'
+  porque:
+    es: Nadie se apunta a nada.
+    en: Nobody signs up to anything.
+pistas:
+- es: ¿Quién llama a `mostrar`?
+  en: Who calls `show`?
+explicacion:
+  es: Se prueba con una vista de mentira ([[mvp-y-mvvm]]).
+  en: It is tested with a fake view ([[mvp-y-mvvm|MVP and MVVM]]).

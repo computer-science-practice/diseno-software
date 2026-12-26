@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: '"No se pueden reservar más de ocho butacas." ¿En qué parte va?'
+  en: '"No more than eight seats can be booked." Which part does it go in?'
+opciones:
+- texto:
+    es: Modelo
+    en: Model
+  correcta: true
+  porque:
+    es: Es una regla.
+    en: It is a rule.
+- texto:
+    es: En las tres
+    en: All three
+  porque:
+    es: Se repetiría.
+    en: It would be repeated.
+- texto:
+    es: Vista
+    en: View
+  porque:
+    es: Solo enseña.
+    en: It only shows.
+- texto:
+    es: Controlador
+    en: Controller
+  porque:
+    es: Solo traduce.
+    en: It only translates.
+pistas:
+- es: ¿Valdría sin pantalla?
+  en: Would it hold without a screen?
+explicacion:
+  es: Los datos y sus límites van juntos ([[mvc]]).
+  en: Data and its limits go together ([[mvc|MVC]]).

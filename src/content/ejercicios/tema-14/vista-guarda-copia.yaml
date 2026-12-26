@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc
+enunciado:
+  es: Una vista guarda su propia copia de los datos y solo la actualiza cuando el usuario pulsa algo en
+    ella. ¿Qué síntoma aparece?
+  en: A view keeps its own copy of the data and only updates it when the user presses something in it.
+    Which symptom appears?
+opciones:
+- texto:
+    es: Dos ventanas enseñan valores distintos de lo mismo
+    en: Two windows show different values of the same thing
+  correcta: true
+  porque:
+    es: Cada copia va por su lado.
+    en: Each copy goes its own way.
+- texto:
+    es: El modelo se queda sin datos al abrir la vista
+    en: The model is left without data when the view is opened
+  porque:
+    es: Es una copia.
+    en: It is a copy.
+- texto:
+    es: El controlador deja de recibir pulsaciones
+    en: The controller stops receiving presses
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: La vista no puede enseñar nada nunca
+    en: The view can never show anything
+  porque:
+    es: Enseña su copia.
+    en: It shows its copy.
+pistas:
+- es: ¿Qué pasa si el cambio llega de otra ventana?
+  en: What if the change comes from another window?
+explicacion:
+  es: La verdad está en el modelo ([[mvc]]).
+  en: The truth is in the model ([[mvc|MVC]]).

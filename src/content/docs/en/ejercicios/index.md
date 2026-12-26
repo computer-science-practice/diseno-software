@@ -35,3 +35,4 @@ slash (" / ") separates the lines.
 ## Architecture
 
 13. [Layered architecture](tema-13/) · [exam](tema-13/examen/)
+14. [Model, view and controller](tema-14/) · [exam](tema-14/examen/)

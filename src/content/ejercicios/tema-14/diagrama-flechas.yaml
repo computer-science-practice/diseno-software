@@ -1,0 +1,83 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-modelo-no-conoce-la-vista
+enunciado:
+  es: ¿Qué dependencia hay que cambiar?
+  en: Which dependency has to be changed?
+figura:
+  diagrama:
+    entidades:
+      ControlAgenda:
+        nombre: ControlAgenda|DiaryControl
+        en:
+        - 0.0
+        - 0.0
+      Agenda:
+        nombre: Agenda|Diary
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+citas(): int|+appointments(): int'
+      VistaMes:
+        nombre: VistaMes|MonthView
+        en:
+        - 2.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+pintar(): void|+paint(): void'
+      Oyente:
+        nombre: Oyente|Observer
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+cambio(): void|+change(): void'
+        estereotipo: interface
+    relaciones:
+    - de: ControlAgenda
+      a: Agenda
+      flecha: a
+    - de: Agenda
+      a: Oyente
+      flecha: a
+    - de: Agenda
+      a: VistaMes
+      tipo: dependencia
+opciones:
+- texto:
+    es: 'La de `Agenda` a `VistaMes`: tiene que ir al revés'
+    en: 'The one from `Diary` to `MonthView`: it has to go the other way'
+  correcta: true
+  porque:
+    es: La vista pregunta al modelo.
+    en: The view asks the model.
+- texto:
+    es: 'La de `Agenda` a `Oyente`: el modelo no avisa'
+    en: 'The one from `Diary` to `Observer`: the model does not notify'
+  porque:
+    es: Avisa a través de una interfaz suya.
+    en: It notifies through an interface of its own.
+- texto:
+    es: 'La de `ControlAgenda` a `Agenda`: sobra'
+    en: 'The one from `DiaryControl` to `Diary`: it is unnecessary'
+  porque:
+    es: El controlador pide cambios.
+    en: The controller asks for changes.
+- texto:
+    es: 'Ninguna: el modelo está en el centro'
+    en: 'None: the model is in the centre'
+  porque:
+    es: Las flechas tienen que llegar a él.
+    en: The arrows have to reach it.
+pistas:
+- es: ¿De quién no debe saber nada `Agenda`?
+  en: Whom should `Diary` know nothing about?
+explicacion:
+  es: '`VistaMes` cumple `Oyente` y conoce `Agenda` ([[el-modelo-no-conoce-la-vista]]).'
+  en: '`MonthView` fulfils `Observer` and knows `Diary` ([[el-modelo-no-conoce-la-vista|the model does
+    not know the view]]).'

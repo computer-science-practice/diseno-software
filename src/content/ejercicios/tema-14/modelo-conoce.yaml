@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-modelo-no-conoce-la-vista
+enunciado:
+  es: ¿Verdadero o falso? El modelo tiene un atributo con la ventana en la que se dibuja. ¿Es correcto?
+  en: True or false? The model has an attribute with the window in which it is drawn. Is that right?
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Se podría usar el modelo sin pantalla?
+  en: Could the model be used without a screen?
+explicacion:
+  es: Solo conoce una lista de observadores ([[el-modelo-no-conoce-la-vista]]).
+  en: It only knows a list of observers ([[el-modelo-no-conoce-la-vista|the model does not know the view]]).

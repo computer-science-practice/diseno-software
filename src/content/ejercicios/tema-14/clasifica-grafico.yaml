@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: '"Las ventas se dibujan con barras azules." ¿En qué parte va?'
+  en: '"Sales are drawn with blue bars." Which part does it go in?'
+opciones:
+- texto:
+    es: Vista
+    en: View
+  correcta: true
+  porque:
+    es: Es cómo se enseña.
+    en: It is how it is shown.
+- texto:
+    es: En la base de datos
+    en: The database
+  porque:
+    es: Guarda ventas, no barras.
+    en: It stores sales, not bars.
+- texto:
+    es: Modelo
+    en: Model
+  porque:
+    es: No sabe de colores.
+    en: It knows nothing about colours.
+- texto:
+    es: Controlador
+    en: Controller
+  porque:
+    es: No dibuja.
+    en: It does not draw.
+pistas:
+- es: ¿Quién dibuja?
+  en: Who draws?
+explicacion:
+  es: Otra vista puede usar otra forma ([[mvc]]).
+  en: Another view may use another shape ([[mvc|MVC]]).

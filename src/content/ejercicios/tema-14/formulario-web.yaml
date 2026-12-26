@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: Al enviar un formulario de compra, el controlador cambia el modelo y devuelve la página directamente.
+    El usuario la recarga y se compra dos veces. ¿Qué lo evita?
+  en: On submitting a purchase form, the controller changes the model and returns the page directly. The
+    user reloads it and buys twice. What avoids it?
+opciones:
+- texto:
+    es: Que el controlador devuelva la página antes de cambiar el modelo
+    en: That the controller returns the page before changing the model
+  porque:
+    es: La compra se repetiría igual.
+    en: The purchase would be repeated all the same.
+- texto:
+    es: Que el modelo avise a la página con un observador
+    en: That the model notifies the page through an observer
+  porque:
+    es: La página ya se envió.
+    en: The page has already been sent.
+- texto:
+    es: Que, tras cambiar el modelo, mande al navegador a otra dirección
+    en: That, after changing the model, it sends the browser to another address
+  correcta: true
+  porque:
+    es: Recargar repite solo la consulta.
+    en: Reloading only repeats the query.
+- texto:
+    es: Que la vista compruebe si la compra ya está hecha
+    en: That the view checks whether the purchase is already made
+  porque:
+    es: La vista no decide.
+    en: The view does not decide.
+pistas:
+- es: ¿Qué petición se repite al recargar?
+  en: Which request is repeated on reloading?
+explicacion:
+  es: Cambiar y enseñar, en dos peticiones distintas ([[mvc-en-la-web]]).
+  en: Changing and showing, in two different requests ([[mvc-en-la-web|MVC on the web]]).

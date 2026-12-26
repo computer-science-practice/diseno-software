@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: ¿Verdadero o falso? Un mismo modelo puede tener dos vistas abiertas a la vez.
+  en: True or false? The same model can have two views open at once.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Una tabla y un gráfico con los mismos datos.
+  en: A table and a chart with the same data.
+explicacion:
+  es: Cada una se apunta por su cuenta ([[mvc]]).
+  en: Each one signs up on its own ([[mvc|MVC]]).

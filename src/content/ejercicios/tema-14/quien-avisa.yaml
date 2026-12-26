@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: En un programa de escritorio con este patrón, ¿quién avisa a las vistas de que hay un cambio?
+  en: In a desktop program with this pattern, who notifies the views that there is a change?
+opciones:
+- texto:
+    es: Otra vista
+    en: Another view
+  porque:
+    es: Las vistas no se conocen.
+    en: Views do not know one another.
+- texto:
+    es: El controlador
+    en: The controller
+  porque:
+    es: Solo se lo pide al modelo.
+    en: It only asks the model.
+- texto:
+    es: El usuario
+    en: The user
+  porque:
+    es: Solo pulsa.
+    en: They only press.
+- texto:
+    es: El modelo
+    en: The model
+  correcta: true
+  porque:
+    es: Con un observador.
+    en: Through an observer.
+pistas:
+- es: ¿Quién sabe que los datos han cambiado?
+  en: Who knows that the data has changed?
+explicacion:
+  es: Así quedan al día aunque el cambio venga de otro sitio ([[ciclo-de-mvc]]).
+  en: That way they are kept up to date even if the change comes from elsewhere ([[ciclo-de-mvc|the path
+    of a change]]).

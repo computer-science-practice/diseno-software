@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- patrones-dentro-de-mvc
+enunciado:
+  es: Al pintar una ventana se llama a `pintar()` y ella llama a `pintar()` en cada panel, y cada panel,
+    en cada botón. ¿Qué patrón es?
+  en: When painting a window `paint()` is called, and it calls `paint()` on each panel, and each panel,
+    on each button. Which pattern is it?
+opciones:
+- texto:
+    es: Orden
+    en: Command
+  porque:
+    es: No se guardan peticiones.
+    en: No requests are kept.
+- texto:
+    es: Compuesto
+    en: Composite
+  correcta: true
+  porque:
+    es: Un árbol con la misma operación.
+    en: A tree with the same operation.
+- texto:
+    es: Decorador
+    en: Decorator
+  porque:
+    es: Hay varios dentro, no uno.
+    en: There are several inside, not one.
+- texto:
+    es: Estado
+    en: State
+  porque:
+    es: No depende del momento.
+    en: It does not depend on the moment.
+pistas:
+- es: ¿Qué forma tiene una ventana por dentro?
+  en: What shape does a window have inside?
+explicacion:
+  es: Los botones son las hojas ([[patrones-dentro-de-mvc]], [[patron-compuesto]]).
+  en: Buttons are the leaves ([[patrones-dentro-de-mvc|patterns inside MVC]], [[patron-compuesto|composite]]).

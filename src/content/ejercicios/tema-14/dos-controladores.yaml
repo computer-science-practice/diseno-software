@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador-de-mvc-y-de-grasp
+enunciado:
+  es: ¿Cuál de los dos controladores sabe que se ha pulsado un botón?
+  en: Which of the two controllers knows that a button has been pressed?
+opciones:
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: Uno está detrás de la presentación.
+    en: One is behind the presentation.
+- texto:
+    es: El de MVC
+    en: The MVC one
+  correcta: true
+  porque:
+    es: Es parte de la presentación.
+    en: It is part of the presentation.
+- texto:
+    es: El de GRASP
+    en: The GRASP one
+  porque:
+    es: Recibe operaciones, no botones.
+    en: It receives operations, not buttons.
+- texto:
+    es: Ninguno
+    en: Neither
+  porque:
+    es: Alguien atiende el botón.
+    en: Somebody handles the button.
+pistas:
+- es: ¿Cuál está en la presentación?
+  en: Which one is in the presentation?
+explicacion:
+  es: El primero llama al segundo ([[controlador-de-mvc-y-de-grasp]]).
+  en: The first calls the second ([[controlador-de-mvc-y-de-grasp|the two controllers]]).

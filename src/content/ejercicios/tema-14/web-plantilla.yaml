@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: Una plantilla web contiene `si total > 50, total = total − 5`. ¿Qué está mal?
+  en: A web template contains `if total > 50, total = total − 5`. What is wrong?
+opciones:
+- texto:
+    es: Una plantilla no puede tener condiciones
+    en: A template cannot have conditions
+  porque:
+    es: 'Puede: "si no hay pedidos, enseña este texto".'
+    en: 'It can: "if there are no orders, show this text".'
+- texto:
+    es: Es una regla de negocio dentro de la vista
+    en: It is a business rule inside the view
+  correcta: true
+  porque:
+    es: El correo con la factura no la aplicaría.
+    en: The email with the invoice would not apply it.
+- texto:
+    es: 'Nada: la vista calcula lo que enseña'
+    en: 'Nothing: the view works out what it shows'
+  porque:
+    es: Solo enseña.
+    en: It only shows.
+- texto:
+    es: La resta tendría que hacerla el navegador
+    en: The browser should do the subtraction
+  porque:
+    es: Seguiría estando en la presentación.
+    en: It would still be in the presentation.
+pistas:
+- es: ¿Quién decide los descuentos?
+  en: Who decides the discounts?
+explicacion:
+  es: La plantilla recibe el total ya calculado ([[mvc-en-la-web]], [[fuga-entre-capas]]).
+  en: The template receives the total already worked out ([[mvc-en-la-web|MVC on the web]], [[fuga-entre-capas|leak
+    between layers]]).

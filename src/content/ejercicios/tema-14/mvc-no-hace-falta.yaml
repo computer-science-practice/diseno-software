@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc
+enunciado:
+  es: ¿En qué programa aporta **menos** separar modelo, vista y controlador?
+  en: In which program does separating model, view and controller contribute **least**?
+opciones:
+- texto:
+    es: Una tienda web que cambia cada semana
+    en: A web shop that changes every week
+  porque:
+    es: Se cambian partes por separado.
+    en: Parts are changed separately.
+- texto:
+    es: Un editor con tres vistas del mismo dibujo
+    en: An editor with three views of the same drawing
+  porque:
+    es: Es el caso típico.
+    en: It is the typical case.
+- texto:
+    es: Un juego con teclado, mando y pantalla táctil
+    en: A game with keyboard, gamepad and touch screen
+  porque:
+    es: Un controlador por aparato.
+    en: One controller for each device.
+- texto:
+    es: Uno que se usa una vez para renombrar archivos
+    en: One used once to rename files
+  correcta: true
+  porque:
+    es: Ni pantalla ni futuro.
+    en: Neither a screen nor a future.
+pistas:
+- es: ¿Qué va a cambiar?
+  en: What is going to change?
+explicacion:
+  es: Un patrón se usa donde hay un problema ([[mvc]], [[exceso-de-patrones]]).
+  en: A pattern is used where there is a problem ([[mvc|MVC]], [[exceso-de-patrones|overuse of patterns]]).

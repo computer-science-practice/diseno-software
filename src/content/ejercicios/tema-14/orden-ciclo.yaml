@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: ¿En qué orden pasa un cambio por las partes, en un programa de escritorio?
+  en: In what order does a change go through the parts, in a desktop program?
+opciones:
+- texto:
+    es: Modelo, controlador, vista
+    en: Model, controller, view
+  porque:
+    es: El modelo no recibe pulsaciones.
+    en: The model does not receive key presses.
+- texto:
+    es: Controlador, vista, modelo
+    en: Controller, view, model
+  porque:
+    es: Primero cambia el dato.
+    en: The data changes first.
+- texto:
+    es: Controlador, modelo, vista
+    en: Controller, model, view
+  correcta: true
+  porque:
+    es: Se traduce, se cambia y se enseña.
+    en: It is translated, made and shown.
+- texto:
+    es: Vista, modelo, controlador
+    en: View, model, controller
+  porque:
+    es: La vista no cambia el modelo.
+    en: The view does not change the model.
+pistas:
+- es: Traducir, cambiar, enseñar.
+  en: Translate, change, show.
+explicacion:
+  es: El usuario actúa y acaba viendo el resultado ([[ciclo-de-mvc]]).
+  en: The user acts and ends up seeing the result ([[ciclo-de-mvc|the path of a change]]).

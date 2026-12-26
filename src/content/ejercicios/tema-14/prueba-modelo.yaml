@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: ¿Cuál es la ventaja principal de que el modelo no sepa de pantallas?
+  en: What is the main advantage of the model knowing nothing about screens?
+opciones:
+- texto:
+    es: Los datos no cambian
+    en: The data does not change
+  porque:
+    es: Cambian igual.
+    en: It changes all the same.
+- texto:
+    es: No hace falta controlador
+    en: No controller is needed
+  porque:
+    es: Hace falta igual.
+    en: It is needed all the same.
+- texto:
+    es: Se puede probar sin abrir ninguna
+    en: It can be tested without opening any
+  correcta: true
+  porque:
+    es: Y usar con varias.
+    en: And used with several.
+- texto:
+    es: La pantalla se dibuja más deprisa
+    en: The screen is drawn faster
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+pistas:
+- es: Las pruebas automáticas no pulsan botones.
+  en: Automatic tests do not press buttons.
+explicacion:
+  es: Las reglas se prueban solas ([[mvc]]).
+  en: The rules are tested on their own ([[mvc|MVC]]).

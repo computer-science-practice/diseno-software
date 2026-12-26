@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué hace el **controlador**?
+  en: What does the **controller** do?
+opciones:
+- texto:
+    es: Dibuja la pantalla cada vez que cambia algo en los datos
+    en: It draws the screen every time something changes in the data
+  porque:
+    es: Lo hace la vista.
+    en: The view does that.
+- texto:
+    es: Traduce lo que hace el usuario en órdenes al modelo
+    en: It translates what the user does into requests to the model
+  correcta: true
+  porque:
+    es: Una pulsación pasa a ser una operación.
+    en: A press becomes an operation.
+- texto:
+    es: Guarda las reglas más importantes del negocio
+    en: It keeps the most important rules of the business
+  porque:
+    es: Van en el modelo.
+    en: They go in the model.
+- texto:
+    es: Avisa a las vistas de que el modelo ha cambiado
+    en: It notifies the views that the model has changed
+  porque:
+    es: Avisa el modelo.
+    en: The model notifies.
+pistas:
+- es: Está entre el teclado y el modelo.
+  en: It is between the keyboard and the model.
+explicacion:
+  es: No dibuja ni tiene reglas ([[mvc]]).
+  en: It neither draws nor has rules ([[mvc|MVC]]).

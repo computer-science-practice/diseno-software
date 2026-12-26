@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: Un botón de la vista hace `modelo.borrar(fila)` directamente, sin pasar por el controlador. ¿Qué
+    se pierde?
+  en: A button in the view does `model.delete(row)` directly, without going through the controller. What
+    is lost?
+opciones:
+- texto:
+    es: No se puede cambiar cómo responde sin tocar la vista
+    en: How it responds cannot be changed without touching the view
+  correcta: true
+  porque:
+    es: Dibujo y entrada quedan juntos.
+    en: Drawing and input stay together.
+- texto:
+    es: La fila no se borra, porque falta el controlador
+    en: The row is not deleted, because the controller is missing
+  porque:
+    es: Se borra.
+    en: It is deleted.
+- texto:
+    es: El modelo pasa a conocer los botones de la vista
+    en: The model comes to know the view's buttons
+  porque:
+    es: No los conoce.
+    en: It does not know them.
+- texto:
+    es: El modelo deja de avisar a las demás vistas abiertas
+    en: The model stops notifying the other open views
+  porque:
+    es: Avisa igual.
+    en: It notifies all the same.
+pistas:
+- es: ¿Para qué se separó el controlador?
+  en: What was the controller separated for?
+explicacion:
+  es: En programas pequeños se acepta a sabiendas ([[mvc]]).
+  en: In small programs it is accepted knowingly ([[mvc|MVC]]).

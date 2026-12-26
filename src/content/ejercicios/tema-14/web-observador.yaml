@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: En una web hecha en el servidor, ¿por qué no avisa el modelo a la vista?
+  en: On a website made on the server, why does the model not notify the view?
+opciones:
+- texto:
+    es: La página ya se ha enviado al navegador
+    en: The page has already been sent to the browser
+  correcta: true
+  porque:
+    es: No se puede repintar desde el servidor.
+    en: It cannot be repainted from the server.
+- texto:
+    es: El usuario no pulsa nada
+    en: The user presses nothing
+  porque:
+    es: Pide páginas.
+    en: They ask for pages.
+- texto:
+    es: La vista está prohibida en la web
+    en: Views are forbidden on the web
+  porque:
+    es: Es la plantilla.
+    en: It is the template.
+- texto:
+    es: El modelo no guarda ningún dato
+    en: The model keeps no data
+  porque:
+    es: Sí los guarda.
+    en: It does keep it.
+pistas:
+- es: ¿Dónde está la página cuando cambia el dato?
+  en: Where is the page when the data changes?
+explicacion:
+  es: El navegador tiene que volver a pedirla ([[mvc-en-la-web]]).
+  en: The browser has to ask for it again ([[mvc-en-la-web|MVC on the web]]).

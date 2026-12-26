@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Termo {\n    private int grados = 20;\n    private List<Runnable> vistas = new ArrayList<>();\n\
+      \n    void suscribir(Runnable vista) {\n        vistas.add(vista);\n    }\n\n    int grados() {\n\
+      \        return grados;\n    }\n\n    void poner(int nuevos) {\n        if (nuevos != grados) {\n\
+      \            grados = nuevos;\n            vistas.forEach(v -> v.run());\n        }\n    }\n}\n\n\
+      Termo termo = new Termo();\ntermo.suscribir(() -> System.out.print(\"a\" + termo.grados() + \" \"\
+      ));\ntermo.suscribir(() -> {\n    if (termo.grados() > 25) {\n        termo.poner(25);\n    }\n\
+      });\ntermo.suscribir(() -> System.out.print(\"b\" + termo.grados() + \" \"));\ntermo.poner(20);\n\
+      termo.poner(30);\n"
+    en: "class Thermo {\n    private int degrees = 20;\n    private List<Runnable> views = new ArrayList<>();\n\
+      \n    void subscribe(Runnable view) {\n        views.add(view);\n    }\n\n    int degrees() {\n\
+      \        return degrees;\n    }\n\n    void put(int newDegrees) {\n        if (newDegrees != degrees)\
+      \ {\n            degrees = newDegrees;\n            views.forEach(v -> v.run());\n        }\n  \
+      \  }\n}\n\nThermo thermo = new Thermo();\nthermo.subscribe(() -> System.out.print(\"a\" + thermo.degrees()\
+      \ + \" \"));\nthermo.subscribe(() -> {\n    if (thermo.degrees() > 25) {\n        thermo.put(25);\n\
+      \    }\n});\nthermo.subscribe(() -> System.out.print(\"b\" + thermo.degrees() + \" \"));\nthermo.put(20);\n\
+      thermo.put(30);"
+opciones:
+- texto:
+    es: '`a20 b20 a30 b30`'
+    en: '`a20 b20 a30 b30`'
+  porque:
+    es: 'Poner 20 no cambia nada: no avisa.'
+    en: 'Setting 20 changes nothing: no notification.'
+- texto:
+    es: '`a30 a25 b25 b25`'
+    en: '`a30 a25 b25 b25`'
+  correcta: true
+  porque:
+    es: Dentro del primer aviso empieza otro.
+    en: Inside the first notification another one starts.
+- texto:
+    es: '`a30 a25 b25`'
+    en: '`a30 a25 b25`'
+  porque:
+    es: El primer aviso continúa y b se repite.
+    en: The first notification goes on and b is repeated.
+- texto:
+    es: '`a30 b30 a25 b25`'
+    en: '`a30 b30 a25 b25`'
+  porque:
+    es: El segundo aviso ocurre antes de llegar a b.
+    en: The second notification happens before reaching b.
+pistas:
+- es: Cuando la segunda vista cambia el modelo, el primer `forEach` está a medias.
+  en: When the second view changes the model, the first `forEach` is half done.
+explicacion:
+  es: 'Por eso las vistas no deben cambiar el modelo: el límite de 25 es una regla ([[ciclo-de-mvc]],
+    [[cuidados-del-observador]]).'
+  en: 'That is why views must not change the model: the limit of 25 is a rule ([[ciclo-de-mvc|the path
+    of a change]], [[cuidados-del-observador|precautions with the observer]]).'

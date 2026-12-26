@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador-de-mvc-y-de-grasp
+enunciado:
+  es: 'El controlador de una web tiene 1500 líneas: comprueba permisos, calcula precios, consulta la base
+    de datos y manda correos. ¿Qué tendría que quedarse en él?'
+  en: 'A website''s controller has 1500 lines: it checks permissions, works out prices, queries the database
+    and sends emails. What should stay in it?'
+opciones:
+- texto:
+    es: Todo, pero repartido en métodos privados más cortos y con buen nombre
+    en: Everything, but split into shorter private methods with good names
+  porque:
+    es: Sigue sabiendo demasiado.
+    en: It still knows too much.
+- texto:
+    es: Leer la petición, llamar a la capa de aplicación y elegir la vista
+    en: Reading the request, calling the application layer and choosing the view
+  correcta: true
+  porque:
+    es: Lo demás va en otras capas.
+    en: The rest goes in other layers.
+- texto:
+    es: Solo las consultas a la base de datos, que son lo más lento de todo
+    en: Only the database queries, which are the slowest of all
+  porque:
+    es: Son de la capa de datos.
+    en: They belong to the data layer.
+- texto:
+    es: Calcular los precios y mandar los correos, que es lo importante
+    en: Working out prices and sending emails, which is what matters
+  porque:
+    es: Son del dominio y de fuera.
+    en: They belong to the domain and to the outside.
+pistas:
+- es: ¿Qué es traducir y qué es decidir?
+  en: What is translating and what is deciding?
+explicacion:
+  es: Es un controlador hinchado ([[controlador-de-mvc-y-de-grasp]], [[controlador-hinchado]]).
+  en: It is a bloated controller ([[controlador-de-mvc-y-de-grasp|the two controllers]], [[controlador-hinchado|bloated
+    controller]]).

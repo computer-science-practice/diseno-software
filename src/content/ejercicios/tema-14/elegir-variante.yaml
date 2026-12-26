@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: Un equipo no puede probar automáticamente sus ventanas y su framework no enlaza datos. Quiere probar
+    todo lo posible. ¿Qué variante le conviene más?
+  en: A team cannot test its windows automatically and its framework does not bind data. It wants to test
+    as much as possible. Which variant suits it best?
+opciones:
+- texto:
+    es: 'Ninguna: lo que no se ve no se prueba'
+    en: 'None: what is not seen is not tested'
+  porque:
+    es: Se prueba mejor que lo que se ve.
+    en: It is tested better than what is seen.
+- texto:
+    es: MVP, con la vista detrás de una interfaz
+    en: MVP, with the view behind an interface
+  correcta: true
+  porque:
+    es: El presentador se prueba con una vista de mentira.
+    en: The presenter is tested with a fake view.
+- texto:
+    es: MVVM, con los enlaces escritos a mano
+    en: MVVM, with the bindings written by hand
+  porque:
+    es: Sin framework que enlace, pierde la gracia.
+    en: Without a framework that binds, it loses its point.
+- texto:
+    es: MVC, con las reglas en las vistas
+    en: MVC, with the rules in the views
+  porque:
+    es: Sería lo más difícil de probar.
+    en: It would be the hardest to test.
+pistas:
+- es: ¿Dónde queda menos código sin probar?
+  en: Where is the least code left untested?
+explicacion:
+  es: La vista se queda en obedecer ([[mvp-y-mvvm]]).
+  en: The view is left just obeying ([[mvp-y-mvvm|MVP and MVVM]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc
+enunciado:
+  es: 'A un programa bien separado se le añade manejo por voz: "sube el volumen". Ya existe la operación
+    en el modelo. ¿Qué se añade?'
+  en: 'Voice control is added to a well-separated program: "turn up the volume". The operation already
+    exists in the model. What is added?'
+opciones:
+- texto:
+    es: Un controlador que traduce frases en operaciones
+    en: A controller that translates phrases into operations
+  correcta: true
+  porque:
+    es: El modelo y las vistas no cambian.
+    en: The model and the views do not change.
+- texto:
+    es: Una regla nueva sobre el volumen
+    en: A new rule about the volume
+  porque:
+    es: Las reglas son las mismas.
+    en: The rules are the same.
+- texto:
+    es: Un modelo que entiende las frases
+    en: A model that understands the phrases
+  porque:
+    es: El modelo no sabe cómo se le pide.
+    en: The model does not know how it is asked.
+- texto:
+    es: Una vista que habla en lugar de dibujar
+    en: A view that speaks instead of drawing
+  porque:
+    es: Se pide escuchar, no hablar.
+    en: Listening is asked for, not speaking.
+pistas:
+- es: ¿Entrada, datos o dibujo?
+  en: Input, data or drawing?
+explicacion:
+  es: Otra forma de entrada, otro controlador ([[mvc]]).
+  en: Another form of input, another controller ([[mvc|MVC]]).

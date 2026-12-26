@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué hace la **vista**?
+  en: What does the **view** do?
+opciones:
+- texto:
+    es: Guarda los datos del programa
+    en: It keeps the program's data
+  porque:
+    es: Es el modelo.
+    en: That is the model.
+- texto:
+    es: Decide si un dato es válido
+    en: It decides whether data is valid
+  porque:
+    es: No tiene reglas.
+    en: It has no rules.
+- texto:
+    es: Pide al modelo que cambie
+    en: It asks the model to change
+  porque:
+    es: Lo hace el controlador.
+    en: The controller does that.
+- texto:
+    es: Enseña el modelo
+    en: It shows the model
+  correcta: true
+  porque:
+    es: No decide ni cambia datos.
+    en: It neither decides nor changes data.
+pistas:
+- es: ¿Qué se ve?
+  en: What is seen?
+explicacion:
+  es: Puede haber varias del mismo modelo ([[mvc]]).
+  en: There may be several of the same model ([[mvc|MVC]]).

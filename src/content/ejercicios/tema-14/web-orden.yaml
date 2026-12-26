@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: Ordena lo que pasa al pedir `/pedidos/7` en una web hecha en el servidor.
+  en: Put in order what happens when `/orders/7` is requested on a website made on the server.
+opciones:
+- texto:
+    es: Controlador, modelo, plantilla, navegador
+    en: Controller, model, template, browser
+  correcta: true
+  porque:
+    es: Recibe, busca, fabrica y envía.
+    en: It receives, looks up, makes and sends.
+- texto:
+    es: Modelo, plantilla, controlador, navegador
+    en: Model, template, controller, browser
+  porque:
+    es: El modelo no recibe la petición.
+    en: The model does not receive the request.
+- texto:
+    es: Controlador, plantilla, modelo, navegador
+    en: Controller, template, model, browser
+  porque:
+    es: Primero se busca el pedido.
+    en: The order is looked up first.
+- texto:
+    es: Plantilla, controlador, modelo, navegador
+    en: Template, controller, model, browser
+  porque:
+    es: La plantilla necesita antes los datos.
+    en: The template needs the data first.
+pistas:
+- es: Sin los datos no se puede fabricar la página.
+  en: The page cannot be made without the data.
+explicacion:
+  es: El controlador dirige todo el recorrido ([[mvc-en-la-web]]).
+  en: The controller directs the whole route ([[mvc-en-la-web|MVC on the web]]).

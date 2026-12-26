@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ciclo-de-mvc
+enunciado:
+  es: Una vista, al recibir el aviso, hace `modelo.ponerTotal(redondear(modelo.total()))`, y `ponerTotal`
+    avisa siempre. ¿Qué pasa?
+  en: A view, on receiving the notification, does `model.setTotal(round(model.total()))`, and `setTotal`
+    always notifies. What happens?
+opciones:
+- texto:
+    es: 'Nada: el modelo no avisa a quien lo ha cambiado'
+    en: 'Nothing: the model does not notify whoever changed it'
+  porque:
+    es: Avisa a todos los apuntados.
+    en: It notifies everyone signed up.
+- texto:
+    es: El total queda bien y todas las vistas al día
+    en: The total is right and all views are up to date
+  porque:
+    es: No llega a terminar.
+    en: It never gets to finish.
+- texto:
+    es: 'No compila: una vista no puede cambiar el modelo'
+    en: 'It does not compile: a view cannot change the model'
+  porque:
+    es: El compilador no lo impide.
+    en: The compiler does not prevent it.
+- texto:
+    es: 'Avisos sin fin: la vista cambia el modelo que la avisa'
+    en: 'Endless notifications: the view changes the model notifying it'
+  correcta: true
+  porque:
+    es: Cada cambio provoca otro aviso.
+    en: Each change causes another notification.
+pistas:
+- es: Sigue dos avisos seguidos.
+  en: Follow two notifications in a row.
+explicacion:
+  es: Una vista solo enseña; redondear para enseñar no cambia el modelo ([[ciclo-de-mvc]], [[cuidados-del-observador]]).
+  en: A view only shows; rounding to show does not change the model ([[ciclo-de-mvc|the path of a change]],
+    [[cuidados-del-observador|precautions with the observer]]).

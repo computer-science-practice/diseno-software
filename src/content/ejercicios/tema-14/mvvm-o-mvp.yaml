@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: ¿Qué diferencia hay entre el presentador de MVP y el modelo de la vista de MVVM?
+  en: What is the difference between the presenter in MVP and the view model in MVVM?
+opciones:
+- texto:
+    es: El presentador guarda las reglas del negocio; el otro, no
+    en: The presenter keeps the business rules; the other does not
+  porque:
+    es: Las reglas son del modelo en los dos.
+    en: The rules belong to the model in both.
+- texto:
+    es: 'Ninguna: son dos nombres para la misma pieza'
+    en: 'None: they are two names for the same piece'
+  porque:
+    es: Se comunican de otra forma.
+    en: They communicate differently.
+- texto:
+    es: El presentador llama a la vista; el otro no la conoce
+    en: The presenter calls the view; the other does not know it
+  correcta: true
+  porque:
+    es: La vista se enlaza a él.
+    en: The view binds itself to it.
+- texto:
+    es: El modelo de la vista es la propia ventana del programa
+    en: The view model is the program's window itself
+  porque:
+    es: No es la ventana.
+    en: It is not the window.
+pistas:
+- es: ¿Quién sabe que existe el otro?
+  en: Who knows that the other exists?
+explicacion:
+  es: El enlace lo pone el framework ([[mvp-y-mvvm]]).
+  en: The framework provides the binding ([[mvp-y-mvvm|MVP and MVVM]]).

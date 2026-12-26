@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patrones-dentro-de-mvc
+enunciado:
+  es: ¿Qué patrón usa el modelo para avisar a las vistas?
+  en: Which pattern does the model use to notify the views?
+opciones:
+- texto:
+    es: Iterador
+    en: Iterator
+  porque:
+    es: No recorre una colección.
+    en: It does not go through a collection.
+- texto:
+    es: Observador
+    en: Observer
+  correcta: true
+  porque:
+    es: Las vistas se apuntan.
+    en: The views sign up.
+- texto:
+    es: Compuesto
+    en: Composite
+  porque:
+    es: Es el de las ventanas con paneles.
+    en: That is the one for windows with panels.
+- texto:
+    es: Adaptador
+    en: Adapter
+  porque:
+    es: No cambia ninguna interfaz.
+    en: It does not change any interface.
+pistas:
+- es: Avisar sin conocer.
+  en: Notifying without knowing.
+explicacion:
+  es: MVC junta varios patrones ([[patrones-dentro-de-mvc]]).
+  en: MVC brings several patterns together ([[patrones-dentro-de-mvc|patterns inside MVC]]).

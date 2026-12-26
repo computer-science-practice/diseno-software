@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: En la web, ¿qué parte recibe la petición del navegador?
+  en: On the web, which part receives the browser's request?
+opciones:
+- texto:
+    es: El controlador
+    en: The controller
+  correcta: true
+  porque:
+    es: Después usa el modelo y elige la vista.
+    en: Then it uses the model and chooses the view.
+- texto:
+    es: La vista
+    en: The view
+  porque:
+    es: 'Es lo último: fabrica la página.'
+    en: 'It comes last: it makes the page.'
+- texto:
+    es: La plantilla
+    en: The template
+  porque:
+    es: Es la vista.
+    en: That is the view.
+- texto:
+    es: El modelo
+    en: The model
+  porque:
+    es: No sabe que hay una web.
+    en: It does not know there is a website.
+pistas:
+- es: ¿Quién recibe lo que hace el usuario?
+  en: Who receives what the user does?
+explicacion:
+  es: El framework elige cuál según la dirección ([[mvc-en-la-web]]).
+  en: The framework chooses which one according to the address ([[mvc-en-la-web|MVC on the web]]).

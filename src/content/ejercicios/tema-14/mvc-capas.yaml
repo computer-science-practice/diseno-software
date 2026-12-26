@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué relación hay entre las tres capas y este patrón?
+  en: What is the relation between the three layers and this pattern?
+opciones:
+- texto:
+    es: El controlador es la capa de datos del programa
+    en: The controller is the program's data layer
+  porque:
+    es: No guarda datos.
+    en: It stores no data.
+- texto:
+    es: No se pueden usar los dos en un mismo programa
+    en: They cannot both be used in the same program
+  porque:
+    es: Se usan juntos a menudo.
+    en: They are often used together.
+- texto:
+    es: Vista y controlador ordenan la capa de presentación
+    en: View and controller tidy up the presentation layer
+  correcta: true
+  porque:
+    es: El modelo es lo que hay debajo.
+    en: The model is what lies below.
+- texto:
+    es: 'Son lo mismo con otros nombres: tres y tres'
+    en: 'They are the same with other names: three and three'
+  porque:
+    es: El controlador no es el dominio.
+    en: The controller is not the domain.
+pistas:
+- es: ¿Quién habla con el usuario?
+  en: Who talks to the user?
+explicacion:
+  es: Las capas dividen el programa; MVC, la pantalla ([[mvc]], [[arquitectura-en-capas]]).
+  en: Layers divide the program; MVC, the screen ([[mvc|MVC]], [[arquitectura-en-capas|layered architecture]]).

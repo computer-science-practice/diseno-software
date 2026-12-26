@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- mvc-en-la-web
+enunciado:
+  es: Dos personas ven la misma lista en una web hecha en el servidor. Una añade un elemento. ¿Qué ve
+    la otra?
+  en: Two people see the same list on a website made on the server. One adds an item. What does the other
+    see?
+opciones:
+- texto:
+    es: La lista vieja, hasta que vuelva a pedir la página
+    en: The old list, until they ask for the page again
+  correcta: true
+  porque:
+    es: Nadie le avisa.
+    en: Nobody notifies them.
+- texto:
+    es: La lista nueva, porque el modelo avisa a las dos vistas
+    en: The new list, because the model notifies both views
+  porque:
+    es: En este caso no hay aviso.
+    en: In this case there is no notification.
+- texto:
+    es: Una lista vacía, hasta que termine la primera
+    en: An empty list, until the first one finishes
+  porque:
+    es: No se bloquea nada.
+    en: Nothing is blocked.
+- texto:
+    es: Un error, porque la lista ha cambiado
+    en: An error, because the list has changed
+  porque:
+    es: Ya tiene su página.
+    en: They already have their page.
+pistas:
+- es: ¿Dónde está ya su página?
+  en: Where is their page already?
+explicacion:
+  es: Para enterarse al momento hacen falta otras técnicas en el navegador ([[mvc-en-la-web]]).
+  en: Finding out at once needs other techniques in the browser ([[mvc-en-la-web|MVC on the web]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-modelo-no-conoce-la-vista
+enunciado:
+  es: Una vista hace `modelo.pedido(7).cliente().direccion().ciudad()`. ¿Qué mejora el diseño?
+  en: A view does `model.order(7).customer().address().city()`. What improves the design?
+opciones:
+- texto:
+    es: Que se haga pública la ciudad del cliente
+    en: That the customer's city is made public
+  porque:
+    es: Rompe la ocultación.
+    en: It breaks hiding.
+- texto:
+    es: Que el modelo dibuje la ciudad en la ventana
+    en: That the model draws the city in the window
+  porque:
+    es: El modelo no dibuja.
+    en: The model does not draw.
+- texto:
+    es: Que la vista guarde una copia de todo el modelo
+    en: That the view keeps a copy of the whole model
+  porque:
+    es: Conocería aún más.
+    en: It would know even more.
+- texto:
+    es: Que reciba un objeto con justo lo que enseña
+    en: That it receives an object with exactly what it shows
+  correcta: true
+  porque:
+    es: No tiene que conocer cuatro clases.
+    en: It does not have to know four classes.
+pistas:
+- es: ¿De cuántas clases depende la vista?
+  en: How many classes does the view depend on?
+explicacion:
+  es: Un objeto de transferencia, o un modelo de la vista ([[objeto-de-transferencia]], [[ley-de-demeter]]).
+  en: A data transfer object, or a view model ([[objeto-de-transferencia|data transfer object]], [[ley-de-demeter|law
+    of Demeter]]).

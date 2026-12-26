@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: Un programa bien separado con este patrón pasa de guardar los precios en euros a guardarlos en céntimos,
+    pero tiene que enseñar lo mismo, y el método `precio()` del modelo sigue devolviendo euros. ¿Cuántas
+    de las tres partes cambian?
+  en: A program well separated with this pattern goes from keeping prices in euros to keeping them in
+    cents, but has to show the same, and the model's method `price()` still returns euros. How many of
+    the three parts change?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: ¿Quién sabe cómo se guarda el dato?
+  en: Who knows how the data is kept?
+explicacion:
+  es: Solo el modelo, por dentro ([[mvc]], [[ocultacion-de-informacion]]).
+  en: Only the model, inside ([[mvc|MVC]], [[ocultacion-de-informacion|information hiding]]).

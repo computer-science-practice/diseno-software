@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- controlador-de-mvc-y-de-grasp
+enunciado:
+  es: Una web y un programa de escritorio usan el mismo "vender". ¿Cuántos controladores de **GRASP**
+    para "vender" hacen falta como mínimo?
+  en: A website and a desktop program use the same "sell". How many **GRASP** controllers for "sell" are
+    needed at least?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: El de GRASP no sabe de dónde viene la petición.
+  en: The GRASP one does not know where the request comes from.
+explicacion:
+  es: Uno, al que llaman los controladores de cada pantalla ([[controlador-de-mvc-y-de-grasp]]).
+  en: One, called by the controllers of each screen ([[controlador-de-mvc-y-de-grasp|the two controllers]]).

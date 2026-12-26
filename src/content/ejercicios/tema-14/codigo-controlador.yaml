@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mvc
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Volumen {\n    private int nivel = 5;\n\n    int nivel() {\n        return nivel;\n   \
+      \ }\n\n    void cambiar(int cantidad) {\n        nivel = Math.max(0, Math.min(10, nivel + cantidad));\n\
+      \    }\n}\n\ninterface Teclado {\n    void pulsar(char tecla);\n}\n\nclass TecladoNormal implements\
+      \ Teclado {\n    private Volumen volumen;\n\n    TecladoNormal(Volumen volumen) {\n        this.volumen\
+      \ = volumen;\n    }\n\n    public void pulsar(char tecla) {\n        if (tecla == '+') {\n     \
+      \       volumen.cambiar(1);\n        } else if (tecla == '-') {\n            volumen.cambiar(-1);\n\
+      \        }\n    }\n}\n\nVolumen volumen = new Volumen();\nTeclado teclado = new TecladoNormal(volumen);\n\
+      for (char tecla : \"++x+++++-\".toCharArray()) {\n    teclado.pulsar(tecla);\n}\nSystem.out.println(volumen.nivel());\n"
+    en: "class Volume {\n    private int level = 5;\n\n    int level() {\n        return level;\n    }\n\
+      \n    void change(int quantity) {\n        level = Math.max(0, Math.min(10, level + quantity));\n\
+      \    }\n}\n\ninterface Keyboard {\n    void press(char typedKey);\n}\n\nclass NormalKeyboard implements\
+      \ Keyboard {\n    private Volume volume;\n\n    NormalKeyboard(Volume volume) {\n        this.volume\
+      \ = volume;\n    }\n\n    public void press(char typedKey) {\n        if (typedKey == '+') {\n \
+      \           volume.change(1);\n        } else if (typedKey == '-') {\n            volume.change(-1);\n\
+      \        }\n    }\n}\n\nVolume volume = new Volume();\nKeyboard keyboard = new NormalKeyboard(volume);\n\
+      for (char typedKey : \"++x+++++-\".toCharArray()) {\n    keyboard.press(typedKey);\n}\nSystem.out.println(volume.level());"
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: El nivel no pasa de 10, y la x no hace nada.
+  en: The level does not go over 10, and x does nothing.
+explicacion:
+  es: Con 7 subidas se queda en 10, y una bajada lo deja en 9 ([[mvc]]).
+  en: With 7 ups it stays at 10, and one down leaves it at 9 ([[mvc|MVC]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mvc
+enunciado:
+  es: Una clase `Ventana` guarda las tareas, las dibuja y atiende los botones. ¿Qué se saca primero para
+    poder probarla?
+  en: A class `Window` keeps the tasks, draws them and handles the buttons. What is taken out first in
+    order to test it?
+opciones:
+- texto:
+    es: Las tareas y sus reglas, a una clase sin nada de pantalla
+    en: The tasks and their rules, into a class with nothing about the screen
+  correcta: true
+  porque:
+    es: Es lo que más importa probar.
+    en: It is what matters most to test.
+- texto:
+    es: Los botones, a una clase con un método por cada uno de ellos
+    en: The buttons, into a class with one method for each of them
+  porque:
+    es: Seguirían pegados a los datos.
+    en: They would still be stuck to the data.
+- texto:
+    es: Los colores y las letras, a un archivo de estilos aparte
+    en: The colours and fonts, into a separate style file
+  porque:
+    es: No ayuda a probar las reglas.
+    en: It does not help to test the rules.
+- texto:
+    es: 'Nada: se prueba abriendo la ventana y pulsando a mano cada botón'
+    en: 'Nothing: it is tested by opening the window and pressing each button by hand'
+  porque:
+    es: Habría que repetirlo en cada cambio.
+    en: It would have to be repeated at each change.
+pistas:
+- es: ¿Qué parte tiene las reglas?
+  en: Which part has the rules?
+explicacion:
+  es: Primero el modelo; después, separar entrada y dibujo ([[mvc]]).
+  en: First the model; then, separating input and drawing ([[mvc|MVC]]).

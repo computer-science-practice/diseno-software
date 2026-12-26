@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patrones-dentro-de-mvc
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Nota {\n    private String texto = \"a\";\n\n    String texto() {\n        return texto;\n\
+      \    }\n\n    void anadir(String mas) {\n        texto += mas;\n    }\n}\n\ninterface Control {\n\
+      \    void teclear(Nota nota, String letra);\n}\n\nclass VistaNota {\n    private Nota nota;\n  \
+      \  private Control control;\n\n    VistaNota(Nota nota, Control control) {\n        this.nota =\
+      \ nota;\n        this.control = control;\n    }\n\n    void ponerControl(Control control) {\n  \
+      \      this.control = control;\n    }\n\n    void recibir(String letra) {\n        control.teclear(nota,\
+      \ letra);\n    }\n}\n\nNota nota = new Nota();\nControl editar = (n, letra) -> n.anadir(letra);\n\
+      Control mirar = (n, letra) -> { };\nVistaNota vista = new VistaNota(nota, editar);\nVistaNota otra\
+      \ = new VistaNota(nota, mirar);\nvista.recibir(\"b\");\notra.recibir(\"c\");\nvista.ponerControl(mirar);\n\
+      otra.ponerControl(editar);\nvista.recibir(\"d\");\notra.recibir(\"e\");\nSystem.out.println(nota.texto());\n"
+    en: "class Rating {\n    private String text = \"a\";\n\n    String text() {\n        return text;\n\
+      \    }\n\n    void add(String plus) {\n        text += plus;\n    }\n}\n\ninterface Control {\n\
+      \    void type(Rating rating, String letter);\n}\n\nclass NoteView {\n    private Rating rating;\n\
+      \    private Control control;\n\n    NoteView(Rating rating, Control control) {\n        this.rating\
+      \ = rating;\n        this.control = control;\n    }\n\n    void setControl(Control control) {\n\
+      \        this.control = control;\n    }\n\n    void receive(String letter) {\n        control.type(rating,\
+      \ letter);\n    }\n}\n\nRating rating = new Rating();\nControl edit = (n, letter) -> n.add(letter);\n\
+      Control look = (n, letter) -> { };\nNoteView view = new NoteView(rating, edit);\nNoteView other\
+      \ = new NoteView(rating, look);\nview.receive(\"b\");\nother.receive(\"c\");\nview.setControl(look);\n\
+      other.setControl(edit);\nview.receive(\"d\");\nother.receive(\"e\");\nSystem.out.println(rating.text());"
+opciones:
+- texto:
+    es: '`abe`'
+    en: '`abe`'
+  correcta: true
+  porque:
+    es: Solo cuenta la que tiene el control de editar.
+    en: Only the one with the editing control counts.
+- texto:
+    es: '`abcde`'
+    en: '`abcde`'
+  porque:
+    es: La c y la d llegan a quien solo mira.
+    en: c and d arrive at the one that only looks.
+- texto:
+    es: '`abde`'
+    en: '`abde`'
+  porque:
+    es: Cuando llega la d, la primera solo mira.
+    en: When d arrives, the first one only looks.
+- texto:
+    es: '`ab`'
+    en: '`ab`'
+  porque:
+    es: La segunda pasa a editar.
+    en: The second one starts editing.
+pistas:
+- es: Mira qué control tiene cada vista en cada momento.
+  en: Look at which control each view has at each moment.
+explicacion:
+  es: El controlador es una estrategia de la vista ([[patrones-dentro-de-mvc]]).
+  en: The controller is a strategy of the view ([[patrones-dentro-de-mvc|patterns inside MVC]]).

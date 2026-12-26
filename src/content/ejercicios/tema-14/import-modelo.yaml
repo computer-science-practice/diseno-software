@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- el-modelo-no-conoce-la-vista
+enunciado:
+  es: En la clase `Factura` del modelo aparece `import ventanas.VentanaFactura;`. ¿Qué indica?
+  en: In the model's class `Invoice` there is `import windows.InvoiceWindow;`. What does it show?
+opciones:
+- texto:
+    es: Que el patrón está bien aplicado
+    en: That the pattern is well applied
+  porque:
+    es: Va justo en contra.
+    en: It goes exactly against it.
+- texto:
+    es: Que la factura es un estado de la vista
+    en: That the invoice is view state
+  porque:
+    es: Es un dato del negocio.
+    en: It is business data.
+- texto:
+    es: Que una flecha va del modelo a la vista
+    en: That an arrow goes from the model to the view
+  correcta: true
+  porque:
+    es: Hay que cambiarla por una interfaz del modelo.
+    en: It has to be replaced with an interface of the model.
+- texto:
+    es: Que falta un controlador en el modelo
+    en: That a controller is missing in the model
+  porque:
+    es: El controlador no va ahí.
+    en: The controller does not go there.
+pistas:
+- es: ¿Se podría usar `Factura` sin ventanas?
+  en: Could `Invoice` be used without windows?
+explicacion:
+  es: El modelo solo conoce una interfaz de aviso ([[el-modelo-no-conoce-la-vista]]).
+  en: The model only knows a notification interface ([[el-modelo-no-conoce-la-vista|the model does not
+    know the view]]).

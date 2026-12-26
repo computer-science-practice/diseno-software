@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mvp-y-mvvm
+enunciado:
+  es: En MVP, ¿quién le dice a la vista qué tiene que enseñar?
+  en: In MVP, who tells the view what it has to show?
+opciones:
+- texto:
+    es: La propia vista
+    en: The view itself
+  porque:
+    es: Solo obedece.
+    en: It only obeys.
+- texto:
+    es: El usuario
+    en: The user
+  porque:
+    es: Solo actúa.
+    en: They only act.
+- texto:
+    es: El modelo
+    en: The model
+  porque:
+    es: No sabe que hay vista.
+    en: It does not know there is a view.
+- texto:
+    es: El presentador
+    en: The presenter
+  correcta: true
+  porque:
+    es: La vista no conoce el modelo.
+    en: The view does not know the model.
+pistas:
+- es: Es la P.
+  en: It is the P.
+explicacion:
+  es: Así la vista queda muy simple ([[mvp-y-mvvm]]).
+  en: That leaves the view very simple ([[mvp-y-mvvm|MVP and MVVM]]).
