@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿En qué caso tiene más sentido una instancia única?
+  en: In which case does a singleton make most sense?
+opciones:
+- texto:
+    es: 'El recibo: cada cliente se lleva uno solo'
+    en: 'The receipt: each customer takes only one'
+  porque:
+    es: Hay uno por cliente.
+    en: There is one for each customer.
+- texto:
+    es: 'Un numerador de facturas: con dos, se repetirían números'
+    en: 'An invoice numberer: with two, numbers would be repeated'
+  correcta: true
+  porque:
+    es: Se rompe algo si hay dos.
+    en: Something breaks if there are two.
+- texto:
+    es: 'La tarifa infantil: todos los niños pagan lo mismo'
+    en: 'The child rate: all children pay the same'
+  porque:
+    es: Dos iguales no molestan.
+    en: Two equal ones do no harm.
+- texto:
+    es: 'La sala 1: solo hay una sala 1 en el cine'
+    en: 'Room 1: there is only one room 1 in the cinema'
+  porque:
+    es: Hay más salas de la misma clase.
+    en: There are more rooms of the same class.
+pistas:
+- es: ¿Qué se rompe si hay dos?
+  en: What breaks if there are two?
+explicacion:
+  es: Aun así, se puede crear uno solo y pasarlo ([[instancia-unica]]).
+  en: Even so, a single one can be created and passed ([[instancia-unica|singleton]]).

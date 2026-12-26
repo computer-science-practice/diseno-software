@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: Una fábrica abstracta tiene 3 piezas y 4 familias. Se añade una **familia**. ¿Cuántas clases que
+    ya existen hay que cambiar?
+  en: An abstract factory has 3 pieces and 4 families. A **family** is added. How many existing classes
+    have to be changed?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Es la parte fácil del patrón.
+  en: It is the easy part of the pattern.
+explicacion:
+  es: Se añaden una fábrica y tres piezas, sin tocar nada ([[fabrica-abstracta]]).
+  en: A factory and three pieces are added, without touching anything ([[fabrica-abstracta|abstract factory]]).

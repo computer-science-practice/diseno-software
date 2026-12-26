@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-crear
+- exceso-de-patrones
+enunciado:
+  es: '`FabricaDeSalas` solo tiene `Sala crear(int aforo) { return new Sala(aforo); }` y no se esperan
+    más tipos de sala. ¿Qué conviene?'
+  en: '`RoomFactory` only has `Room create(int capacity) { return new Room(capacity); }` and no more types
+    of room are expected. What is best?'
+opciones:
+- texto:
+    es: Hacerla instancia única
+    en: Making it a singleton
+  porque:
+    es: Añade otro problema.
+    en: It adds another problem.
+- texto:
+    es: Cambiarla por una fábrica abstracta
+    en: Replacing it with an abstract factory
+  porque:
+    es: 'Peor: no hay familias.'
+    en: 'Worse: there are no families.'
+- texto:
+    es: 'Dejarla: siempre hay que crear con fábricas'
+    en: 'Leaving it: we must always create with factories'
+  porque:
+    es: Solo si hay algo que elegir.
+    en: Only if there is something to choose.
+- texto:
+    es: Quitarla y hacer `new Sala(aforo)`
+    en: Removing it and doing `new Room(capacity)`
+  correcta: true
+  porque:
+    es: No elige nada ni protege de nada.
+    en: It neither chooses nor protects from anything.
+pistas:
+- es: ¿Qué problema resuelve?
+  en: Which problem does it solve?
+explicacion:
+  es: Es exceso de patrones ([[elegir-como-crear]]).
+  en: It is pattern overuse ([[elegir-como-crear|choosing how to create]]).

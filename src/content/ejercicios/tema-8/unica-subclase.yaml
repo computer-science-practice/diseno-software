@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Por qué es difícil heredar de una clase que es instancia única?
+  en: Why is it hard to inherit from a class that is a singleton?
+opciones:
+- texto:
+    es: Porque sus métodos son todos `static` y no se heredan
+    en: Because all its methods are `static` and are not inherited
+  porque:
+    es: Solo lo es el que da el objeto.
+    en: Only the one that gives the object is.
+- texto:
+    es: Porque la subclase tendría el mismo nombre que la clase
+    en: Because the subclass would have the same name as the class
+  porque:
+    es: Tendría otro.
+    en: It would have another.
+- texto:
+    es: Porque su constructor es privado y la subclase tiene que llamarlo
+    en: Because its constructor is private and the subclass has to call it
+  correcta: true
+  porque:
+    es: Todo constructor llama al de arriba.
+    en: Every constructor calls the one above.
+- texto:
+    es: Porque Java pone `final` a las clases con un solo objeto
+    en: Because Java makes classes with a single object `final`
+  porque:
+    es: No lo pone.
+    en: It does not.
+pistas:
+- es: ¿Qué hace `super()`?
+  en: What does `super()` do?
+explicacion:
+  es: Es otro coste del patrón ([[instancia-unica]]).
+  en: It is another cost of the pattern ([[instancia-unica|singleton]]).

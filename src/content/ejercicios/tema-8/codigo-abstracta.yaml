@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Comida {\n    int precio();\n}\n\ninterface Bebida {\n    int precio();\n}\n\ninterface\
+      \ FabricaMenu {\n    Comida crearComida();\n\n    Bebida crearBebida();\n}\n\nclass Palomitas implements\
+      \ Comida {\n    public int precio() {\n        return 5;\n    }\n}\n\nclass Fruta implements Comida\
+      \ {\n    public int precio() {\n        return 3;\n    }\n}\n\nclass Refresco implements Bebida\
+      \ {\n    public int precio() {\n        return 3;\n    }\n}\n\nclass Agua implements Bebida {\n\
+      \    public int precio() {\n        return 1;\n    }\n}\n\nclass MenuClasico implements FabricaMenu\
+      \ {\n    public Comida crearComida() {\n        return new Palomitas();\n    }\n\n    public Bebida\
+      \ crearBebida() {\n        return new Refresco();\n    }\n}\n\nclass MenuSano implements FabricaMenu\
+      \ {\n    public Comida crearComida() {\n        return new Fruta();\n    }\n\n    public Bebida\
+      \ crearBebida() {\n        return new Agua();\n    }\n}\n\nclass Bar {\n    int servir(FabricaMenu\
+      \ fabrica) {\n        return fabrica.crearComida().precio() + fabrica.crearBebida().precio();\n\
+      \    }\n}\n\nBar bar = new Bar();\nSystem.out.println(bar.servir(new MenuSano()) + bar.servir(new\
+      \ MenuClasico()));\n"
+    en: "interface Food {\n    int price();\n}\n\ninterface Drink {\n    int price();\n}\n\ninterface\
+      \ MenuFactory {\n    Food createFood();\n\n    Drink createDrink();\n}\n\nclass Popcorn implements\
+      \ Food {\n    public int price() {\n        return 5;\n    }\n}\n\nclass Fruit implements Food {\n\
+      \    public int price() {\n        return 3;\n    }\n}\n\nclass Soda implements Drink {\n    public\
+      \ int price() {\n        return 3;\n    }\n}\n\nclass Water implements Drink {\n    public int price()\
+      \ {\n        return 1;\n    }\n}\n\nclass ClassicMenu implements MenuFactory {\n    public Food\
+      \ createFood() {\n        return new Popcorn();\n    }\n\n    public Drink createDrink() {\n   \
+      \     return new Soda();\n    }\n}\n\nclass HealthyMenu implements MenuFactory {\n    public Food\
+      \ createFood() {\n        return new Fruit();\n    }\n\n    public Drink createDrink() {\n     \
+      \   return new Water();\n    }\n}\n\nclass Bar {\n    int serve(MenuFactory factory) {\n       \
+      \ return factory.createFood().price() + factory.createDrink().price();\n    }\n}\n\nBar bar = new\
+      \ Bar();\nSystem.out.println(bar.serve(new HealthyMenu()) + bar.serve(new ClassicMenu()));"
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: Suma los dos menús.
+  en: Add both menus.
+explicacion:
+  es: 'Sano: 3 + 1 = 4. Clásico: 5 + 3 = 8 ([[fabrica-abstracta]]).'
+  en: 'Healthy: 3 + 1 = 4. Classic: 5 + 3 = 8 ([[fabrica-abstracta|abstract factory]]).'

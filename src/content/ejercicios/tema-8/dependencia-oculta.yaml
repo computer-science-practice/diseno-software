@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: El constructor de `Compra` no tiene parámetros, pero sus métodos llaman a `Banco.get()`. ¿Qué problema
+    hay?
+  en: The constructor of `Purchase` has no parameters, but its methods call `Bank.get()`. What is the
+    problem?
+opciones:
+- texto:
+    es: '`Banco` tiene que heredar de `Compra`'
+    en: '`Bank` has to inherit from `Purchase`'
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+- texto:
+    es: El programa no compila sin un parámetro
+    en: The program does not compile without a parameter
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: '`Compra` pasa a ser también instancia única'
+    en: '`Purchase` becomes a singleton as well'
+  porque:
+    es: No se contagia.
+    en: It is not contagious.
+- texto:
+    es: La dependencia no se ve hasta leer el código
+    en: The dependency cannot be seen until the code is read
+  correcta: true
+  porque:
+    es: Y no se puede dar un banco falso.
+    en: And a fake bank cannot be given.
+pistas:
+- es: ¿Qué se sabe de `Compra` mirando su cabecera?
+  en: What do we know about `Purchase` from its header?
+explicacion:
+  es: Las dependencias se piden, no se van a buscar ([[problemas-de-la-instancia-unica]]).
+  en: Dependencies are asked for, not fetched ([[problemas-de-la-instancia-unica|problems of the singleton]]).

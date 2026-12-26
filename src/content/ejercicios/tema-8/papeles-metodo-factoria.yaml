@@ -1,0 +1,90 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-factoria
+enunciado:
+  es: En este diagrama, ¿cuál es el **método factoría**?
+  en: In this diagram, which one is the **factory method**?
+figura:
+  diagrama:
+    entidades:
+      Exportar:
+        nombre: Exportar|Export
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+guardar(): void|+save(): void'
+        - texto: '#crearFormato(): Formato|#createFormat(): Format'
+          abstracto: true
+        abstracta: true
+      ExportarCsv:
+        nombre: ExportarCsv|ExportCsv
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '#crearFormato(): Formato|#createFormat(): Format'
+      Formato:
+        nombre: Formato|Format
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+escribir(t: String): String|+write(t: String): String'
+        estereotipo: interface
+      Csv:
+        nombre: Csv|Csv
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Exportar
+      a: Formato
+      tipo: dependencia
+    - de: ExportarCsv
+      a: Csv
+      tipo: dependencia
+    jerarquias:
+    - general: Exportar
+      especificas:
+      - ExportarCsv
+    - general: Formato
+      especificas:
+      - Csv
+      realizacion: true
+opciones:
+- texto:
+    es: '`escribir(t)`'
+    en: '`write(t)`'
+  porque:
+    es: Es del producto.
+    en: It belongs to the product.
+- texto:
+    es: '`crearFormato()`'
+    en: '`createFormat()`'
+  correcta: true
+  porque:
+    es: Lo sobrescribe la subclase y devuelve el producto.
+    en: The subclass overrides it and it returns the product.
+- texto:
+    es: '`Csv`'
+    en: '`Csv`'
+  porque:
+    es: 'Es una clase: el producto concreto.'
+    en: 'It is a class: the concrete product.'
+- texto:
+    es: '`guardar()`'
+    en: '`save()`'
+  porque:
+    es: Es el trabajo común.
+    en: It is the common work.
+pistas:
+- es: Es abstracto y devuelve un `Formato`.
+  en: It is abstract and returns a `Format`.
+explicacion:
+  es: '`Exportar` es el creador y `Formato`, el producto ([[metodo-factoria]]).'
+  en: '`Export` is the creator and `Format`, the product ([[metodo-factoria|factory method]]).'

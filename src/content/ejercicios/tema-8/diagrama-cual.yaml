@@ -1,0 +1,92 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: ¿Qué patrón es y qué clase falta para añadir el tema oscuro?
+  en: Which pattern is it and which class is missing to add the dark theme?
+figura:
+  diagrama:
+    entidades:
+      Estilo:
+        nombre: Estilo|Style
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - +crearBoton()|+createButton()
+        - +crearMenu()|+createMenu()
+        estereotipo: interface
+      EstiloClaro:
+        nombre: EstiloClaro|LightStyle
+        en:
+        - 0.0
+        - 1.0
+      Boton:
+        nombre: Boton|Button
+        en:
+        - 1.0
+        - 0.0
+        estereotipo: interface
+      BotonClaro:
+        nombre: BotonClaro|LightButton
+        en:
+        - 1.0
+        - 1.0
+      Menu:
+        nombre: Menu|Menu
+        en:
+        - 2.0
+        - 0.0
+        estereotipo: interface
+      MenuClaro:
+        nombre: MenuClaro|LightMenu
+        en:
+        - 2.0
+        - 1.0
+    jerarquias:
+    - general: Estilo
+      especificas:
+      - EstiloClaro
+      realizacion: true
+    - general: Boton
+      especificas:
+      - BotonClaro
+      realizacion: true
+    - general: Menu
+      especificas:
+      - MenuClaro
+      realizacion: true
+opciones:
+- texto:
+    es: Factoría simple; falta un `if` en `EstiloClaro`
+    en: Simple factory; an `if` is missing in `LightStyle`
+  porque:
+    es: 'No hay `if`: hay una clase por familia.'
+    en: 'There is no `if`: there is one class for each family.'
+- texto:
+    es: Método factoría; falta una subclase de `EstiloClaro`
+    en: Factory method; a subclass of `LightStyle` is missing
+  porque:
+    es: El oscuro no es una variante del claro.
+    en: Dark is not a variant of light.
+- texto:
+    es: Fábrica abstracta; falta un método `crearOscuro()` en `Estilo`
+    en: Abstract factory; a method `createDark()` is missing in `Style`
+  porque:
+    es: Los métodos son por pieza.
+    en: Methods are one for each piece.
+- texto:
+    es: Fábrica abstracta; faltan `EstiloOscuro`, `BotonOscuro` y `MenuOscuro`
+    en: Abstract factory; `DarkStyle`, `DarkButton` and `DarkMenu` are missing
+  correcta: true
+  porque:
+    es: Una fábrica y sus dos piezas.
+    en: A factory and its two pieces.
+pistas:
+- es: ¿Qué es una familia aquí?
+  en: What is a family here?
+explicacion:
+  es: Ninguna de las clases del dibujo cambia ([[fabrica-abstracta]]).
+  en: None of the classes in the drawing changes ([[fabrica-abstracta|abstract factory]]).

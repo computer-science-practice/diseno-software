@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: En un programa, 6 clases crean avisos con un `if` entre 3 variantes. Se pasa a una factoría simple.
+    Contando dependencias hacia las 3 clases concretas, ¿cuántas **desaparecen** en total?
+  en: In a program, 6 classes create notices with an `if` among 3 variants. A simple factory is introduced.
+    Counting dependencies on the 3 concrete classes, how many **disappear** overall?
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: Antes, 6 clases por 3 variantes. Después, solo la factoría.
+  en: Before, 6 classes times 3 variants. Afterwards, only the factory.
+explicacion:
+  es: '6 · 3 = 18 antes y 3 después: 18 − 3 = 15 ([[factoria-simple]]).'
+  en: '6 · 3 = 18 before and 3 afterwards: 18 − 3 = 15 ([[factoria-simple|simple factory]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: ¿Qué palabra del enunciado pide una **fábrica abstracta**?
+  en: Which phrase in a statement calls for an **abstract factory**?
+opciones:
+- texto:
+    es: '"El constructor no deja claro qué recibe"'
+    en: '"The constructor does not make clear what it receives"'
+  porque:
+    es: Es un método de creación.
+    en: That is a creation method.
+- texto:
+    es: '"Las piezas van por juegos y no se pueden mezclar"'
+    en: '"The pieces come in sets and cannot be mixed"'
+  correcta: true
+  porque:
+    es: Son familias.
+    en: They are families.
+- texto:
+    es: '"Hay que elegir la tarifa según la edad"'
+    en: '"The rate has to be chosen according to age"'
+  porque:
+    es: Basta una factoría simple.
+    en: A simple factory is enough.
+- texto:
+    es: '"Solo puede haber uno en todo el programa"'
+    en: '"There can only be one in the whole program"'
+  porque:
+    es: Es la instancia única.
+    en: That is the singleton.
+pistas:
+- es: Varios objetos que van juntos.
+  en: Several objects that go together.
+explicacion:
+  es: Una fábrica por familia ([[fabrica-abstracta]]).
+  en: One factory for each family ([[fabrica-abstracta|abstract factory]]).

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-factoria
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Aviso {\n    String texto(String quien);\n}\n\nclass Corto implements Aviso {\n   \
+      \ public String texto(String quien) {\n        return quien;\n    }\n}\n\nclass Cortes implements\
+      \ Aviso {\n    public String texto(String quien) {\n        return \"Hola \" + quien;\n    }\n}\n\
+      \nclass Recordatorio {\n    String enviar(String quien) {\n        return crearAviso().texto(quien)\
+      \ + \"!\";\n    }\n\n    protected Aviso crearAviso() {\n        return new Corto();\n    }\n}\n\
+      \nclass RecordatorioCortes extends Recordatorio {\n    protected Aviso crearAviso() {\n        return\
+      \ new Cortes();\n    }\n}\n\nSystem.out.println(new Recordatorio().enviar(\"Ana\"));\nSystem.out.println(new\
+      \ RecordatorioCortes().enviar(\"Ana\"));\n"
+    en: "interface Notice {\n    String text(String who);\n}\n\nclass Short implements Notice {\n    public\
+      \ String text(String who) {\n        return who;\n    }\n}\n\nclass Polite implements Notice {\n\
+      \    public String text(String who) {\n        return \"Hello \" + who;\n    }\n}\n\nclass Reminder\
+      \ {\n    String send(String who) {\n        return createNotice().text(who) + \"!\";\n    }\n\n\
+      \    protected Notice createNotice() {\n        return new Short();\n    }\n}\n\nclass PoliteReminder\
+      \ extends Reminder {\n    protected Notice createNotice() {\n        return new Polite();\n    }\n\
+      }\n\nSystem.out.println(new Reminder().send(\"Ana\"));\nSystem.out.println(new PoliteReminder().send(\"\
+      Ana\"));"
+opciones:
+- texto:
+    es: '`Ana! / Hola Ana!`'
+    en: '`Ana! / Hello Ana!`'
+  correcta: true
+  porque:
+    es: Cada creador usa su aviso, y el signo es común.
+    en: Each creator uses its notice, and the mark is common.
+- texto:
+    es: '`Ana / Hola Ana`'
+    en: '`Ana / Hello Ana`'
+  porque:
+    es: '`enviar` añade el signo siempre.'
+    en: '`send` always adds the mark.'
+- texto:
+    es: '`Hola Ana! / Hola Ana!`'
+    en: '`Hello Ana! / Hello Ana!`'
+  porque:
+    es: La primera es la clase base.
+    en: The first one is the base class.
+- texto:
+    es: '`Ana! / Ana!`'
+    en: '`Ana! / Ana!`'
+  porque:
+    es: La subclase sobrescribe el método factoría.
+    en: The subclass overrides the factory method.
+pistas:
+- es: El valor por defecto es `Corto`.
+  en: The default version is `Short`.
+explicacion:
+  es: El método factoría puede no ser abstracto ([[metodo-factoria]]).
+  en: The factory method need not be abstract ([[metodo-factoria|factory method]]).

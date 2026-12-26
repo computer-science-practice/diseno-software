@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Verdadero o falso? La factoría simple es uno de los 23 patrones del catálogo de GoF.
+  en: True or false? The simple factory is one of the 23 patterns in the GoF catalogue.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Están el método factoría y la fábrica abstracta.
+  en: Factory method and abstract factory are there.
+explicacion:
+  es: No está, aunque es la que más se usa ([[factoria-simple]]).
+  en: It is not there, although it is the one used most ([[factoria-simple|simple factory]]).

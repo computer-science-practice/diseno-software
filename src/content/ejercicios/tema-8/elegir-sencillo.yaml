@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: '`Pedido` crea sus objetos `Linea`, que solo tienen una variante. ¿Qué forma de crear basta?'
+  en: '`Order` creates its `Line` objects, which have only one variant. Which way of creating is enough?'
+opciones:
+- texto:
+    es: Un `new` directo
+    en: A direct `new`
+  correcta: true
+  porque:
+    es: Es una parte propia y sin variantes.
+    en: It is a part of its own without variants.
+- texto:
+    es: Una fábrica abstracta
+    en: An abstract factory
+  porque:
+    es: No hay familias.
+    en: There are no families.
+- texto:
+    es: Una instancia única
+    en: A singleton
+  porque:
+    es: Hay muchas líneas.
+    en: There are many lines.
+- texto:
+    es: Un método factoría
+    en: A factory method
+  porque:
+    es: No hay subclases que elijan.
+    en: There are no subclasses to choose.
+pistas:
+- es: ¿Qué duele hoy?
+  en: What hurts today?
+explicacion:
+  es: Se empieza por lo más sencillo ([[elegir-como-crear]]).
+  en: We start with the simplest ([[elegir-como-crear|choosing how to create]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- new-y-acoplamiento
+enunciado:
+  es: ¿Por qué `new Correo()` dentro de `Reservas` une las dos clases?
+  en: Why does `new Email()` inside `Bookings` join the two classes?
+opciones:
+- texto:
+    es: Porque `Reservas` tiene que conocer una clase concreta
+    en: Because `Bookings` has to know a concrete class
+  correcta: true
+  porque:
+    es: Su nombre y su constructor.
+    en: Its name and its constructor.
+- texto:
+    es: Porque `new` copia el código de `Correo` en `Reservas`
+    en: Because `new` copies the code of `Email` into `Bookings`
+  porque:
+    es: No copia código.
+    en: It copies no code.
+- texto:
+    es: Porque `Correo` pasa a conocer a `Reservas`
+    en: Because `Email` comes to know `Bookings`
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Porque `Reservas` pasa a heredar de `Correo`
+    en: Because `Bookings` comes to inherit from `Email`
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+pistas:
+- es: ¿Qué nombre aparece escrito en `Reservas`?
+  en: Which name is written in `Bookings`?
+explicacion:
+  es: Una interfaz protege el uso, pero no la creación ([[new-y-acoplamiento]]).
+  en: An interface protects the use, but not the creation ([[new-y-acoplamiento|new and coupling]]).

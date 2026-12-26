@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Qué impide crear un segundo objeto en una instancia única?
+  en: What prevents a second object from being created in a singleton?
+opciones:
+- texto:
+    es: El constructor `private`
+    en: The `private` constructor
+  correcta: true
+  porque:
+    es: Nadie de fuera puede hacer `new`.
+    en: Nobody outside can do `new`.
+- texto:
+    es: El nombre de la clase
+    en: The name of the class
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: Que la clase no tenga atributos
+    en: That the class has no attributes
+  porque:
+    es: 'Tiene al menos uno: el objeto.'
+    en: 'It has at least one: the object.'
+- texto:
+    es: El método `static` que lo devuelve
+    en: The `static` method that returns it
+  porque:
+    es: Da acceso, pero no impide nada.
+    en: It gives access, but prevents nothing.
+pistas:
+- es: ¿Quién puede escribir `new` con esa clase?
+  en: Who can write `new` with that class?
+explicacion:
+  es: Constructor privado, atributo `static` y método `static` ([[instancia-unica]]).
+  en: Private constructor, `static` attribute and `static` method ([[instancia-unica|singleton]]).

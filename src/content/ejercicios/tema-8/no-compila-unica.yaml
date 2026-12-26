@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "class Unica {\n    private static final Unica UNICO = new Unica();\n\n    private Unica() {\n\
+      \    }\n\n    static Unica get() {\n        return UNICO;\n    }\n}\n\nUnica a = Unica.get();\n\
+      Unica b = new Unica();\n"
+    en: "class OnlyOne {\n    private static final OnlyOne ONLY = new OnlyOne();\n\n    private OnlyOne()\
+      \ {\n    }\n\n    static OnlyOne get() {\n        return ONLY;\n    }\n}\n\nOnlyOne a = OnlyOne.get();\n\
+      OnlyOne b = new OnlyOne();"
+opciones:
+- texto:
+    es: 'Las dos: la clase no tiene objetos'
+    en: 'Both: the class has no objects'
+  porque:
+    es: Tiene uno.
+    en: It has one.
+- texto:
+    es: 'La última: el constructor es privado'
+    en: 'The last one: the constructor is private'
+  correcta: true
+  porque:
+    es: Es lo que se buscaba.
+    en: That is what was wanted.
+- texto:
+    es: 'Ninguna: se crean dos objetos'
+    en: 'Neither: two objects are created'
+  porque:
+    es: El `new` de fuera está prohibido.
+    en: The `new` from outside is forbidden.
+- texto:
+    es: 'La primera: `get` no es un constructor'
+    en: 'The first one: `get` is not a constructor'
+  porque:
+    es: Es un método `static`, y vale.
+    en: It is a `static` method, and it is fine.
+pistas:
+- es: ¿Desde dónde se puede llamar a un constructor `private`?
+  en: From where can a `private` constructor be called?
+explicacion:
+  es: Así no puede haber dos ([[instancia-unica]]).
+  en: That way there cannot be two ([[instancia-unica|singleton]]).

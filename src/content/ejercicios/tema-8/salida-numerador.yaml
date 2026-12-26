@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Contador {\n    private static final Contador UNICO = new Contador();\n    private int\
+      \ valor = 0;\n\n    private Contador() {\n    }\n\n    static Contador get() {\n        return UNICO;\n\
+      \    }\n\n    int sumar(int cantidad) {\n        valor += cantidad;\n        return valor;\n   \
+      \ }\n}\n\nContador a = Contador.get();\nContador b = Contador.get();\na.sumar(3);\nSystem.out.println(b.sumar(4));\n"
+    en: "class Counter {\n    private static final Counter ONLY = new Counter();\n    private int value\
+      \ = 0;\n\n    private Counter() {\n    }\n\n    static Counter get() {\n        return ONLY;\n \
+      \   }\n\n    int add(int quantity) {\n        value += quantity;\n        return value;\n    }\n\
+      }\n\nCounter a = Counter.get();\nCounter b = Counter.get();\na.add(3);\nSystem.out.println(b.add(4));"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: ¿Son `a` y `b` el mismo objeto?
+  en: Are `a` and `b` the same object?
+explicacion:
+  es: 'Es el mismo: 3 + 4 = 7 ([[instancia-unica]]).'
+  en: 'It is the same one: 3 + 4 = 7 ([[instancia-unica|singleton]]).'

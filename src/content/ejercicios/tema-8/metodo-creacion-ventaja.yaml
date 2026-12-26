@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-creacion
+enunciado:
+  es: ¿Qué ventaja tiene `Precio.deEuros(9)` sobre `new Precio(9)`?
+  en: What advantage does `Price.fromEuros(9)` have over `new Price(9)`?
+opciones:
+- texto:
+    es: Se puede sobrescribir en una subclase
+    en: It can be overridden in a subclass
+  porque:
+    es: Los `static` no se sobrescriben.
+    en: '`static` methods are not overridden.'
+- texto:
+    es: Es más rápido que un constructor
+    en: It is faster than a constructor
+  porque:
+    es: Llama al constructor.
+    en: It calls the constructor.
+- texto:
+    es: No necesita crear ninguna clase
+    en: It does not need any class to be created
+  porque:
+    es: '`Precio` hace falta igual.'
+    en: '`Price` is needed all the same.'
+- texto:
+    es: Dice en su nombre qué significa el 9
+    en: Its name says what the 9 means
+  correcta: true
+  porque:
+    es: Con el constructor podrían ser céntimos.
+    en: With the constructor it could be cents.
+pistas:
+- es: ¿9 qué?
+  en: 9 what?
+explicacion:
+  es: Un [[metodo-de-creacion|método de creación]] tiene nombre.
+  en: A [[metodo-de-creacion|creation method]] has a name.

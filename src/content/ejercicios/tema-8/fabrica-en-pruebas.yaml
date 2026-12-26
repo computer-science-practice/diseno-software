@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabrica-abstracta
+- new-y-acoplamiento
+enunciado:
+  es: '`Compra` crea dentro un `BancoReal` y un `CorreoReal`. ¿Cómo ayuda una fábrica abstracta a probarla?'
+  en: '`Purchase` creates inside a `RealBank` and a `RealEmail`. How does an abstract factory help to
+    test it?'
+opciones:
+- texto:
+    es: Con un `if (prueba)` dentro de `Compra` que no cobre
+    en: With an `if (test)` inside `Purchase` that does not charge
+  porque:
+    es: Mete las pruebas en el programa.
+    en: It puts the tests into the program.
+- texto:
+    es: Con una subclase de `BancoReal` que se crea igual
+    en: With a subclass of `RealBank` created in the same way
+  porque:
+    es: '`Compra` seguiría creando el real.'
+    en: '`Purchase` would still create the real one.'
+- texto:
+    es: Con una instancia única de cada una de las dos clases
+    en: With a singleton for each of the two classes
+  porque:
+    es: Tampoco se pueden cambiar.
+    en: They cannot be replaced either.
+- texto:
+    es: Con una fábrica de piezas falsas, que se le pasa en las pruebas
+    en: With a factory of fake pieces, passed to it in the tests
+  correcta: true
+  porque:
+    es: Las falsas son otra familia.
+    en: The fake ones are another family.
+pistas:
+- es: Real y falso son dos familias.
+  en: Real and fake are two families.
+explicacion:
+  es: 'También bastaría con pasarle los dos objetos: si son pocos, es más sencillo ([[fabrica-abstracta]]).'
+  en: 'Passing it both objects would be enough too: if there are few, it is simpler ([[fabrica-abstracta|abstract
+    factory]]).'

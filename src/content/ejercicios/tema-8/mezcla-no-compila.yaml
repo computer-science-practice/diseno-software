@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: '`FabricaEquipos` tiene `crearPantalla()` y `crearSonido()`. Alguien necesita, solo en una sala,
+    pantalla curva y sonido estéreo. ¿Qué hace?'
+  en: '`EquipmentFactory` has `createScreen()` and `createSound()`. Somebody needs, for one room only,
+    a curved screen and stereo sound. What do they do?'
+opciones:
+- texto:
+    es: Pedir cada pieza a una fábrica distinta desde la sala
+    en: Asking a different factory for each piece from the room
+  porque:
+    es: Rompe la garantía del patrón.
+    en: It breaks the guarantee of the pattern.
+- texto:
+    es: Escribir una tercera fábrica con esa pareja
+    en: Writing a third factory with that pair
+  correcta: true
+  porque:
+    es: Pasa a ser una familia más, a la vista.
+    en: It becomes one more family, in plain sight.
+- texto:
+    es: Añadir a la interfaz un método `crearMezcla()`
+    en: Adding a method `createMixture()` to the interface
+  porque:
+    es: Lo tendrían que cumplir todas.
+    en: They would all have to fulfil it.
+- texto:
+    es: Cambiar `FabricaNormal` para que dé la curva
+    en: Changing `RegularFactory` so that it gives the curved one
+  porque:
+    es: Cambiaría todas las normales.
+    en: It would change all the regular ones.
+pistas:
+- es: ¿Quién decide qué piezas van juntas?
+  en: Who decides which pieces go together?
+explicacion:
+  es: Las combinaciones permitidas son las fábricas que hay ([[fabrica-abstracta]]).
+  en: The combinations allowed are the factories there are ([[fabrica-abstracta|abstract factory]]).

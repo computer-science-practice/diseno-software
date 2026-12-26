@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: ¿A qué se parece una instancia única que usa todo el programa?
+  en: What does a singleton used by the whole program resemble?
+opciones:
+- texto:
+    es: A una clase abstracta
+    en: An abstract class
+  porque:
+    es: De ella no hay objetos.
+    en: That one has no objects.
+- texto:
+    es: A una interfaz pequeña
+    en: A small interface
+  porque:
+    es: Es una clase concreta.
+    en: It is a concrete class.
+- texto:
+    es: A un objeto valor
+    en: A value object
+  porque:
+    es: De un valor puede haber muchos iguales.
+    en: There may be many equal ones of a value.
+- texto:
+    es: A una variable global
+    en: A global variable
+  correcta: true
+  porque:
+    es: Cualquiera la usa sin decirlo.
+    en: Anybody uses it without saying so.
+pistas:
+- es: Se llega a ella desde cualquier sitio.
+  en: It can be reached from anywhere.
+explicacion:
+  es: Es acoplamiento escondido ([[problemas-de-la-instancia-unica]]).
+  en: It is hidden coupling ([[problemas-de-la-instancia-unica|problems of the singleton]]).

@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- metodo-factoria
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Rival {\n    int fuerza();\n}\n\nclass Facil implements Rival {\n    public int fuerza()\
+      \ {\n        return 1;\n    }\n}\n\nclass Dificil implements Rival {\n    public int fuerza() {\n\
+      \        return 5;\n    }\n}\n\nclass Juego {\n    private int nivel = 0;\n\n    protected Rival\
+      \ crearRival() {\n        return new Facil();\n    }\n\n    int jugar() {\n        nivel++;\n  \
+      \      return crearRival().fuerza() * nivel;\n    }\n}\n\nclass JuegoDificil extends Juego {\n \
+      \   private int veces = 0;\n\n    protected Rival crearRival() {\n        veces++;\n        return\
+      \ veces > 1 ? new Dificil() : super.crearRival();\n    }\n}\n\nJuego juego = new JuegoDificil();\n\
+      System.out.println(juego.jugar() + juego.jugar() + juego.jugar());\n"
+    en: "interface Opponent {\n    int strength();\n}\n\nclass Easy implements Opponent {\n    public\
+      \ int strength() {\n        return 1;\n    }\n}\n\nclass Hard implements Opponent {\n    public\
+      \ int strength() {\n        return 5;\n    }\n}\n\nclass Game {\n    private int level = 0;\n\n\
+      \    protected Opponent createOpponent() {\n        return new Easy();\n    }\n\n    int play()\
+      \ {\n        level++;\n        return createOpponent().strength() * level;\n    }\n}\n\nclass HardGame\
+      \ extends Game {\n    private int times = 0;\n\n    protected Opponent createOpponent() {\n    \
+      \    times++;\n        return times > 1 ? new Hard() : super.createOpponent();\n    }\n}\n\nGame\
+      \ game = new HardGame();\nSystem.out.println(game.play() + game.play() + game.play());"
+respuestas:
+  es:
+  - '26'
+  en:
+  - '26'
+pistas:
+- es: La primera vez usa el rival de la superclase.
+  en: The first time it uses the opponent of the superclass.
+explicacion:
+  es: 1 · 1 + 5 · 2 + 5 · 3 = 26 ([[metodo-factoria]]).
+  en: 1 · 1 + 5 · 2 + 5 · 3 = 26 ([[metodo-factoria|factory method]]).

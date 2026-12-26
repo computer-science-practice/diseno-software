@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: '"Cada tema visual tiene sus botones, sus menús y sus ventanas; al cambiar de tema, cambian todos
+    a la vez." ¿Qué patrón es?'
+  en: '"Each visual theme has its buttons, its menus and its windows; when the theme changes, they all
+    change at once." Which pattern is it?'
+opciones:
+- texto:
+    es: Método de creación
+    en: Creation method
+  porque:
+    es: No es un problema de nombres.
+    en: It is not a problem of names.
+- texto:
+    es: Fábrica abstracta
+    en: Abstract factory
+  correcta: true
+  porque:
+    es: Una familia por tema.
+    en: One family for each theme.
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: Hay muchos botones.
+    en: There are many buttons.
+- texto:
+    es: Método factoría
+    en: Factory method
+  porque:
+    es: Son varias piezas que van juntas.
+    en: There are several pieces that go together.
+pistas:
+- es: ¿Cuántas piezas cambian juntas?
+  en: How many pieces change together?
+explicacion:
+  es: Tres métodos (botón, menú y ventana) y una fábrica por tema ([[fabrica-abstracta]]).
+  en: Three methods (button, menu and window) and one factory for each theme ([[fabrica-abstracta|abstract
+    factory]]).

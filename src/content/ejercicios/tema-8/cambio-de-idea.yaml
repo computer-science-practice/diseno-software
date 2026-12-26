@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: '`Taquilla` era una instancia única "porque el cine solo tiene una". Abren una segunda. ¿Qué cuesta
+    el cambio?'
+  en: '`BoxOffice` was a singleton "because the cinema only has one". A second one opens. What does the
+    change cost?'
+opciones:
+- texto:
+    es: Tocar todas las clases que llaman a `Taquilla.get()`
+    en: Touching all the classes that call `BoxOffice.get()`
+  correcta: true
+  porque:
+    es: Ninguna dice cuál de las dos quiere.
+    en: None says which of the two it wants.
+- texto:
+    es: 'Nada: `get()` devolverá las dos a la vez'
+    en: 'Nothing: `get()` will return both at once'
+  porque:
+    es: Devuelve un solo objeto.
+    en: It returns a single object.
+- texto:
+    es: Solo una subclase para la taquilla nueva
+    en: Only a subclass for the new box office
+  porque:
+    es: Las llamadas seguirían yendo a la única.
+    en: The calls would still go to the single one.
+- texto:
+    es: Solo el constructor, que pasará a ser público
+    en: Only the constructor, which will become public
+  porque:
+    es: Los demás seguirían usando la primera.
+    en: The rest would still use the first one.
+pistas:
+- es: ¿Cuántos sitios suponen que hay una?
+  en: How many places assume there is one?
+explicacion:
+  es: '"Hoy hay una" es un dato, no una regla ([[problemas-de-la-instancia-unica]]).'
+  en: '"There is one today" is a fact, not a rule ([[problemas-de-la-instancia-unica|problems of the singleton]]).'

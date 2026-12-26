@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Qué escribe este programa, y qué se gana con el mapa?
+  en: What does this program print, and what is gained with the map?
+figura:
+  java:
+    es: "interface Extra {\n    int precio();\n}\n\nclass Gafas implements Extra {\n    public int precio()\
+      \ {\n        return 2;\n    }\n}\n\nclass Cojin implements Extra {\n    public int precio() {\n\
+      \        return 1;\n    }\n}\n\ninterface Creador {\n    Extra crear();\n}\n\nclass FabricaExtras\
+      \ {\n    private Map<String, Creador> creadores = new HashMap<>();\n\n    void registrar(String\
+      \ nombre, Creador creador) {\n        creadores.put(nombre, creador);\n    }\n\n    Extra crear(String\
+      \ nombre) {\n        return creadores.get(nombre).crear();\n    }\n}\n\nFabricaExtras fabrica =\
+      \ new FabricaExtras();\nfabrica.registrar(\"3D\", () -> new Gafas());\nfabrica.registrar(\"VIP\"\
+      , () -> new Cojin());\nSystem.out.println(fabrica.crear(\"3D\").precio() + fabrica.crear(\"VIP\"\
+      ).precio());\n"
+    en: "interface Extra {\n    int price();\n}\n\nclass Glasses implements Extra {\n    public int price()\
+      \ {\n        return 2;\n    }\n}\n\nclass Cushion implements Extra {\n    public int price() {\n\
+      \        return 1;\n    }\n}\n\ninterface Creator {\n    Extra create();\n}\n\nclass ExtraFactory\
+      \ {\n    private Map<String, Creator> creators = new HashMap<>();\n\n    void register(String name,\
+      \ Creator creator) {\n        creators.put(name, creator);\n    }\n\n    Extra create(String name)\
+      \ {\n        return creators.get(name).create();\n    }\n}\n\nExtraFactory factory = new ExtraFactory();\n\
+      factory.register(\"3D\", () -> new Glasses());\nfactory.register(\"VIP\", () -> new Cushion());\n\
+      System.out.println(factory.create(\"3D\").price() + factory.create(\"VIP\").price());"
+opciones:
+- texto:
+    es: '`21`; se añaden extras sin tocar la fábrica'
+    en: '`21`; extras are added without touching the factory'
+  porque:
+    es: 'Los dos son `int`: se suman.'
+    en: 'Both are `int`: they are added.'
+- texto:
+    es: '`3`; cada extra se crea una sola vez'
+    en: '`3`; each extra is created only once'
+  porque:
+    es: Se crea uno en cada llamada.
+    en: One is created in each call.
+- texto:
+    es: '`21`; no hacen falta las clases de los extras'
+    en: '`21`; the classes of the extras are not needed'
+  porque:
+    es: Alguien las nombra al registrar.
+    en: Somebody names them when registering.
+- texto:
+    es: '`3`; se añaden extras sin tocar la fábrica'
+    en: '`3`; extras are added without touching the factory'
+  correcta: true
+  porque:
+    es: El `switch` se ha convertido en un registro.
+    en: The `switch` has become a registry.
+pistas:
+- es: 2 + 1, y mira quién registra.
+  en: 2 + 1, and look at who registers.
+explicacion:
+  es: 'Cierra la factoría a los cambios: alguien registra las variantes al arrancar ([[factoria-simple]],
+    [[abierto-cerrado]]).'
+  en: 'It closes the factory to changes: somebody registers the variants at the start ([[factoria-simple|simple
+    factory]], [[abierto-cerrado|open-closed]]).'

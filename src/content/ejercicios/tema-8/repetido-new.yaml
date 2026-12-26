@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Qué se arregla con una factoría simple en este código?
+  en: What is fixed in this code with a simple factory?
+figura:
+  java:
+    es: '// En Taquilla
+
+      Tarifa a = edad < 12 ? new TarifaInfantil() : new TarifaNormal();
+
+      // En PaginaWeb
+
+      Tarifa b = edad < 12 ? new TarifaInfantil() : new TarifaNormal();
+
+      // En MaquinaBar
+
+      Tarifa c = edad < 12 ? new TarifaInfantil() : new TarifaNormal();
+
+      '
+    en: '// En Taquilla
+
+      Rate a = age < 12 ? new ChildRate() : new RegularRate();
+
+      // En PaginaWeb
+
+      Rate b = age < 12 ? new ChildRate() : new RegularRate();
+
+      // En MaquinaBar
+
+      Rate c = age < 12 ? new ChildRate() : new RegularRate();'
+opciones:
+- texto:
+    es: Que la interfaz `Tarifa` no hace falta
+    en: That the interface `Rate` is not needed
+  porque:
+    es: Sigue siendo útil.
+    en: It is still useful.
+- texto:
+    es: Que el operador `? :` es más lento que un `if`
+    en: That the `? :` operator is slower than an `if`
+  porque:
+    es: No tiene importancia.
+    en: It does not matter.
+- texto:
+    es: Que se crean tres tarifas y solo hace falta una
+    en: That three rates are created and only one is needed
+  porque:
+    es: No es un problema de cantidad.
+    en: It is not a problem of number.
+- texto:
+    es: Que la decisión de qué crear está en tres sitios
+    en: That the decision of what to create is in three places
+  correcta: true
+  porque:
+    es: Otra tarifa tocaría los tres.
+    en: Another rate would touch all three.
+pistas:
+- es: ¿Qué está repetido?
+  en: What is repeated?
+explicacion:
+  es: Los usos ya eran polimórficos; faltaba la creación ([[factoria-simple]]).
+  en: The uses were already polymorphic; the creation was missing ([[factoria-simple|simple factory]]).

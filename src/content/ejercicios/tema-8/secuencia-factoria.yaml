@@ -1,0 +1,71 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-factoria
+enunciado:
+  es: ¿Qué objeto hace el `new` del recibo en este diagrama?
+  en: Which object does the `new` of the receipt in this diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      t:
+        nombre: Taquilla|BoxOffice
+        actor: true
+      v: :VentaWeb|:WebSale
+      r: :ReciboPdf|:PdfReceipt
+    mensajes:
+    - de: t
+      a: v
+      texto: cerrar()|close()
+    - de: v
+      a: v
+      texto: crearRecibo()|createReceipt()
+    - de: v
+      a: r
+      texto: crear()|create()
+      tipo: crear
+    - de: v
+      a: r
+      texto: texto(14)|text(14)
+    - de: r
+      a: v
+      texto: '"PDF: 14"|"PDF: 14"'
+      tipo: respuesta
+    - de: v
+      a: t
+      texto: '"PDF: 14"|"PDF: 14"'
+      tipo: respuesta
+opciones:
+- texto:
+    es: '`ReciboPdf`, en su propio método'
+    en: '`PdfReceipt`, in its own method'
+  porque:
+    es: Es el objeto creado.
+    en: It is the object created.
+- texto:
+    es: '`VentaWeb`, el creador concreto'
+    en: '`WebSale`, the concrete creator'
+  correcta: true
+  porque:
+    es: Lo hace dentro de `crearRecibo()`.
+    en: It does so inside `createReceipt()`.
+- texto:
+    es: 'Ninguno: el recibo ya existía'
+    en: 'None: the receipt already existed'
+  porque:
+    es: Nace a mitad del diagrama.
+    en: It is born halfway through the diagram.
+- texto:
+    es: '`Taquilla`, que cierra la venta'
+    en: '`BoxOffice`, which closes the sale'
+  porque:
+    es: No conoce el recibo.
+    en: It does not know the receipt.
+pistas:
+- es: ¿De quién sale la flecha que llega a la cabecera?
+  en: Whose arrow reaches the head of the box?
+explicacion:
+  es: '`cerrar()` está en la superclase y `crearRecibo()`, en la subclase; el objeto es uno solo ([[metodo-factoria]]).'
+  en: '`close()` is in the superclass and `createReceipt()`, in the subclass; there is a single object
+    ([[metodo-factoria|factory method]]).'

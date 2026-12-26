@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-factoria
+enunciado:
+  es: '"La clase `Juego` prepara el tablero, crea un rival y empieza. Las subclases `JuegoFacil` y `JuegoDificil`
+    solo cambian qué rival se crea." ¿Qué patrón es?'
+  en: '"The class `Game` sets up the board, creates an opponent and starts. The subclasses `EasyGame`
+    and `HardGame` only change which opponent is created." Which pattern is it?'
+opciones:
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: No se limita el número.
+    en: The number is not limited.
+- texto:
+    es: Método factoría
+    en: Factory method
+  correcta: true
+  porque:
+    es: El trabajo común arriba y la creación en las subclases.
+    en: The common work above and the creation in the subclasses.
+- texto:
+    es: Fábrica abstracta
+    en: Abstract factory
+  porque:
+    es: Se crea una sola pieza.
+    en: A single piece is created.
+- texto:
+    es: Factoría simple
+    en: Simple factory
+  porque:
+    es: No hay una clase que elija con un dato.
+    en: There is no class choosing with a piece of data.
+pistas:
+- es: ¿Dónde está el trabajo común?
+  en: Where is the common work?
+explicacion:
+  es: Se crea un rival, y cada subclase decide cuál ([[metodo-factoria]]).
+  en: An opponent is created, and each subclass decides which ([[metodo-factoria|factory method]]).

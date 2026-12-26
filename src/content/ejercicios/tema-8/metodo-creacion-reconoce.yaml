@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-creacion
+enunciado:
+  es: ¿Cuál es un método de creación de Java?
+  en: Which one is a Java creation method?
+opciones:
+- texto:
+    es: '`LocalDate.of(2026, 3, 1)`'
+    en: '`LocalDate.of(2026, 3, 1)`'
+  correcta: true
+  porque:
+    es: Es `static` y devuelve un `LocalDate`.
+    en: It is `static` and returns a `LocalDate`.
+- texto:
+    es: '`fecha.isBefore(otra)`'
+    en: '`date.isBefore(other)`'
+  porque:
+    es: Devuelve un `boolean`.
+    en: It returns a `boolean`.
+- texto:
+    es: '`new ArrayList<>()`'
+    en: '`new ArrayList<>()`'
+  porque:
+    es: Es un constructor.
+    en: It is a constructor.
+- texto:
+    es: '`lista.add(fecha)`'
+    en: '`list.add(date)`'
+  porque:
+    es: Cambia la lista.
+    en: It changes the list.
+pistas:
+- es: Se llama sobre la clase y da un objeto.
+  en: It is called on the class and gives an object.
+explicacion:
+  es: Como `List.of` ([[metodo-de-creacion]]).
+  en: Like `List.of` ([[metodo-de-creacion|creation method]]).

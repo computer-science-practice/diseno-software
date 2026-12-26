@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Descuento {\n    int aplicar(int precio);\n}\n\nclass Ninguno implements Descuento\
+      \ {\n    public int aplicar(int precio) {\n        return precio;\n    }\n}\n\nclass Grupo implements\
+      \ Descuento {\n    public int aplicar(int precio) {\n        return precio - 3;\n    }\n}\n\nclass\
+      \ FabricaDescuentos {\n    Descuento crear(int personas) {\n        return personas >= 10 ? new\
+      \ Grupo() : new Ninguno();\n    }\n}\n\nFabricaDescuentos fabrica = new FabricaDescuentos();\nSystem.out.println(fabrica.crear(10).aplicar(9));\n\
+      System.out.println(fabrica.crear(9).aplicar(9));\n"
+    en: "interface Discount {\n    int apply(int price);\n}\n\nclass None implements Discount {\n    public\
+      \ int apply(int price) {\n        return price;\n    }\n}\n\nclass Group implements Discount {\n\
+      \    public int apply(int price) {\n        return price - 3;\n    }\n}\n\nclass DiscountFactory\
+      \ {\n    Discount create(int people) {\n        return people >= 10 ? new Group() : new None();\n\
+      \    }\n}\n\nDiscountFactory factory = new DiscountFactory();\nSystem.out.println(factory.create(10).apply(9));\n\
+      System.out.println(factory.create(9).apply(9));"
+opciones:
+- texto:
+    es: '`9 / 6`'
+    en: '`9 / 6`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`6 / 6`'
+    en: '`6 / 6`'
+  porque:
+    es: 9 no llega a 10.
+    en: 9 does not reach 10.
+- texto:
+    es: '`9 / 9`'
+    en: '`9 / 9`'
+  porque:
+    es: 10 cumple `>= 10`.
+    en: 10 meets `>= 10`.
+- texto:
+    es: '`6 / 9`'
+    en: '`6 / 9`'
+  correcta: true
+  porque:
+    es: Con 10 ya hay descuento.
+    en: With 10 there is already a discount.
+pistas:
+- es: Mira la condición de la factoría.
+  en: Look at the condition in the factory.
+explicacion:
+  es: Quien llama no sabe qué clase ha recibido ([[factoria-simple]]).
+  en: The caller does not know which class it has received ([[factoria-simple|simple factory]]).

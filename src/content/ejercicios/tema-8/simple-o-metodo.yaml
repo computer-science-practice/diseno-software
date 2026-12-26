@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: ¿Qué diferencia hay entre una factoría simple y el patrón método factoría?
+  en: What is the difference between a simple factory and the factory method pattern?
+opciones:
+- texto:
+    es: La simple usa interfaces y el patrón no puede usarlas
+    en: The simple one uses interfaces and the pattern cannot use them
+  porque:
+    es: Los dos las usan.
+    en: Both use them.
+- texto:
+    es: En la simple decide un dato; en el patrón, la subclase
+    en: In the simple one a piece of data decides; in the pattern, the subclass
+  correcta: true
+  porque:
+    es: Una tiene un `if`; el otro, polimorfismo.
+    en: One has an `if`; the other, polymorphism.
+- texto:
+    es: La simple crea varios objetos y el patrón, solo uno en total
+    en: The simple one creates several objects and the pattern, only one in total
+  porque:
+    es: Eso sería una instancia única.
+    en: That would be a singleton.
+- texto:
+    es: 'Ninguna: son dos nombres para la misma idea'
+    en: 'None: they are two names for the same idea'
+  porque:
+    es: La solución es distinta.
+    en: The solution is different.
+pistas:
+- es: ¿Quién elige en cada una?
+  en: Who chooses in each one?
+explicacion:
+  es: La simple es más corta; el patrón se amplía sin tocar nada ([[elegir-como-crear]]).
+  en: The simple one is shorter; the pattern grows without touching anything ([[elegir-como-crear|choosing
+    how to create]]).

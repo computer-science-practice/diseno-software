@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: '`Sala` recibe una `FabricaEquipos`. ¿Quién debería hacer `new FabricaGigante()`?'
+  en: '`Room` receives a `EquipmentFactory`. Who should do `new GiantFactory()`?'
+opciones:
+- texto:
+    es: '`FabricaNormal`, cuando la sala es grande'
+    en: '`RegularFactory`, when the room is large'
+  porque:
+    es: Una familia no crea otra.
+    en: One family does not create another.
+- texto:
+    es: '`PantallaCurva`, porque es de esa familia'
+    en: '`CurvedScreen`, because it is of that family'
+  porque:
+    es: Una pieza no elige la fábrica.
+    en: A piece does not choose the factory.
+- texto:
+    es: El arranque del programa, una sola vez
+    en: The start-up of the program, only once
+  correcta: true
+  porque:
+    es: Ahí se decide la configuración.
+    en: The configuration is decided there.
+- texto:
+    es: La propia `Sala`, en su constructor
+    en: '`Room` itself, in its constructor'
+  porque:
+    es: Se ataría otra vez a una familia.
+    en: It would be tied to a family again.
+pistas:
+- es: Alguien tiene que nombrar la clase concreta.
+  en: Somebody has to name the concrete class.
+explicacion:
+  es: Los `new` que eligen se empujan hacia el borde del programa ([[elegir-como-crear]]).
+  en: The `new` calls that choose are pushed to the edge of the program ([[elegir-como-crear|choosing
+    how to create]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-creacion
+- metodo-factoria
+enunciado:
+  es: '`static Sala conAforo(int n) { return new Sala(n); }` está en `Sala`. ¿Es el patrón método factoría?'
+  en: '`static Room withCapacity(int n) { return new Room(n); }` is in `Room`. Is it the factory method
+    pattern?'
+opciones:
+- texto:
+    es: 'Sí: es `static`, como pide el patrón'
+    en: 'Yes: it is `static`, as the pattern requires'
+  porque:
+    es: El patrón necesita sobrescribirse, y un `static` no se puede.
+    en: The pattern needs overriding, and a `static` cannot be.
+- texto:
+    es: 'No: ninguna subclase decide nada'
+    en: 'No: no subclass decides anything'
+  correcta: true
+  porque:
+    es: Es un método de creación.
+    en: It is a creation method.
+- texto:
+    es: 'No: para serlo tendría que devolver un número'
+    en: 'No: to be one it should return a number'
+  porque:
+    es: Tiene que devolver un producto.
+    en: It has to return a product.
+- texto:
+    es: 'Sí: es un método y hace `new`'
+    en: 'Yes: it is a method and does `new`'
+  porque:
+    es: Con eso no basta.
+    en: That is not enough.
+pistas:
+- es: ¿Hay subclases que cambien lo que se crea?
+  en: Are there subclasses that change what is created?
+explicacion:
+  es: Los nombres se parecen; el problema, no ([[metodo-de-creacion]]).
+  en: The names are alike; the problem is not ([[metodo-de-creacion|creation method]]).

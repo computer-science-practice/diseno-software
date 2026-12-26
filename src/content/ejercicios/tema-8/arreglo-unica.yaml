@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: ¿Cómo se quita una instancia única `Configuracion` sin crear dos por error?
+  en: How is a singleton `Configuration` removed without creating two by mistake?
+opciones:
+- texto:
+    es: Se crea una al arrancar y se pasa a cada clase
+    en: One is created at the start and passed to each class
+  correcta: true
+  porque:
+    es: Hay una, pero no es global.
+    en: There is one, but it is not global.
+- texto:
+    es: Se ponen todos sus métodos en `static`
+    en: All its methods are made `static`
+  porque:
+    es: Sigue siendo global.
+    en: It is still global.
+- texto:
+    es: Se crea una distinta en cada clase que la usa
+    en: A different one is created in each class that uses it
+  porque:
+    es: Habría muchas.
+    en: There would be many.
+- texto:
+    es: Se heredan de ella todas las clases
+    en: All the classes inherit from it
+  porque:
+    es: Nadie es "una configuración".
+    en: Nobody is "a configuration".
+pistas:
+- es: '"Solo una" lo puede decidir quien la crea.'
+  en: '"Only one" can be decided by whoever creates it.'
+explicacion:
+  es: Es inyectar la dependencia, el tema 15 ([[problemas-de-la-instancia-unica]]).
+  en: That is injecting the dependency, topic 15 ([[problemas-de-la-instancia-unica|problems of the singleton]]).

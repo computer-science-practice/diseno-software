@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-factoria
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "abstract class Informe {\n    private String titulo;\n\n    Informe() {\n        titulo = crearTitulo();\n\
+      \    }\n\n    protected abstract String crearTitulo();\n\n    String getTitulo() {\n        return\
+      \ titulo;\n    }\n}\n\nclass InformeMensual extends Informe {\n    private String mes = \"mayo\"\
+      ;\n\n    protected String crearTitulo() {\n        return \"Mes: \" + mes;\n    }\n}\n\nSystem.out.println(new\
+      \ InformeMensual().getTitulo());\n"
+    en: "abstract class Report {\n    private String title;\n\n    Report() {\n        title = createTitle();\n\
+      \    }\n\n    protected abstract String createTitle();\n\n    String getTitle() {\n        return\
+      \ title;\n    }\n}\n\nclass MonthlyReport extends Report {\n    private String month = \"May\";\n\
+      \n    protected String createTitle() {\n        return \"Month: \" + month;\n    }\n}\n\nSystem.out.println(new\
+      \ MonthlyReport().getTitle());"
+opciones:
+- texto:
+    es: '`Mes: mayo`'
+    en: '`Month: May`'
+  porque:
+    es: El constructor de arriba va antes.
+    en: The constructor above goes first.
+- texto:
+    es: '`Mes: null`'
+    en: '`Month: null`'
+  correcta: true
+  porque:
+    es: El atributo de la subclase todavía no tiene valor.
+    en: The subclass attribute has no value yet.
+- texto:
+    es: 'No compila: un constructor no puede llamar a un método abstracto'
+    en: 'It does not compile: a constructor cannot call an abstract method'
+  porque:
+    es: Sí puede, y por eso es peligroso.
+    en: It can, and that is why it is dangerous.
+- texto:
+    es: '`null`'
+    en: '`null`'
+  porque:
+    es: El método sí se ejecuta y pone el texto.
+    en: The method does run and adds the text.
+pistas:
+- es: '¿Qué se ejecuta primero: el constructor de `Informe` o los atributos de `InformeMensual`?'
+  en: 'What runs first: the constructor of `Report` or the attributes of `MonthlyReport`?'
+explicacion:
+  es: No se llama a un método que se puede sobrescribir desde el constructor ([[metodo-factoria]], [[clase-base-fragil]]).
+  en: A method that can be overridden is not called from the constructor ([[metodo-factoria|factory method]],
+    [[clase-base-fragil|fragile base class]]).

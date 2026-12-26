@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- factoria-simple
+- sustitucion-de-liskov
+enunciado:
+  es: La factoría devuelve una `Tarifa` nueva que lanza una excepción si el precio pasa de 20. Nadie más
+    cambia. ¿Qué riesgo hay?
+  en: The factory returns a new `Rate` that throws an exception if the price is over 20. Nobody else changes.
+    What is the risk?
+opciones:
+- texto:
+    es: 'Que falle quien la usa: no cumple el contrato de las demás'
+    en: 'That whoever uses it fails: it does not fulfil the contract of the others'
+  correcta: true
+  porque:
+    es: Nadie sabe que ha recibido esa.
+    en: Nobody knows they have received that one.
+- texto:
+    es: Que la factoría deje de compilar al añadir otra clase
+    en: That the factory stops compiling when another class is added
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: 'Ninguno: por eso se ha usado una factoría'
+    en: 'None: that is why a factory was used'
+  porque:
+    es: La factoría esconde la clase, no arregla su contrato.
+    en: The factory hides the class, it does not fix its contract.
+- texto:
+    es: Que haya que cambiar la interfaz para la excepción
+    en: That the interface has to be changed for the exception
+  porque:
+    es: No es una excepción comprobada.
+    en: It is not a checked exception.
+pistas:
+- es: ¿Puede sustituir a cualquier otra tarifa?
+  en: Can it replace any other rate?
+explicacion:
+  es: Esconder la creación exige que todas se puedan sustituir ([[factoria-simple]], [[sustitucion-de-liskov]]).
+  en: Hiding the creation demands that they can all be substituted ([[factoria-simple|simple factory]],
+    [[sustitucion-de-liskov|Liskov substitution]]).

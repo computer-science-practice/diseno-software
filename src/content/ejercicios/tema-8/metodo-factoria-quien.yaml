@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-factoria
+enunciado:
+  es: En el patrón método factoría, ¿quién decide la clase concreta que se crea?
+  en: In the factory method pattern, who decides the concrete class that is created?
+opciones:
+- texto:
+    es: La superclase, con un `switch`
+    en: The superclass, with a `switch`
+  porque:
+    es: No nombra clases concretas.
+    en: It names no concrete classes.
+- texto:
+    es: El usuario del programa
+    en: The user of the program
+  porque:
+    es: No participa.
+    en: They take no part.
+- texto:
+    es: La subclase del creador
+    en: The subclass of the creator
+  correcta: true
+  porque:
+    es: Sobrescribe el método que crea.
+    en: It overrides the method that creates.
+- texto:
+    es: El producto, en su constructor
+    en: The product, in its constructor
+  porque:
+    es: Aún no existe.
+    en: It does not exist yet.
+pistas:
+- es: ¿Quién sobrescribe el método?
+  en: Who overrides the method?
+explicacion:
+  es: La superclase solo sabe cuándo hace falta ([[metodo-factoria]]).
+  en: The superclass only knows when it is needed ([[metodo-factoria|factory method]]).

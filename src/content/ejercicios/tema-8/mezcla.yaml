@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: ¿Qué error evita una fábrica abstracta que no evita crear cada pieza por separado con `new`?
+  en: Which mistake does an abstract factory prevent that creating each piece separately with `new` does
+    not?
+opciones:
+- texto:
+    es: Olvidar poner una de las dos piezas en una sala nueva
+    en: Forgetting to put one of the two pieces in a new room
+  porque:
+    es: Quien monta puede olvidarla igual.
+    en: Whoever assembles may still forget it.
+- texto:
+    es: Que una de las piezas falle mientras se proyecta
+    en: One of the pieces failing during a showing
+  porque:
+    es: No tiene que ver con la creación.
+    en: It has nothing to do with creation.
+- texto:
+    es: Crear dos salas con el mismo número de sala en el cine
+    en: Creating two rooms with the same room number in the cinema
+  porque:
+    es: No controla los datos.
+    en: It does not control the data.
+- texto:
+    es: Montar una sala con pantalla curva y sonido de la familia normal
+    en: Setting up a room with a curved screen and sound from the regular family
+  correcta: true
+  porque:
+    es: Cada fábrica da solo piezas de la suya.
+    en: Each factory only gives pieces of its own.
+pistas:
+- es: '"No se pueden mezclar."'
+  en: '"They cannot be mixed."'
+explicacion:
+  es: La coherencia de la familia está asegurada ([[fabrica-abstracta]]).
+  en: The consistency of the family is guaranteed ([[fabrica-abstracta|abstract factory]]).

@@ -23,3 +23,7 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 
 6. [Patrones de análisis](tema-6/) · [examen](tema-6/examen/)
 7. [Quién hace qué: GRASP](tema-7/) · [examen](tema-7/examen/)
+
+## Patrones de diseño
+
+8. [Crear objetos: factorías e instancia única](tema-8/) · [examen](tema-8/examen/)

@@ -23,3 +23,7 @@ slash (" / ") separates the lines.
 
 6. [Analysis patterns](tema-6/) · [exam](tema-6/examen/)
 7. [Who does what: GRASP](tema-7/) · [exam](tema-7/examen/)
+
+## Design patterns
+
+8. [Creating objects: factories and singleton](tema-8/) · [exam](tema-8/examen/)

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Qué puede pasar con esta versión si dos hilos piden el objeto a la vez por primera vez?
+  en: What can happen with this version if two threads ask for the object at once for the first time?
+figura:
+  java:
+    es: "static Numerador get() {\n    if (unico == null) {\n        unico = new Numerador();\n    }\n\
+      \    return unico;\n}\n"
+    en: "static Numberer get() {\n    if (only == null) {\n        only = new Numberer();\n    }\n   \
+      \ return only;\n}"
+opciones:
+- texto:
+    es: Que se creen dos objetos
+    en: That two objects are created
+  correcta: true
+  porque:
+    es: Los dos ven `null` antes de que el otro termine.
+    en: Both see `null` before the other one finishes.
+- texto:
+    es: 'Nada: Java lo impide siempre'
+    en: 'Nothing: Java always prevents it'
+  porque:
+    es: No lo impide.
+    en: It does not prevent it.
+- texto:
+    es: Que uno de los dos reciba `null`
+    en: That one of them receives `null`
+  porque:
+    es: Cada uno crea antes de devolver.
+    en: Each one creates before returning.
+- texto:
+    es: Que el programa no compile
+    en: That the program does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+pistas:
+- es: ¿Qué ve el segundo si el primero está a medias?
+  en: What does the second one see if the first is halfway?
+explicacion:
+  es: Se evita creando el objeto en el atributo `static` ([[instancia-unica]]).
+  en: It is avoided by creating the object in the `static` attribute ([[instancia-unica|singleton]]).

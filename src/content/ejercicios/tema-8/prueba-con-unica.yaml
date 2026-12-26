@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: ¿Qué escribe este programa, que hace dos pruebas seguidas?
+  en: What does this program print, which runs two tests in a row?
+figura:
+  java:
+    es: "class Taquilla {\n    private static final Taquilla UNICO = new Taquilla();\n    private int\
+      \ vendidas = 0;\n\n    private Taquilla() {\n    }\n\n    static Taquilla get() {\n        return\
+      \ UNICO;\n    }\n\n    void vender() {\n        vendidas++;\n    }\n\n    int getVendidas() {\n\
+      \        return vendidas;\n    }\n}\n\nclass Pruebas {\n    boolean prueba() {\n        Taquilla.get().vender();\n\
+      \        return Taquilla.get().getVendidas() == 1;\n    }\n}\n\nPruebas pruebas = new Pruebas();\n\
+      System.out.println(pruebas.prueba());\nSystem.out.println(pruebas.prueba());\n"
+    en: "class BoxOffice {\n    private static final BoxOffice ONLY = new BoxOffice();\n    private int\
+      \ sold = 0;\n\n    private BoxOffice() {\n    }\n\n    static BoxOffice get() {\n        return\
+      \ ONLY;\n    }\n\n    void sell() {\n        sold++;\n    }\n\n    int getSold() {\n        return\
+      \ sold;\n    }\n}\n\nclass Tests {\n    boolean test() {\n        BoxOffice.get().sell();\n    \
+      \    return BoxOffice.get().getSold() == 1;\n    }\n}\n\nTests tests = new Tests();\nSystem.out.println(tests.test());\n\
+      System.out.println(tests.test());"
+opciones:
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: La segunda se encuentra lo que dejó la primera.
+    en: The second one finds what the first one left.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: El contador no vuelve a cero.
+    en: The counter does not go back to zero.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: La primera vez hay una vendida.
+    en: The first time there is one sold.
+pistas:
+- es: ¿Cuántos objetos `Taquilla` hay en total?
+  en: How many `BoxOffice` objects are there in total?
+explicacion:
+  es: Cada prueba debería empezar con un objeto nuevo ([[problemas-de-la-instancia-unica]]).
+  en: Each test should start with a new object ([[problemas-de-la-instancia-unica|problems of the singleton]]).

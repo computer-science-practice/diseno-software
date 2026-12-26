@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-crear
+- creador
+enunciado:
+  es: Según GRASP, `Reserva` crea sus entradas. ¿Cuándo se le quita ese `new` para dárselo a una factoría?
+  en: According to GRASP, `Booking` creates its tickets. When is that `new` taken away and given to a
+    factory?
+opciones:
+- texto:
+    es: Cuando la reserva tiene ya más de diez entradas
+    en: When the booking already has more than ten tickets
+  porque:
+    es: El número no cambia nada.
+    en: The number changes nothing.
+- texto:
+    es: 'Siempre: una clase del dominio no puede hacer `new`'
+    en: 'Always: a domain class cannot do `new`'
+  porque:
+    es: Sí puede, con sus partes.
+    en: It can, with its parts.
+- texto:
+    es: Cuando hay varias clases de entrada y la reserva no debe elegir
+    en: When there are several kinds of ticket and the booking must not choose
+  correcta: true
+  porque:
+    es: Elegir sería otra responsabilidad.
+    en: Choosing would be another responsibility.
+- texto:
+    es: Cuando la entrada es un objeto inmutable
+    en: When the ticket is an immutable object
+  porque:
+    es: No influye.
+    en: It has no influence.
+pistas:
+- es: ¿Qué complica una creación?
+  en: What makes a creation complicated?
+explicacion:
+  es: La factoría es una fabricación pura ([[elegir-como-crear]], [[fabricacion-pura]]).
+  en: The factory is a pure fabrication ([[elegir-como-crear|choosing how to create]], [[fabricacion-pura|pure
+    fabrication]]).

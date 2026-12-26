@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Verdadero o falso? Con una factoría simple ya no queda ningún `if` para elegir la variante en todo
+    el programa.
+  en: True or false? With a simple factory there is no longer any `if` for choosing the variant in the
+    whole program.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cómo sabe la factoría qué crear?
+  en: How does the factory know what to create?
+explicacion:
+  es: Queda en la factoría, pero solo ahí ([[factoria-simple]]).
+  en: It stays in the factory, but only there ([[factoria-simple|simple factory]]).

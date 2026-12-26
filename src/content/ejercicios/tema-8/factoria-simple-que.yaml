@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- factoria-simple
+enunciado:
+  es: ¿Qué hace una factoría simple?
+  en: What does a simple factory do?
+opciones:
+- texto:
+    es: Elige qué clase concreta se crea y la crea
+    en: It chooses which concrete class is created and creates it
+  correcta: true
+  porque:
+    es: Los demás solo ven la interfaz.
+    en: The rest only see the interface.
+- texto:
+    es: Crea una sola vez cada clase del programa
+    en: It creates each class of the program only once
+  porque:
+    es: Eso se parece a la instancia única.
+    en: That is more like the singleton.
+- texto:
+    es: Convierte una clase concreta en una interfaz
+    en: It turns a concrete class into an interface
+  porque:
+    es: No transforma clases.
+    en: It does not transform classes.
+- texto:
+    es: Borra los objetos que ya no se usan
+    en: It deletes the objects no longer in use
+  porque:
+    es: Lo hace Java solo.
+    en: Java does that by itself.
+pistas:
+- es: Es el sitio del `new`.
+  en: It is the place of the `new`.
+explicacion:
+  es: El `if` queda en un solo sitio ([[factoria-simple]]).
+  en: The `if` stays in a single place ([[factoria-simple|simple factory]]).

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instancia-unica
+enunciado:
+  es: ¿Cuántas veces se escribe "Abierto" en este programa?
+  en: How many times is "Open" printed in this program?
+figura:
+  java:
+    es: "class Canal {\n    private static final Canal UNICO = new Canal();\n\n    private Canal() {\n\
+      \        System.out.println(\"Abierto\");\n    }\n\n    static Canal get() {\n        return UNICO;\n\
+      \    }\n\n    int enviar(int x) {\n        return x + 1;\n    }\n}\n\nCanal.get().enviar(1);\nCanal.get().enviar(2);\n\
+      Canal.get().enviar(3);\n"
+    en: "class Channel {\n    private static final Channel ONLY = new Channel();\n\n    private Channel()\
+      \ {\n        System.out.println(\"Open\");\n    }\n\n    static Channel get() {\n        return\
+      \ ONLY;\n    }\n\n    int send(int x) {\n        return x + 1;\n    }\n}\n\nChannel.get().send(1);\n\
+      Channel.get().send(2);\nChannel.get().send(3);"
+opciones:
+- texto:
+    es: Cuatro
+    en: Four times
+  porque:
+    es: No hay más `new`.
+    en: There are no more `new` calls.
+- texto:
+    es: Tres
+    en: Three times
+  porque:
+    es: '`get` no crea.'
+    en: '`get` does not create.'
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Al usar la clase se crea el objeto.
+    en: The object is created when the class is used.
+- texto:
+    es: Una
+    en: Once
+  correcta: true
+  porque:
+    es: El constructor se ejecuta una sola vez.
+    en: The constructor runs only once.
+pistas:
+- es: ¿Cuántas veces se ejecuta `new Canal()`?
+  en: How many times does `new Channel()` run?
+explicacion:
+  es: El atributo `static` se inicializa una vez ([[instancia-unica]]).
+  en: The `static` attribute is initialised once ([[instancia-unica|singleton]]).

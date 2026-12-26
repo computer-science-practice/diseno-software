@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-creacion
+- objeto-valor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Edad {\n    private final int valor;\n\n    private Edad(int valor) {\n        this.valor\
+      \ = valor;\n    }\n\n    static Edad de(int valor) {\n        return new Edad(Math.max(0, valor));\n\
+      \    }\n\n    static Edad nacido(int anio, int actual) {\n        return de(actual - anio);\n  \
+      \  }\n\n    int getValor() {\n        return valor;\n    }\n}\n\nSystem.out.println(Edad.nacido(2010,\
+      \ 2026).getValor());\nSystem.out.println(Edad.nacido(2030, 2026).getValor());\n"
+    en: "class Age {\n    private final int value;\n\n    private Age(int value) {\n        this.value\
+      \ = value;\n    }\n\n    static Age of(int value) {\n        return new Age(Math.max(0, value));\n\
+      \    }\n\n    static Age born(int year, int current) {\n        return of(current - year);\n   \
+      \ }\n\n    int getValue() {\n        return value;\n    }\n}\n\nSystem.out.println(Age.born(2010,\
+      \ 2026).getValue());\nSystem.out.println(Age.born(2030, 2026).getValue());"
+opciones:
+- texto:
+    es: '`2010 / 2030`'
+    en: '`2010 / 2030`'
+  porque:
+    es: Se resta del año actual.
+    en: It is subtracted from the current year.
+- texto:
+    es: '`16 / 0`'
+    en: '`16 / 0`'
+  correcta: true
+  porque:
+    es: Una edad negativa se queda en 0.
+    en: A negative age becomes 0.
+- texto:
+    es: '`-16 / 4`'
+    en: '`-16 / 4`'
+  porque:
+    es: Es el actual menos el de nacimiento.
+    en: It is the current one minus the birth one.
+- texto:
+    es: '`16 / -4`'
+    en: '`16 / -4`'
+  porque:
+    es: '`de` no deja pasar negativos.'
+    en: '`of` does not let negatives through.'
+pistas:
+- es: 2026 menos el año de nacimiento.
+  en: 2026 minus the year of birth.
+explicacion:
+  es: Dos formas de crear con nombre, y una sola regla ([[metodo-de-creacion]]).
+  en: Two named ways of creating, and a single rule ([[metodo-de-creacion|creation method]]).

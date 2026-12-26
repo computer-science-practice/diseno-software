@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-factoria
+enunciado:
+  es: ¿De qué clase son el método factoría, la fábrica abstracta y la instancia única?
+  en: Which kind are the factory method, the abstract factory and the singleton?
+opciones:
+- texto:
+    es: De estructura
+    en: Structural
+  porque:
+    es: No unen piezas.
+    en: They do not join pieces.
+- texto:
+    es: De arquitectura
+    en: Architectural
+  porque:
+    es: No organizan el programa entero.
+    en: They do not organise the whole program.
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  porque:
+    es: No reparten un trabajo.
+    en: They do not share out a job.
+- texto:
+    es: De creación
+    en: Creational
+  correcta: true
+  porque:
+    es: Tratan de quién hace los `new`.
+    en: They are about who does the `new` calls.
+pistas:
+- es: ¿Qué palabra se repite en los tres?
+  en: What do the three have in common?
+explicacion:
+  es: Los tres están en el catálogo de GoF ([[clases-de-patrones-de-diseno]]).
+  en: All three are in the GoF catalogue ([[clases-de-patrones-de-diseno|kinds of patterns]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instancia-unica
+enunciado:
+  es: Una fábrica no guarda ningún dato y se usa en todo el programa. Alguien la hace instancia única
+    "por ahorrar memoria". ¿Qué opinas?
+  en: A factory keeps no data and is used all over the program. Somebody makes it a singleton "to save
+    memory". What do you think?
+opciones:
+- texto:
+    es: 'Es buena idea: así cada clase crea su propia fábrica'
+    en: 'It is a good idea: that way each class creates its own factory'
+  porque:
+    es: Es lo contrario de lo que hace.
+    en: It is the opposite of what it does.
+- texto:
+    es: 'No compensa: dos objetos vacíos no molestan, y se vuelve global'
+    en: 'It is not worth it: two empty objects do no harm, and it becomes global'
+  correcta: true
+  porque:
+    es: Se paga el acoplamiento por nada.
+    en: The coupling is paid for nothing.
+- texto:
+    es: 'Es obligatorio: una fábrica no puede tener dos objetos'
+    en: 'It is compulsory: a factory cannot have two objects'
+  porque:
+    es: Puede tener los que sean.
+    en: It may have any number.
+- texto:
+    es: 'Es peligroso: al no tener datos, no se puede crear'
+    en: 'It is dangerous: having no data, it cannot be created'
+  porque:
+    es: Se crea sin problema.
+    en: It is created without trouble.
+pistas:
+- es: ¿Qué se rompe si hay dos fábricas?
+  en: What breaks if there are two factories?
+explicacion:
+  es: La pregunta es siempre la misma ([[problemas-de-la-instancia-unica]]).
+  en: The question is always the same ([[problemas-de-la-instancia-unica|problems of the singleton]]).

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-creacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Nota {\n    private static final Nota CERO = new Nota(0);\n    private final int valor;\n\
+      \n    private Nota(int valor) {\n        this.valor = valor;\n    }\n\n    static Nota de(int valor)\
+      \ {\n        return valor == 0 ? CERO : new Nota(valor);\n    }\n}\n\nSystem.out.println(Nota.de(0)\
+      \ == Nota.de(0));\nSystem.out.println(Nota.de(5) == Nota.de(5));\n"
+    en: "class Rating {\n    private static final Rating ZERO = new Rating(0);\n    private final int\
+      \ value;\n\n    private Rating(int value) {\n        this.value = value;\n    }\n\n    static Rating\
+      \ of(int value) {\n        return value == 0 ? ZERO : new Rating(value);\n    }\n}\n\nSystem.out.println(Rating.of(0)\
+      \ == Rating.of(0));\nSystem.out.println(Rating.of(5) == Rating.of(5));"
+opciones:
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: Solo se guarda el cero.
+    en: Only zero is kept.
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: El cero se reutiliza; el 5 se crea cada vez.
+    en: Zero is reused; 5 is created each time.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: El cero es siempre el mismo objeto.
+    en: Zero is always the same object.
+pistas:
+- es: '`==` mira si es el mismo objeto.'
+  en: '`==` checks whether it is the same object.'
+explicacion:
+  es: Un método de creación puede no crear nada; un constructor, no ([[metodo-de-creacion]]).
+  en: A creation method may create nothing; a constructor may not ([[metodo-de-creacion|creation method]]).

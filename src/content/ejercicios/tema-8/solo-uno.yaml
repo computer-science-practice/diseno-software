@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- problemas-de-la-instancia-unica
+enunciado:
+  es: ¿Verdadero o falso? "El programa solo necesita una impresora, así que la clase `Impresora` tiene
+    que ser una instancia única."
+  en: True or false? "The program only needs one printer, so the class `Printer` has to be a singleton."
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Se rompería algo si hubiera dos?
+  en: Would anything break if there were two?
+explicacion:
+  es: Se crea una al empezar y se pasa a quien la use ([[problemas-de-la-instancia-unica]]).
+  en: One is created at the start and passed to whoever uses it ([[problemas-de-la-instancia-unica|problems
+    of the singleton]]).

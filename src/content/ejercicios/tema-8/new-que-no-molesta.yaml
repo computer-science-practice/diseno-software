@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- new-y-acoplamiento
+enunciado:
+  es: ¿Qué `new` **no** hace falta sacar de la clase?
+  en: Which `new` does **not** need to be taken out of the class?
+opciones:
+- texto:
+    es: '`new BancoNorte()`'
+    en: '`new NorthBank()`'
+  porque:
+    es: Es externo y puede cambiar.
+    en: It is external and may change.
+- texto:
+    es: '`new ArrayList<Entrada>()`'
+    en: '`new ArrayList<Ticket>()`'
+  correcta: true
+  porque:
+    es: Es estable y es una parte propia.
+    en: It is stable and a part of its own.
+- texto:
+    es: '`new RelojDelSistema()`'
+    en: '`new SystemClock()`'
+  porque:
+    es: No deja probar a otra hora.
+    en: It does not allow testing at another time.
+- texto:
+    es: '`new ServidorCorreo("smtp")`'
+    en: '`new EmailServer("smtp")`'
+  porque:
+    es: Estorba en las pruebas.
+    en: It gets in the way of tests.
+pistas:
+- es: ¿Cuál no va a cambiar ni estorba en las pruebas?
+  en: Which one is not going to change or get in the way of tests?
+explicacion:
+  es: Molestan los que eligen variante o crean algo inestable ([[new-y-acoplamiento]]).
+  en: The nuisance is those that choose a variant or create something unstable ([[new-y-acoplamiento|new
+    and coupling]]).

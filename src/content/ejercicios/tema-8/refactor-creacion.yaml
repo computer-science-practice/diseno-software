@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: ¿En qué orden se llegaría a una fábrica abstracta sin adelantarse?
+  en: In which order would we arrive at an abstract factory without getting ahead?
+opciones:
+- texto:
+    es: Instancia única, método factoría y, al final, un `new` directo
+    en: Singleton, factory method and, in the end, a direct `new`
+  porque:
+    es: No es una escala.
+    en: It is not a scale.
+- texto:
+    es: Fábrica abstracta desde el principio y luego quitar lo que sobre
+    en: Abstract factory from the start and then removing what is not needed
+  porque:
+    es: Se paga antes de tener el problema.
+    en: It is paid for before having the problem.
+- texto:
+    es: Da igual el orden, porque las cuatro formas hacen lo mismo
+    en: The order does not matter, because the four ways do the same
+  porque:
+    es: Resuelven problemas distintos.
+    en: They solve different problems.
+- texto:
+    es: '`new` directo, factoría simple y, si aparecen familias, la abstracta'
+    en: Direct `new`, simple factory and, if families appear, the abstract one
+  correcta: true
+  porque:
+    es: Cada paso responde a un dolor nuevo.
+    en: Each step answers a new pain.
+pistas:
+- es: De menos a más.
+  en: From less to more.
+explicacion:
+  es: Se llega a los patrones refactorizando ([[elegir-como-crear]], [[exceso-de-patrones]]).
+  en: We arrive at patterns by refactoring ([[elegir-como-crear|choosing how to create]], [[exceso-de-patrones|pattern
+    overuse]]).

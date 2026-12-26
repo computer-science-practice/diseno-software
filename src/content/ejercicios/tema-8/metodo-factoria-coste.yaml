@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-factoria
+enunciado:
+  es: Hay 6 recibos distintos y 3 formas de venta, y cualquier venta puede dar cualquier recibo. ¿Por
+    qué el método factoría encaja mal?
+  en: There are 6 different receipts and 3 ways of selling, and any sale can give any receipt. Why does
+    the factory method fit badly?
+opciones:
+- texto:
+    es: Porque una venta solo se puede cerrar una vez en total
+    en: Because a sale can only be closed once in total
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Porque pediría una subclase por cada pareja de venta y recibo
+    en: Because it would call for a subclass for each pair of sale and receipt
+  correcta: true
+  porque:
+    es: Son 18; mejor darle a la venta un objeto que cree.
+    en: That is 18; it is better to give the sale an object that creates.
+- texto:
+    es: Porque habría que poner el constructor de recibo privado
+    en: Because the receipt constructor would have to be private
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Porque un método factoría no puede devolver una interfaz
+    en: Because a factory method cannot return an interface
+  porque:
+    es: Es lo que suele devolver.
+    en: That is what it usually returns.
+pistas:
+- es: 3 · 6.
+  en: 3 · 6.
+explicacion:
+  es: 'Aquí conviene la composición: la venta recibe quien crea el recibo ([[metodo-factoria]], [[composicion-antes-que-herencia]]).'
+  en: 'Here composition is best: the sale receives whoever creates the receipt ([[metodo-factoria|factory
+    method]], [[composicion-antes-que-herencia|composition over inheritance]]).'

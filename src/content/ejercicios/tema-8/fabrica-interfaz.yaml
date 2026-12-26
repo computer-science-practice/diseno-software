@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: ¿Qué métodos tiene la interfaz de una fábrica abstracta para mesas y sillas?
+  en: Which methods does the interface of an abstract factory for tables and chairs have?
+opciones:
+- texto:
+    es: '`crear(String nombre)`'
+    en: '`create(String name)`'
+  porque:
+    es: Permitiría mezclar familias.
+    en: It would allow mixing families.
+- texto:
+    es: '`crearMesa()` y `crearSilla()`'
+    en: '`createTable()` and `createChair()`'
+  correcta: true
+  porque:
+    es: Uno por pieza.
+    en: One for each piece.
+- texto:
+    es: '`crearModerna()` y `crearClasica()`'
+    en: '`createModern()` and `createClassic()`'
+  porque:
+    es: Las familias son clases, no métodos.
+    en: Families are classes, not methods.
+- texto:
+    es: '`mesa()` y `silla()`, que devuelven `int`'
+    en: '`table()` and `chair()`, which return `int`'
+  porque:
+    es: Tienen que devolver las piezas.
+    en: They have to return the pieces.
+pistas:
+- es: Un método por pieza y una clase por familia.
+  en: One method for each piece and one class for each family.
+explicacion:
+  es: '`FabricaModerna` y `FabricaClasica` la cumplen ([[fabrica-abstracta]]).'
+  en: '`ModernFactory` and `ClassicFactory` fulfil it ([[fabrica-abstracta|abstract factory]]).'

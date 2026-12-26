@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- fabrica-abstracta
+enunciado:
+  es: Una fábrica abstracta tiene 3 piezas y 4 familias. Se añade una **pieza** nueva. ¿Cuántas clases
+    fábrica hay que cambiar, sin contar la interfaz?
+  en: An abstract factory has 3 pieces and 4 families. A new **piece** is added. How many factory classes
+    have to be changed, not counting the interface?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: La interfaz tiene un método más.
+  en: The interface has one more method.
+explicacion:
+  es: 'Todas tienen que cumplir el método nuevo: es la consecuencia que se paga ([[fabrica-abstracta]]).'
+  en: 'They all have to fulfil the new method: that is the consequence to be paid ([[fabrica-abstracta|abstract
+    factory]]).'

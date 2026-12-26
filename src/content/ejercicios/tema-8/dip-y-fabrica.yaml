@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- new-y-acoplamiento
+- inversion-de-dependencias
+enunciado:
+  es: '`Reservas` usa la interfaz `Aviso`, pero hace `aviso = new Correo()` en su constructor. ¿Cumple
+    la inversión de dependencias?'
+  en: '`Bookings` uses the interface `Notice`, but does `notice = new Email()` in its constructor. Does
+    it follow dependency inversion?'
+opciones:
+- texto:
+    es: 'No: sigue nombrando la clase concreta al crearla'
+    en: 'No: it still names the concrete class when creating it'
+  correcta: true
+  porque:
+    es: La interfaz solo protege el uso.
+    en: The interface only protects the use.
+- texto:
+    es: 'No: tendría que heredar de `Aviso`'
+    en: 'No: it should inherit from `Notice`'
+  porque:
+    es: La usa, no la cumple.
+    en: It uses it, and does not fulfil it.
+- texto:
+    es: 'Sí: solo hay un `new` en toda la clase'
+    en: 'Yes: there is only one `new` in the whole class'
+  porque:
+    es: Con uno basta para depender.
+    en: One is enough to depend.
+- texto:
+    es: 'Sí: el atributo es de tipo `Aviso`'
+    en: 'Yes: the attribute is of type `Notice`'
+  porque:
+    es: 'Falta el otro lado: crear.'
+    en: 'The other side is missing: creating.'
+pistas:
+- es: ¿Compila `Reservas` si se borra `Correo`?
+  en: Does `Bookings` compile if `Email` is deleted?
+explicacion:
+  es: Se arregla recibiéndolo o pidiéndoselo a una factoría ([[new-y-acoplamiento]]).
+  en: It is fixed by receiving it or asking a factory for it ([[new-y-acoplamiento|new and coupling]]).

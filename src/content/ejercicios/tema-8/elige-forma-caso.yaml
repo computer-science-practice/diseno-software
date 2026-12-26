@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: Un informe se genera siempre con los mismos pasos, pero cada departamento tiene su clase de informe,
+    que usa una portada distinta. ¿Qué forma de crear la portada encaja?
+  en: A report is always generated with the same steps, but each department has its own report class,
+    which uses a different cover. Which way of creating the cover fits?
+opciones:
+- texto:
+    es: Fábrica abstracta
+    en: Abstract factory
+  porque:
+    es: 'Solo hay una pieza: la portada.'
+    en: 'There is only one piece: the cover.'
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: Cada informe tiene la suya.
+    en: Each report has its own.
+- texto:
+    es: Factoría simple dentro de cada departamento
+    en: Simple factory inside each department
+  porque:
+    es: No hay un dato que elija.
+    en: There is no piece of data choosing.
+- texto:
+    es: Método factoría
+    en: Factory method
+  correcta: true
+  porque:
+    es: Ya hay una subclase por departamento.
+    en: There is already a subclass for each department.
+pistas:
+- es: Trabajo común arriba y subclases que ya existen.
+  en: Common work above and subclasses that already exist.
+explicacion:
+  es: Si la jerarquía ya existe, el patrón sale casi gratis ([[elegir-como-crear]]).
+  en: If the hierarchy already exists, the pattern is almost free ([[elegir-como-crear|choosing how to
+    create]]).

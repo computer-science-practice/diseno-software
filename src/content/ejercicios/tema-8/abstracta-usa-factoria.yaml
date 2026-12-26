@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabrica-abstracta
+- metodo-factoria
+enunciado:
+  es: ¿Qué relación hay entre los dos patrones de fábrica del catálogo?
+  en: How are the two factory patterns in the catalogue related?
+opciones:
+- texto:
+    es: La fábrica abstracta es la versión antigua del método factoría
+    en: The abstract factory is the old version of the factory method
+  porque:
+    es: Los dos están en el mismo catálogo.
+    en: Both are in the same catalogue.
+- texto:
+    es: El método factoría necesita siempre dos fábricas abstractas
+    en: The factory method always needs two abstract factories
+  porque:
+    es: No necesita ninguna.
+    en: It needs none.
+- texto:
+    es: Cada método de una fábrica abstracta suele ser un método factoría
+    en: Each method of an abstract factory is usually a factory method
+  correcta: true
+  porque:
+    es: Lo declara la interfaz y lo decide cada fábrica concreta.
+    en: The interface declares it and each concrete factory decides it.
+- texto:
+    es: 'Son incompatibles: un programa usa uno o el otro'
+    en: 'They are incompatible: a program uses one or the other'
+  porque:
+    es: Se pueden combinar.
+    en: They can be combined.
+pistas:
+- es: Mira cada método de la fábrica por separado.
+  en: Look at each method of the factory separately.
+explicacion:
+  es: Uno crea un producto; el otro junta varios en una familia ([[fabrica-abstracta]], [[metodo-factoria]]).
+  en: One creates a product; the other gathers several into a family ([[fabrica-abstracta|abstract factory]],
+    [[metodo-factoria|factory method]]).

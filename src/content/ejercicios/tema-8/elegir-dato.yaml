@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-como-crear
+enunciado:
+  es: Según el país (un texto), se crea un formato de fecha u otro. ¿Qué forma encaja mejor?
+  en: Depending on the country (a text), one date format or another is created. Which way fits best?
+opciones:
+- texto:
+    es: Una factoría simple
+    en: A simple factory
+  correcta: true
+  porque:
+    es: Un dato decide la variante.
+    en: A piece of data decides the variant.
+- texto:
+    es: Una fábrica abstracta
+    en: An abstract factory
+  porque:
+    es: Es una sola pieza.
+    en: It is a single piece.
+- texto:
+    es: Una clase por país con todo repetido
+    en: One class for each country with everything repeated
+  porque:
+    es: Se repetiría código.
+    en: Code would be repeated.
+- texto:
+    es: Una instancia única
+    en: A singleton
+  porque:
+    es: No importa cuántos hay.
+    en: It does not matter how many there are.
+pistas:
+- es: Hay un dato que elige.
+  en: There is a piece of data that chooses.
+explicacion:
+  es: El `switch` queda dentro de la factoría ([[elegir-como-crear]], [[factoria-simple]]).
+  en: The `switch` stays inside the factory ([[elegir-como-crear|choosing how to create]], [[factoria-simple|simple
+    factory]]).
