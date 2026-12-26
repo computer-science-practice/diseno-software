@@ -1,0 +1,43 @@
+entidades:
+  Producto:
+    nombre: Producto|Product
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+precio(): int|+price(): int'
+    estereotipo: interface
+  Articulo:
+    nombre: Articulo|Item
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-precio: int|-price: int'
+    operaciones:
+    - '+precio(): int|+price(): int'
+  Lote:
+    nombre: Lote|Bundle
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+meter(p: Producto): void|+put(p: Product): void'
+    - '+precio(): int|+price(): int'
+relaciones:
+- de: Lote
+  a: Producto
+  tipo: agregacion
+  codo: derecha
+  m:
+  - '*'
+  - '*'
+  nombre: contiene|contains
+jerarquias:
+- general: Producto
+  especificas:
+  - Articulo
+  - Lote
+  realizacion: true

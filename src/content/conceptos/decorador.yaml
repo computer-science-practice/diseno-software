@@ -1,0 +1,13 @@
+nombre: { es: "Decorador", en: "Decorator" }
+tipo: definicion
+definicion:
+  es: "Patrón de estructura: una clase con la misma interfaz que otra la envuelve y añade una función; se pueden encadenar varias."
+  en: "Structural pattern: a class with the same interface as another one wraps it and adds a function; several can be chained."
+ejemplo:
+  es: "Con3D envuelve una entrada y suma 2 € a su precio."
+  en: "With3D wraps a ticket and adds €2 to its price."
+alias: { es: ["Decorator"], en: ["Wrapper"] }
+relacionados: [explosion-de-subclases, orden-de-los-decoradores, compuesto-o-decorador, representante]
+errores:
+  - es: "Olvidar llamar al objeto de dentro."
+    en: "Forgetting to call the object inside."

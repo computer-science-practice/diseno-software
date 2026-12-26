@@ -1,0 +1,13 @@
+nombre: { es: "Compuesto", en: "Composite" }
+tipo: definicion
+definicion:
+  es: "Patrón de estructura: una pieza y un grupo de piezas cumplen la misma interfaz, y el grupo contesta preguntando a sus elementos."
+  en: "Structural pattern: a piece and a group of pieces fulfil the same interface, and the group answers by asking its elements."
+ejemplo:
+  es: "Un lote suma los precios de sus productos, que pueden ser otros lotes."
+  en: "A bundle adds up the prices of its products, which may be other bundles."
+alias: { es: ["Composite", "hoja y grupo"], en: ["Leaf and group"] }
+relacionados: [recorrido-de-un-compuesto, donde-va-anadir, compuesto-o-decorador, objeto-compuesto-en-el-dominio]
+errores:
+  - es: "Preguntar si cada elemento es hoja o grupo: la interfaz común lo evita."
+    en: "Asking whether each element is a leaf or a group: the common interface avoids it."

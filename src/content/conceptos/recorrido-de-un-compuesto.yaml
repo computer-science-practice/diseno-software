@@ -1,0 +1,9 @@
+nombre: { es: "Recorrido de un compuesto", en: "Traversing a composite" }
+tipo: metodo
+definicion:
+  es: "La llamada baja del grupo a sus elementos hasta las hojas, y las respuestas se juntan al subir."
+  en: "The call goes down from the group to its elements until the leaves, and the answers are put together on the way up."
+ejemplo:
+  es: "Lote (5, 3) con 1 € de descuento: 7. Familia (ese lote y 4): 7 + 4 − 1 = 10."
+  en: "Bundle (5, 3) with a €1 discount: 7. Family (that bundle and 4): 7 + 4 − 1 = 10."
+relacionados: [patron-compuesto, { id: fundamentos-programacion/recursividad, nombre: { es: "Recursividad", en: "Recursion" } }]

@@ -1,0 +1,9 @@
+nombre: { es: "Dónde va el método de añadir", en: "Where the adding method goes" }
+tipo: regla
+definicion:
+  es: "Mejor solo en el compuesto: en la interfaz, la hoja tendría que contestar con una excepción."
+  en: "Better only in the composite: in the interface, the leaf would have to answer with an exception."
+ejemplo:
+  es: "Un artículo no tiene el método meter."
+  en: "An item does not have the put method."
+relacionados: [patron-compuesto, sustitucion-de-liskov]

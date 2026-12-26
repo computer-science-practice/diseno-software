@@ -1,0 +1,224 @@
+---
+title: 'Topic 10. Composing objects: composite and decorator'
+description: 'The composite pattern, to treat a piece and a group of pieces alike, and the decorator pattern, to add functions to an object without multiplying the subclasses.'
+sidebar:
+  label: '10. Composing objects: composite and decorator'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The two patterns in this topic rest on the same idea: **a class that fulfils an interface and has objects of that same interface inside**. With several inside we get a tree; with just one, a chain.
+
+## Composite
+
+<Explica concepto="patron-compuesto">
+
+**Problem:** there are single pieces and groups of pieces, and a group may contain other groups. Whoever uses them has to ask each time whether what they have is a piece or a group.
+
+**Solution:** a common interface for both. The group fulfils it by **asking each of its elements** and putting the answers together.
+
+| Role | What it is |
+|---|---|
+| Component | The common interface |
+| Leaf | A single piece: it answers by itself |
+| Composite | A group: it contains components, whether leaves or other groups |
+
+**Consequences:** whoever uses it does not tell pieces from groups, and they can be nested as many times as needed. In exchange, it is harder to forbid certain things from going into certain groups.
+
+</Explica>
+
+The bar at Bambalina Cinemas sells products and bundles. A bundle has products or other bundles, and a discount of one euro:
+
+```java
+interface Product {
+    int price();
+}
+
+class Item implements Product {
+    private int price;
+
+    Item(int price) {
+        this.price = price;
+    }
+
+    public int price() {
+        return price;
+    }
+}
+
+class Bundle implements Product {
+    private List<Product> products = new ArrayList<>();
+
+    void put(Product product) {
+        products.add(product);
+    }
+
+    public int price() {
+        int total = 0;
+        for (Product product : products) {
+            total += product.price();
+        }
+        return total - 1;
+    }
+}
+
+Bundle pair = new Bundle();
+pair.put(new Item(5));
+pair.put(new Item(3));
+Bundle family = new Bundle();
+family.put(pair);
+family.put(new Item(4));
+System.out.println(pair.price());
+System.out.println(family.price());
+```
+
+```text
+7
+10
+```
+
+<Diagrama nombre="tema-10/compuesto" />
+
+<Explica concepto="recorrido-de-un-compuesto">
+
+The call **goes down the tree**: the group asks its elements, and those that are groups ask theirs, until the leaves are reached. The answers go up and are put together on the way. It is a [[fundamentos-programacion/recursividad|recursion]] shared out among objects: the leaf is the base case.
+
+In the family bundle: the couple bundle gives 5 + 3 − 1 = 7, and the family one, 7 + 4 − 1 = 10.
+
+</Explica>
+
+<Explica concepto="donde-va-anadir">
+
+Does `put` go in the interface `Product` or only in `Bundle`?
+
+- **Only in the composite:** "putting something into an item" cannot even be written. It is the safest, and what is done here.
+- **In the interface:** all are used alike also when building the tree, but the leaf has to answer with an exception, and that breaks Liskov substitution.
+
+</Explica>
+
+A group **cannot contain itself**, either directly or through another one: the traversal would never end.
+
+## Decorator
+
+<Explica concepto="decorador">
+
+**Problem:** an object can be given **optional functions that can be combined**. With inheritance one subclass for each combination would be needed.
+
+**Solution:** each optional function is a class with the **same interface** as the object, which **wraps** another one and adds its own part. It is wrapped as many times as needed.
+
+| Role | What it is |
+|---|---|
+| Component | The common interface |
+| Concrete component | The basic object |
+| Decorator | Fulfils the interface and has a component inside |
+
+**Consequences:** the functions are combined at run time, and adding one means writing a class. In exchange, there are many small objects, and it is harder to follow where a call goes.
+
+</Explica>
+
+A cinema ticket may include 3D glasses (€2) and a reclining seat (€4):
+
+```java
+interface Ticket {
+    int price();
+
+    String text();
+}
+
+class BasicTicket implements Ticket {
+    public int price() {
+        return 9;
+    }
+
+    public String text() {
+        return "ticket";
+    }
+}
+
+abstract class Extra implements Ticket {
+    protected Ticket ticket;
+
+    Extra(Ticket ticket) {
+        this.ticket = ticket;
+    }
+}
+
+class With3D extends Extra {
+    With3D(Ticket ticket) {
+        super(ticket);
+    }
+
+    public int price() {
+        return ticket.price() + 2;
+    }
+
+    public String text() {
+        return ticket.text() + " + 3D";
+    }
+}
+
+class WithRecliner extends Extra {
+    WithRecliner(Ticket ticket) {
+        super(ticket);
+    }
+
+    public int price() {
+        return ticket.price() + 4;
+    }
+
+    public String text() {
+        return ticket.text() + " + recliner";
+    }
+}
+
+Ticket ticket = new WithRecliner(new With3D(new BasicTicket()));
+System.out.println(ticket.text());
+System.out.println(ticket.price());
+```
+
+```text
+ticket + 3D + recliner
+15
+```
+
+<Diagrama nombre="tema-10/decorador" />
+
+The abstract class `Extra` only avoids repeating the attribute and the constructor. With a single decorator it would not be needed.
+
+<Explica concepto="explosion-de-subclases">
+
+With inheritance, **n** optional functions give **2ⁿ** combinations, and each one would be a class. With decorators, **n** classes plus the basic one are needed.
+
+| Options | Classes with inheritance | Classes with decorators |
+|---|---|---|
+| 2 | 4 | 3 |
+| 3 | 8 | 4 |
+| 5 | 32 | 6 |
+
+The count for decorators does not include the interface or the common abstract class.
+
+</Explica>
+
+<Explica concepto="orden-de-los-decoradores">
+
+**The order may matter.** Each decorator works with the result of the one inside it. Adding 2 and then 4 gives the same as the other way round, but "adding 3" and "paying half" does not: (9 + 3) / 2 = 6, and 9 / 2 + 3 = 7 with integer division.
+
+</Explica>
+
+Java uses this pattern for reading files: `new BufferedReader(new FileReader("room.txt"))` wraps a reader with another one that reads whole lines.
+
+## Which is which
+
+<Explica concepto="compuesto-o-decorador">
+
+| | Inside it has | Reason | Shape |
+|---|---|---|---|
+| Composite | **Several** with the same interface | Treating a piece and a group alike | A tree |
+| Decorator | **One** with the same interface | Adding functions | A chain |
+| Proxy | **One** with the same interface | Controlling access | Usually just one |
+
+The decorator and the proxy have the same drawing. The decorator **always adds something** and whoever creates it chooses what it wraps; the proxy decides **whether the real object is reached**, and often creates it itself.
+
+</Explica>

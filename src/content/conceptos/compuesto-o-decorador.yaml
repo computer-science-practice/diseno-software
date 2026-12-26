@@ -1,0 +1,9 @@
+nombre: { es: "Distinguir compuesto, decorador y representante", en: "Telling composite, decorator and proxy apart" }
+tipo: metodo
+definicion:
+  es: "El compuesto tiene varios dentro y forma un árbol; el decorador tiene uno y añade; el representante tiene uno y controla el acceso."
+  en: "The composite has several inside and forms a tree; the decorator has one and adds; the proxy has one and controls access."
+ejemplo:
+  es: "Uno dentro, y cobra más: decorador. Uno dentro, y puede negarse: representante."
+  en: "One inside, and it charges more: decorator. One inside, and it may refuse: proxy."
+relacionados: [patron-compuesto, decorador, distinguir-envoltorios]

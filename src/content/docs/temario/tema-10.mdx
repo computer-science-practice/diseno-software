@@ -1,0 +1,224 @@
+---
+title: 'Tema 10. Componer objetos: objeto compuesto y decorador'
+description: 'El patrón compuesto, para tratar igual una pieza y un grupo de piezas, y el patrón decorador, para añadir funciones a un objeto sin multiplicar las subclases.'
+sidebar:
+  label: '10. Componer objetos: objeto compuesto y decorador'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los dos patrones de este tema se apoyan en la misma idea: **una clase que cumple una interfaz y tiene dentro objetos de esa misma interfaz**. Con varios dentro sale un árbol; con uno solo, una cadena.
+
+## Compuesto
+
+<Explica concepto="patron-compuesto">
+
+**Problema:** hay piezas sueltas y grupos de piezas, y un grupo puede contener otros grupos. Quien los usa tiene que preguntar cada vez si lo que tiene es una pieza o un grupo.
+
+**Solución:** una interfaz común para los dos. El grupo la cumple **preguntando a cada uno de sus elementos** y juntando las respuestas.
+
+| Papel | Qué es |
+|---|---|
+| Componente | La interfaz común |
+| Hoja | Una pieza suelta: contesta ella misma |
+| Compuesto | Un grupo: contiene componentes, sean hojas u otros grupos |
+
+**Consecuencias:** el que lo usa no distingue piezas de grupos, y se pueden anidar cuantas veces haga falta. A cambio, cuesta más prohibir que ciertas cosas entren en ciertos grupos.
+
+</Explica>
+
+El bar de Cines Bambalina vende productos y lotes. Un lote lleva productos u otros lotes, y tiene un euro de descuento:
+
+```java
+interface Producto {
+    int precio();
+}
+
+class Articulo implements Producto {
+    private int precio;
+
+    Articulo(int precio) {
+        this.precio = precio;
+    }
+
+    public int precio() {
+        return precio;
+    }
+}
+
+class Lote implements Producto {
+    private List<Producto> productos = new ArrayList<>();
+
+    void meter(Producto producto) {
+        productos.add(producto);
+    }
+
+    public int precio() {
+        int total = 0;
+        for (Producto producto : productos) {
+            total += producto.precio();
+        }
+        return total - 1;
+    }
+}
+
+Lote pareja = new Lote();
+pareja.meter(new Articulo(5));
+pareja.meter(new Articulo(3));
+Lote familia = new Lote();
+familia.meter(pareja);
+familia.meter(new Articulo(4));
+System.out.println(pareja.precio());
+System.out.println(familia.precio());
+```
+
+```text
+7
+10
+```
+
+<Diagrama nombre="tema-10/compuesto" />
+
+<Explica concepto="recorrido-de-un-compuesto">
+
+La llamada **baja por el árbol**: el grupo pregunta a sus elementos, y los que son grupos preguntan a los suyos, hasta llegar a las hojas. Las respuestas suben y se juntan por el camino. Es una [[fundamentos-programacion/recursividad|recursividad]] repartida entre objetos: la hoja es el caso base.
+
+En la familia: el lote de pareja da 5 + 3 − 1 = 7, y la familia, 7 + 4 − 1 = 10.
+
+</Explica>
+
+<Explica concepto="donde-va-anadir">
+
+¿Va `meter` en la interfaz `Producto` o solo en `Lote`?
+
+- **Solo en el compuesto:** no se puede ni escribir "meter algo en un artículo". Es lo más seguro, y lo que se hace aquí.
+- **En la interfaz:** todos se usan igual también al construir el árbol, pero la hoja tiene que contestar con una excepción, y eso rompe la sustitución de Liskov.
+
+</Explica>
+
+Un grupo **no puede contenerse a sí mismo**, ni directamente ni a través de otro: el recorrido no terminaría nunca.
+
+## Decorador
+
+<Explica concepto="decorador">
+
+**Problema:** a un objeto se le pueden añadir funciones **opcionales y combinables**. Con herencia haría falta una subclase por combinación.
+
+**Solución:** cada función opcional es una clase con la **misma interfaz** que el objeto, que **envuelve** a otro y añade lo suyo. Se envuelve tantas veces como haga falta.
+
+| Papel | Qué es |
+|---|---|
+| Componente | La interfaz común |
+| Componente concreto | El objeto básico |
+| Decorador | Cumple la interfaz y tiene dentro un componente |
+
+**Consecuencias:** las funciones se combinan al ejecutar, y añadir una es escribir una clase. A cambio, hay muchos objetos pequeños, y cuesta más seguir por dónde pasa una llamada.
+
+</Explica>
+
+La entrada de cine puede llevar gafas 3D (2 €) y butaca reclinable (4 €):
+
+```java
+interface Entrada {
+    int precio();
+
+    String texto();
+}
+
+class EntradaBasica implements Entrada {
+    public int precio() {
+        return 9;
+    }
+
+    public String texto() {
+        return "entrada";
+    }
+}
+
+abstract class Extra implements Entrada {
+    protected Entrada entrada;
+
+    Extra(Entrada entrada) {
+        this.entrada = entrada;
+    }
+}
+
+class Con3D extends Extra {
+    Con3D(Entrada entrada) {
+        super(entrada);
+    }
+
+    public int precio() {
+        return entrada.precio() + 2;
+    }
+
+    public String texto() {
+        return entrada.texto() + " + 3D";
+    }
+}
+
+class ConReclinable extends Extra {
+    ConReclinable(Entrada entrada) {
+        super(entrada);
+    }
+
+    public int precio() {
+        return entrada.precio() + 4;
+    }
+
+    public String texto() {
+        return entrada.texto() + " + reclinable";
+    }
+}
+
+Entrada entrada = new ConReclinable(new Con3D(new EntradaBasica()));
+System.out.println(entrada.texto());
+System.out.println(entrada.precio());
+```
+
+```text
+entrada + 3D + reclinable
+15
+```
+
+<Diagrama nombre="tema-10/decorador" />
+
+La clase abstracta `Extra` solo evita repetir el atributo y el constructor. Con un único decorador no haría falta.
+
+<Explica concepto="explosion-de-subclases">
+
+Con herencia, **n** funciones opcionales dan **2ⁿ** combinaciones, y cada una sería una clase. Con decoradores hacen falta **n** clases más la básica.
+
+| Opciones | Clases con herencia | Clases con decoradores |
+|---|---|---|
+| 2 | 4 | 3 |
+| 3 | 8 | 4 |
+| 5 | 32 | 6 |
+
+En la cuenta de los decoradores no entran la interfaz ni la clase abstracta común.
+
+</Explica>
+
+<Explica concepto="orden-de-los-decoradores">
+
+**El orden puede importar.** Cada decorador trabaja con el resultado del que tiene dentro. Sumar 2 y luego 4 da lo mismo que al revés, pero "sumar 3" y "pagar la mitad" no: (9 + 3) / 2 = 6, y 9 / 2 + 3 = 7 con división entera.
+
+</Explica>
+
+Java usa este patrón para leer archivos: `new BufferedReader(new FileReader("sala.txt"))` envuelve un lector con otro que lee líneas enteras.
+
+## Cuál es cuál
+
+<Explica concepto="compuesto-o-decorador">
+
+| | Dentro tiene | Motivo | Forma |
+|---|---|---|---|
+| Compuesto | **Varios** de la misma interfaz | Tratar igual una pieza y un grupo | Un árbol |
+| Decorador | **Uno** de la misma interfaz | Añadir funciones | Una cadena |
+| Representante | **Uno** de la misma interfaz | Controlar el acceso | Normalmente uno solo |
+
+El decorador y el representante tienen el mismo dibujo. El decorador **siempre añade algo** y quien lo crea elige qué envuelve; el representante decide **si se llega** al objeto real, y a menudo lo crea él.
+
+</Explica>

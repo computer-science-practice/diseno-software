@@ -1,0 +1,9 @@
+nombre: { es: "Orden de los decoradores", en: "Order of decorators" }
+tipo: regla
+definicion:
+  es: "Se calcula primero el de dentro, y cada uno trabaja con ese resultado; cambiar el orden puede cambiar el total."
+  en: "The inner one is worked out first, and each one works with that result; changing the order may change the total."
+ejemplo:
+  es: "Sumar 3 y luego la mitad: (9 + 3) / 2 = 6; al revés, 9 / 2 + 3 = 7 (división entera)."
+  en: "Adding 3 and then half: (9 + 3) / 2 = 6; the other way round, 9 / 2 + 3 = 7 (integer division)."
+relacionados: [decorador]

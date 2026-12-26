@@ -1,0 +1,9 @@
+nombre: { es: "Explosión de subclases", en: "Subclass explosion" }
+tipo: definicion
+definicion:
+  es: "Con n funciones opcionales, la herencia necesita hasta 2ⁿ clases; con decoradores bastan n y la básica."
+  en: "With n optional functions, inheritance needs up to 2ⁿ classes; with decorators, n and the basic one are enough."
+ejemplo:
+  es: "Con 4 opciones: 16 clases o 5."
+  en: "With 4 options: 16 classes or 5."
+relacionados: [decorador, composicion-antes-que-herencia]

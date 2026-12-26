@@ -1,0 +1,54 @@
+entidades:
+  Entrada:
+    nombre: Entrada|Ticket
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+precio(): int|+price(): int'
+    - '+texto(): String|+text(): String'
+    estereotipo: interface
+  EntradaBasica:
+    nombre: EntradaBasica|BasicTicket
+    en:
+    - 0.0
+    - 1.0
+  Extra:
+    nombre: Extra|Extra
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '#entrada: Entrada|#ticket: Ticket'
+    operaciones: []
+    abstracta: true
+  Con3D:
+    nombre: Con3D|With3D
+    en:
+    - 0.0
+    - 2.0
+  ConReclinable:
+    nombre: ConReclinable|WithRecliner
+    en:
+    - 1.0
+    - 2.0
+relaciones:
+- de: Extra
+  a: Entrada
+  tipo: agregacion
+  codo: derecha
+  m:
+  - '*'
+  - '1'
+  nombre: envuelve|wraps
+jerarquias:
+- general: Entrada
+  especificas:
+  - EntradaBasica
+  - Extra
+  realizacion: true
+- general: Extra
+  especificas:
+  - Con3D
+  - ConReclinable
