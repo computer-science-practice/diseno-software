@@ -1,0 +1,9 @@
+nombre: { es: "Fuga entre capas", en: "Leak between layers" }
+tipo: regla
+definicion:
+  es: "Algo propio de una capa aparece en otra: una regla en la pantalla, SQL en el dominio o textos con formato en las reglas."
+  en: "Something that belongs to one layer appears in another: a rule on the screen, SQL in the domain or formatted texts in the rules."
+ejemplo:
+  es: "Una pantalla que calcula el descuento del miércoles."
+  en: "A screen that works out the Wednesday discount."
+relacionados: [que-va-en-cada-capa, no-repetirse]

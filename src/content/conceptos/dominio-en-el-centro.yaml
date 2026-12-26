@@ -1,0 +1,10 @@
+nombre: { es: "Dominio en el centro", en: "Domain at the centre" }
+tipo: regla
+definicion:
+  es: "El dominio define interfaces con lo que necesita y las demás capas las cumplen; así todas dependen de él y él de ninguna."
+  en: "The domain defines interfaces with what it needs and the other layers fulfil them; that way all depend on it and it depends on none."
+ejemplo:
+  es: "SesionesEnArchivo cumple AlmacenSesiones, que es del dominio."
+  en: "ScreeningsInFile fulfils ScreeningStore, which belongs to the domain."
+alias: { es: ["Arquitectura hexagonal", "puertos y adaptadores"], en: ["Hexagonal architecture", "ports and adapters"] }
+relacionados: [inversion-de-dependencias, arquitectura-en-capas, adaptador]

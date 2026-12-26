@@ -1,0 +1,10 @@
+nombre: { es: "Arquitectura en capas", en: "Layered architecture" }
+tipo: definicion
+definicion:
+  es: "Las clases se agrupan por el tipo de trabajo (presentación, dominio y datos), y cada capa usa solo lo que tiene debajo."
+  en: "Classes are grouped by type of work (presentation, domain and data), and each layer uses only what it has below."
+ejemplo:
+  es: "La pantalla llama a las reservas, y las reservas, a los datos."
+  en: "The screen calls the bookings, and the bookings, the data."
+alias: { es: ["Tres capas"], en: ["Three layers"] }
+relacionados: [regla-de-las-capas, que-va-en-cada-capa, capa-de-aplicacion, separacion-de-intereses]

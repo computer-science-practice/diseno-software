@@ -1,0 +1,13 @@
+nombre: { es: "Capa de aplicación", en: "Application layer" }
+tipo: definicion
+definicion:
+  es: "Capa entre la presentación y el dominio, con un método por caso de uso: pide los objetos, les encarga el trabajo y manda guardar."
+  en: "Layer between presentation and domain, with one method for each use case: it asks for the objects, hands them the work and has them saved."
+ejemplo:
+  es: "VenderEntradas.vender(sesion, cantidad)"
+  en: "SellTickets.sell(screening, quantity)"
+alias: { es: ["Capa de servicios"], en: ["Service layer"] }
+relacionados: [arquitectura-en-capas, controlador]
+errores:
+  - es: "Poner en ella las reglas: van en los objetos del dominio."
+    en: "Putting the rules in it: they go in the domain objects."

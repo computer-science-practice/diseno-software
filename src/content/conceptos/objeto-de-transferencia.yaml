@@ -1,0 +1,10 @@
+nombre: { es: "Objeto de transferencia", en: "Data transfer object" }
+tipo: definicion
+definicion:
+  es: "Objeto que solo lleva datos entre capas o programas, sin reglas."
+  en: "Object that only carries data between layers or programs, without rules."
+ejemplo:
+  es: "DatosReserva con el título, la hora y el total."
+  en: "BookingData with the title, the time and the total."
+alias: { es: ["DTO"], en: ["DTO (data transfer object)"] }
+relacionados: [arquitectura-en-capas, precio-de-las-capas]

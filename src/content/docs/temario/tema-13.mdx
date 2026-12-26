@@ -1,0 +1,176 @@
+---
+title: 'Tema 13. Arquitectura en capas'
+description: 'Cómo se organiza un programa entero: la arquitectura en capas, qué va en cada una, hacia dónde van las dependencias, cómo poner el dominio en el centro y cuándo las capas estorban.'
+sidebar:
+  label: '13. Arquitectura en capas'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los temas anteriores deciden cómo se reparte el trabajo entre unas pocas clases. Un programa real tiene cientos, y hace falta un orden **por encima de las clases**.
+
+## Arquitectura
+
+<Explica concepto="arquitectura-de-software">
+
+La **arquitectura** es la organización general de un programa: en qué partes grandes se divide, de qué se encarga cada una y **cuál puede depender de cuál**. Son las decisiones que más cuesta cambiar después, y las que todo el equipo tiene que conocer.
+
+</Explica>
+
+## Tres capas
+
+<Explica concepto="arquitectura-en-capas">
+
+En una **arquitectura en capas**, las clases se agrupan por el tipo de trabajo que hacen, y cada grupo usa solo lo que tiene debajo.
+
+| Capa | De qué se encarga | En Cines Bambalina |
+|---|---|---|
+| **Presentación** | Hablar con el usuario | Pantallas, botones, mensajes |
+| **Dominio** | Las reglas del negocio | Sesiones, reservas, tarifas |
+| **Datos** | Guardar y recuperar | Archivos, base de datos |
+
+Es separación de intereses a lo grande: cada capa cambia por motivos distintos.
+
+</Explica>
+
+```java
+class DatosSesiones {
+    private Map<Integer, Integer> ocupadas = new HashMap<>(Map.of(7, 58));
+
+    int ocupadas(int sesion) {
+        return ocupadas.get(sesion);
+    }
+
+    void guardar(int sesion, int cantidad) {
+        ocupadas.put(sesion, cantidad);
+    }
+}
+
+class Reservas {
+    private DatosSesiones datos = new DatosSesiones();
+
+    boolean reservar(int sesion, int cantidad) {
+        int total = datos.ocupadas(sesion) + cantidad;
+        if (total > 60) {
+            return false;
+        }
+        datos.guardar(sesion, total);
+        return true;
+    }
+}
+
+class PantallaReservas {
+    private Reservas reservas = new Reservas();
+
+    void pulsarReservar(int sesion, int cantidad) {
+        boolean bien = reservas.reservar(sesion, cantidad);
+        System.out.println(bien ? "Reservado" : "No quedan butacas");
+    }
+}
+
+PantallaReservas pantalla = new PantallaReservas();
+pantalla.pulsarReservar(7, 2);
+pantalla.pulsarReservar(7, 1);
+```
+
+```text
+Reservado
+No quedan butacas
+```
+
+La pantalla no sabe que caben 60, `Reservas` no escribe mensajes y `DatosSesiones` no decide nada.
+
+<Explica concepto="que-va-en-cada-capa">
+
+Para saber en qué capa va algo, prueba a **cambiar lo de al lado**:
+
+- Si la web pasa a ser una aplicación de móvil, ¿seguiría haciendo falta? Si no, es **presentación**.
+- Si se cambia de base de datos, ¿seguiría igual? Si no, es **datos**.
+- Si sigue haciendo falta en los dos casos, es **dominio**.
+
+"Un menor de 12 años paga 6 €" es dominio. "El precio se ve en verde" es presentación. "Los precios están en la tabla `tarifas`" es datos.
+
+</Explica>
+
+<Explica concepto="capa-de-aplicacion">
+
+Muchos programas parten el dominio en dos:
+
+- **Aplicación** (o servicios): un método por caso de uso. Pide los objetos, les encarga el trabajo en orden y manda guardar. No tiene reglas propias.
+- **Dominio:** los objetos con las reglas.
+
+Es donde van los [[controlador|controladores]] de caso de uso. La presentación habla solo con la capa de aplicación.
+
+</Explica>
+
+## La regla
+
+<Explica concepto="regla-de-las-capas">
+
+**Las dependencias van hacia abajo.** Una capa usa la de debajo y no sabe que existe la de encima.
+
+- Capas **estrictas:** cada una usa solo la inmediatamente inferior.
+- Capas **relajadas:** se puede saltar alguna.
+
+Si el dominio necesita avisar a la presentación, no la llama: la presentación se apunta como **observador**.
+
+</Explica>
+
+Un paquete de Java por capa ayuda: basta mirar los `import` para ver si alguna flecha va hacia arriba.
+
+<Explica concepto="fuga-entre-capas">
+
+Una **fuga** es algo de una capa que aparece en otra. Las más comunes:
+
+- Una **regla en la pantalla**: "si es miércoles, la mitad". La siguiente pantalla la tendrá que repetir.
+- **SQL en el dominio**, o un objeto de la base de datos que llega hasta la pantalla.
+- El dominio que devuelve **textos con formato**: "Total: 18 €", en lugar de 18.
+
+</Explica>
+
+## El dominio en el centro
+
+<Explica concepto="dominio-en-el-centro">
+
+En las tres capas clásicas, el dominio **depende de los datos**, que son un detalle técnico. Es lo que la **inversión de dependencias** aconseja evitar.
+
+Se arregla con una interfaz: el dominio **define** lo que necesita, y la capa de datos la **cumple**. Ahora las dos flechas llegan al dominio, y él no depende de nadie.
+
+Esta forma se llama arquitectura **hexagonal**, o de **puertos y adaptadores**: el puerto es la interfaz, y el adaptador, la clase que la une con algo de fuera.
+
+</Explica>
+
+<Diagrama nombre="tema-13/centro" />
+
+`Reservas` y `AlmacenSesiones` son del dominio. `SesionesEnArchivo` es de la capa de datos, y su flecha va **hacia** el dominio. Para probar `Reservas` sin archivos basta con otra clase que cumpla la interfaz.
+
+## Pasar datos entre capas
+
+<Explica concepto="objeto-de-transferencia">
+
+Un **objeto de transferencia** (en inglés, *DTO*) solo lleva datos de una capa a otra: atributos, y ninguna regla. La pantalla recibe justo lo que va a enseñar, y el dominio puede cambiar por dentro sin que ella lo note.
+
+A cambio, hay que copiar de un objeto a otro. En un programa pequeño no compensa: se pasa el objeto del dominio.
+
+</Explica>
+
+## Capas y ordenadores
+
+<Explica concepto="capas-y-niveles">
+
+Una **capa** es una división del **código**. Un **nivel** es un **ordenador** (o un programa separado) en el que se ejecuta. Tres capas pueden estar en un solo nivel, como en un programa de escritorio, o repartidas: el navegador, el servidor y la base de datos.
+
+</Explica>
+
+<Explica concepto="precio-de-las-capas">
+
+Las capas se pagan:
+
+- **Más código:** añadir un dato suele tocar todas las capas.
+- **Capas de paso:** métodos que solo llaman al de debajo, sin añadir nada. Si casi todos son así, sobra una capa.
+
+En un programa de cien líneas, un par de clases bien separadas bastan. La arquitectura crece con el programa.
+
+</Explica>

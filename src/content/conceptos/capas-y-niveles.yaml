@@ -1,0 +1,9 @@
+nombre: { es: "Capa y nivel", en: "Layer and tier" }
+tipo: regla
+definicion:
+  es: "Una capa divide el código; un nivel es un ordenador o un programa separado en el que se ejecuta."
+  en: "A layer divides the code; a tier is a computer or a separate program on which it runs."
+ejemplo:
+  es: "Un programa de escritorio puede tener tres capas en un solo nivel."
+  en: "A desktop program may have three layers on a single tier."
+relacionados: [arquitectura-en-capas]

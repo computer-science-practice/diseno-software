@@ -1,0 +1,9 @@
+nombre: { es: "Regla de las capas", en: "Rule of the layers" }
+tipo: regla
+definicion:
+  es: "Las dependencias van hacia abajo. En capas estrictas, solo a la inmediata; en capas relajadas, se puede saltar alguna."
+  en: "Dependencies go downwards. In strict layers, only to the next one; in relaxed layers, one may be skipped."
+ejemplo:
+  es: "El dominio no importa ninguna clase de la presentación."
+  en: "The domain imports no class from the presentation."
+relacionados: [arquitectura-en-capas, dependencia-circular, observador]

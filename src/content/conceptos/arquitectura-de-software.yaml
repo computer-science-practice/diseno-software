@@ -1,0 +1,9 @@
+nombre: { es: "Arquitectura de software", en: "Software architecture" }
+tipo: definicion
+definicion:
+  es: "Organización general de un programa: sus partes grandes, de qué se encarga cada una y cuál puede depender de cuál."
+  en: "General organisation of a program: its large parts, what each one is in charge of and which may depend on which."
+ejemplo:
+  es: "Tres capas: presentación, dominio y datos."
+  en: "Three layers: presentation, domain and data."
+relacionados: [arquitectura-en-capas, diseno-de-software]

@@ -31,7 +31,7 @@ A condensed version of each topic, for revision.
 
 ## Architecture
 
-13. Layered architecture
+13. [Layered architecture](tema-13/)
 14. Model, view and controller
 15. Dependency injection
 16. Saving objects: repositories and persistence

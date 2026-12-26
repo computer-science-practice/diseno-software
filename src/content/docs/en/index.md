@@ -57,7 +57,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Architecture
 
-13. Layered architecture
+13. [Layered architecture](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. Model, view and controller
 15. Dependency injection
 16. Saving objects: repositories and persistence

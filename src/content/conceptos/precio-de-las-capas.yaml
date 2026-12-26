@@ -1,0 +1,9 @@
+nombre: { es: "Precio de las capas", en: "Price of the layers" }
+tipo: regla
+definicion:
+  es: "Más código, más clases que tocar para añadir un dato y métodos que solo dejan pasar la llamada."
+  en: "More code, more classes to touch to add a piece of data and methods that only pass on the call."
+ejemplo:
+  es: "Un método que solo hace return datos.leer()."
+  en: "A method that only does return data.read()."
+relacionados: [arquitectura-en-capas, exceso-de-patrones, sencillez]

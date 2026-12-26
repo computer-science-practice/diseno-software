@@ -1,0 +1,44 @@
+entidades:
+  PantallaReservas:
+    nombre: PantallaReservas|BookingScreen
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+pulsarReservar(sesion: int, cantidad: int): void|+pressBook(screening: int, quantity: int): void'
+  Reservas:
+    nombre: Reservas|Bookings
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+reservar(sesion: int, cantidad: int): boolean|+book(screening: int, quantity: int): boolean'
+  AlmacenSesiones:
+    nombre: AlmacenSesiones|ScreeningStore
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+ocupadas(sesion: int): int|+taken(screening: int): int'
+    - '+guardar(sesion: int, n: int): void|+save(screening: int, n: int): void'
+    estereotipo: interface
+  SesionesEnArchivo:
+    nombre: SesionesEnArchivo|ScreeningsInFile
+    en:
+    - 1.0
+    - 2.0
+relaciones:
+- de: PantallaReservas
+  a: Reservas
+  tipo: dependencia
+- de: Reservas
+  a: AlmacenSesiones
+  tipo: dependencia
+jerarquias:
+- general: AlmacenSesiones
+  especificas:
+  - SesionesEnArchivo
+  realizacion: true

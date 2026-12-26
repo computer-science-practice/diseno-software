@@ -1,0 +1,176 @@
+---
+title: 'Topic 13. Layered architecture'
+description: 'How a whole program is organised: the layered architecture, what goes in each layer, which way dependencies go, how to put the domain at the centre and when layers get in the way.'
+sidebar:
+  label: '13. Layered architecture'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The previous topics decide how work is shared out among a few classes. A real program has hundreds, and an order **above the classes** is needed.
+
+## Architecture
+
+<Explica concepto="arquitectura-de-software">
+
+The **architecture** is the general organisation of a program: which large parts it is divided into, what each one is in charge of and **which may depend on which**. They are the decisions hardest to change later, and the ones the whole team has to know.
+
+</Explica>
+
+## Three layers
+
+<Explica concepto="arquitectura-en-capas">
+
+In a **layered architecture**, classes are grouped by the type of work they do, and each group uses only what it has below.
+
+| Layer | What it is in charge of | At Bambalina Cinemas |
+|---|---|---|
+| **Presentation** | Talking to the user | Screens, buttons, messages |
+| **Domain** | The rules of the business | Screenings, bookings, rates |
+| **Data** | Saving and retrieving | Files, database |
+
+It is separation of concerns on a large scale: each layer changes for different reasons.
+
+</Explica>
+
+```java
+class ScreeningData {
+    private Map<Integer, Integer> taken = new HashMap<>(Map.of(7, 58));
+
+    int taken(int screening) {
+        return taken.get(screening);
+    }
+
+    void save(int screening, int quantity) {
+        taken.put(screening, quantity);
+    }
+}
+
+class Bookings {
+    private ScreeningData data = new ScreeningData();
+
+    boolean book(int screening, int quantity) {
+        int total = data.taken(screening) + quantity;
+        if (total > 60) {
+            return false;
+        }
+        data.save(screening, total);
+        return true;
+    }
+}
+
+class BookingScreen {
+    private Bookings bookings = new Bookings();
+
+    void pressBook(int screening, int quantity) {
+        boolean good = bookings.book(screening, quantity);
+        System.out.println(good ? "Booked" : "No seats left");
+    }
+}
+
+BookingScreen screen = new BookingScreen();
+screen.pressBook(7, 2);
+screen.pressBook(7, 1);
+```
+
+```text
+Booked
+No seats left
+```
+
+The screen does not know that 60 fit, `Bookings` prints no messages and `ScreeningData` decides nothing.
+
+<Explica concepto="que-va-en-cada-capa">
+
+To know which layer something goes in, try **changing what is next to it**:
+
+- If the website becomes a mobile application, would it still be needed? If not, it is **presentation**.
+- If the database is changed, would it stay the same? If not, it is **data**.
+- If it is still needed in both cases, it is **domain**.
+
+"A child under 12 pays €6" is domain. "The price is shown in green" is presentation. "Prices are in the table `rates`" is data.
+
+</Explica>
+
+<Explica concepto="capa-de-aplicacion">
+
+Many programs split the domain in two:
+
+- **Application** (or services): one method for each use case. It asks for the objects, hands them the work in order and has them saved. It has no rules of its own.
+- **Domain:** the objects with the rules.
+
+It is where the use case [[controlador|controllers]] go. The presentation talks only to the application layer.
+
+</Explica>
+
+## The rule
+
+<Explica concepto="regla-de-las-capas">
+
+**Dependencies go downwards.** A layer uses the one below and does not know that the one above exists.
+
+- **Strict** layers: each one uses only the one immediately below.
+- **Relaxed** layers: one may be skipped.
+
+If the domain needs to notify the presentation, it does not call it: the presentation signs up as an **observer**.
+
+</Explica>
+
+One Java package for each layer helps: looking at the `import` lines is enough to see whether any arrow goes upwards.
+
+<Explica concepto="fuga-entre-capas">
+
+A **leak** is something from one layer that appears in another. The most common ones:
+
+- A **rule on the screen**: "if it is Wednesday, half price". The next screen will have to repeat it.
+- **SQL in the domain**, or a database object that reaches the screen.
+- The domain returning **formatted texts**: "Total: €18", instead of 18.
+
+</Explica>
+
+## The domain at the centre
+
+<Explica concepto="dominio-en-el-centro">
+
+In the three classic layers, the domain **depends on the data**, which is a technical detail. It is what **dependency inversion** advises avoiding.
+
+It is fixed with an interface: the domain **defines** what it needs, and the data layer **fulfils** it. Now both arrows reach the domain, and it depends on nobody.
+
+This form is called **hexagonal** architecture, or **ports and adapters**: the port is the interface, and the adapter, the class that joins it to something outside.
+
+</Explica>
+
+<Diagrama nombre="tema-13/centro" />
+
+`Bookings` and `ScreeningStore` belong to the domain. `ScreeningsInFile` is in the data layer, and its arrow goes **towards** the domain. To test `Bookings` without files, another class that fulfils the interface is enough.
+
+## Passing data between layers
+
+<Explica concepto="objeto-de-transferencia">
+
+A **data transfer object** (*DTO*) only carries data from one layer to another: attributes, and no rules. The screen receives exactly what it is going to show, and the domain can change inside without the screen noticing.
+
+In exchange, one object has to be copied into another. In a small program it is not worth it: the domain object is passed.
+
+</Explica>
+
+## Layers and computers
+
+<Explica concepto="capas-y-niveles">
+
+A **layer** is a division of the **code**. A **tier** is a **computer** (or a separate program) on which it runs. Three layers may be on a single tier, as in a desktop program, or spread out: the browser, the server and the database.
+
+</Explica>
+
+<Explica concepto="precio-de-las-capas">
+
+Layers are paid for:
+
+- **More code:** adding a piece of data usually touches all the layers.
+- **Pass-through layers:** methods that only call the one below, without adding anything. If almost all are like that, there is one layer too many.
+
+In a program of a hundred lines, a couple of well-separated classes are enough. Architecture grows with the program.
+
+</Explica>

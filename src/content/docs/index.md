@@ -57,7 +57,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Arquitectura
 
-13. Arquitectura en capas
+13. [Arquitectura en capas](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 14. Modelo, vista y controlador
 15. Inyección de dependencias
 16. Guardar los objetos: repositorios y persistencia

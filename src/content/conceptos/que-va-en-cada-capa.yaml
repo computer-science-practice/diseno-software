@@ -1,0 +1,9 @@
+nombre: { es: "Qué va en cada capa", en: "What goes in each layer" }
+tipo: metodo
+definicion:
+  es: "Si desaparece al cambiar la pantalla, es presentación; si cambia con la base de datos, es datos; si sigue en los dos casos, es dominio."
+  en: "If it disappears when the screen changes, it is presentation; if it changes with the database, it is data; if it stays in both cases, it is domain."
+ejemplo:
+  es: "\"Un menor de 12 años paga 6 €\" es dominio."
+  en: "\"A child under 12 pays €6\" is domain."
+relacionados: [arquitectura-en-capas, fuga-entre-capas]
