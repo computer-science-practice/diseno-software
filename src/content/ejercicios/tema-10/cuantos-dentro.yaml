@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compuesto-o-decorador
+enunciado:
+  es: ¿Cuántos objetos de la misma interfaz tiene dentro un decorador?
+  en: How many objects with the same interface does a decorator have inside?
+opciones:
+- texto:
+    es: Los que se quiera
+    en: As many as we want
+  porque:
+    es: Eso es el compuesto.
+    en: That is the composite.
+- texto:
+    es: Uno
+    en: One
+  correcta: true
+  porque:
+    es: Por eso forman una cadena.
+    en: That is why they form a chain.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: No tendría nada que envolver.
+    en: It would have nothing to wrap.
+- texto:
+    es: Dos, siempre
+    en: Two, always
+  porque:
+    es: Envuelve a uno.
+    en: It wraps one.
+pistas:
+- es: ¿Árbol o cadena?
+  en: Tree or chain?
+explicacion:
+  es: Varios forman un árbol; uno, una cadena ([[compuesto-o-decorador]]).
+  en: Several form a tree; one, a chain ([[compuesto-o-decorador|telling them apart]]).

@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Articulo {\n    int precio();\n}\n\nclass Suelto implements Articulo {\n    private\
+      \ int precio;\n\n    Suelto(int precio) {\n        this.precio = precio;\n    }\n\n    public int\
+      \ precio() {\n        return precio;\n    }\n}\n\nclass Pack implements Articulo {\n    private\
+      \ List<Articulo> articulos;\n\n    Pack(List<Articulo> articulos) {\n        this.articulos = articulos;\n\
+      \    }\n\n    public int precio() {\n        int total = 0;\n        for (Articulo articulo : articulos)\
+      \ {\n            total += articulo.precio();\n        }\n        return total > 10 ? total - 2 :\
+      \ total;\n    }\n}\n\nArticulo merienda = new Pack(List.of(new Suelto(4), new Suelto(5)));\nArticulo\
+      \ fiesta = new Pack(List.of(merienda, merienda, new Suelto(3)));\nSystem.out.println(merienda.precio());\n\
+      System.out.println(fiesta.precio());\n"
+    en: "interface Item {\n    int price();\n}\n\nclass Single implements Item {\n    private int price;\n\
+      \n    Single(int price) {\n        this.price = price;\n    }\n\n    public int price() {\n    \
+      \    return price;\n    }\n}\n\nclass Pack implements Item {\n    private List<Item> items;\n\n\
+      \    Pack(List<Item> items) {\n        this.items = items;\n    }\n\n    public int price() {\n\
+      \        int total = 0;\n        for (Item item : items) {\n            total += item.price();\n\
+      \        }\n        return total > 10 ? total - 2 : total;\n    }\n}\n\nItem snack = new Pack(List.of(new\
+      \ Single(4), new Single(5)));\nItem party = new Pack(List.of(snack, snack, new Single(3)));\nSystem.out.println(snack.price());\n\
+      System.out.println(party.price());"
+opciones:
+- texto:
+    es: '`9 / 19`'
+    en: '`9 / 19`'
+  correcta: true
+  porque:
+    es: 9 no pasa de 10; 9 + 9 + 3 = 21, menos 2.
+    en: 9 is not over 10; 9 + 9 + 3 = 21, minus 2.
+- texto:
+    es: '`7 / 15`'
+    en: '`7 / 15`'
+  porque:
+    es: La merienda no llega a 10.
+    en: The snack does not reach 10.
+- texto:
+    es: '`9 / 15`'
+    en: '`9 / 15`'
+  porque:
+    es: El descuento se aplica una vez, en la fiesta.
+    en: The discount is applied once, in the party.
+- texto:
+    es: '`9 / 21`'
+    en: '`9 / 21`'
+  porque:
+    es: '21 pasa de 10: hay descuento.'
+    en: '21 is over 10: there is a discount.'
+pistas:
+- es: Aplica la condición en cada nivel.
+  en: Apply the condition at each level.
+explicacion:
+  es: Cada grupo aplica su regla a su suma ([[recorrido-de-un-compuesto]]).
+  en: Each group applies its rule to its own sum ([[recorrido-de-un-compuesto|traversing a composite]]).

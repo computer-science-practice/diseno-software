@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Pieza {\n    int cuantas();\n}\n\nclass Tornillo implements Pieza {\n    public int\
+      \ cuantas() {\n        return 1;\n    }\n}\n\nclass Bolsa implements Pieza {\n    private Pieza\
+      \ pieza;\n    private int copias;\n\n    Bolsa(Pieza pieza, int copias) {\n        this.pieza =\
+      \ pieza;\n        this.copias = copias;\n    }\n\n    public int cuantas() {\n        return pieza.cuantas()\
+      \ * copias;\n    }\n}\n\nPieza caja = new Bolsa(new Bolsa(new Tornillo(), 5), 4);\nSystem.out.println(caja.cuantas());\n"
+    en: "interface Piece {\n    int howMany();\n}\n\nclass Screw implements Piece {\n    public int howMany()\
+      \ {\n        return 1;\n    }\n}\n\nclass Bag implements Piece {\n    private Piece piece;\n   \
+      \ private int copies;\n\n    Bag(Piece piece, int copies) {\n        this.piece = piece;\n     \
+      \   this.copies = copies;\n    }\n\n    public int howMany() {\n        return piece.howMany() *\
+      \ copies;\n    }\n}\n\nPiece till = new Bag(new Bag(new Screw(), 5), 4);\nSystem.out.println(till.howMany());"
+respuestas:
+  es:
+  - '20'
+  en:
+  - '20'
+pistas:
+- es: Empieza por la bolsa de dentro.
+  en: Start with the bag inside.
+explicacion:
+  es: 1 × 5 × 4 = 20 ([[recorrido-de-un-compuesto]]).
+  en: 1 × 5 × 4 = 20 ([[recorrido-de-un-compuesto|traversing a composite]]).

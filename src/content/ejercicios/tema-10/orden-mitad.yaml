@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Precio {\n    int valor();\n}\n\nclass Fijo implements Precio {\n    public int valor()\
+      \ {\n        return 20;\n    }\n}\n\nclass Mitad implements Precio {\n    private Precio dentro;\n\
+      \n    Mitad(Precio dentro) {\n        this.dentro = dentro;\n    }\n\n    public int valor() {\n\
+      \        return dentro.valor() / 2;\n    }\n}\n\nclass Mas6 implements Precio {\n    private Precio\
+      \ dentro;\n\n    Mas6(Precio dentro) {\n        this.dentro = dentro;\n    }\n\n    public int valor()\
+      \ {\n        return dentro.valor() + 6;\n    }\n}\n\nSystem.out.println(new Mitad(new Mas6(new Fijo())).valor());\n\
+      System.out.println(new Mas6(new Mitad(new Fijo())).valor());\n"
+    en: "interface Price {\n    int value();\n}\n\nclass Fixed implements Price {\n    public int value()\
+      \ {\n        return 20;\n    }\n}\n\nclass Half implements Price {\n    private Price inner;\n\n\
+      \    Half(Price inner) {\n        this.inner = inner;\n    }\n\n    public int value() {\n     \
+      \   return inner.value() / 2;\n    }\n}\n\nclass Plus6 implements Price {\n    private Price inner;\n\
+      \n    Plus6(Price inner) {\n        this.inner = inner;\n    }\n\n    public int value() {\n   \
+      \     return inner.value() + 6;\n    }\n}\n\nSystem.out.println(new Half(new Plus6(new Fixed())).value());\n\
+      System.out.println(new Plus6(new Half(new Fixed())).value());"
+opciones:
+- texto:
+    es: '`13 / 16`'
+    en: '`13 / 16`'
+  correcta: true
+  porque:
+    es: (20 + 6) / 2 y 20 / 2 + 6.
+    en: (20 + 6) / 2 and 20 / 2 + 6.
+- texto:
+    es: '`16 / 16`'
+    en: '`16 / 16`'
+  porque:
+    es: En la primera, la mitad va al final.
+    en: In the first one, half goes last.
+- texto:
+    es: '`13 / 13`'
+    en: '`13 / 13`'
+  porque:
+    es: El orden cambia el total.
+    en: The order changes the total.
+- texto:
+    es: '`16 / 13`'
+    en: '`16 / 13`'
+  porque:
+    es: Trabaja primero el de dentro.
+    en: The inner one works first.
+pistas:
+- es: El que está más cerca de `Fijo` se aplica primero.
+  en: The one closest to `Fixed` is applied first.
+explicacion:
+  es: Sumar y partir no se pueden cambiar de orden ([[orden-de-los-decoradores]]).
+  en: Adding and halving cannot swap places ([[orden-de-los-decoradores|order of decorators]]).

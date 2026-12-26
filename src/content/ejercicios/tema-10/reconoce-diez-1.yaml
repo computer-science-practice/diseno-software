@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-compuesto
+enunciado:
+  es: '"Una tarea puede tener subtareas, y estas, otras subtareas. Se quiere saber cuántas horas lleva
+    cualquiera de ellas." ¿Qué patrón es?'
+  en: '"A task may have subtasks, and these, other subtasks. We want to know how many hours any of them
+    takes." Which pattern is it?'
+opciones:
+- texto:
+    es: Compuesto
+    en: Composite
+  correcta: true
+  porque:
+    es: Un árbol con la misma pregunta en todos los niveles.
+    en: A tree with the same question at all levels.
+- texto:
+    es: Decorador
+    en: Decorator
+  porque:
+    es: No se añaden funciones a una tarea.
+    en: No functions are added to a task.
+- texto:
+    es: Método factoría
+    en: Factory method
+  porque:
+    es: No trata de crear.
+    en: It is not about creating.
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: No se esconde un conjunto.
+    en: No set is hidden.
+pistas:
+- es: '¿Qué forma tiene: árbol o cadena?'
+  en: 'Which shape does it have: tree or chain?'
+explicacion:
+  es: '`horas()` en la tarea simple y en la que tiene subtareas ([[patron-compuesto]]).'
+  en: '`hours()` in the simple task and in the one with subtasks ([[patron-compuesto|composite]]).'

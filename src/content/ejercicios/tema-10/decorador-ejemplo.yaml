@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué ejemplo pide decoradores?
+  en: Which example calls for decorators?
+opciones:
+- texto:
+    es: Un menú con submenús dentro de otros submenús
+    en: A menu with submenus inside other submenus
+  porque:
+    es: 'Es un árbol: compuesto.'
+    en: 'It is a tree: composite.'
+- texto:
+    es: Un texto que puede ir en negrita, subrayado o las dos cosas
+    en: A text that may be bold, underlined or both
+  correcta: true
+  porque:
+    es: Funciones opcionales y combinables.
+    en: Optional functions that can be combined.
+- texto:
+    es: Cinco clases que hay que llamar siempre en orden
+    en: Five classes that always have to be called in order
+  porque:
+    es: Es una fachada.
+    en: It is a facade.
+- texto:
+    es: Un archivo enorme que solo se lee si hace falta
+    en: A huge file that is only read if needed
+  porque:
+    es: Es un representante virtual.
+    en: It is a virtual proxy.
+pistas:
+- es: Busca opciones que se combinan.
+  en: Look for options that are combined.
+explicacion:
+  es: Una clase por opción ([[decorador]]).
+  en: One class for each option ([[decorador|decorator]]).

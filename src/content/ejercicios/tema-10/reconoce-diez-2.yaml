@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: '"A un envío se le puede añadir seguro, embalaje de regalo y entrega urgente, en cualquier combinación."
+    ¿Qué patrón es?'
+  en: '"Insurance, gift wrapping and urgent delivery can be added to a shipment, in any combination."
+    Which pattern is it?'
+opciones:
+- texto:
+    es: Compuesto
+    en: Composite
+  porque:
+    es: No hay grupos de envíos.
+    en: There are no groups of shipments.
+- texto:
+    es: Representante
+    en: Proxy
+  porque:
+    es: No se controla el acceso.
+    en: Access is not controlled.
+- texto:
+    es: Adaptador
+    en: Adapter
+  porque:
+    es: No hay interfaces que no encajen.
+    en: There are no interfaces that do not fit.
+- texto:
+    es: Decorador
+    en: Decorator
+  correcta: true
+  porque:
+    es: Opciones que se combinan.
+    en: Options that are combined.
+pistas:
+- es: ¿Cuántas subclases harían falta?
+  en: How many subclasses would be needed?
+explicacion:
+  es: Tres decoradores en lugar de ocho clases ([[decorador]], [[explosion-de-subclases]]).
+  en: Three decorators instead of eight classes ([[decorador|decorator]], [[explosion-de-subclases|subclass
+    explosion]]).

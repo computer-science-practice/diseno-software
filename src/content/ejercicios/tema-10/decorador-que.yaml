@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué hace un decorador?
+  en: What does a decorator do?
+opciones:
+- texto:
+    es: Junta varios objetos en un árbol
+    en: It gathers several objects into a tree
+  porque:
+    es: Eso es un compuesto.
+    en: That is a composite.
+- texto:
+    es: Cambia la interfaz de un objeto
+    en: It changes the interface of an object
+  porque:
+    es: Eso es un adaptador.
+    en: That is an adapter.
+- texto:
+    es: Envuelve un objeto y le añade una función
+    en: It wraps an object and adds a function to it
+  correcta: true
+  porque:
+    es: Conserva la misma interfaz.
+    en: It keeps the same interface.
+- texto:
+    es: Impide crear un segundo objeto
+    en: It prevents a second object from being created
+  porque:
+    es: Eso es la instancia única.
+    en: That is the singleton.
+pistas:
+- es: Como poner una funda a algo.
+  en: Like putting a cover on something.
+explicacion:
+  es: Un [[decorador]] se puede envolver con otro.
+  en: A [[decorador|decorator]] can be wrapped with another one.

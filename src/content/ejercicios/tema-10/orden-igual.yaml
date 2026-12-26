@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: Un decorador suma 2 y otro suma 5. ¿Importa en qué orden se envuelve para saber el total?
+  en: One decorator adds 2 and another adds 5. Does the order of wrapping matter for the total?
+opciones:
+- texto:
+    es: 'Sí: solo cuenta el de dentro'
+    en: 'Yes: only the inner one counts'
+  porque:
+    es: El de fuera añade lo suyo.
+    en: The outer one adds its own part.
+- texto:
+    es: 'No: las dos veces se suman 7'
+    en: 'No: 7 is added both times'
+  correcta: true
+  porque:
+    es: La suma no depende del orden.
+    en: Addition does not depend on the order.
+- texto:
+    es: 'No: solo se puede usar uno'
+    en: 'No: only one can be used'
+  porque:
+    es: Se pueden encadenar.
+    en: They can be chained.
+- texto:
+    es: 'Sí: solo cuenta el de fuera'
+    en: 'Yes: only the outer one counts'
+  porque:
+    es: El de fuera llama al de dentro.
+    en: The outer one calls the inner one.
+pistas:
+- es: ¿Es lo mismo 2 + 5 que 5 + 2?
+  en: Is 2 + 5 the same as 5 + 2?
+explicacion:
+  es: Con un descuento de la mitad sí importaría ([[orden-de-los-decoradores]]).
+  en: With a half-price discount it would matter ([[orden-de-los-decoradores|order of decorators]]).

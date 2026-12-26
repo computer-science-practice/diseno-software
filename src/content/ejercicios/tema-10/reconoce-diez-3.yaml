@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- compuesto-o-decorador
+enunciado:
+  es: Una clase cumple `Mensaje`, tiene dentro un `Mensaje` y su método añade la fecha al texto del de
+    dentro. ¿Qué es?
+  en: A class fulfils `Message`, has a `Message` inside and its method adds the date to the text of the
+    one inside. What is it?
+opciones:
+- texto:
+    es: Un compuesto
+    en: A composite
+  porque:
+    es: Tendría varios dentro.
+    en: It would have several inside.
+- texto:
+    es: Un decorador
+    en: A decorator
+  correcta: true
+  porque:
+    es: Uno dentro, y añade algo.
+    en: One inside, and it adds something.
+- texto:
+    es: Un representante
+    en: A proxy
+  porque:
+    es: No controla el acceso.
+    en: It does not control access.
+- texto:
+    es: Un adaptador
+    en: An adapter
+  porque:
+    es: La interfaz es la misma.
+    en: The interface is the same.
+pistas:
+- es: ¿Cuántos hay dentro y qué hace con él?
+  en: How many are inside and what does it do with it?
+explicacion:
+  es: Se puede envolver con otro que añada la firma ([[compuesto-o-decorador]]).
+  en: It can be wrapped with another one that adds the signature ([[compuesto-o-decorador|telling them
+    apart]]).

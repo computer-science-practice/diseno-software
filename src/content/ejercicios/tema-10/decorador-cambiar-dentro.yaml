@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: Los decoradores de un personaje guardan `private final Personaje dentro`. Hay que poder **quitar**
+    la armadura en mitad del juego. ¿Qué dificultad hay?
+  en: The decorators of a character keep `private final Character inner`. It must be possible to **remove**
+    the armour in the middle of the game. What difficulty is there?
+opciones:
+- texto:
+    es: Si está en medio de la cadena, hay que volver a montarla
+    en: If it is in the middle of the chain, it has to be rebuilt
+  correcta: true
+  porque:
+    es: Los de fuera apuntan a ella.
+    en: The outer ones point to it.
+- texto:
+    es: El objeto básico tiene que conocer todos sus decoradores
+    en: The basic object has to know all its decorators
+  porque:
+    es: No sabe que existen.
+    en: It does not know they exist.
+- texto:
+    es: Los decoradores se borran solos al terminar cada llamada
+    en: Decorators delete themselves at the end of each call
+  porque:
+    es: Siguen ahí.
+    en: They are still there.
+- texto:
+    es: Solo se puede quitar si se puso la primera de todas
+    en: It can only be removed if it was put on first of all
+  porque:
+    es: La más fácil de quitar es la última.
+    en: The easiest to remove is the last one.
+pistas:
+- es: ¿Quién guarda la referencia a la armadura?
+  en: Who keeps the reference to the armour?
+explicacion:
+  es: Si se pone y se quita mucho, mejor una lista de mejoras ([[decorador]]).
+  en: If it is put on and off often, a list of upgrades is better ([[decorador|decorator]]).

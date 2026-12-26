@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Verdadero o falso? Si un grupo se contiene a sí mismo, el recorrido funciona igual.
+  en: True or false? If a group contains itself, the traversal works all the same.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cuándo se llega a una hoja?
+  en: When is a leaf reached?
+explicacion:
+  es: Se llamaría a sí mismo sin parar ([[recorrido-de-un-compuesto]]).
+  en: It would call itself endlessly ([[recorrido-de-un-compuesto|traversing a composite]]).

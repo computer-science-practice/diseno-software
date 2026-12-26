@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "interface Nodo {\n    int contar();\n}\n\nclass Grupo implements Nodo {\n    private List<Nodo>\
+      \ nodos = new ArrayList<>();\n\n    void meter(Nodo nodo) {\n        nodos.add(nodo);\n    }\n\n\
+      \    public int contar() {\n        int total = 1;\n        for (Nodo nodo : nodos) {\n        \
+      \    total += nodo.contar();\n        }\n        return total;\n    }\n}\n\nGrupo a = new Grupo();\n\
+      Grupo b = new Grupo();\na.meter(b);\nb.meter(a);\nSystem.out.println(a.contar());\n"
+    en: "interface Node {\n    int count();\n}\n\nclass Group implements Node {\n    private List<Node>\
+      \ nodes = new ArrayList<>();\n\n    void put(Node node) {\n        nodes.add(node);\n    }\n\n \
+      \   public int count() {\n        int total = 1;\n        for (Node node : nodes) {\n          \
+      \  total += node.count();\n        }\n        return total;\n    }\n}\n\nGroup a = new Group();\n\
+      Group b = new Group();\na.put(b);\nb.put(a);\nSystem.out.println(a.count());"
+opciones:
+- texto:
+    es: Escribe `2`, los dos grupos
+    en: It prints `2`, the two groups
+  porque:
+    es: Cada uno vuelve a preguntar al otro.
+    en: Each one asks the other again.
+- texto:
+    es: 'No compila: hay un ciclo'
+    en: 'It does not compile: there is a cycle'
+  porque:
+    es: El compilador no lo ve.
+    en: The compiler does not see it.
+- texto:
+    es: Escribe `1`, porque no hay hojas
+    en: It prints `1`, because there are no leaves
+  porque:
+    es: Antes tiene que preguntar a los suyos.
+    en: It has to ask its own first.
+- texto:
+    es: Lanza `StackOverflowError`
+    en: It throws `StackOverflowError`
+  correcta: true
+  porque:
+    es: '`a` pregunta a `b`, y `b` a `a`, sin fin.'
+    en: '`a` asks `b`, and `b` asks `a`, endlessly.'
+pistas:
+- es: Sigue las llamadas dos vueltas.
+  en: Follow the calls for two rounds.
+explicacion:
+  es: '`meter` tendría que rechazar lo que cierre un ciclo ([[recorrido-de-un-compuesto]]).'
+  en: '`put` should reject whatever closes a cycle ([[recorrido-de-un-compuesto|traversing a composite]]).'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Contador {\n    int siguiente();\n}\n\nclass Base implements Contador {\n    private\
+      \ int n = 0;\n\n    public int siguiente() {\n        n++;\n        return n;\n    }\n}\n\nclass\
+      \ PorDiez implements Contador {\n    private Contador dentro;\n\n    PorDiez(Contador dentro) {\n\
+      \        this.dentro = dentro;\n    }\n\n    public int siguiente() {\n        return dentro.siguiente()\
+      \ * 10;\n    }\n}\n\nContador base = new Base();\nContador a = new PorDiez(base);\nContador b =\
+      \ new PorDiez(base);\nSystem.out.println(a.siguiente());\nSystem.out.println(b.siguiente());\nSystem.out.println(base.siguiente());\n"
+    en: "interface Counter {\n    int next();\n}\n\nclass Base implements Counter {\n    private int n\
+      \ = 0;\n\n    public int next() {\n        n++;\n        return n;\n    }\n}\n\nclass TimesTen implements\
+      \ Counter {\n    private Counter inner;\n\n    TimesTen(Counter inner) {\n        this.inner = inner;\n\
+      \    }\n\n    public int next() {\n        return inner.next() * 10;\n    }\n}\n\nCounter base =\
+      \ new Base();\nCounter a = new TimesTen(base);\nCounter b = new TimesTen(base);\nSystem.out.println(a.next());\n\
+      System.out.println(b.next());\nSystem.out.println(base.next());"
+opciones:
+- texto:
+    es: '`10 / 20 / 30`'
+    en: '`10 / 20 / 30`'
+  porque:
+    es: El último no pasa por el decorador.
+    en: The last one does not go through the decorator.
+- texto:
+    es: '`10 / 10 / 3`'
+    en: '`10 / 10 / 3`'
+  porque:
+    es: El segundo sigue donde iba el primero.
+    en: The second goes on from where the first was.
+- texto:
+    es: '`10 / 10 / 1`'
+    en: '`10 / 10 / 1`'
+  porque:
+    es: 'No hay tres contadores: hay uno.'
+    en: 'There are not three counters: there is one.'
+- texto:
+    es: '`10 / 20 / 3`'
+    en: '`10 / 20 / 3`'
+  correcta: true
+  porque:
+    es: Los dos envuelven el mismo contador.
+    en: Both wrap the same counter.
+pistas:
+- es: ¿Cuántos `new Base()` hay?
+  en: How many `new Base()` are there?
+explicacion:
+  es: Un decorador no copia lo que envuelve ([[decorador]]).
+  en: A decorator does not copy what it wraps ([[decorador|decorator]]).

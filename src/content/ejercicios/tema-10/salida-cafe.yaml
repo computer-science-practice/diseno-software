@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Bebida {\n    int precio();\n}\n\nclass Cafe implements Bebida {\n    public int precio()\
+      \ {\n        return 100;\n    }\n}\n\nclass ConLeche implements Bebida {\n    private Bebida bebida;\n\
+      \n    ConLeche(Bebida bebida) {\n        this.bebida = bebida;\n    }\n\n    public int precio()\
+      \ {\n        return bebida.precio() + 20;\n    }\n}\n\nSystem.out.println(new ConLeche(new ConLeche(new\
+      \ Cafe())).precio());\n"
+    en: "interface Drink {\n    int price();\n}\n\nclass Coffee implements Drink {\n    public int price()\
+      \ {\n        return 100;\n    }\n}\n\nclass WithMilk implements Drink {\n    private Drink drink;\n\
+      \n    WithMilk(Drink drink) {\n        this.drink = drink;\n    }\n\n    public int price() {\n\
+      \        return drink.price() + 20;\n    }\n}\n\nSystem.out.println(new WithMilk(new WithMilk(new\
+      \ Coffee())).price());"
+respuestas:
+  es:
+  - '140'
+  en:
+  - '140'
+pistas:
+- es: Se envuelve dos veces.
+  en: It is wrapped twice.
+explicacion:
+  es: '100 + 20 + 20 = 140: el mismo decorador puede repetirse ([[decorador]]).'
+  en: '100 + 20 + 20 = 140: the same decorator may be repeated ([[decorador|decorator]]).'

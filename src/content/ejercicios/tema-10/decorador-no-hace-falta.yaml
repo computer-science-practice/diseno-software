@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: Todas las entradas llevan siempre un número de asiento. ¿Conviene un decorador `ConAsiento`?
+  en: All tickets always have a seat number. Is a decorator `WithSeat` a good idea?
+opciones:
+- texto:
+    es: 'Sí: cualquier dato debe ir en un decorador'
+    en: 'Yes: any piece of data must go in a decorator'
+  porque:
+    es: Solo lo opcional y combinable.
+    en: Only what is optional and can be combined.
+- texto:
+    es: 'No: no es opcional, va en la entrada'
+    en: 'No: it is not optional, it goes in the ticket'
+  correcta: true
+  porque:
+    es: Es un atributo más.
+    en: It is one more attribute.
+- texto:
+    es: 'No: haría falta un compuesto con los asientos'
+    en: 'No: a composite with the seats would be needed'
+  porque:
+    es: No hay grupos.
+    en: There are no groups.
+- texto:
+    es: 'Sí: así se puede quitar sin que nadie lo note'
+    en: 'Yes: that way it can be removed unnoticed'
+  porque:
+    es: Siempre hace falta.
+    en: It is always needed.
+pistas:
+- es: ¿Es opcional?
+  en: Is it optional?
+explicacion:
+  es: Lo que siempre está va en la clase básica ([[decorador]], [[sencillez]]).
+  en: What is always there goes in the basic class ([[decorador|decorator]], [[sencillez|simplicity]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-compuesto
+- decorador
+enunciado:
+  es: ¿De qué clase son el compuesto y el decorador?
+  en: Which kind are the composite and the decorator?
+opciones:
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  porque:
+    es: No tratan de repartir un trabajo.
+    en: They are not about sharing out a job.
+- texto:
+    es: De estructura
+    en: Structural
+  correcta: true
+  porque:
+    es: Tratan de cómo se unen los objetos.
+    en: They are about how objects are joined.
+- texto:
+    es: De arquitectura
+    en: Architectural
+  porque:
+    es: No organizan todo el programa.
+    en: They do not organise the whole program.
+- texto:
+    es: De creación
+    en: Creational
+  porque:
+    es: No tratan de los `new`.
+    en: They are not about `new`.
+pistas:
+- es: Árboles y cadenas de objetos.
+  en: Trees and chains of objects.
+explicacion:
+  es: Como el adaptador o la fachada ([[clases-de-patrones-de-diseno]]).
+  en: Like the adapter or the facade ([[clases-de-patrones-de-diseno|kinds of patterns]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: Un decorador suma 4 euros, pero su método es `return 4;`. ¿Qué error tiene?
+  en: A decorator adds 4 euros, but its method is `return 4;`. What mistake does it have?
+opciones:
+- texto:
+    es: No tiene un constructor vacío
+    en: It does not have an empty constructor
+  porque:
+    es: 'No hace falta: recibe el objeto.'
+    en: 'It is not needed: it receives the object.'
+- texto:
+    es: No puede devolver un número fijo
+    en: It cannot return a fixed number
+  porque:
+    es: Compila sin problema.
+    en: It compiles without any problem.
+- texto:
+    es: No hereda de la clase básica
+    en: It does not inherit from the basic class
+  porque:
+    es: Basta con cumplir la interfaz.
+    en: Fulfilling the interface is enough.
+- texto:
+    es: No llama al objeto que envuelve
+    en: It does not call the object it wraps
+  correcta: true
+  porque:
+    es: Se pierde el precio de dentro.
+    en: The price inside is lost.
+pistas:
+- es: ¿Dónde queda el precio de lo envuelto?
+  en: What happens to the price of what is wrapped?
+explicacion:
+  es: Tiene que ser el de dentro más 4 ([[decorador]]).
+  en: It has to be the inner one plus 4 ([[decorador|decorator]]).

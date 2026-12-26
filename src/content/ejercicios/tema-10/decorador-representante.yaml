@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compuesto-o-decorador
+enunciado:
+  es: El decorador y el representante tienen el mismo dibujo. ¿En qué se diferencian?
+  en: The decorator and the proxy have the same drawing. How do they differ?
+opciones:
+- texto:
+    es: 'En la interfaz: el decorador tiene otra distinta'
+    en: 'In the interface: the decorator has a different one'
+  porque:
+    es: Los dos tienen la del objeto.
+    en: Both have that of the object.
+- texto:
+    es: En que el decorador no puede llamar al objeto
+    en: In that the decorator cannot call the object
+  porque:
+    es: Tiene que llamarlo.
+    en: It has to call it.
+- texto:
+    es: 'En el motivo: añadir algo o controlar el acceso'
+    en: 'In the reason: adding something or controlling access'
+  correcta: true
+  porque:
+    es: El dibujo no lo dice.
+    en: The drawing does not say it.
+- texto:
+    es: En que el representante tiene varios objetos dentro
+    en: In that the proxy has several objects inside
+  porque:
+    es: Tiene uno.
+    en: It has one.
+pistas:
+- es: Un patrón se reconoce por el problema.
+  en: A pattern is recognised by the problem.
+explicacion:
+  es: Uno añade y el otro decide si se llega ([[compuesto-o-decorador]]).
+  en: One adds and the other decides whether we get there ([[compuesto-o-decorador|telling them apart]]).

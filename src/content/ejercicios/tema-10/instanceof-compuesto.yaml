@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-compuesto
+enunciado:
+  es: En una carpeta se lee `if (e instanceof Archivo) … else if (e instanceof Carpeta) …`. ¿Qué indica?
+  en: In a folder we read `if (e instanceof File) … else if (e instanceof Folder) …`. What does it show?
+opciones:
+- texto:
+    es: Que no se aprovecha la interfaz común
+    en: That the common interface is not being used
+  correcta: true
+  porque:
+    es: Bastaría `e.peso()`.
+    en: '`e.weight()` would be enough.'
+- texto:
+    es: Que el patrón está bien aplicado
+    en: That the pattern is well applied
+  porque:
+    es: El patrón evita justo esa pregunta.
+    en: The pattern avoids precisely that question.
+- texto:
+    es: Que las carpetas no pueden anidarse
+    en: That folders cannot be nested
+  porque:
+    es: Eso depende de lo que guarden.
+    en: That depends on what they keep.
+- texto:
+    es: Que falta un decorador por cada tipo
+    en: That a decorator for each type is missing
+  porque:
+    es: No se añade nada.
+    en: Nothing is being added.
+pistas:
+- es: ¿Hace falta saber qué es cada elemento?
+  en: Is it necessary to know what each element is?
+explicacion:
+  es: Cada uno sabe contestar por su cuenta ([[patron-compuesto]], [[pedir-no-preguntar]]).
+  en: Each one can answer by itself ([[patron-compuesto|composite]], [[pedir-no-preguntar|tell, don't
+    ask]]).

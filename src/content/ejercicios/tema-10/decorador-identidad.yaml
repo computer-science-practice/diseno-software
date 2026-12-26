@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Aviso {\n    int enviar(String texto);\n}\n\nclass Correo implements Aviso {\n    public\
+      \ int enviar(String texto) {\n        System.out.println(\"@ \" + texto);\n        return 1;\n \
+      \   }\n}\n\nclass ConMovil implements Aviso {\n    private Aviso dentro;\n\n    ConMovil(Aviso dentro)\
+      \ {\n        this.dentro = dentro;\n    }\n\n    public int enviar(String texto) {\n        int\
+      \ enviados = dentro.enviar(texto);\n        System.out.println(\"# \" + texto);\n        return\
+      \ enviados + 1;\n    }\n}\n\nAviso correo = new Correo();\nAviso dos = new ConMovil(correo);\nSystem.out.println(dos.enviar(\"\
+      a\") + correo.enviar(\"b\"));\n"
+    en: "interface Notice {\n    int send(String text);\n}\n\nclass Email implements Notice {\n    public\
+      \ int send(String text) {\n        System.out.println(\"@ \" + text);\n        return 1;\n    }\n\
+      }\n\nclass WithMobile implements Notice {\n    private Notice inner;\n\n    WithMobile(Notice inner)\
+      \ {\n        this.inner = inner;\n    }\n\n    public int send(String text) {\n        int sent\
+      \ = inner.send(text);\n        System.out.println(\"# \" + text);\n        return sent + 1;\n  \
+      \  }\n}\n\nNotice email = new Email();\nNotice two = new WithMobile(email);\nSystem.out.println(two.send(\"\
+      a\") + email.send(\"b\"));"
+opciones:
+- texto:
+    es: '`@ a / # a / 3`'
+    en: '`@ a / # a / 3`'
+  porque:
+    es: También se manda la b.
+    en: The b is also sent.
+- texto:
+    es: '`@ a / # a / @ b / 3`'
+    en: '`@ a / # a / @ b / 3`'
+  correcta: true
+  porque:
+    es: El correo original no ha cambiado.
+    en: The original email has not changed.
+- texto:
+    es: '`# a / @ a / @ b / 3`'
+    en: '`# a / @ a / @ b / 3`'
+  porque:
+    es: Antes de escribir `#` se llama al de dentro.
+    en: The inner one is called before printing `#`.
+- texto:
+    es: '`@ a / # a / @ b / # b / 4`'
+    en: '`@ a / # a / @ b / # b / 4`'
+  porque:
+    es: '`correo` sigue sin envolver.'
+    en: '`email` is still unwrapped.'
+pistas:
+- es: Envolver un objeto no lo modifica.
+  en: Wrapping an object does not modify it.
+explicacion:
+  es: Quien usa `correo` directamente no pasa por el decorador ([[decorador]]).
+  en: Whoever uses `email` directly does not go through the decorator ([[decorador|decorator]]).

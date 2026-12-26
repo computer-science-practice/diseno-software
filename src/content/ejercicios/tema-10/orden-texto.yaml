@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Texto {\n    String dar();\n}\n\nclass Simple implements Texto {\n    public String\
+      \ dar() {\n        return \"a\";\n    }\n}\n\nclass Corchetes implements Texto {\n    private Texto\
+      \ dentro;\n\n    Corchetes(Texto dentro) {\n        this.dentro = dentro;\n    }\n\n    public String\
+      \ dar() {\n        return \"[\" + dentro.dar() + \"]\";\n    }\n}\n\nclass Doble implements Texto\
+      \ {\n    private Texto dentro;\n\n    Doble(Texto dentro) {\n        this.dentro = dentro;\n   \
+      \ }\n\n    public String dar() {\n        return dentro.dar() + dentro.dar();\n    }\n}\n\nSystem.out.println(new\
+      \ Corchetes(new Doble(new Simple())).dar());\nSystem.out.println(new Doble(new Corchetes(new Simple())).dar());\n"
+    en: "interface Text {\n    String give();\n}\n\nclass Simple implements Text {\n    public String\
+      \ give() {\n        return \"a\";\n    }\n}\n\nclass Brackets implements Text {\n    private Text\
+      \ inner;\n\n    Brackets(Text inner) {\n        this.inner = inner;\n    }\n\n    public String\
+      \ give() {\n        return \"[\" + inner.give() + \"]\";\n    }\n}\n\nclass Double implements Text\
+      \ {\n    private Text inner;\n\n    Double(Text inner) {\n        this.inner = inner;\n    }\n\n\
+      \    public String give() {\n        return inner.give() + inner.give();\n    }\n}\n\nSystem.out.println(new\
+      \ Brackets(new Double(new Simple())).give());\nSystem.out.println(new Double(new Brackets(new Simple())).give());"
+opciones:
+- texto:
+    es: '`[a][a] / [a][a]`'
+    en: '`[a][a] / [a][a]`'
+  porque:
+    es: En la primera se dobla antes de poner corchetes.
+    en: In the first one it is doubled before adding brackets.
+- texto:
+    es: '`[aa] / [a][a]`'
+    en: '`[aa] / [a][a]`'
+  correcta: true
+  porque:
+    es: Primero trabaja el de dentro.
+    en: The inner one works first.
+- texto:
+    es: '`[a][a] / [aa]`'
+    en: '`[a][a] / [aa]`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`[aa] / [aa]`'
+    en: '`[aa] / [aa]`'
+  porque:
+    es: El orden cambia el resultado.
+    en: The order changes the result.
+pistas:
+- es: Empieza por el `Simple` y sal hacia fuera.
+  en: Start from `Simple` and go outwards.
+explicacion:
+  es: El orden importa ([[orden-de-los-decoradores]]).
+  en: The order matters ([[orden-de-los-decoradores|order of decorators]]).

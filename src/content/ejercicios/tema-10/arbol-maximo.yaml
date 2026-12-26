@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Zona {\n    int temperatura();\n}\n\nclass Sala implements Zona {\n    private int\
+      \ temperatura;\n\n    Sala(int temperatura) {\n        this.temperatura = temperatura;\n    }\n\n\
+      \    public int temperatura() {\n        return temperatura;\n    }\n}\n\nclass Planta implements\
+      \ Zona {\n    private List<Zona> zonas;\n\n    Planta(List<Zona> zonas) {\n        this.zonas =\
+      \ zonas;\n    }\n\n    public int temperatura() {\n        int mayor = 0;\n        for (Zona zona\
+      \ : zonas) {\n            mayor = Math.max(mayor, zona.temperatura());\n        }\n        return\
+      \ mayor;\n    }\n}\n\nZona baja = new Planta(List.of(new Sala(19), new Sala(23)));\nZona edificio\
+      \ = new Planta(List.of(baja, new Sala(21)));\nSystem.out.println(edificio.temperatura());\n"
+    en: "interface Zone {\n    int temperature();\n}\n\nclass Room implements Zone {\n    private int\
+      \ temperature;\n\n    Room(int temperature) {\n        this.temperature = temperature;\n    }\n\n\
+      \    public int temperature() {\n        return temperature;\n    }\n}\n\nclass Floor implements\
+      \ Zone {\n    private List<Zone> zones;\n\n    Floor(List<Zone> zones) {\n        this.zones = zones;\n\
+      \    }\n\n    public int temperature() {\n        int senior = 0;\n        for (Zone zone : zones)\
+      \ {\n            senior = Math.max(senior, zone.temperature());\n        }\n        return senior;\n\
+      \    }\n}\n\nZone ground = new Floor(List.of(new Room(19), new Room(23)));\nZone building = new\
+      \ Floor(List.of(ground, new Room(21)));\nSystem.out.println(building.temperature());"
+opciones:
+- texto:
+    es: '`63`'
+    en: '`63`'
+  porque:
+    es: 'No suma: se queda con el mayor.'
+    en: 'It does not add: it keeps the highest.'
+- texto:
+    es: '`42`'
+    en: '`42`'
+  porque:
+    es: No suma las dos primeras.
+    en: It does not add anything.
+- texto:
+    es: '`21`'
+    en: '`21`'
+  porque:
+    es: La planta baja contesta 23.
+    en: The ground floor answers 23.
+- texto:
+    es: '`23`'
+    en: '`23`'
+  correcta: true
+  porque:
+    es: El mayor de la planta baja sube hasta el edificio.
+    en: The highest of the ground floor goes up to the building.
+pistas:
+- es: Un grupo no siempre suma.
+  en: A group does not always add.
+explicacion:
+  es: max(max(19, 23), 21) = 23 ([[recorrido-de-un-compuesto]]).
+  en: max(max(19, 23), 21) = 23 ([[recorrido-de-un-compuesto|traversing a composite]]).

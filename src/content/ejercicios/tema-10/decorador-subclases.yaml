@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- explosion-de-subclases
+enunciado:
+  es: Hay 3 opciones que se pueden combinar. Con una subclase por combinación (contando la que no lleva
+    ninguna), ¿cuántas clases hacen falta?
+  en: There are 3 options that can be combined. With one subclass for each combination (counting the one
+    with none), how many classes are needed?
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: Cada opción está o no está.
+  en: Each option is either there or not.
+explicacion:
+  es: 2³ = 8; con decoradores, 3 y la básica ([[explosion-de-subclases]]).
+  en: 2³ = 8; with decorators, 3 and the basic one ([[explosion-de-subclases|subclass explosion]]).

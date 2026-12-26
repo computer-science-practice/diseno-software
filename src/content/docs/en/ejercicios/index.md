@@ -28,3 +28,4 @@ slash (" / ") separates the lines.
 
 8. [Creating objects: factories and singleton](tema-8/) · [exam](tema-8/examen/)
 9. [Connecting pieces: adapter, facade and proxy](tema-9/) · [exam](tema-9/examen/)
+10. [Composing objects: composite and decorator](tema-10/) · [exam](tema-10/examen/)

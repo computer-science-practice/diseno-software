@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué inconveniente tienen los decoradores?
+  en: What drawback do decorators have?
+opciones:
+- texto:
+    es: Las funciones se eligen al compilar
+    en: The functions are chosen at compile time
+  porque:
+    es: Se eligen al crear los objetos.
+    en: They are chosen when creating the objects.
+- texto:
+    es: Muchos objetos pequeños, difíciles de seguir
+    en: Many small objects, hard to follow
+  correcta: true
+  porque:
+    es: Una llamada pasa por varias clases.
+    en: A call goes through several classes.
+- texto:
+    es: Obligan a cambiar la clase básica cada vez
+    en: They force the basic class to change every time
+  porque:
+    es: No la tocan.
+    en: They do not touch it.
+- texto:
+    es: Solo se puede añadir una función por objeto
+    en: Only one function can be added to each object
+  porque:
+    es: Se encadenan.
+    en: They are chained.
+pistas:
+- es: Piensa en buscar un error en cinco capas.
+  en: Think of looking for a mistake through five layers.
+explicacion:
+  es: Es su precio por ser flexible ([[decorador]]).
+  en: It is the price of being flexible ([[decorador|decorator]]).

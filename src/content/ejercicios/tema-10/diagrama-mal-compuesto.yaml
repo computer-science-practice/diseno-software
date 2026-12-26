@@ -1,0 +1,81 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-compuesto
+enunciado:
+  es: Con este diagrama, ¿qué **no** se puede hacer?
+  en: With this diagram, what can**not** be done?
+figura:
+  diagrama:
+    entidades:
+      Plato:
+        nombre: Plato|Dish
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+calorias(): int|+calories(): int'
+        estereotipo: interface
+      Racion:
+        nombre: Racion|Portion
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+calorias(): int|+calories(): int'
+      Menu:
+        nombre: Menu|Menu
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+calorias(): int|+calories(): int'
+    relaciones:
+    - de: Menu
+      a: Racion
+      tipo: agregacion
+      m:
+      - '*'
+      - '*'
+      nombre: tiene|has
+    jerarquias:
+    - general: Plato
+      especificas:
+      - Racion
+      - Menu
+      realizacion: true
+opciones:
+- texto:
+    es: Preguntar las calorías de un menú
+    en: Asking for the calories of a menu
+  porque:
+    es: Cumple `Plato`.
+    en: It fulfils `Dish`.
+- texto:
+    es: Meter un menú dentro de otro
+    en: Putting one menu inside another
+  correcta: true
+  porque:
+    es: '`Menu` solo tiene raciones.'
+    en: '`Menu` only has portions.'
+- texto:
+    es: Poner la misma ración en dos menús
+    en: Putting the same portion in two menus
+  porque:
+    es: La multiplicidad lo permite.
+    en: The multiplicity allows it.
+- texto:
+    es: Guardar menús y raciones en una lista
+    en: Keeping menus and portions in a list
+  porque:
+    es: Los dos son `Plato`.
+    en: Both are `Dish`.
+pistas:
+- es: ¿A qué caja llega el rombo?
+  en: Which box does the diamond line reach?
+explicacion:
+  es: La relación tiene que ir a la interfaz ([[patron-compuesto]]).
+  en: The relation has to go to the interface ([[patron-compuesto|composite]]).

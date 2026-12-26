@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-compuesto
+enunciado:
+  es: Un pedido tiene líneas, y una línea nunca tiene otras líneas dentro. ¿Hace falta el patrón compuesto?
+  en: An order has lines, and a line never has other lines inside. Is the composite pattern needed?
+opciones:
+- texto:
+    es: 'No: haría falta un decorador por línea'
+    en: 'No: a decorator for each line would be needed'
+  porque:
+    es: No se añaden funciones.
+    en: No functions are added.
+- texto:
+    es: 'Sí: el pedido y la línea se usan igual'
+    en: 'Yes: the order and the line are used alike'
+  porque:
+    es: A un pedido y a una línea se les piden cosas distintas.
+    en: Different things are asked of an order and of a line.
+- texto:
+    es: 'No: solo hay dos niveles y son cosas distintas'
+    en: 'No: there are only two levels and they are different things'
+  correcta: true
+  porque:
+    es: Basta una lista de líneas.
+    en: A list of lines is enough.
+- texto:
+    es: 'Sí: siempre que haya una lista hace falta'
+    en: 'Yes: it is needed whenever there is a list'
+  porque:
+    es: Una lista normal no es un compuesto.
+    en: A normal list is not a composite.
+pistas:
+- es: ¿Hay grupos dentro de grupos?
+  en: Are there groups inside groups?
+explicacion:
+  es: Sin árbol no hay compuesto ([[patron-compuesto]], [[exceso-de-patrones]]).
+  en: Without a tree there is no composite ([[patron-compuesto|composite]], [[exceso-de-patrones|overuse
+    of patterns]]).

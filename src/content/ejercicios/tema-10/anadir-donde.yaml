@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- donde-va-anadir
+enunciado:
+  es: ¿Dónde es más seguro poner el método que añade elementos?
+  en: Where is it safest to put the method that adds elements?
+opciones:
+- texto:
+    es: En la hoja y en la interfaz
+    en: In the leaf and in the interface
+  porque:
+    es: La hoja tendría que lanzar una excepción.
+    en: The leaf would have to throw an exception.
+- texto:
+    es: Solo en el compuesto
+    en: Only in the composite
+  correcta: true
+  porque:
+    es: En una hoja no se puede ni escribir.
+    en: On a leaf it cannot even be written.
+- texto:
+    es: Solo en la hoja
+    en: Only in the leaf
+  porque:
+    es: La hoja no contiene nada.
+    en: The leaf contains nothing.
+- texto:
+    es: En una clase aparte con métodos `static`
+    en: In a separate class with `static` methods
+  porque:
+    es: Tendría que conocer la lista del grupo.
+    en: It would have to know the group's list.
+pistas:
+- es: ¿Quién puede contener algo?
+  en: Who can contain something?
+explicacion:
+  es: Así el error lo ve el compilador ([[donde-va-anadir]]).
+  en: That way the compiler sees the mistake ([[donde-va-anadir|where the adding method goes]]).

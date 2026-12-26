@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-compuesto
+enunciado:
+  es: ¿Verdadero o falso? En el patrón compuesto, un grupo puede contener otro grupo.
+  en: True or false? In the composite pattern, a group may contain another group.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué tipo tienen los elementos del grupo?
+  en: What type do the elements of the group have?
+explicacion:
+  es: Guarda componentes, y un grupo también lo es ([[patron-compuesto]]).
+  en: It keeps components, and a group is one too ([[patron-compuesto|composite]]).

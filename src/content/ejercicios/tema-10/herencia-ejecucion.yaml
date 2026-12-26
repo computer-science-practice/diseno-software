@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: ¿Cuándo se eligen las funciones añadidas con decoradores?
+  en: When are the functions added with decorators chosen?
+opciones:
+- texto:
+    es: Al ejecutar, al crear los objetos
+    en: At run time, when creating the objects
+  correcta: true
+  porque:
+    es: Cada objeto puede llevar unas distintas.
+    en: Each object may have different ones.
+- texto:
+    es: Al compilar, con la palabra `extends`
+    en: At compile time, with the word `extends`
+  porque:
+    es: Eso es la herencia.
+    en: That is inheritance.
+- texto:
+    es: 'Nunca: siempre se llevan todas a la vez'
+    en: 'Never: they are always all there at once'
+  porque:
+    es: Son opcionales.
+    en: They are optional.
+- texto:
+    es: Al instalar el programa en el ordenador
+    en: When installing the program on the computer
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: ¿Quién escribe `new Con3D(…)`?
+  en: Who writes `new With3D(…)`?
+explicacion:
+  es: Es la ventaja sobre las subclases ([[decorador]], [[composicion-antes-que-herencia]]).
+  en: It is the advantage over subclasses ([[decorador|decorator]], [[composicion-antes-que-herencia|composition
+    over inheritance]]).

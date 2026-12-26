@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: Un grupo tiene una nota suelta de 9 y otro grupo con las notas 4, 4 y 4. `media()` hace la media
+    de lo que contestan sus elementos. ¿Qué da?
+  en: A group has a single mark of 9 and another group with the marks 4, 4 and 4. `average()` averages
+    what its elements answer. What does it give?
+opciones:
+- texto:
+    es: 4, que es la nota que más se repite
+    en: 4, which is the most repeated mark
+  porque:
+    es: Se calcula una media.
+    en: An average is worked out.
+- texto:
+    es: 21, que es la suma de todas las notas
+    en: 21, which is the sum of all the marks
+  porque:
+    es: Se divide entre los elementos.
+    en: It is divided by the elements.
+- texto:
+    es: 5,25, que es la media de las cuatro notas
+    en: 5,25, which is the average of the four marks
+  porque:
+    es: El grupo contesta 4 y cuenta como uno.
+    en: The group answers 4 and counts as one.
+- texto:
+    es: 6,5, que no es la media de las cuatro notas
+    en: 6,5, which is not the average of the four marks
+  correcta: true
+  porque:
+    es: (9 + 4) / 2; la media real es 5,25.
+    en: (9 + 4) / 2; the real average is 5,25.
+pistas:
+- es: ¿Cuántos elementos tiene el grupo de fuera?
+  en: How many elements does the outer group have?
+explicacion:
+  es: Para la media real hay que subir la suma y la cantidad ([[recorrido-de-un-compuesto]]).
+  en: For the real average, the sum and the count have to go up ([[recorrido-de-un-compuesto|traversing
+    a composite]]).

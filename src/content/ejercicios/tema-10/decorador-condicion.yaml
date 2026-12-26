@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Envio {\n    int precio();\n}\n\nclass Basico implements Envio {\n    public int precio()\
+      \ {\n        return 8;\n    }\n}\n\nclass Urgente implements Envio {\n    private Envio dentro;\n\
+      \n    Urgente(Envio dentro) {\n        this.dentro = dentro;\n    }\n\n    public int precio() {\n\
+      \        return dentro.precio() + 5;\n    }\n}\n\nclass Tope implements Envio {\n    private Envio\
+      \ dentro;\n\n    Tope(Envio dentro) {\n        this.dentro = dentro;\n    }\n\n    public int precio()\
+      \ {\n        return Math.min(dentro.precio(), 10);\n    }\n}\n\nSystem.out.println(new Tope(new\
+      \ Urgente(new Basico())).precio());\nSystem.out.println(new Urgente(new Tope(new Basico())).precio());\n"
+    en: "interface Shipping {\n    int price();\n}\n\nclass Basic implements Shipping {\n    public int\
+      \ price() {\n        return 8;\n    }\n}\n\nclass Urgent implements Shipping {\n    private Shipping\
+      \ inner;\n\n    Urgent(Shipping inner) {\n        this.inner = inner;\n    }\n\n    public int price()\
+      \ {\n        return inner.price() + 5;\n    }\n}\n\nclass Cap implements Shipping {\n    private\
+      \ Shipping inner;\n\n    Cap(Shipping inner) {\n        this.inner = inner;\n    }\n\n    public\
+      \ int price() {\n        return Math.min(inner.price(), 10);\n    }\n}\n\nSystem.out.println(new\
+      \ Cap(new Urgent(new Basic())).price());\nSystem.out.println(new Urgent(new Cap(new Basic())).price());"
+opciones:
+- texto:
+    es: '`10 / 10`'
+    en: '`10 / 10`'
+  porque:
+    es: En la segunda, el tope no ve los 5.
+    en: In the second one, the cap does not see the 5.
+- texto:
+    es: '`10 / 15`'
+    en: '`10 / 15`'
+  porque:
+    es: '8 no llega al tope: 8 + 5.'
+    en: '8 does not reach the cap: 8 + 5.'
+- texto:
+    es: '`10 / 13`'
+    en: '`10 / 13`'
+  correcta: true
+  porque:
+    es: min(13, 10) y min(8, 10) + 5.
+    en: min(13, 10) and min(8, 10) + 5.
+- texto:
+    es: '`13 / 10`'
+    en: '`13 / 10`'
+  porque:
+    es: Se aplica primero el de dentro.
+    en: The inner one is applied first.
+pistas:
+- es: ¿Qué número recibe `Tope` en cada caso?
+  en: Which number does `Cap` receive in each case?
+explicacion:
+  es: El tope solo limita lo que tiene dentro ([[orden-de-los-decoradores]]).
+  en: The cap only limits what it has inside ([[orden-de-los-decoradores|order of decorators]]).

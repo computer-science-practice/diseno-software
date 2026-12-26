@@ -1,0 +1,82 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-compuesto
+enunciado:
+  es: En este diagrama, ¿cuál es la **hoja**?
+  en: In this diagram, which one is the **leaf**?
+figura:
+  diagrama:
+    entidades:
+      Elemento:
+        nombre: Elemento|Item
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+peso(): int|+weight(): int'
+        estereotipo: interface
+      Archivo:
+        nombre: Archivo|File
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+peso(): int|+weight(): int'
+      Carpeta:
+        nombre: Carpeta|Folder
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+peso(): int|+weight(): int'
+    relaciones:
+    - de: Carpeta
+      a: Elemento
+      tipo: agregacion
+      codo: derecha
+      m:
+      - '*'
+      - '*'
+      nombre: contiene|contains
+    jerarquias:
+    - general: Elemento
+      especificas:
+      - Archivo
+      - Carpeta
+      realizacion: true
+opciones:
+- texto:
+    es: '`Archivo`'
+    en: '`File`'
+  correcta: true
+  porque:
+    es: No contiene a nadie.
+    en: It contains nobody.
+- texto:
+    es: '`Carpeta`'
+    en: '`Folder`'
+  porque:
+    es: Es el compuesto.
+    en: It is the composite.
+- texto:
+    es: '`Elemento`'
+    en: '`Item`'
+  porque:
+    es: 'Es el componente: la interfaz común.'
+    en: 'It is the component: the common interface.'
+- texto:
+    es: Las dos clases
+    en: Both classes
+  porque:
+    es: La carpeta contiene elementos.
+    en: The folder contains elements.
+pistas:
+- es: ¿Quién contesta sin preguntar a nadie?
+  en: Who answers without asking anybody?
+explicacion:
+  es: La hoja da su propio peso; la carpeta suma ([[patron-compuesto]]).
+  en: The leaf gives its own weight; the folder adds up ([[patron-compuesto|composite]]).

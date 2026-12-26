@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-compuesto
+enunciado:
+  es: Desde cualquier carpeta hay que poder subir a la que la contiene. ¿Qué cuidado extra trae?
+  en: From any folder it must be possible to go up to the one containing it. What extra care does it bring?
+opciones:
+- texto:
+    es: La interfaz tiene que ser una clase concreta
+    en: The interface has to be a concrete class
+  porque:
+    es: No hace falta.
+    en: It is not needed.
+- texto:
+    es: Las hojas tienen que guardar una lista
+    en: Leaves have to keep a list
+  porque:
+    es: Solo guardan su padre.
+    en: They only keep their parent.
+- texto:
+    es: '`meter` tiene que actualizar los dos lados'
+    en: '`put` has to update both sides'
+  correcta: true
+  porque:
+    es: La lista del padre y la referencia del hijo.
+    en: The parent's list and the child's reference.
+- texto:
+    es: El recorrido hacia abajo deja de funcionar
+    en: The downward traversal stops working
+  porque:
+    es: No cambia.
+    en: It does not change.
+pistas:
+- es: Hay la misma información en dos sitios.
+  en: The same information is in two places.
+explicacion:
+  es: Si solo se cambia un lado, el árbol miente ([[patron-compuesto]]).
+  en: If only one side is changed, the tree lies ([[patron-compuesto|composite]]).

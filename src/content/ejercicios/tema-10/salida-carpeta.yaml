@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Elemento {\n    int peso();\n}\n\nclass Archivo implements Elemento {\n    private\
+      \ int peso;\n\n    Archivo(int peso) {\n        this.peso = peso;\n    }\n\n    public int peso()\
+      \ {\n        return peso;\n    }\n}\n\nclass Carpeta implements Elemento {\n    private List<Elemento>\
+      \ elementos = new ArrayList<>();\n\n    void meter(Elemento elemento) {\n        elementos.add(elemento);\n\
+      \    }\n\n    public int peso() {\n        int total = 0;\n        for (Elemento elemento : elementos)\
+      \ {\n            total += elemento.peso();\n        }\n        return total;\n    }\n}\n\nCarpeta\
+      \ fotos = new Carpeta();\nfotos.meter(new Archivo(4));\nfotos.meter(new Archivo(6));\nCarpeta todo\
+      \ = new Carpeta();\ntodo.meter(fotos);\ntodo.meter(new Archivo(5));\nSystem.out.println(todo.peso());\n"
+    en: "interface Item {\n    int weight();\n}\n\nclass File implements Item {\n    private int weight;\n\
+      \n    File(int weight) {\n        this.weight = weight;\n    }\n\n    public int weight() {\n  \
+      \      return weight;\n    }\n}\n\nclass Folder implements Item {\n    private List<Item> items\
+      \ = new ArrayList<>();\n\n    void put(Item item) {\n        items.add(item);\n    }\n\n    public\
+      \ int weight() {\n        int total = 0;\n        for (Item item : items) {\n            total +=\
+      \ item.weight();\n        }\n        return total;\n    }\n}\n\nFolder photos = new Folder();\n\
+      photos.put(new File(4));\nphotos.put(new File(6));\nFolder whole = new Folder();\nwhole.put(photos);\n\
+      whole.put(new File(5));\nSystem.out.println(whole.weight());"
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: La carpeta de dentro también suma.
+  en: The folder inside also adds up.
+explicacion:
+  es: (4 + 6) + 5 = 15 ([[recorrido-de-un-compuesto]]).
+  en: (4 + 6) + 5 = 15 ([[recorrido-de-un-compuesto|traversing a composite]]).

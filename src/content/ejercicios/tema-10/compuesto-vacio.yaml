@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: '`Grupo.media()` devuelve la suma de las medias de sus elementos dividida entre cuántos hay. ¿Qué
+    caso falla?'
+  en: '`Group.average()` returns the sum of the averages of its elements divided by how many there are.
+    Which case fails?'
+opciones:
+- texto:
+    es: Un grupo sin elementos
+    en: A group without elements
+  correcta: true
+  porque:
+    es: Divide entre cero.
+    en: It divides by zero.
+- texto:
+    es: Un grupo con todos los elementos iguales
+    en: A group with all its elements equal
+  porque:
+    es: Da ese mismo valor.
+    en: It gives that same value.
+- texto:
+    es: Un grupo dentro de otro grupo
+    en: A group inside another group
+  porque:
+    es: Contesta como cualquier otro.
+    en: It answers like any other.
+- texto:
+    es: Un grupo con un solo elemento
+    en: A group with a single element
+  porque:
+    es: Da la de ese elemento.
+    en: It gives that element's.
+pistas:
+- es: Prueba con el caso más pequeño.
+  en: Try the smallest case.
+explicacion:
+  es: Hay que decidir qué contesta un grupo vacío ([[recorrido-de-un-compuesto]]).
+  en: We have to decide what an empty group answers ([[recorrido-de-un-compuesto|traversing a composite]]).

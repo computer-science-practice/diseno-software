@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Unidad {\n    boolean tiene(String nombre);\n}\n\nclass Persona implements Unidad {\n\
+      \    private String nombre;\n\n    Persona(String nombre) {\n        this.nombre = nombre;\n   \
+      \ }\n\n    public boolean tiene(String nombre) {\n        System.out.print(this.nombre + \" \");\n\
+      \        return this.nombre.equals(nombre);\n    }\n}\n\nclass Equipo implements Unidad {\n    private\
+      \ List<Unidad> unidades;\n\n    Equipo(List<Unidad> unidades) {\n        this.unidades = unidades;\n\
+      \    }\n\n    public boolean tiene(String nombre) {\n        for (Unidad unidad : unidades) {\n\
+      \            if (unidad.tiene(nombre)) {\n                return true;\n            }\n        }\n\
+      \        return false;\n    }\n}\n\nUnidad dentro = new Equipo(List.of(new Persona(\"Leo\"), new\
+      \ Persona(\"Ana\")));\nUnidad fuera = new Equipo(List.of(new Persona(\"Mar\"), dentro, new Persona(\"\
+      Eva\")));\nSystem.out.println(fuera.tiene(\"Ana\"));\n"
+    en: "interface Unit {\n    boolean has(String name);\n}\n\nclass Person implements Unit {\n    private\
+      \ String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    public boolean\
+      \ has(String name) {\n        System.out.print(this.name + \" \");\n        return this.name.equals(name);\n\
+      \    }\n}\n\nclass Team implements Unit {\n    private List<Unit> units;\n\n    Team(List<Unit>\
+      \ units) {\n        this.units = units;\n    }\n\n    public boolean has(String name) {\n      \
+      \  for (Unit unit : units) {\n            if (unit.has(name)) {\n                return true;\n\
+      \            }\n        }\n        return false;\n    }\n}\n\nUnit inner = new Team(List.of(new\
+      \ Person(\"Leo\"), new Person(\"Ana\")));\nUnit outer = new Team(List.of(new Person(\"Mar\"), inner,\
+      \ new Person(\"Eva\")));\nSystem.out.println(outer.has(\"Ana\"));"
+opciones:
+- texto:
+    es: '`Mar Leo Ana Eva true`'
+    en: '`Mar Leo Ana Eva true`'
+  porque:
+    es: El `return` corta el bucle.
+    en: The `return` ends the loop.
+- texto:
+    es: '`Mar Leo Ana true`'
+    en: '`Mar Leo Ana true`'
+  correcta: true
+  porque:
+    es: Al encontrar a Ana ya no sigue.
+    en: Once Ana is found it does not go on.
+- texto:
+    es: '`Leo Ana true`'
+    en: '`Leo Ana true`'
+  porque:
+    es: Se empieza por Mar.
+    en: It starts with Mar.
+- texto:
+    es: '`Mar Eva Leo Ana true`'
+    en: '`Mar Eva Leo Ana true`'
+  porque:
+    es: Se entra en el grupo cuando le toca.
+    en: The group is entered when its turn comes.
+pistas:
+- es: El recorrido entra en cada grupo antes de seguir.
+  en: The traversal goes into each group before moving on.
+explicacion:
+  es: La búsqueda para en el primer acierto ([[recorrido-de-un-compuesto]]).
+  en: The search stops at the first hit ([[recorrido-de-un-compuesto|traversing a composite]]).

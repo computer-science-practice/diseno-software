@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: Un menú contiene 2 opciones y un submenú; el submenú contiene 3 opciones. Para saber el ancho del
+    menú se llama a `ancho()` una vez en cada elemento, incluido el propio menú. ¿Cuántas llamadas hay?
+  en: A menu contains 2 options and a submenu; the submenu contains 3 options. To know the width of the
+    menu, `width()` is called once on each element, including the menu itself. How many calls are there?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Cuenta todos los objetos del árbol.
+  en: Count all the objects in the tree.
+explicacion:
+  es: 1 menú + 2 opciones + 1 submenú + 3 opciones = 7 ([[recorrido-de-un-compuesto]]).
+  en: 1 menu + 2 options + 1 submenu + 3 options = 7 ([[recorrido-de-un-compuesto|traversing a composite]]).

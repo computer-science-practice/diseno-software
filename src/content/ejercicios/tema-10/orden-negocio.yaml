@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: '"El seguro cuesta 3 € y no se rebaja nunca; el descuento es la mitad." Hay decoradores `ConSeguro`
+    y `Mitad`. ¿Cómo se envuelve?'
+  en: '"Insurance costs €3 and is never discounted; the discount is half." There are decorators `WithInsurance`
+    and `Half`. How is it wrapped?'
+opciones:
+- texto:
+    es: '`new Mitad(new ConSeguro(envio))`'
+    en: '`new Half(new WithInsurance(shipping))`'
+  porque:
+    es: El seguro costaría 1,50 €.
+    en: The insurance would cost €1.50.
+- texto:
+    es: 'Es igual: el total no cambia'
+    en: 'It is all the same: the total does not change'
+  porque:
+    es: Sumar y partir no se intercambian.
+    en: Adding and halving are not interchangeable.
+- texto:
+    es: '`new ConSeguro(new Mitad(envio))`'
+    en: '`new WithInsurance(new Half(shipping))`'
+  correcta: true
+  porque:
+    es: La mitad se calcula sin el seguro.
+    en: Half is worked out without the insurance.
+- texto:
+    es: '`new Mitad(new Mitad(envio))`'
+    en: '`new Half(new Half(shipping))`'
+  porque:
+    es: Rebaja dos veces y no asegura.
+    en: It discounts twice and does not insure.
+pistas:
+- es: ¿Quién tiene que trabajar primero?
+  en: Who has to work first?
+explicacion:
+  es: Primero el de dentro ([[orden-de-los-decoradores]]).
+  en: The inner one first ([[orden-de-los-decoradores|order of decorators]]).

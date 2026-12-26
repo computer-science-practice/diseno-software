@@ -1,0 +1,82 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decorador
+enunciado:
+  es: En este diagrama, ¿cuál es el **decorador**?
+  en: In this diagram, which one is the **decorator**?
+figura:
+  diagrama:
+    entidades:
+      Bebida:
+        nombre: Bebida|Drink
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+precio(): int|+price(): int'
+        estereotipo: interface
+      Cafe:
+        nombre: Cafe|Coffee
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+precio(): int|+price(): int'
+      ConLeche:
+        nombre: ConLeche|WithMilk
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+precio(): int|+price(): int'
+    relaciones:
+    - de: ConLeche
+      a: Bebida
+      tipo: agregacion
+      codo: derecha
+      m:
+      - '*'
+      - '1'
+      nombre: envuelve|wraps
+    jerarquias:
+    - general: Bebida
+      especificas:
+      - Cafe
+      - ConLeche
+      realizacion: true
+opciones:
+- texto:
+    es: Ninguno
+    en: None of them
+  porque:
+    es: Hay uno que envuelve.
+    en: There is one that wraps.
+- texto:
+    es: '`Cafe`'
+    en: '`Coffee`'
+  porque:
+    es: Es el objeto básico.
+    en: It is the basic object.
+- texto:
+    es: '`Bebida`'
+    en: '`Drink`'
+  porque:
+    es: Es la interfaz común.
+    en: It is the common interface.
+- texto:
+    es: '`ConLeche`'
+    en: '`WithMilk`'
+  correcta: true
+  porque:
+    es: Cumple `Bebida` y tiene dentro una.
+    en: It fulfils `Drink` and has one inside.
+pistas:
+- es: ¿Quién envuelve a otro?
+  en: Who wraps another one?
+explicacion:
+  es: El precio con leche parte del de la bebida de dentro ([[decorador]]).
+  en: The price with milk starts from that of the drink inside ([[decorador|decorator]]).

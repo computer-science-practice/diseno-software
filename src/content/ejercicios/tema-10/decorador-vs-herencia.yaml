@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- explosion-de-subclases
+enunciado:
+  es: Una clase `Informe` tiene 2 formatos (hay que elegir uno) y 3 añadidos opcionales. Con una subclase
+    por combinación, ¿cuántas clases concretas hacen falta?
+  en: A class `Report` has 2 formats (one must be chosen) and 3 optional extras. With one subclass for
+    each combination, how many concrete classes are needed?
+respuestas:
+  es:
+  - '16'
+  en:
+  - '16'
+pistas:
+- es: Combina los formatos con los añadidos.
+  en: Combine the formats with the extras.
+explicacion:
+  es: 2 × 2³ = 16; con decoradores, 2 básicas y 3 decoradores ([[explosion-de-subclases]]).
+  en: 2 × 2³ = 16; with decorators, 2 basic ones and 3 decorators ([[explosion-de-subclases|subclass explosion]]).

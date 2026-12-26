@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-va-anadir
+enunciado:
+  es: Se pone `meter(Elemento e)` en la interfaz `Elemento`. ¿Qué pasa con `Archivo`?
+  en: '`put(Item e)` is put in the interface `Item`. What happens with `File`?'
+opciones:
+- texto:
+    es: Deja de poder estar en una carpeta
+    en: It can no longer be in a folder
+  porque:
+    es: Sigue siendo un `Elemento`.
+    en: It is still an `Item`.
+- texto:
+    es: Tiene que escribirlo sin saber qué hacer
+    en: It has to write it without knowing what to do
+  correcta: true
+  porque:
+    es: Acabará lanzando una excepción.
+    en: It will end up throwing an exception.
+- texto:
+    es: Se convierte en una carpeta más
+    en: It turns into one more folder
+  porque:
+    es: No guarda elementos.
+    en: It keeps no elements.
+- texto:
+    es: Puede no escribirlo y compila igual
+    en: It may leave it out and still compile
+  porque:
+    es: Una clase concreta tiene que cumplirlo todo.
+    en: A concrete class has to fulfil everything.
+pistas:
+- es: ¿Qué obliga a hacer una interfaz?
+  en: What does an interface force one to do?
+explicacion:
+  es: Promete algo que no puede cumplir ([[donde-va-anadir]], [[sustitucion-de-liskov]]).
+  en: It promises something it cannot keep ([[donde-va-anadir|where the adding method goes]], [[sustitucion-de-liskov|Liskov
+    substitution]]).

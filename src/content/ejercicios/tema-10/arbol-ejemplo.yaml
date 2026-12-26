@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-compuesto
+enunciado:
+  es: ¿Qué ejemplo pide un compuesto?
+  en: Which example calls for a composite?
+opciones:
+- texto:
+    es: Una impresora de la que solo hay una unidad en la oficina
+    en: A printer of which there is only one unit in the office
+  porque:
+    es: No hay grupos.
+    en: There are no groups.
+- texto:
+    es: Una empresa con departamentos que tienen otros departamentos
+    en: A company with departments that have other departments
+  correcta: true
+  porque:
+    es: Grupos dentro de grupos.
+    en: Groups inside groups.
+- texto:
+    es: Una pizza a la que se añaden ingredientes de pago
+    en: A pizza to which paid ingredients are added
+  porque:
+    es: Pide decoradores.
+    en: It calls for decorators.
+- texto:
+    es: Un servicio de mapas con nombres de métodos distintos
+    en: A map service with different method names
+  porque:
+    es: Pide un adaptador.
+    en: It calls for an adapter.
+pistas:
+- es: Busca un árbol.
+  en: Look for a tree.
+explicacion:
+  es: El gasto de un departamento es la suma de los suyos ([[patron-compuesto]]).
+  en: The spending of a department is the sum of its own ones ([[patron-compuesto|composite]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-compuesto
+enunciado:
+  es: ¿Qué permite el patrón compuesto?
+  en: What does the composite pattern allow?
+opciones:
+- texto:
+    es: Crear familias de objetos que van juntos
+    en: Creating families of objects that go together
+  porque:
+    es: Eso es una fábrica abstracta.
+    en: That is an abstract factory.
+- texto:
+    es: Usar una clase con una interfaz que no encaja
+    en: Using a class with an interface that does not fit
+  porque:
+    es: Eso es un adaptador.
+    en: That is an adapter.
+- texto:
+    es: Tratar igual una pieza y un grupo de piezas
+    en: Treating a piece and a group of pieces alike
+  correcta: true
+  porque:
+    es: Los dos cumplen la misma interfaz.
+    en: Both fulfil the same interface.
+- texto:
+    es: Añadir funciones opcionales a un objeto
+    en: Adding optional functions to an object
+  porque:
+    es: Eso es un decorador.
+    en: That is a decorator.
+pistas:
+- es: Una carpeta tiene archivos y otras carpetas.
+  en: A folder has files and other folders.
+explicacion:
+  es: El grupo contesta preguntando a sus elementos ([[patron-compuesto]]).
+  en: The group answers by asking its elements ([[patron-compuesto|composite]]).

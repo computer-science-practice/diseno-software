@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-decoradores
+enunciado:
+  es: El orden de dos decoradores tiene que ser siempre el mismo, y varias clases los montan. ¿Qué evita
+    errores?
+  en: The order of two decorators always has to be the same, and several classes put them together. What
+    avoids mistakes?
+opciones:
+- texto:
+    es: Una subclase con cada orden posible
+    en: A subclass with each possible order
+  porque:
+    es: Vuelve la explosión de clases.
+    en: The class explosion is back.
+- texto:
+    es: Una factoría que los monte en el orden correcto
+    en: A factory that puts them together in the right order
+  correcta: true
+  porque:
+    es: El orden queda escrito una vez.
+    en: The order is written once.
+- texto:
+    es: Un `instanceof` en los dos decoradores
+    en: An `instanceof` in both decorators
+  porque:
+    es: Se conocerían entre sí.
+    en: They would know each other.
+- texto:
+    es: Un comentario en cada clase que los usa
+    en: A comment in each class that uses them
+  porque:
+    es: Alguien no lo leerá.
+    en: Somebody will not read it.
+pistas:
+- es: ¿Quién debería saber montar el objeto?
+  en: Who should know how to build the object?
+explicacion:
+  es: Crear es un trabajo aparte ([[orden-de-los-decoradores]], [[factoria-simple]]).
+  en: Creating is a separate job ([[orden-de-los-decoradores|order of decorators]], [[factoria-simple|simple
+    factory]]).

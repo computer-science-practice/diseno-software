@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: 'Hay una clase `Nota` y sale una función opcional más: ponerle color. Ya hay decoradores para fecha
+    y firma. ¿Qué se escribe?'
+  en: 'There is a class `Rating` and one more optional function appears: giving it colour. There are already
+    decorators for date and signature. What is written?'
+opciones:
+- texto:
+    es: Un atributo `color` en los otros decoradores
+    en: An attribute `colour` in the other decorators
+  porque:
+    es: No tienen que saber de colores.
+    en: They do not need to know about colours.
+- texto:
+    es: Una copia de `Nota` llamada `NotaConColor`
+    en: A copy of `Rating` called `ColourNote`
+  porque:
+    es: Repetiría el código.
+    en: It would repeat the code.
+- texto:
+    es: Una versión con color de cada combinación
+    en: A colour version of each combination
+  porque:
+    es: Eso pasaba con las subclases.
+    en: That happened with subclasses.
+- texto:
+    es: Un decorador `ConColor`, y no se toca nada más
+    en: A decorator `WithColour`, and nothing else is touched
+  correcta: true
+  porque:
+    es: Se combina con los que ya hay.
+    en: It combines with the existing ones.
+pistas:
+- es: ¿Está cerrado a cambios?
+  en: Is it closed to changes?
+explicacion:
+  es: Es abierto/cerrado ([[decorador]], [[abierto-cerrado]]).
+  en: It is open/closed ([[decorador|decorator]], [[abierto-cerrado|open/closed]]).

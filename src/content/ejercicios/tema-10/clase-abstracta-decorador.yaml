@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: ¿Para qué se pone una clase abstracta `Extra` por encima de los decoradores?
+  en: Why put an abstract class `Extra` above the decorators?
+opciones:
+- texto:
+    es: Para que no haya más de un decorador
+    en: So that there is no more than one decorator
+  porque:
+    es: Puede haber los que se quiera.
+    en: There may be as many as we want.
+- texto:
+    es: Para que el objeto básico herede de ella
+    en: So that the basic object inherits from it
+  porque:
+    es: El básico solo cumple la interfaz.
+    en: The basic one only fulfils the interface.
+- texto:
+    es: Para que se puedan envolver unos a otros
+    en: So that they can wrap one another
+  porque:
+    es: Eso lo permite la interfaz.
+    en: The interface allows that.
+- texto:
+    es: Para no repetir el atributo y el constructor
+    en: To avoid repeating the attribute and the constructor
+  correcta: true
+  porque:
+    es: No es obligatoria.
+    en: It is not compulsory.
+pistas:
+- es: ¿Qué tienen en común todos?
+  en: What do they all have in common?
+explicacion:
+  es: Con un solo decorador sobraría ([[decorador]]).
+  en: With a single decorator it would be unnecessary ([[decorador|decorator]]).

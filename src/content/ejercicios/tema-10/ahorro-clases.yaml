@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- explosion-de-subclases
+enunciado:
+  es: Un producto tiene 5 opciones combinables. ¿Cuántas clases **menos** hacen falta con decoradores
+    que con una subclase por combinación? (Cuenta la básica en los dos casos, y no cuentes interfaces
+    ni clases abstractas.)
+  en: A product has 5 options that can be combined. How many **fewer** classes are needed with decorators
+    than with one subclass for each combination? (Count the basic one in both cases, and do not count
+    interfaces or abstract classes.)
+respuestas:
+  es:
+  - '26'
+  en:
+  - '26'
+pistas:
+- es: 2ⁿ frente a n + 1.
+  en: 2ⁿ versus n + 1.
+explicacion:
+  es: 2⁵ − (5 + 1) = 32 − 6 = 26 ([[explosion-de-subclases]]).
+  en: 2⁵ − (5 + 1) = 32 − 6 = 26 ([[explosion-de-subclases|subclass explosion]]).

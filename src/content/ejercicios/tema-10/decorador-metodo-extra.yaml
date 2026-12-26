@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: '`ConRegalo` es un decorador de `Entrada` con un método propio `mensaje()`. Se envuelve con `Con3D`.
+    ¿Cómo se lee el mensaje?'
+  en: '`WithGift` is a decorator of `Ticket` with a method of its own `message()`. It is wrapped with
+    `With3D`. How is the message read?'
+opciones:
+- texto:
+    es: Con `Con3D.mensaje()`, porque es `static`
+    en: With `With3D.message()`, because it is `static`
+  porque:
+    es: No lo es.
+    en: It is not.
+- texto:
+    es: '`Con3D` lo reenvía sin escribir nada'
+    en: '`With3D` forwards it without writing anything'
+  porque:
+    es: Solo reenvía lo que tiene escrito.
+    en: It only forwards what is written in it.
+- texto:
+    es: Con `entrada.mensaje()`, como siempre
+    en: With `ticket.message()`, as always
+  porque:
+    es: '`Entrada` no tiene ese método.'
+    en: '`Ticket` does not have that method.'
+- texto:
+    es: No se puede a través del objeto de fuera
+    en: It cannot be done through the outer object
+  correcta: true
+  porque:
+    es: Solo se ven los métodos de la interfaz.
+    en: Only the methods of the interface are seen.
+pistas:
+- es: ¿Qué sabe `Con3D` del objeto que envuelve?
+  en: What does `With3D` know about the object it wraps?
+explicacion:
+  es: Los decoradores van bien cuando la interfaz no crece ([[decorador]]).
+  en: Decorators work well when the interface does not grow ([[decorador|decorator]]).

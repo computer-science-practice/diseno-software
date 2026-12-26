@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compuesto-o-decorador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Producto {\n    int precio();\n}\n\nclass Simple implements Producto {\n    private\
+      \ int precio;\n\n    Simple(int precio) {\n        this.precio = precio;\n    }\n\n    public int\
+      \ precio() {\n        return precio;\n    }\n}\n\nclass Cesta implements Producto {\n    private\
+      \ List<Producto> productos;\n\n    Cesta(List<Producto> productos) {\n        this.productos = productos;\n\
+      \    }\n\n    public int precio() {\n        int total = 0;\n        for (Producto producto : productos)\
+      \ {\n            total += producto.precio();\n        }\n        return total;\n    }\n}\n\nclass\
+      \ Envuelto implements Producto {\n    private Producto producto;\n\n    Envuelto(Producto producto)\
+      \ {\n        this.producto = producto;\n    }\n\n    public int precio() {\n        return producto.precio()\
+      \ + 2;\n    }\n}\n\nProducto libro = new Simple(12);\nProducto taza = new Simple(7);\nSystem.out.println(new\
+      \ Envuelto(new Cesta(List.of(libro, taza))).precio());\nSystem.out.println(new Cesta(List.of(new\
+      \ Envuelto(libro), new Envuelto(taza))).precio());\n"
+    en: "interface Product {\n    int price();\n}\n\nclass Simple implements Product {\n    private int\
+      \ price;\n\n    Simple(int price) {\n        this.price = price;\n    }\n\n    public int price()\
+      \ {\n        return price;\n    }\n}\n\nclass Basket implements Product {\n    private List<Product>\
+      \ products;\n\n    Basket(List<Product> products) {\n        this.products = products;\n    }\n\n\
+      \    public int price() {\n        int total = 0;\n        for (Product product : products) {\n\
+      \            total += product.price();\n        }\n        return total;\n    }\n}\n\nclass Wrapped\
+      \ implements Product {\n    private Product product;\n\n    Wrapped(Product product) {\n       \
+      \ this.product = product;\n    }\n\n    public int price() {\n        return product.price() + 2;\n\
+      \    }\n}\n\nProduct book = new Simple(12);\nProduct mug = new Simple(7);\nSystem.out.println(new\
+      \ Wrapped(new Basket(List.of(book, mug))).price());\nSystem.out.println(new Basket(List.of(new Wrapped(book),\
+      \ new Wrapped(mug))).price());"
+opciones:
+- texto:
+    es: '`21 / 21`'
+    en: '`21 / 21`'
+  porque:
+    es: En la segunda hay dos envoltorios.
+    en: In the second one there are two wrappings.
+- texto:
+    es: '`23 / 21`'
+    en: '`23 / 21`'
+  porque:
+    es: En la primera se envuelve una sola vez.
+    en: In the first one it is wrapped only once.
+- texto:
+    es: '`23 / 23`'
+    en: '`23 / 23`'
+  porque:
+    es: La cesta entera lleva un envoltorio.
+    en: The whole basket has one wrapping.
+- texto:
+    es: '`21 / 23`'
+    en: '`21 / 23`'
+  correcta: true
+  porque:
+    es: Un envoltorio para la cesta, o uno por producto.
+    en: One wrapping for the basket, or one for each product.
+pistas:
+- es: Cuenta los `Envuelto` de cada línea.
+  en: Count the `Wrapped` on each line.
+explicacion:
+  es: Se combinan porque cumplen la misma interfaz ([[compuesto-o-decorador]]).
+  en: They combine because they fulfil the same interface ([[compuesto-o-decorador|telling them apart]]).

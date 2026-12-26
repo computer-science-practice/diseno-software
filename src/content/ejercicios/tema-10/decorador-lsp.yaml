@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: Un decorador `SinPalabrotas` de `Buzon` lanza una excepción con ciertos textos, pero `Buzon` promete
+    aceptar cualquiera. ¿Qué principio rompe?
+  en: A decorator `NoSwearing` of `Mailbox` throws an exception with certain texts, but `Mailbox` promises
+    to accept any. Which principle does it break?
+opciones:
+- texto:
+    es: Segregación de interfaces
+    en: Interface segregation
+  porque:
+    es: La interfaz no es demasiado grande.
+    en: The interface is not too big.
+- texto:
+    es: Inversión de dependencias
+    en: Dependency inversion
+  porque:
+    es: Depende de la interfaz.
+    en: It depends on the interface.
+- texto:
+    es: Sustitución de Liskov
+    en: Liskov substitution
+  correcta: true
+  porque:
+    es: No puede ocupar el lugar de cualquier buzón.
+    en: It cannot take the place of any mailbox.
+- texto:
+    es: 'Ninguno: un decorador puede hacer lo que quiera'
+    en: 'None: a decorator may do whatever it wants'
+  porque:
+    es: Cumple una interfaz con un contrato.
+    en: It fulfils an interface with a contract.
+pistas:
+- es: ¿Qué promete `Buzon` a quien lo usa?
+  en: What does `Mailbox` promise to whoever uses it?
+explicacion:
+  es: Un decorador añade, pero respeta lo prometido ([[decorador]], [[sustitucion-de-liskov]]).
+  en: A decorator adds, but respects what was promised ([[decorador|decorator]], [[sustitucion-de-liskov|Liskov
+    substitution]]).

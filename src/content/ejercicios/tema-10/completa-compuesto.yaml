@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-compuesto
+enunciado:
+  es: '`Equipo` contiene `Miembro` y cumple `Miembro`. ¿Qué escribe su método `puntos()`?'
+  en: '`Team` contains `Member` and fulfils `Member`. What does its method `points()` contain?'
+opciones:
+- texto:
+    es: '`return this.puntos()` para llamarse a sí mismo'
+    en: '`return this.points()` to call itself'
+  porque:
+    es: No terminaría nunca.
+    en: It would never end.
+- texto:
+    es: Un bucle que suma `m.puntos()` de cada miembro
+    en: A loop that adds `m.points()` of each member
+  correcta: true
+  porque:
+    es: Le da igual si `m` es una persona o un equipo.
+    en: It does not matter whether `m` is a person or a team.
+- texto:
+    es: Un `switch` con el nombre de cada persona del equipo
+    en: A `switch` with the name of each person in the team
+  porque:
+    es: Habría que cambiarlo cada vez.
+    en: It would have to be changed every time.
+- texto:
+    es: '`return miembros.size()` para contar los miembros'
+    en: '`return members.size()` to count the members'
+  porque:
+    es: Cuenta miembros, no puntos.
+    en: It counts members, not points.
+pistas:
+- es: El grupo pregunta a los suyos.
+  en: The group asks its own.
+explicacion:
+  es: Es el bucle típico del [[patron-compuesto|compuesto]].
+  en: It is the typical loop of a [[patron-compuesto|composite]].

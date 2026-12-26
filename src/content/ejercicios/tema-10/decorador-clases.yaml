@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- explosion-de-subclases
+enunciado:
+  es: Hay 6 opciones que se pueden combinar. Con decoradores, ¿cuántas clases hacen falta, contando la
+    básica y sin contar la interfaz ni una clase abstracta común?
+  en: There are 6 options that can be combined. With decorators, how many classes are needed, counting
+    the basic one and leaving out the interface and any common abstract class?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Una por opción y la básica.
+  en: One for each option and the basic one.
+explicacion:
+  es: 6 + 1 = 7, en lugar de 2⁶ = 64 ([[explosion-de-subclases]]).
+  en: 6 + 1 = 7, instead of 2⁶ = 64 ([[explosion-de-subclases|subclass explosion]]).

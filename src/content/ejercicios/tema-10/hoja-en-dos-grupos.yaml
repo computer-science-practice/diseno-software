@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-compuesto
+enunciado:
+  es: El mismo objeto `Archivo` se mete en dos carpetas, y las dos en una tercera. ¿Qué pasa con el peso
+    de la tercera?
+  en: The same `File` object is put into two folders, and both into a third one. What happens with the
+    weight of the third one?
+opciones:
+- texto:
+    es: La segunda carpeta lo rechaza
+    en: The second folder rejects it
+  porque:
+    es: No comprueba nada.
+    en: It checks nothing.
+- texto:
+    es: El archivo se cuenta dos veces
+    en: The file is counted twice
+  correcta: true
+  porque:
+    es: Se llega a él por dos caminos.
+    en: It is reached by two paths.
+- texto:
+    es: El recorrido no termina nunca
+    en: The traversal never ends
+  porque:
+    es: No hay ciclo.
+    en: There is no cycle.
+- texto:
+    es: El archivo se cuenta una sola vez
+    en: The file is counted only once
+  porque:
+    es: Nadie apunta por dónde se ha pasado.
+    en: Nobody writes down where we have been.
+pistas:
+- es: Baja por cada carpeta y suma.
+  en: Go down each folder and add.
+explicacion:
+  es: Ya no es un árbol, porque una hoja tiene dos padres ([[patron-compuesto]]).
+  en: It is no longer a tree, because a leaf has two parents ([[patron-compuesto|composite]]).

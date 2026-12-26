@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: ¿Cuántos objetos crea `new ConCaja(new ConLazo(new ConCaja(new Regalo())))`?
+  en: How many objects does `new WithTill(new WithRibbon(new WithTill(new Gift())))` create?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Un objeto por cada `new`.
+  en: One object for each `new`.
+explicacion:
+  es: Tres decoradores y el básico ([[decorador]]).
+  en: Three decorators and the basic one ([[decorador|decorator]]).

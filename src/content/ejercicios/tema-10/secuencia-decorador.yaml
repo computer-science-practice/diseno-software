@@ -1,0 +1,69 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: Según el diagrama, ¿cuánto devuelve `u`?
+  en: According to the diagram, how much does `u` return?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      c: :Caja|:Till
+      u: :Urgente|:Urgent
+      s: :ConSeguro|:WithInsurance
+      e: :EnvioBasico|:BasicShipment
+    mensajes:
+    - de: c
+      a: u
+      texto: precio()|price()
+    - de: u
+      a: s
+      texto: precio()|price()
+    - de: s
+      a: e
+      texto: precio()|price()
+    - de: e
+      a: s
+      texto: 6|6
+      tipo: respuesta
+    - de: s
+      a: u
+      texto: 9|9
+      tipo: respuesta
+    - de: u
+      a: c
+      texto: 14|14
+      tipo: respuesta
+opciones:
+- texto:
+    es: '6: el precio del envío básico'
+    en: '6: the price of the basic shipment'
+  porque:
+    es: Es la primera respuesta.
+    en: It is the first answer.
+- texto:
+    es: '29: la suma de las respuestas'
+    en: '29: the sum of the answers'
+  porque:
+    es: Cada respuesta incluye la anterior.
+    en: Each answer includes the previous one.
+- texto:
+    es: '9: lo que devuelve el seguro'
+    en: '9: what the insurance returns'
+  porque:
+    es: Eso es lo que recibe.
+    en: That is what it receives.
+- texto:
+    es: '14: añade 5 a lo que le dan'
+    en: '14: it adds 5 to what it is given'
+  correcta: true
+  porque:
+    es: Recibe 9 y devuelve 14.
+    en: It receives 9 and returns 14.
+pistas:
+- es: Mira la flecha que sale de `u` hacia `c`.
+  en: Look at the arrow going from `u` to `c`.
+explicacion:
+  es: 6, más 3 del seguro, más 5 de urgente ([[decorador]]).
+  en: 6, plus 3 for the insurance, plus 5 for urgent ([[decorador|decorator]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compuesto-o-decorador
+enunciado:
+  es: 'Tres clases cumplen `Informe` y tienen un `Informe` dentro: **(1)** añade un pie de página; **(2)**
+    pide la contraseña antes de leerlo; **(3)** guarda una lista de informes y los une. ¿Qué son?'
+  en: 'Three classes fulfil `Report` and have an `Report` inside: **(1)** adds a footer; **(2)** asks
+    for the password before reading it; **(3)** keeps a list of reports and joins them. What are they?'
+opciones:
+- texto:
+    es: Representante, decorador y compuesto
+    en: Proxy, decorator and composite
+  porque:
+    es: El pie de página es un añadido.
+    en: The footer is an addition.
+- texto:
+    es: Decorador, compuesto y representante
+    en: Decorator, composite and proxy
+  porque:
+    es: La lista es la del grupo.
+    en: The list is that of the group.
+- texto:
+    es: Decorador, representante y compuesto
+    en: Decorator, proxy and composite
+  correcta: true
+  porque:
+    es: Añadir, controlar y agrupar.
+    en: Adding, controlling and grouping.
+- texto:
+    es: Compuesto, representante y decorador
+    en: Composite, proxy and decorator
+  porque:
+    es: El primero solo tiene uno dentro.
+    en: The first one has only one inside.
+pistas:
+- es: ¿Añade, controla o agrupa?
+  en: Does it add, control or group?
+explicacion:
+  es: Mismo dibujo, distinto motivo ([[compuesto-o-decorador]]).
+  en: Same drawing, different reason ([[compuesto-o-decorador|telling them apart]]).

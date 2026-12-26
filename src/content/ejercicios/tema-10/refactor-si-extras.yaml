@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué señal indica que `Entrada` necesita decoradores?
+  en: Which sign shows that `Ticket` needs decorators?
+opciones:
+- texto:
+    es: Una lista de entradas en la clase `Pedido`, con su bucle de suma
+    en: A list of tickets in the class `Order`, with its adding loop
+  porque:
+    es: No tiene que ver con los extras.
+    en: It has nothing to do with extras.
+- texto:
+    es: Un método `precio()` que llama a otro método privado de la clase
+    en: A method `price()` that calls another private method of the class
+  porque:
+    es: Es normal.
+    en: That is normal.
+- texto:
+    es: Un `boolean` por extra y un `if` por cada uno en cada método
+    en: A `boolean` for each extra and an `if` for each one in each method
+  correcta: true
+  porque:
+    es: Cada extra nuevo toca todos los métodos.
+    en: Each new extra touches all the methods.
+- texto:
+    es: Un constructor con el título y la hora de la sesión de cine
+    en: A constructor with the title and the time of the screening
+  porque:
+    es: Son datos necesarios.
+    en: They are necessary data.
+pistas:
+- es: ¿Qué crece con cada opción?
+  en: What grows with each option?
+explicacion:
+  es: Cada `if` pasa a ser una clase ([[decorador]]).
+  en: Each `if` becomes a class ([[decorador|decorator]]).

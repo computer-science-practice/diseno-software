@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrido-de-un-compuesto
+enunciado:
+  es: Al recorrer un compuesto, ¿qué hace que el recorrido termine?
+  en: When traversing a composite, what makes the traversal end?
+opciones:
+- texto:
+    es: Las hojas, que contestan sin llamar a nadie
+    en: The leaves, which answer without calling anybody
+  correcta: true
+  porque:
+    es: Son el caso base.
+    en: They are the base case.
+- texto:
+    es: El programa principal, con un `break`
+    en: The main program, with a `break`
+  porque:
+    es: Solo hace la primera llamada.
+    en: It only makes the first call.
+- texto:
+    es: La interfaz, que guarda los visitados
+    en: The interface, which keeps the visited ones
+  porque:
+    es: Una interfaz no guarda nada.
+    en: An interface keeps nothing.
+- texto:
+    es: El grupo de arriba, que cuenta los niveles
+    en: The top group, which counts the levels
+  porque:
+    es: No hace falta contarlos.
+    en: There is no need to count them.
+pistas:
+- es: ¿Dónde se acaba el árbol?
+  en: Where does the tree end?
+explicacion:
+  es: Cada llamada baja un nivel hasta una hoja ([[recorrido-de-un-compuesto]]).
+  en: Each call goes down one level until a leaf ([[recorrido-de-un-compuesto|traversing a composite]]).

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- decorador
+enunciado:
+  es: ¿Qué línea **no** compila?
+  en: Which line does **not** compile?
+figura:
+  java:
+    es: "interface Pizza {\n    int precio();\n}\n\nclass Masa implements Pizza {\n    public int precio()\
+      \ {\n        return 6;\n    }\n}\n\nclass ConQueso implements Pizza {\n    private Masa masa;\n\n\
+      \    ConQueso(Masa masa) {\n        this.masa = masa;\n    }\n\n    public int precio() {\n    \
+      \    return masa.precio() + 1;\n    }\n}\n\nPizza a = new ConQueso(new Masa());\nPizza b = new ConQueso(new\
+      \ ConQueso(new Masa()));\n"
+    en: "interface Pizza {\n    int price();\n}\n\nclass Dough implements Pizza {\n    public int price()\
+      \ {\n        return 6;\n    }\n}\n\nclass WithCheese implements Pizza {\n    private Dough dough;\n\
+      \n    WithCheese(Dough dough) {\n        this.dough = dough;\n    }\n\n    public int price() {\n\
+      \        return dough.price() + 1;\n    }\n}\n\nPizza a = new WithCheese(new Dough());\nPizza b\
+      \ = new WithCheese(new WithCheese(new Dough()));"
+opciones:
+- texto:
+    es: 'Las dos: falta escribir `extends`'
+    en: 'Both: `extends` is missing'
+  porque:
+    es: No hace falta herencia.
+    en: Inheritance is not needed.
+- texto:
+    es: 'Ninguna: las dos crean una pizza'
+    en: 'Neither: both create a pizza'
+  porque:
+    es: La segunda pasa un `ConQueso`.
+    en: The second one passes a `WithCheese`.
+- texto:
+    es: 'La segunda: solo acepta una `Masa`'
+    en: 'The second one: it only accepts a `Dough`'
+  correcta: true
+  porque:
+    es: El tipo de dentro tendría que ser `Pizza`.
+    en: The type inside should be `Pizza`.
+- texto:
+    es: 'La primera: `a` tendría que ser `ConQueso`'
+    en: 'The first one: `a` should be `WithCheese`'
+  porque:
+    es: '`ConQueso` cumple `Pizza`.'
+    en: '`WithCheese` fulfils `Pizza`.'
+pistas:
+- es: Mira el tipo del parámetro del constructor.
+  en: Look at the type of the constructor's parameter.
+explicacion:
+  es: Un decorador guarda la interfaz, no la clase concreta ([[decorador]]).
+  en: A decorator keeps the interface, not the concrete class ([[decorador|decorator]]).
