@@ -1,0 +1,9 @@
+nombre: { es: "Contenedor de inyección", en: "Injection container" }
+tipo: definicion
+definicion:
+  es: "Framework que crea los objetos y les pasa sus dependencias, mirando los parámetros de los constructores."
+  en: "Framework that creates the objects and passes them their dependencies, looking at the parameters of the constructors."
+ejemplo:
+  es: "Se le dice que Aviso lo cumple AvisoMovil, y él crea Ventas."
+  en: "It is told that Notice is fulfilled by PhoneNotice, and it creates Sales."
+relacionados: [raiz-de-composicion, ciclo-de-vida-de-los-objetos, framework, inversion-de-control]

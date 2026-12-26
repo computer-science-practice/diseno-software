@@ -1,0 +1,9 @@
+nombre: { es: "Demasiadas dependencias", en: "Too many dependencies" }
+tipo: regla
+definicion:
+  es: "Un constructor con muchos parámetros suele indicar que la clase tiene demasiadas responsabilidades."
+  en: "A constructor with many parameters usually shows that the class has too many responsibilities."
+ejemplo:
+  es: "Siete parámetros: mejor dividir la clase que esconderlos."
+  en: "Seven parameters: splitting the class is better than hiding them."
+relacionados: [formas-de-inyectar, responsabilidad-unica, cohesion]

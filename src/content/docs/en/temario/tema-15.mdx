@@ -1,0 +1,207 @@
+---
+title: 'Topic 15. Dependency injection'
+description: 'How an object receives what it needs instead of creating it: injection through the constructor, through a method and through a parameter, the place where everything is put together, containers, the service locator and tests with fake objects.'
+sidebar:
+  label: '15. Dependency injection'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A class that uses an interface but itself creates the object fulfilling it is **still tied** to the concrete class. One step is missing: somebody else giving it.
+
+## Receiving instead of creating
+
+<Explica concepto="inyeccion-de-dependencias">
+
+**Injecting a dependency** means giving an object, **from outside**, the objects it works with, instead of it creating them or looking for them.
+
+| | Who does the `new` | What the class depends on |
+|---|---|---|
+| Without injection | The class itself | The interface **and** the concrete class |
+| With injection | Somebody else | Only the interface |
+
+**Consequences:** the class can be used with another object without touching it, and it can be tested on its own. In exchange, somebody has to put the pieces together.
+
+</Explica>
+
+The cinema's sales send a notice when they finish. In tests we do not want to send real messages:
+
+```java
+interface Notice {
+    void send(String text);
+}
+
+class PhoneNotice implements Notice {
+    public void send(String text) {
+        System.out.println("To phone: " + text);
+    }
+}
+
+class Sales {
+    private final Notice notice;
+
+    Sales(Notice notice) {
+        this.notice = notice;
+    }
+
+    int sell(int tickets) {
+        int total = tickets * 9;
+        notice.send(total + " €");
+        return total;
+    }
+}
+
+Sales sales = new Sales(new PhoneNotice());
+sales.sell(2);
+```
+
+```text
+To phone: 18 €
+```
+
+`Sales` contains no `new`. Whoever creates it chooses the notice.
+
+<Explica concepto="inyeccion-e-inversion">
+
+They are two different ideas that usually go together:
+
+- Dependency **inversion** is a **principle**: depending on an abstraction.
+- **Injection** is a **technique**: receiving the object from outside.
+
+A concrete class can be injected (there is injection, but not inversion), and one can depend on an interface and do the `new` inside (inversion is left halfway).
+
+</Explica>
+
+## Three ways of injecting
+
+<Explica concepto="formas-de-inyectar">
+
+| Through | How | When |
+|---|---|---|
+| **Constructor** | `new Sales(notice)` | What is **always** needed. It is the usual one |
+| **Method** (*setter*) | `sales.setNotice(notice)` | What is **optional**, or changes while running |
+| **Parameter** | `sales.sell(2, notice)` | What only **that call** uses |
+
+With the constructor, the object is **born complete**: nothing can be forgotten, and the attribute can be `final`. With a method, between creating the object and giving it the notice there is a time when it is missing.
+
+</Explica>
+
+<Explica concepto="demasiadas-dependencias">
+
+A constructor with seven parameters is awkward, and that is its advantage: it **shows a problem** that could not be seen with the `new` calls inside. Almost always, the class has too many responsibilities. It is fixed by splitting it, not by hiding the parameters.
+
+</Explica>
+
+## Who puts the pieces together
+
+<Explica concepto="raiz-de-composicion">
+
+The `new` calls do not disappear: they are gathered in one place, when the program **starts**, usually in `main` or in a class it calls. It is the **composition root**, the only place that knows the concrete classes.
+
+There, things are put together from the inside out: first whatever needs nobody, and last whatever uses the rest.
+
+</Explica>
+
+```java
+class BoxOffice {
+    private final Sales sales;
+
+    BoxOffice(Sales sales) {
+        this.sales = sales;
+    }
+
+    void serve(int people) {
+        System.out.println("Total: " + sales.sell(people));
+    }
+}
+
+class Cinema {
+    static BoxOffice assemble() {
+        Notice notice = new PhoneNotice();
+        Sales sales = new Sales(notice);
+        return new BoxOffice(sales);
+    }
+}
+
+Cinema.assemble().serve(3);
+```
+
+```text
+To phone: 27 €
+Total: 27
+```
+
+<Diagrama nombre="tema-15/montaje" />
+
+Only `Cinema` has an arrow to `PhoneNotice`. To change the notice, that class is touched and no other.
+
+Not everything is injected. A `Price`, a date or a list of one's own are created where they are needed. What is injected is what **does a job** and may change or get in the way of a test.
+
+<Explica concepto="contenedor-de-inyeccion">
+
+A **container** is a framework that puts the objects together by itself. It is told which class fulfils each interface, it looks at the parameters of the constructors and creates whatever is needed, in order.
+
+It is worth it in large programs. In exchange, the assembly can no longer be read in the code, and some mistakes only appear on starting. In a small program, doing it **by hand**, as above, is enough.
+
+</Explica>
+
+<Explica concepto="ciclo-de-vida-de-los-objetos">
+
+When putting things together we have to decide **how many** objects of each class are created:
+
+- **One for all** (shared): what keeps nothing belonging to anybody, such as a notice or a calculation.
+- **One each time**, or one for each request: what keeps somebody's data, such as a shopping basket.
+
+Sharing one that keeps a user's data mixes it with another user's. And a shared object must not have a short-lived one inside: it keeps it for ever.
+
+"One for all" is achieved by creating one and injecting it. The singleton pattern is not needed.
+
+</Explica>
+
+## What looks like injection and is not
+
+<Explica concepto="localizador-de-servicios">
+
+A **service locator** is an object that is asked for the others: `Locator.getService(Notice.class)`. The class no longer does the `new`, but it **goes to look for** what it needs.
+
+The problem is that it **cannot be seen from outside**: the constructor is empty, and the mistake appears when it is already running. With injection, the compiler says what is missing. That is why many consider it an antipattern.
+
+</Explica>
+
+## Testing with fake objects
+
+<Explica concepto="doble-de-prueba">
+
+A **test double** takes the place of a real object while another one is being tested. The most used ones:
+
+- The one that **answers what it has been told** (*stub*): "say that 3 seats are left".
+- The one that **writes down what it is asked** (*spy*), to check it afterwards.
+- The one that **really works, but simplified** (*fake*): an in-memory store.
+
+With injection, passing the double to the constructor is enough.
+
+</Explica>
+
+```java
+class RecordedNotice implements Notice {
+    final List<String> texts = new ArrayList<>();
+
+    public void send(String text) {
+        texts.add(text);
+    }
+}
+
+RecordedNotice notice = new RecordedNotice();
+Sales sales = new Sales(notice);
+System.out.println(sales.sell(2) == 18);
+System.out.println(notice.texts);
+```
+
+```text
+true
+[18 €]
+```
+
+The test sends nothing to anybody and checks two things: the total and the notice.

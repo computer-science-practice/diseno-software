@@ -1,0 +1,9 @@
+nombre: { es: "Raíz de composición", en: "Composition root" }
+tipo: definicion
+definicion:
+  es: "Único sitio, al arrancar el programa, donde se crean los objetos y se unen unos con otros."
+  en: "Only place, on starting the program, where the objects are created and joined to one another."
+ejemplo:
+  es: "En main: el aviso, luego las ventas y luego la taquilla."
+  en: "In main: the notice, then the sales and then the box office."
+relacionados: [inyeccion-de-dependencias, contenedor-de-inyeccion, factoria-simple]

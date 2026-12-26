@@ -1,0 +1,9 @@
+nombre: { es: "Inyección e inversión de dependencias", en: "Injection and inversion of dependencies" }
+tipo: regla
+definicion:
+  es: "La inversión es un principio (depender de una abstracción); la inyección, una técnica (recibir el objeto desde fuera)."
+  en: "Inversion is a principle (depending on an abstraction); injection, a technique (receiving the object from outside)."
+ejemplo:
+  es: "Recibir una clase concreta por el constructor es inyección sin inversión."
+  en: "Receiving a concrete class through the constructor is injection without inversion."
+relacionados: [inyeccion-de-dependencias, inversion-de-dependencias]

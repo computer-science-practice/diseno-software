@@ -1,0 +1,12 @@
+nombre: { es: "Inyección de dependencias", en: "Dependency injection" }
+tipo: definicion
+definicion:
+  es: "Dar a un objeto, desde fuera, los objetos con los que trabaja, en lugar de que él los cree o los busque."
+  en: "Giving an object, from outside, the objects it works with, instead of it creating them or looking for them."
+ejemplo:
+  es: "new Ventas(new AvisoMovil())"
+  en: "new Sales(new PhoneNotice())"
+relacionados: [formas-de-inyectar, inyeccion-e-inversion, raiz-de-composicion, new-y-acoplamiento]
+errores:
+  - es: "Usar una interfaz y seguir haciendo el new dentro."
+    en: "Using an interface and still doing the new inside."

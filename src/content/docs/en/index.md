@@ -59,7 +59,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 13. [Layered architecture](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. [Model, view and controller](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
-15. Dependency injection
+15. [Dependency injection](temario/tema-15/) · [summary](resumen/tema-15/) · [exercises](ejercicios/tema-15/) · [exam](ejercicios/tema-15/examen/)
 16. Saving objects: repositories and persistence
 17. A complete case
 

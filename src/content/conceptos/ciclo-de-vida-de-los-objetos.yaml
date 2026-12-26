@@ -1,0 +1,9 @@
+nombre: { es: "Cuántos objetos se crean", en: "How many objects are created" }
+tipo: regla
+definicion:
+  es: "Uno compartido si no guarda datos de nadie; uno por petición o cada vez si los guarda."
+  en: "A shared one if it keeps nobody's data; one for each request or each time if it does."
+ejemplo:
+  es: "Un cálculo de precios se comparte; una cesta, no."
+  en: "A price calculation is shared; a basket is not."
+relacionados: [contenedor-de-inyeccion, instancia-unica, problemas-de-la-instancia-unica]

@@ -33,6 +33,6 @@ A full explanation of each topic in the subject.
 
 13. [Layered architecture](tema-13/)
 14. [Model, view and controller](tema-14/)
-15. Dependency injection
+15. [Dependency injection](tema-15/)
 16. Saving objects: repositories and persistence
 17. A complete case

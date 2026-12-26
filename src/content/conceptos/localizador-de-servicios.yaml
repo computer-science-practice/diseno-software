@@ -1,0 +1,9 @@
+nombre: { es: "Localizador de servicios", en: "Service locator" }
+tipo: definicion
+definicion:
+  es: "Objeto al que las clases piden lo que necesitan. Evita el new, pero esconde las dependencias."
+  en: "Object that classes ask for what they need. It avoids the new, but hides the dependencies."
+ejemplo:
+  es: "Un constructor vacío y, dentro, una llamada al localizador."
+  en: "An empty constructor and, inside, a call to the locator."
+relacionados: [inyeccion-de-dependencias, antipatron]

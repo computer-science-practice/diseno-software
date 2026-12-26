@@ -1,0 +1,50 @@
+entidades:
+  Ventas:
+    nombre: Ventas|Sales
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+vender(entradas: int): int|+sell(tickets: int): int'
+  Aviso:
+    nombre: Aviso|Notice
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+enviar(texto: String): void|+send(text: String): void'
+    estereotipo: interface
+  Cine:
+    nombre: Cine|Cinema
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - texto: '+montar(): Taquilla|+assemble(): BoxOffice'
+      estatico: true
+  AvisoMovil:
+    nombre: AvisoMovil|PhoneNotice
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+enviar(texto: String): void|+send(text: String): void'
+relaciones:
+- de: Ventas
+  a: Aviso
+  flecha: a
+- de: Cine
+  a: Ventas
+  tipo: dependencia
+- de: Cine
+  a: AvisoMovil
+  tipo: dependencia
+jerarquias:
+- general: Aviso
+  especificas:
+  - AvisoMovil
+  realizacion: true

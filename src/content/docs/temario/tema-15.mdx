@@ -1,0 +1,207 @@
+---
+title: 'Tema 15. Inyección de dependencias'
+description: 'Cómo recibe un objeto lo que necesita en lugar de crearlo: inyección por constructor, por método y por parámetro, el sitio donde se monta todo, los contenedores, el localizador de servicios y las pruebas con objetos de mentira.'
+sidebar:
+  label: '15. Inyección de dependencias'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Una clase que usa una interfaz, pero crea ella misma el objeto que la cumple, **sigue atada** a la clase concreta. Falta un paso: que otro se lo dé.
+
+## Recibir en lugar de crear
+
+<Explica concepto="inyeccion-de-dependencias">
+
+**Inyectar una dependencia** es darle a un objeto, **desde fuera**, los objetos con los que trabaja, en lugar de que él los cree o los busque.
+
+| | Quién hace el `new` | De qué depende la clase |
+|---|---|---|
+| Sin inyección | La propia clase | De la interfaz **y** de la clase concreta |
+| Con inyección | Otro | Solo de la interfaz |
+
+**Consecuencias:** la clase se puede usar con otro objeto sin tocarla, y se puede probar sola. A cambio, alguien tiene que montar las piezas.
+
+</Explica>
+
+Las ventas del cine mandan un aviso al terminar. En las pruebas no queremos mandar mensajes de verdad:
+
+```java
+interface Aviso {
+    void enviar(String texto);
+}
+
+class AvisoMovil implements Aviso {
+    public void enviar(String texto) {
+        System.out.println("Al movil: " + texto);
+    }
+}
+
+class Ventas {
+    private final Aviso aviso;
+
+    Ventas(Aviso aviso) {
+        this.aviso = aviso;
+    }
+
+    int vender(int entradas) {
+        int total = entradas * 9;
+        aviso.enviar(total + " €");
+        return total;
+    }
+}
+
+Ventas ventas = new Ventas(new AvisoMovil());
+ventas.vender(2);
+```
+
+```text
+Al movil: 18 €
+```
+
+`Ventas` no contiene ningún `new`. Quien la crea elige el aviso.
+
+<Explica concepto="inyeccion-e-inversion">
+
+Son dos ideas distintas que suelen ir juntas:
+
+- La **inversión** de dependencias es un **principio**: depender de una abstracción.
+- La **inyección** es una **técnica**: recibir el objeto desde fuera.
+
+Se puede inyectar una clase concreta (hay inyección, pero no inversión), y se puede depender de una interfaz y hacer el `new` dentro (la inversión se queda a medias).
+
+</Explica>
+
+## Tres maneras de inyectar
+
+<Explica concepto="formas-de-inyectar">
+
+| Por | Cómo | Cuándo |
+|---|---|---|
+| **Constructor** | `new Ventas(aviso)` | Lo que hace falta **siempre**. Es la habitual |
+| **Método** (*setter*) | `ventas.ponerAviso(aviso)` | Lo **opcional**, o lo que cambia en marcha |
+| **Parámetro** | `ventas.vender(2, aviso)` | Lo que solo usa **esa llamada** |
+
+Con el constructor, el objeto **nace completo**: no se puede olvidar nada, y el atributo puede ser `final`. Con un método, entre crear el objeto y darle el aviso hay un rato en que le falta.
+
+</Explica>
+
+<Explica concepto="demasiadas-dependencias">
+
+Un constructor con siete parámetros es incómodo, y esa es su ventaja: **enseña un problema** que con los `new` dentro no se veía. Casi siempre, la clase tiene demasiadas responsabilidades. Se arregla dividiéndola, no escondiendo los parámetros.
+
+</Explica>
+
+## Quién monta las piezas
+
+<Explica concepto="raiz-de-composicion">
+
+Los `new` no desaparecen: se juntan en un sitio, al **arrancar** el programa, normalmente en `main` o en una clase a la que llama. Es la **raíz de composición**, el único lugar que conoce las clases concretas.
+
+Ahí se monta de dentro hacia fuera: primero lo que no necesita a nadie, y al final lo que usa a los demás.
+
+</Explica>
+
+```java
+class Taquilla {
+    private final Ventas ventas;
+
+    Taquilla(Ventas ventas) {
+        this.ventas = ventas;
+    }
+
+    void atender(int personas) {
+        System.out.println("Total: " + ventas.vender(personas));
+    }
+}
+
+class Cine {
+    static Taquilla montar() {
+        Aviso aviso = new AvisoMovil();
+        Ventas ventas = new Ventas(aviso);
+        return new Taquilla(ventas);
+    }
+}
+
+Cine.montar().atender(3);
+```
+
+```text
+Al movil: 27 €
+Total: 27
+```
+
+<Diagrama nombre="tema-15/montaje" />
+
+Solo `Cine` tiene una flecha hacia `AvisoMovil`. Para cambiar de aviso se toca esa clase y ninguna más.
+
+No todo se inyecta. Un `Precio`, una fecha o una lista propia se crean donde hacen falta. Se inyecta lo que **hace un trabajo** y puede cambiar o estorbar en una prueba.
+
+<Explica concepto="contenedor-de-inyeccion">
+
+Un **contenedor** es un framework que monta los objetos solo. Se le dice qué clase cumple cada interfaz, mira los parámetros de los constructores y crea lo que haga falta, en orden.
+
+Compensa en programas grandes. A cambio, el montaje ya no se lee en el código, y algunos errores solo aparecen al arrancar. En un programa pequeño basta con hacerlo **a mano**, como arriba.
+
+</Explica>
+
+<Explica concepto="ciclo-de-vida-de-los-objetos">
+
+Al montar hay que decidir **cuántos** objetos se crean de cada clase:
+
+- **Uno para todos** (compartido): lo que no guarda nada de nadie, como un aviso o un cálculo.
+- **Uno cada vez**, o uno por petición: lo que guarda datos de alguien, como una cesta de la compra.
+
+Compartir uno que guarda datos de un usuario los mezcla con los de otro. Y un objeto compartido no debe tener dentro uno de corta vida: se lo queda para siempre.
+
+"Uno para todos" se consigue creando uno e inyectándolo. No hace falta el patrón instancia única.
+
+</Explica>
+
+## Lo que parece inyección y no lo es
+
+<Explica concepto="localizador-de-servicios">
+
+Un **localizador de servicios** es un objeto al que se le piden los demás: `Localizador.dame(Aviso.class)`. La clase ya no hace el `new`, pero **va a buscar** lo que necesita.
+
+El problema es que **no se ve desde fuera**: el constructor está vacío, y el error aparece cuando ya está en marcha. Con inyección, lo que falta lo dice el compilador. Por eso muchos lo consideran un antipatrón.
+
+</Explica>
+
+## Probar con objetos de mentira
+
+<Explica concepto="doble-de-prueba">
+
+Un **doble de prueba** ocupa el lugar de un objeto real mientras se prueba otro. Los más usados:
+
+- El que **contesta lo que se le ha dicho** (*stub*): "di que quedan 3 butacas".
+- El que **apunta lo que le piden** (*spy*), para comprobarlo después.
+- El que **funciona de verdad, pero simplificado** (*fake*): un almacén en memoria.
+
+Con inyección basta con pasar el doble al constructor.
+
+</Explica>
+
+```java
+class AvisoApuntado implements Aviso {
+    final List<String> textos = new ArrayList<>();
+
+    public void enviar(String texto) {
+        textos.add(texto);
+    }
+}
+
+AvisoApuntado aviso = new AvisoApuntado();
+Ventas ventas = new Ventas(aviso);
+System.out.println(ventas.vender(2) == 18);
+System.out.println(aviso.textos);
+```
+
+```text
+true
+[18 €]
+```
+
+La prueba no manda nada a nadie y comprueba dos cosas: el total y el aviso.

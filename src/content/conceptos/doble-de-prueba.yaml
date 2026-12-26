@@ -1,0 +1,10 @@
+nombre: { es: "Doble de prueba", en: "Test double" }
+tipo: definicion
+definicion:
+  es: "Objeto que ocupa el lugar de otro real durante una prueba: contesta lo que se le dice, apunta lo que le piden o hace lo mismo de forma simplificada."
+  en: "Object that takes the place of a real one during a test: it answers what it is told, writes down what it is asked or does the same in a simplified way."
+ejemplo:
+  es: "AvisoApuntado guarda los textos en una lista en lugar de enviarlos."
+  en: "RecordedNotice keeps the texts in a list instead of sending them."
+alias: { es: ["Stub", "spy", "fake"], en: ["Stub", "spy", "fake"] }
+relacionados: [inyeccion-de-dependencias]

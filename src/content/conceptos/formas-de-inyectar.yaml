@@ -1,0 +1,10 @@
+nombre: { es: "Formas de inyectar", en: "Ways of injecting" }
+tipo: teorema
+definicion:
+  es: "Por constructor (lo que hace falta siempre), por método (lo opcional o cambiante) y por parámetro (lo de una sola llamada)."
+  en: "Through the constructor (what is always needed), through a method (what is optional or changes) and through a parameter (what a single call needs)."
+ejemplo:
+  es: "Con el constructor, el atributo puede ser final."
+  en: "With the constructor, the attribute can be final."
+alias: { es: ["Inyección por constructor", "inyección por setter"], en: ["Constructor injection", "setter injection"] }
+relacionados: [inyeccion-de-dependencias, demasiadas-dependencias]
