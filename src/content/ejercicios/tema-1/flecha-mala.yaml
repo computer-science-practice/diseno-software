@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- medir-dependencias
+enunciado:
+  es: '`Dinero` lo usan veinte clases. Se le quiere añadir un método que use `PantallaWeb`, que cambia
+    cada semana. ¿Por qué es mala idea?'
+  en: '`Money` is used by twenty classes. Someone wants to add a method that uses `WebScreen`, which changes
+    every week. Why is it a bad idea?'
+opciones:
+- texto:
+    es: La inestabilidad de `Dinero` bajaría hasta cero
+    en: The instability of `Money` would fall to zero
+  porque:
+    es: 'Al contrario: tendría una dependencia saliente más.'
+    en: 'On the contrary: it would have one more outgoing dependency.'
+- texto:
+    es: Java no deja que una clase pequeña use una más grande
+    en: Java does not let a small class use a larger one
+  porque:
+    es: No hay ninguna regla así.
+    en: There is no such rule.
+- texto:
+    es: Una clase con muchos usuarios ya no puede tener más métodos
+    en: A class with many users can have no more methods
+  porque:
+    es: Puede tenerlos si no añaden dependencias malas.
+    en: It can if they add no bad dependencies.
+- texto:
+    es: Lo estable pasaría a depender de lo que cambia a menudo
+    en: The stable would come to depend on what changes often
+  correcta: true
+  porque:
+    es: Cada cambio de la pantalla podría llegar a veinte clases.
+    en: Every change of the screen could reach twenty classes.
+pistas:
+- es: ¿Hacia dónde conviene que vayan las flechas?
+  en: Which way should the arrows go?
+explicacion:
+  es: 'Las flechas, [[medir-dependencias|hacia lo estable]]: la pantalla puede usar `Dinero`, pero no
+    al revés.'
+  en: 'Arrows, [[medir-dependencias|towards the stable]]: the screen may use `Money`, but not the other
+    way round.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-circular
+enunciado:
+  es: '`A` depende de `B` y `B` depende de `A`. ¿Qué consecuencia tiene?'
+  en: '`A` depends on `B` and `B` depends on `A`. What is the consequence?'
+opciones:
+- texto:
+    es: El programa entra en un bucle infinito al arrancar
+    en: The program enters an infinite loop when it starts
+  porque:
+    es: Conocerse no es llamarse sin parar.
+    en: Knowing each other is not calling each other non-stop.
+- texto:
+    es: Java no compila dos clases que se nombran la una a la otra
+    en: Java does not compile two classes that name each other
+  porque:
+    es: 'Sí las compila: el problema es de diseño.'
+    en: 'It does compile them: the problem is one of design.'
+- texto:
+    es: No se puede probar ni reutilizar una sin la otra
+    en: Neither can be tested or reused without the other
+  correcta: true
+  porque:
+    es: En la práctica son un solo módulo.
+    en: In practice they are a single module.
+- texto:
+    es: Se gasta el doble de memoria en cada objeto
+    en: Twice as much memory is spent on each object
+  porque:
+    es: No tiene que ver con la memoria.
+    en: It has nothing to do with memory.
+pistas:
+- es: Intenta llevarte solo `A` a otro programa.
+  en: Try taking only `A` to another program.
+explicacion:
+  es: Por eso conviene romper el [[dependencia-circular|círculo]].
+  en: That is why it is best to break the [[dependencia-circular|circle]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acoplamiento
+- cohesion
+enunciado:
+  es: Un `GestorCine` vende entradas, manda correos y guarda las butacas. ¿Qué reparto baja el acoplamiento
+    y sube la cohesión?
+  en: A `CinemaManager` sells tickets, sends emails and keeps the seats. Which split lowers coupling and
+    raises cohesion?
+opciones:
+- texto:
+    es: Una clase por método, y una variable global con las butacas
+    en: One class per method, and a global variable with the seats
+  porque:
+    es: Acoplamiento común entre todas.
+    en: Common coupling among all of them.
+- texto:
+    es: '`Taquilla`, `Correo` y `Sala`; cada una conoce a las otras dos'
+    en: '`BoxOffice`, `Email` and `Room`; each one knows the other two'
+  porque:
+    es: Seis flechas y tres círculos.
+    en: Six arrows and three circles.
+- texto:
+    es: '`Taquilla`, `Correo` y `Sala`; solo `Taquilla` conoce a las otras'
+    en: '`BoxOffice`, `Email` and `Room`; only `BoxOffice` knows the others'
+  correcta: true
+  porque:
+    es: Un trabajo cada una y dos flechas en total.
+    en: One job each and two arrows in total.
+- texto:
+    es: '`Parte1` y `Parte2`, con la mitad de los métodos cada una'
+    en: '`Part1` and `Part2`, with half of the methods each'
+  porque:
+    es: Partir por la mitad no agrupa por trabajo.
+    en: Splitting in half does not group by job.
+pistas:
+- es: Cuenta los trabajos de cada clase y las flechas entre ellas.
+  en: Count the jobs of each class and the arrows between them.
+explicacion:
+  es: Quien solo quiera las butacas ya no arrastra el servidor de correo ([[acoplamiento]], [[cohesion|cohesión]]).
+  en: Whoever only wants the seats no longer drags along the email server ([[acoplamiento|coupling]],
+    [[cohesion]]).

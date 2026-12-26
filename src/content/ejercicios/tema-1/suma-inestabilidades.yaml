@@ -1,0 +1,73 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- medir-dependencias
+enunciado:
+  es: ¿Cuál es la inestabilidad de `Ventas`?
+  en: What is the instability of `Sales`?
+figura:
+  diagrama:
+    entidades:
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 0.0
+      Ventas:
+        nombre: Ventas|Sales
+        en:
+        - 1.0
+        - 0.0
+      Informe:
+        nombre: Informe|Report
+        en:
+        - 2.0
+        - 0.0
+      Tarifas:
+        nombre: Tarifas|Rates
+        en:
+        - 0.0
+        - 1.0
+      Dinero:
+        nombre: Dinero|Money
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Web
+      a: Ventas
+      tipo: dependencia
+    - de: Informe
+      a: Ventas
+      tipo: dependencia
+    - de: Informe
+      a: Dinero
+      tipo: dependencia
+    - de: Web
+      a: Tarifas
+      tipo: dependencia
+    - de: Ventas
+      a: Tarifas
+      tipo: dependencia
+    - de: Ventas
+      a: Dinero
+      tipo: dependencia
+    - de: Tarifas
+      a: Dinero
+      tipo: dependencia
+respuestas:
+  es:
+  - 0,5
+  - 1/2
+  - 2/4
+  en:
+  - 0,5
+  - '0.5'
+  - 1/2
+  - 2/4
+pistas:
+- es: Cuenta solo las flechas que tocan `Ventas`.
+  en: Count only the arrows that touch `Sales`.
+explicacion:
+  es: 'Entran 2 (`Web`, `Informe`) y salen 2 (`Tarifas`, `Dinero`): 2/4 = 0,5 ([[medir-dependencias|inestabilidad]]).'
+  en: '2 come in (`Web`, `Report`) and 2 go out (`Rates`, `Money`): 2/4 = 0,5 ([[medir-dependencias|instability]]).'

@@ -1,0 +1,16 @@
+---
+title: Exercises
+description: Interactive exercises for Software Design.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Almost all of them start from a case, a diagram or a Java program:
+which principle is broken, which pattern fits, what the program prints or what would have to change. Only the essential part of the programs is
+shown: the `import` lines are missing, and the loose statements at the end are those of `main`. When an option is what a program prints, a
+slash (" / ") separates the lines.
+
+## Principles
+
+1. [What good design is: coupling and cohesion](tema-1/) · [exam](tema-1/examen/)

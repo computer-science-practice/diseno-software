@@ -1,0 +1,72 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acoplamiento
+enunciado:
+  es: Según el diagrama, ¿qué clases conoce `Taquilla`?
+  en: According to the diagram, which classes does `BoxOffice` know?
+figura:
+  diagrama:
+    entidades:
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 0.0
+      Taquilla:
+        nombre: Taquilla|BoxOffice
+        en:
+        - 1.0
+        - 0.0
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 2.0
+        - 0.0
+      Impresora:
+        nombre: Impresora|Printer
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Web
+      a: Taquilla
+      tipo: dependencia
+    - de: Taquilla
+      a: Sala
+      tipo: dependencia
+    - de: Taquilla
+      a: Impresora
+      tipo: dependencia
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Tiene dos flechas de salida.
+    en: It has two outgoing arrows.
+- texto:
+    es: '`Web`, `Sala` e `Impresora`'
+    en: '`Web`, `Room` and `Printer`'
+  porque:
+    es: '`Web` la conoce a ella, no al revés.'
+    en: '`Web` knows it, not the other way round.'
+- texto:
+    es: '`Sala` e `Impresora`'
+    en: '`Room` and `Printer`'
+  correcta: true
+  porque:
+    es: Son las flechas que salen de ella.
+    en: Those are the arrows going out of it.
+- texto:
+    es: Solo `Web`
+    en: Only `Web`
+  porque:
+    es: 'Esa flecha entra: es `Web` quien depende.'
+    en: 'That arrow comes in: `Web` is the one that depends.'
+pistas:
+- es: La flecha va de quien depende a quien es usado.
+  en: The arrow goes from the one that depends to the one that is used.
+explicacion:
+  es: El [[acoplamiento]] tiene dirección.
+  en: '[[acoplamiento|Coupling]] has a direction.'

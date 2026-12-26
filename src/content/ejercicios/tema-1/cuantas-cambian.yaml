@@ -1,0 +1,65 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- acoplamiento
+enunciado:
+  es: Se cambia la cabecera de `Tarifas.precio`, que ahora pide también la hora. Quien depende de `Tarifas`
+    es porque llama a ese método. ¿Cuántas clases, **además de** `Tarifas`, hay que tocar seguro?
+  en: The header of `Rates.price` changes, and now it also asks for the time. Whoever depends on `Rates`
+    does so because it calls that method. How many classes, **besides** `Rates`, have to be touched for
+    certain?
+figura:
+  diagrama:
+    entidades:
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 0.0
+      Taquilla:
+        nombre: Taquilla|BoxOffice
+        en:
+        - 1.0
+        - 0.0
+      Informe:
+        nombre: Informe|Report
+        en:
+        - 2.0
+        - 0.0
+      Tarifas:
+        nombre: Tarifas|Rates
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+precio(dia: String): int|+price(day: String): int'
+      Ventas:
+        nombre: Ventas|Sales
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Web
+      a: Tarifas
+      tipo: dependencia
+    - de: Taquilla
+      a: Tarifas
+      tipo: dependencia
+    - de: Informe
+      a: Ventas
+      tipo: dependencia
+    - de: Taquilla
+      a: Ventas
+      tipo: dependencia
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Quien llama a `precio` tiene que pasarle la hora.
+  en: Whoever calls `price` has to pass it the time.
+explicacion:
+  es: '`Web` y `Taquilla`. `Informe` solo conoce `Ventas`, así que no se entera ([[acoplamiento]]).'
+  en: '`Web` and `BoxOffice`. `Report` only knows `Sales`, so it does not notice ([[acoplamiento|coupling]]).'

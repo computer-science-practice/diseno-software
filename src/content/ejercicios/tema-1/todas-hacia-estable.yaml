@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- medir-dependencias
+enunciado:
+  es: 'Las inestabilidades son: Web 1, Ventas 0,5, Tarifas 0,33 y Dinero 0. ¿Qué dependencia **no** va
+    hacia lo estable?'
+  en: 'The instabilities are: Web 1, Sales 0,5, Rates 0,33 and Money 0. Which dependency does **not**
+    go towards the stable?'
+opciones:
+- texto:
+    es: Web → Ventas
+    en: Web → Sales
+  porque:
+    es: 'De 1 a 0,5: bien.'
+    en: 'From 1 to 0,5: good.'
+- texto:
+    es: Ventas → Dinero
+    en: Sales → Money
+  porque:
+    es: 'De 0,5 a 0: bien.'
+    en: 'From 0,5 to 0: good.'
+- texto:
+    es: Web → Tarifas
+    en: Web → Rates
+  porque:
+    es: 'De 1 a 0,33: bien.'
+    en: 'From 1 to 0,33: good.'
+- texto:
+    es: Tarifas → Ventas
+    en: Rates → Sales
+  correcta: true
+  porque:
+    es: 'Va de 0,33 a 0,5: hacia lo más inestable.'
+    en: 'It goes from 0,33 to 0,5: towards the more unstable.'
+pistas:
+- es: La inestabilidad tiene que bajar siguiendo la flecha.
+  en: Instability has to go down following the arrow.
+explicacion:
+  es: Una flecha que sube es candidata a revisarse ([[medir-dependencias]]).
+  en: An arrow that goes up is a candidate for review ([[medir-dependencias|instability]]).

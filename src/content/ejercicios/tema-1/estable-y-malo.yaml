@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- medir-dependencias
+- coste-del-cambio
+enunciado:
+  es: Una clase `Utilidades` con 40 métodos sueltos la usan 60 clases. ¿Por qué preocupa, si su inestabilidad
+    es casi 0?
+  en: A class `Utilities` with 40 loose methods is used by 60 classes. Why is it worrying, if its instability
+    is almost 0?
+opciones:
+- texto:
+    es: 'No preocupa: lo estable es siempre un buen diseño'
+    en: 'It is not worrying: the stable is always a good design'
+  porque:
+    es: Lo estable conviene que sea además cohesionado.
+    en: The stable had better be cohesive too.
+- texto:
+    es: Con inestabilidad 0 nadie la puede usar
+    en: With instability 0 nobody can use it
+  porque:
+    es: 'Al contrario: la usan todos.'
+    en: 'On the contrary: everybody uses it.'
+- texto:
+    es: Tiene muchas razones para cambiar y cambiarla afecta a todos
+    en: It has many reasons to change and changing it affects everybody
+  correcta: true
+  porque:
+    es: Estable quiere decir cara de cambiar, no buena.
+    en: Stable means expensive to change, not good.
+- texto:
+    es: Una clase estable no se puede compilar con otras 60
+    en: A stable class cannot be compiled with 60 others
+  porque:
+    es: No tiene que ver con compilar.
+    en: It has nothing to do with compiling.
+pistas:
+- es: ¿Qué cohesión tiene? ¿Y qué cuesta tocarla?
+  en: What cohesion does it have? And what does touching it cost?
+explicacion:
+  es: Mucha gente dependiendo de algo que cambia por 40 motivos es lo más caro que hay ([[medir-dependencias]],
+    [[coste-del-cambio]]).
+  en: Many people depending on something that changes for 40 reasons is the most expensive thing there
+    is ([[medir-dependencias|instability]], [[coste-del-cambio|cost of change]]).

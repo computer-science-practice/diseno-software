@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-de-software
+enunciado:
+  es: ¿Cuál de estas decisiones es de **diseño**?
+  en: Which of these decisions is a **design** decision?
+opciones:
+- texto:
+    es: Que el cine abra los lunes a las cuatro de la tarde
+    en: Opening the cinema on Mondays at four in the afternoon
+  porque:
+    es: Es una decisión del negocio.
+    en: It is a business decision.
+- texto:
+    es: Que la taquilla le pregunte a la sala si una butaca está libre
+    en: Having the box office ask the room whether a seat is free
+  correcta: true
+  porque:
+    es: Decide qué pieza hace qué y quién llama a quién.
+    en: It decides which piece does what and who calls whom.
+- texto:
+    es: Que el bucle de las butacas empiece en cero y no en uno
+    en: Making the loop over the seats start at zero and not at one
+  porque:
+    es: Es un detalle de implementación.
+    en: It is an implementation detail.
+- texto:
+    es: Que los menores de doce años tengan una tarifa reducida
+    en: Giving children under twelve a reduced rate
+  porque:
+    es: 'Es una regla del cine: la descubre el análisis.'
+    en: 'It is a rule of the cinema: analysis finds it out.'
+pistas:
+- es: El diseño reparte el trabajo entre las piezas del programa.
+  en: Design shares out the work among the pieces of the program.
+explicacion:
+  es: El análisis estudia el problema, el [[diseno-de-software|diseño]] decide las piezas y la implementación
+    las escribe.
+  en: Analysis studies the problem, [[diseno-de-software|design]] decides the pieces and implementation
+    writes them.

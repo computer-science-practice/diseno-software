@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ocultacion-de-informacion
+enunciado:
+  es: '`Tarifas` deja de leer los precios de un archivo y los pide por internet. Su método `precio(dia)`
+    no cambia. En un diseño que oculta bien la información, ¿qué más hay que tocar?'
+  en: '`Rates` stops reading the prices from a file and asks for them over the internet. Its method `price(day)`
+    does not change. In a design that hides information well, what else has to be touched?'
+opciones:
+- texto:
+    es: Las clases que muestran el precio en pantalla
+    en: The classes that show the price on screen
+  porque:
+    es: Reciben el mismo número.
+    en: They receive the same number.
+- texto:
+    es: Nada, porque nadie sabía de dónde salían
+    en: Nothing, because nobody knew where they came from
+  correcta: true
+  porque:
+    es: El origen de los precios era la decisión escondida.
+    en: The origin of the prices was the hidden decision.
+- texto:
+    es: El archivo, para que lo lea la web
+    en: The file, so that the web reads it
+  porque:
+    es: El archivo deja de hacer falta.
+    en: The file is no longer needed.
+- texto:
+    es: Todas las clases que llaman a `precio`
+    en: All the classes that call `price`
+  porque:
+    es: Siguen llamándolo igual.
+    en: They keep calling it the same way.
+pistas:
+- es: ¿Quién dependía del archivo?
+  en: Who depended on the file?
+explicacion:
+  es: 'Es la prueba de que un módulo [[ocultacion-de-informacion|esconde]] bien una decisión: cambiarla
+    no sale de él.'
+  en: 'That is the test that a module [[ocultacion-de-informacion|hides]] a decision well: changing it
+    does not leave the module.'

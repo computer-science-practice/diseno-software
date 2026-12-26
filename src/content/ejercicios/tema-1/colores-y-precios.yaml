@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- separacion-de-intereses
+enunciado:
+  es: Para cambiar el color de los botones de la web hay que abrir la clase que calcula los precios. ¿Qué
+    falta?
+  en: To change the colour of the web buttons, the class that computes the prices has to be opened. What
+    is missing?
+opciones:
+- texto:
+    es: Una variable global con el color
+    en: A global variable with the colour
+  porque:
+    es: Añade acoplamiento común.
+    en: It adds common coupling.
+- texto:
+    es: Separar los intereses
+    en: Separating the concerns
+  correcta: true
+  porque:
+    es: La pantalla y las reglas de precio están mezcladas.
+    en: The screen and the pricing rules are mixed.
+- texto:
+    es: Más comentarios en el código
+    en: More comments in the code
+  porque:
+    es: Explicarían la mezcla, no la quitarían.
+    en: They would explain the mixture, not remove it.
+- texto:
+    es: Juntar todo en una sola clase
+    en: Putting everything in one class
+  porque:
+    es: Es lo contrario.
+    en: It is the opposite.
+pistas:
+- es: Son dos temas distintos en un mismo sitio.
+  en: They are two different matters in the same place.
+explicacion:
+  es: 'Cada tema, en su sitio: [[separacion-de-intereses]].'
+  en: 'Each matter, in its place: [[separacion-de-intereses|separation of concerns]].'

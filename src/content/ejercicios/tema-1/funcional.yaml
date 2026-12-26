@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-cohesion
+enunciado:
+  es: ¿Qué tipo de cohesión es la mejor?
+  en: Which type of cohesion is the best?
+opciones:
+- texto:
+    es: Lógica
+    en: Logical
+  porque:
+    es: Se parecen, pero no colaboran.
+    en: They are alike, but do not work together.
+- texto:
+    es: Casual
+    en: Coincidental
+  porque:
+    es: Es la peor.
+    en: It is the worst.
+- texto:
+    es: Funcional
+    en: Functional
+  correcta: true
+  porque:
+    es: Todo contribuye a una sola tarea.
+    en: Everything contributes to a single task.
+- texto:
+    es: Temporal
+    en: Temporal
+  porque:
+    es: Solo coinciden en el momento.
+    en: They only coincide in time.
+pistas:
+- es: Es la de una clase con un solo trabajo.
+  en: It is that of a class with a single job.
+explicacion:
+  es: Las cosas están juntas porque entre todas cumplen una tarea ([[tipos-de-cohesion]]).
+  en: Things are together because between them they fulfil one task ([[tipos-de-cohesion|types of cohesion]]).

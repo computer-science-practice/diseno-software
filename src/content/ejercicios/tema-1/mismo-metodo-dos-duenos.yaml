@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cohesion
+- separacion-de-intereses
+enunciado:
+  es: Contabilidad pide cambiar cómo se redondean los importes en `Empleado`, y al hacerlo cambia también
+    el informe de horas de recursos humanos, que usaba el mismo método. ¿Qué dice esto de `Empleado`?
+  en: Accounting asks to change how amounts are rounded in `Employee`, and doing so also changes the human
+    resources report of hours, which used the same method. What does this say about `Employee`?
+opciones:
+- texto:
+    es: Que le falta un método público que redondee para los dos
+    en: That it lacks a public method that rounds for both
+  porque:
+    es: Ya lo compartían, y ese era el problema.
+    en: They already shared it, and that was the problem.
+- texto:
+    es: Que los informes no pueden usar nunca las clases del programa
+    en: That reports can never use the classes of the program
+  porque:
+    es: Pueden, si cada uno depende de lo suyo.
+    en: They can, if each one depends on its own.
+- texto:
+    es: Que tiene demasiados atributos para una sola pantalla
+    en: That it has too many attributes for a single screen
+  porque:
+    es: El caso no habla de atributos ni de pantallas.
+    en: The case is not about attributes or screens.
+- texto:
+    es: Que sirve a dos departamentos con razones distintas para cambiar
+    en: That it serves two departments with different reasons to change
+  correcta: true
+  porque:
+    es: Son dos intereses en una clase.
+    en: They are two concerns in one class.
+pistas:
+- es: ¿Quién pidió el cambio y a quién le afectó?
+  en: Who asked for the change and who was affected?
+explicacion:
+  es: Lo que cambia por razones distintas, mejor separado ([[separacion-de-intereses]], [[cohesion|cohesión]]).
+  en: What changes for different reasons is better apart ([[separacion-de-intereses|separation of concerns]],
+    [[cohesion]]).

@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medir-dependencias
+enunciado:
+  es: '¿Verdadero o falso? Un módulo con inestabilidad 0 es estable: muchos dependen de él y él, de nadie.'
+  en: 'True or false? A module with instability 0 is stable: many depend on it and it depends on nobody.'
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: El numerador son las dependencias salientes.
+  en: The numerator is the outgoing dependencies.
+explicacion:
+  es: Sin dependencias salientes, nada lo obliga a cambiar; y cambiarlo afecta a quienes lo usan ([[medir-dependencias]]).
+  en: With no outgoing dependencies, nothing forces it to change; and changing it affects those that use
+    it ([[medir-dependencias|instability]]).

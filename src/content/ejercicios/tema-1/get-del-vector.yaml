@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- ocultacion-de-informacion
+enunciado:
+  es: ¿Qué escribe este programa, y qué enseña sobre `private`?
+  en: What does this program print, and what does it teach about `private`?
+figura:
+  java:
+    es: "class Sala {\n    private boolean[] ocupadas = new boolean[3];\n\n    boolean[] getOcupadas()\
+      \ {\n        return ocupadas;\n    }\n\n    int libres() {\n        int n = 0;\n        for (boolean\
+      \ o : ocupadas) {\n            if (!o) {\n                n++;\n            }\n        }\n     \
+      \   return n;\n    }\n}\n\nSala sala = new Sala();\nsala.getOcupadas()[0] = true;\nSystem.out.println(sala.libres());\n"
+    en: "class Room {\n    private boolean[] taken = new boolean[3];\n\n    boolean[] getTaken() {\n \
+      \       return taken;\n    }\n\n    int free() {\n        int n = 0;\n        for (boolean o : taken)\
+      \ {\n            if (!o) {\n                n++;\n            }\n        }\n        return n;\n\
+      \    }\n}\n\nRoom room = new Room();\nroom.getTaken()[0] = true;\nSystem.out.println(room.free());"
+opciones:
+- texto:
+    es: '`3`'
+    en: '`3`'
+  porque:
+    es: Sería así si `getOcupadas` devolviera una copia.
+    en: It would be so if `getTaken` returned a copy.
+- texto:
+    es: 'No compila: `ocupadas` es privado'
+    en: 'It does not compile: `taken` is private'
+  porque:
+    es: 'No se usa el atributo: se usa lo que devuelve un método.'
+    en: 'The attribute is not used: what a method returns is.'
+- texto:
+    es: '`1`'
+    en: '`1`'
+  porque:
+    es: Solo se ha marcado una butaca.
+    en: Only one seat has been marked.
+- texto:
+    es: '`2`'
+    en: '`2`'
+  correcta: true
+  porque:
+    es: El `get` ha entregado el vector de verdad, y se ha cambiado desde fuera.
+    en: The `get` handed over the real array, and it was changed from outside.
+pistas:
+- es: El método devuelve el mismo vector, no una copia.
+  en: The method returns the same array, not a copy.
+explicacion:
+  es: 'El atributo es privado, pero la decisión ya no está [[ocultacion-de-informacion|oculta]]: quien
+    use `getOcupadas` depende de que sea un vector y lo puede cambiar.'
+  en: 'The attribute is private, but the decision is no longer [[ocultacion-de-informacion|hidden]]: whoever
+    uses `getTaken` depends on it being an array and may change it.'

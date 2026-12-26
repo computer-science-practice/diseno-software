@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acoplamiento
+enunciado:
+  es: ¿Qué mide el acoplamiento?
+  en: What does coupling measure?
+opciones:
+- texto:
+    es: Cuánto va junto lo de dentro de un módulo
+    en: How much what is inside a module belongs together
+  porque:
+    es: Eso es la cohesión.
+    en: That is cohesion.
+- texto:
+    es: Cuántas líneas tiene un módulo
+    en: How many lines a module has
+  porque:
+    es: Un módulo corto puede depender de muchos.
+    en: A short module may depend on many.
+- texto:
+    es: Cuánto depende un módulo de otro
+    en: How much one module depends on another
+  correcta: true
+  porque:
+    es: Si uno cambia, quizá haya que cambiar el otro.
+    en: If one changes, the other may have to change.
+- texto:
+    es: Cuánto tarda en ejecutarse un módulo
+    en: How long a module takes to run
+  porque:
+    es: Eso es el rendimiento.
+    en: That is performance.
+pistas:
+- es: Son las flechas del diagrama.
+  en: It is the arrows in the diagram.
+explicacion:
+  es: Se busca poco [[acoplamiento]].
+  en: We want little [[acoplamiento|coupling]].

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- cohesion
+enunciado:
+  es: En esta clase, `ocupar` y `libres` usan `butacas`, y `precio` y `subir` usan `tarifa`. ¿Qué indica?
+  en: In this class, `occupy` and `free` use `seats`, and `price` and `raise` use `rate`. What does it
+    show?
+figura:
+  diagrama:
+    entidades:
+      Sesion:
+        nombre: Sesion|Screening
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-butacas: boolean[]|-seats: boolean[]'
+        - '-tarifa: int|-rate: int'
+        operaciones:
+        - '+ocupar(n: int): boolean|+occupy(n: int): boolean'
+        - '+libres(): int|+free(): int'
+        - '+precio(): int|+price(): int'
+        - '+subir(n: int): void|+raise(n: int): void'
+opciones:
+- texto:
+    es: Que está muy acoplada, porque tiene cuatro métodos
+    en: That it is highly coupled, because it has four methods
+  porque:
+    es: El número de métodos no es acoplamiento.
+    en: The number of methods is not coupling.
+- texto:
+    es: Que falta un método que use los dos atributos a la vez
+    en: That a method using both attributes at once is missing
+  porque:
+    es: No se inventan métodos para disimular.
+    en: Methods are not made up to cover it up.
+- texto:
+    es: Que son dos trabajos y conviene partirla en dos clases
+    en: That there are two jobs and it is best split into two classes
+  correcta: true
+  porque:
+    es: Cada grupo de métodos tiene sus propios atributos.
+    en: Each group of methods has its own attributes.
+- texto:
+    es: Que es muy cohesionada, porque todos los atributos se usan
+    en: That it is very cohesive, because every attribute is used
+  porque:
+    es: Se usan, pero nunca juntos.
+    en: They are used, but never together.
+pistas:
+- es: ¿Algún método usa los dos atributos?
+  en: Does any method use both attributes?
+explicacion:
+  es: Atributos que no se mezclan son una pista de falta de [[cohesion|cohesión]].
+  en: Attributes that do not mix are a clue that [[cohesion]] is missing.

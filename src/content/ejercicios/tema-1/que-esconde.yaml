@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ocultacion-de-informacion
+enunciado:
+  es: '`Tarifas` tiene un método `precio(dia)` y guarda los precios en un `HashMap`. ¿Qué decisión esconde?'
+  en: '`Rates` has a method `price(day)` and keeps the prices in a `HashMap`. Which decision does it hide?'
+opciones:
+- texto:
+    es: Cómo se guardan los precios
+    en: How the prices are kept
+  correcta: true
+  porque:
+    es: Se puede cambiar el mapa por otra cosa sin que nadie se entere.
+    en: The map can be replaced by something else without anybody noticing.
+- texto:
+    es: Quién llama a `precio`
+    en: Who calls `price`
+  porque:
+    es: Eso no lo decide la clase.
+    en: The class does not decide that.
+- texto:
+    es: Que cada día tiene un precio
+    en: That each day has a price
+  porque:
+    es: Eso se ve en la cabecera del método.
+    en: That can be seen in the method header.
+- texto:
+    es: Que se llama `Tarifas`
+    en: That it is called `Rates`
+  porque:
+    es: El nombre lo ve todo el mundo.
+    en: Everybody sees the name.
+pistas:
+- es: ¿Qué se podría cambiar sin tocar las otras clases?
+  en: What could be changed without touching the other classes?
+explicacion:
+  es: Un buen módulo [[ocultacion-de-informacion|esconde una decisión]] que puede cambiar.
+  en: A good module [[ocultacion-de-informacion|hides a decision]] that may change.

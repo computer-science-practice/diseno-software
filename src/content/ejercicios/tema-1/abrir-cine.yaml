@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-cohesion
+enunciado:
+  es: '`AbrirCine` enciende las luces, carga las tarifas y pone la caja a cero. ¿Qué cohesión tiene?'
+  en: '`OpenCinema` turns on the lights, loads the rates and sets the till to zero. Which cohesion does
+    it have?'
+opciones:
+- texto:
+    es: De comunicación
+    en: Communicational
+  porque:
+    es: No usan los mismos datos.
+    en: They do not use the same data.
+- texto:
+    es: Casual
+    en: Coincidental
+  porque:
+    es: 'Algo las une: la hora de abrir.'
+    en: 'Something joins them: opening time.'
+- texto:
+    es: Temporal
+    en: Temporal
+  correcta: true
+  porque:
+    es: Se hace todo en el mismo momento.
+    en: Everything is done at the same moment.
+- texto:
+    es: Funcional
+    en: Functional
+  porque:
+    es: No es una sola tarea.
+    en: It is not a single task.
+pistas:
+- es: ¿Cuándo se hace cada cosa?
+  en: When is each thing done?
+explicacion:
+  es: Conviene que solo llame a otros módulos ([[tipos-de-cohesion]]).
+  en: It is best for it to only call other modules ([[tipos-de-cohesion|types of cohesion]]).

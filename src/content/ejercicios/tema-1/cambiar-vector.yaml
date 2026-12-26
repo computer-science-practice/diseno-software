@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ocultacion-de-informacion
+enunciado:
+  es: En `Sala`, el vector de butacas se cambia por un `HashSet<Integer>` con las ocupadas. ¿Con qué diseño
+    **no** hay que tocar ninguna otra clase?
+  en: In `Room`, the array of seats is replaced by a `HashSet<Integer>` with the taken ones. With which
+    design does **no** other class have to be touched?
+opciones:
+- texto:
+    es: Las demás leen el atributo, que es público
+    en: The others read the attribute, which is public
+  porque:
+    es: Es acoplamiento de contenido.
+    en: That is content coupling.
+- texto:
+    es: Las demás usan `getOcupadas()`, que devuelve el vector
+    en: The others use `getTaken()`, which returns the array
+  porque:
+    es: Todas esperan un vector.
+    en: They all expect an array.
+- texto:
+    es: Las demás heredan de `Sala` y recorren el vector
+    en: The others inherit from `Room` and loop over the array
+  porque:
+    es: Dependen de cómo está hecha por dentro.
+    en: They depend on how it is made inside.
+- texto:
+    es: Las demás solo llaman a `ocupar(int)` y a `libres()`
+    en: The others only call `occupy(int)` and `free()`
+  correcta: true
+  porque:
+    es: Las dos cabeceras siguen igual.
+    en: Both headers stay the same.
+pistas:
+- es: ¿Qué parte de la clase no cambia?
+  en: Which part of the class does not change?
+explicacion:
+  es: La decisión está [[ocultacion-de-informacion|escondida]] detrás de esos dos métodos.
+  en: The decision is [[ocultacion-de-informacion|hidden]] behind those two methods.

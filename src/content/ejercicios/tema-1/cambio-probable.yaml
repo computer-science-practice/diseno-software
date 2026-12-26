@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: ¿Para cuál de estos cambios merece la pena preparar el diseño de Cines Bambalina?
+  en: For which of these changes is it worth preparing the design of Bambalina Cinemas?
+opciones:
+- texto:
+    es: Que los días de la semana pasen a ser ocho
+    en: The days of the week becoming eight
+  porque:
+    es: No va a pasar.
+    en: It is not going to happen.
+- texto:
+    es: Que aparezcan tarifas nuevas, como cada año
+    en: New rates appearing, as happens every year
+  correcta: true
+  porque:
+    es: Es seguro que va a pasar.
+    en: It is sure to happen.
+- texto:
+    es: Que el programa se use para llevar un hospital
+    en: The program being used to run a hospital
+  porque:
+    es: Sería otro programa.
+    en: It would be another program.
+- texto:
+    es: Que las salas dejen de tener butacas
+    en: Rooms no longer having seats
+  porque:
+    es: No es probable.
+    en: It is not likely.
+pistas:
+- es: 'La flexibilidad también cuesta: solo compensa si se usa.'
+  en: 'Flexibility also has a cost: it only pays off if it is used.'
+explicacion:
+  es: Se diseña para los cambios probables ([[coste-del-cambio]]).
+  en: We design for the likely changes ([[coste-del-cambio|cost of change]]).

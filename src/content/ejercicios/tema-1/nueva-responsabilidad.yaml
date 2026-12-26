@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- separacion-de-intereses
+enunciado:
+  es: Hay que guardar las ventas en un archivo. ¿Dónde conviene escribir ese código?
+  en: Sales have to be saved to a file. Where is it best to write that code?
+opciones:
+- texto:
+    es: Dentro del método `vender` de `Taquilla`
+    en: Inside the method `sell` of `BoxOffice`
+  porque:
+    es: Mezcla dos intereses en un método.
+    en: It mixes two concerns in one method.
+- texto:
+    es: En `Sala`, que sabe qué butacas hay
+    en: In `Room`, which knows which seats there are
+  porque:
+    es: No tiene nada que ver con archivos.
+    en: It has nothing to do with files.
+- texto:
+    es: En una clase nueva a la que llame `Taquilla`
+    en: In a new class called by `BoxOffice`
+  correcta: true
+  porque:
+    es: Vender y guardar en disco cambian por razones distintas.
+    en: Selling and saving to disk change for different reasons.
+- texto:
+    es: Repetido en cada pantalla que venda
+    en: Repeated in every screen that sells
+  porque:
+    es: Habría que cambiarlo en todas.
+    en: It would have to be changed in all of them.
+pistas:
+- es: ¿Qué pasará cuando se quiera usar una base de datos?
+  en: What will happen when a database is wanted?
+explicacion:
+  es: 'Guardar es otro interés: va en su sitio ([[separacion-de-intereses]]).'
+  en: 'Saving is another concern: it goes in its own place ([[separacion-de-intereses|separation of concerns]]).'

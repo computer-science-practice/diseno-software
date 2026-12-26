@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: Seis clases leen y cambian la variable `Config.precio`. ¿Qué tipo de acoplamiento tienen entre ellas?
+  en: Six classes read and change the variable `Config.price`. Which type of coupling do they have with
+    each other?
+opciones:
+- texto:
+    es: Común
+    en: Common
+  correcta: true
+  porque:
+    es: Comparten un dato global.
+    en: They share a global piece of data.
+- texto:
+    es: De control
+    en: Control
+  porque:
+    es: No hay ninguna marca que diga cómo trabajar.
+    en: There is no flag saying how to work.
+- texto:
+    es: Ninguno, porque no se llaman
+    en: None, because they do not call each other
+  porque:
+    es: Si una cambia el precio, las otras cinco lo notan.
+    en: If one changes the price, the other five notice.
+- texto:
+    es: De datos
+    en: Data
+  porque:
+    es: 'No se pasan nada: lo toman de un sitio común.'
+    en: 'They pass nothing: they take it from a common place.'
+pistas:
+- es: ¿Qué pasa si una de ellas pone el precio a cero?
+  en: What happens if one of them sets the price to zero?
+explicacion:
+  es: 'Es traicionero: no se ve en ninguna cabecera ([[tipos-de-acoplamiento]]).'
+  en: 'It is treacherous: it cannot be seen in any header ([[tipos-de-acoplamiento|types of coupling]]).'

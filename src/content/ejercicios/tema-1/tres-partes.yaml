@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: ¿Qué tres cosas cuestan tiempo en un cambio?
+  en: Which three things take time in a change?
+opciones:
+- texto:
+    es: Dibujar el diagrama, borrarlo y dibujarlo otra vez más bonito
+    en: Drawing the diagram, erasing it and drawing it again more nicely
+  porque:
+    es: Un diagrama ayuda, pero no es el cambio.
+    en: A diagram helps, but it is not the change.
+- texto:
+    es: Comprar otro ordenador, instalar Java y compilar el programa
+    en: Buying another computer, installing Java and compiling the program
+  porque:
+    es: Eso no depende del diseño.
+    en: That does not depend on the design.
+- texto:
+    es: Encontrar los sitios, tocarlos todos y comprobar que nada se rompe
+    en: Finding the places, touching them all and checking that nothing breaks
+  correcta: true
+  porque:
+    es: Un buen diseño abarata las tres.
+    en: A good design makes all three cheaper.
+- texto:
+    es: Escribir el análisis, el manual de usuario y la publicidad
+    en: Writing the analysis, the user manual and the advertising
+  porque:
+    es: Son otros trabajos.
+    en: Those are other jobs.
+pistas:
+- es: Piensa en cambiar el precio de la entrada en un programa que no conoces.
+  en: Think of changing the ticket price in a program you do not know.
+explicacion:
+  es: Es el [[coste-del-cambio]], y se paga en cada cambio.
+  en: That is the [[coste-del-cambio|cost of change]], and it is paid at every change.

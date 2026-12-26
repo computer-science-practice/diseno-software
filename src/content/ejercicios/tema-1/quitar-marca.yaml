@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: '`imprimir(entrada, tipo)` usa `tipo` para elegir entre papel, web y correo con un `switch`. ¿Cómo
+    se quita el acoplamiento de control?'
+  en: '`print(ticket, type)` uses `type` to choose between paper, web and email with a `switch`. How is
+    the control coupling removed?'
+opciones:
+- texto:
+    es: Haciendo que `tipo` sea un `String` y no un `int`
+    en: Making `type` a `String` and not an `int`
+  porque:
+    es: Cambia el tipo de la marca, no el problema.
+    en: It changes the type of the flag, not the problem.
+- texto:
+    es: Guardando `tipo` en una variable global que lea `imprimir`
+    en: Keeping `type` in a global variable that `print` reads
+  porque:
+    es: 'Es peor: acoplamiento común.'
+    en: 'That is worse: common coupling.'
+- texto:
+    es: Cambiando el `switch` por tres `if` seguidos
+    en: Replacing the `switch` with three `if` in a row
+  porque:
+    es: La marca sigue ahí.
+    en: The flag is still there.
+- texto:
+    es: Con un método o una clase para cada manera de imprimir
+    en: With a method or a class for each way of printing
+  correcta: true
+  porque:
+    es: Quien llama elige qué usar, no da órdenes con una marca.
+    en: The caller chooses what to use, instead of giving orders with a flag.
+pistas:
+- es: La marca tiene que desaparecer.
+  en: The flag has to disappear.
+explicacion:
+  es: Así, además, añadir otra manera no toca las anteriores ([[tipos-de-acoplamiento]]).
+  en: That way, moreover, adding another one does not touch the previous ones ([[tipos-de-acoplamiento|types
+    of coupling]]).

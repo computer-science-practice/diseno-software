@@ -1,0 +1,70 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- medir-dependencias
+enunciado:
+  es: ¿Cuál es la inestabilidad de `Reservas`?
+  en: What is the instability of `Bookings`?
+figura:
+  diagrama:
+    entidades:
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 0.0
+      App:
+        nombre: App|App
+        en:
+        - 1.0
+        - 0.0
+      Reservas:
+        nombre: Reservas|Bookings
+        en:
+        - 0.5
+        - 1.0
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 0.0
+        - 2.0
+      Correo:
+        nombre: Correo|Email
+        en:
+        - 1.0
+        - 2.0
+      Pago:
+        nombre: Pago|Payment
+        en:
+        - 2.0
+        - 2.0
+    relaciones:
+    - de: Web
+      a: Reservas
+      tipo: dependencia
+    - de: App
+      a: Reservas
+      tipo: dependencia
+    - de: Reservas
+      a: Sala
+      tipo: dependencia
+    - de: Reservas
+      a: Correo
+      tipo: dependencia
+    - de: Reservas
+      a: Pago
+      tipo: dependencia
+respuestas:
+  es:
+  - 0,6
+  - 3/5
+  en:
+  - 0,6
+  - '0.6'
+  - 3/5
+pistas:
+- es: Tres salen. ¿Cuántas hay en total?
+  en: Three go out. How many are there in total?
+explicacion:
+  es: 'Tres salientes y dos entrantes: 3/5 = 0,6 ([[medir-dependencias|inestabilidad]]).'
+  en: 'Three outgoing and two incoming: 3/5 = 0,6 ([[medir-dependencias|instability]]).'

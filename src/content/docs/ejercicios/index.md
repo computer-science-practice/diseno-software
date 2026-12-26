@@ -1,0 +1,16 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Diseño de Software.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Casi todos parten de un caso, un diagrama o un programa en
+Java: qué principio se incumple, qué patrón encaja, qué escribe el programa o qué habría que cambiar. De los programas solo se enseña lo
+esencial: faltan los `import`, y las instrucciones sueltas del final son las de `main`. Cuando una opción es lo que escribe un programa, una barra
+(" / ") separa las líneas.
+
+## Principios
+
+1. [Qué es diseñar bien: acoplamiento y cohesión](tema-1/) · [examen](tema-1/examen/)

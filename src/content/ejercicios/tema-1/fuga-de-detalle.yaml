@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ocultacion-de-informacion
+enunciado:
+  es: ¿Qué método de `Tarifas` **filtra** una decisión interna?
+  en: Which method of `Rates` **leaks** an internal decision?
+opciones:
+- texto:
+    es: '`int maximo()`'
+    en: '`int maximum()`'
+  porque:
+    es: Se puede calcular de muchas maneras.
+    en: It can be computed in many ways.
+- texto:
+    es: '`int precio(String dia)`'
+    en: '`int price(String day)`'
+  porque:
+    es: No dice de dónde sale el precio.
+    en: It does not say where the price comes from.
+- texto:
+    es: '`boolean tieneDescuento(int edad)`'
+    en: '`boolean hasDiscount(int age)`'
+  porque:
+    es: Habla del problema, no de la solución.
+    en: It talks about the problem, not about the solution.
+- texto:
+    es: '`int precioDeLinea(int lineaDelArchivo)`'
+    en: '`int priceOfLine(int fileLine)`'
+  correcta: true
+  porque:
+    es: Obliga a saber que hay un archivo y qué hay en cada línea.
+    en: It forces you to know that there is a file and what is on each line.
+pistas:
+- es: ¿Cuál dejaría de tener sentido con una base de datos?
+  en: Which one would stop making sense with a database?
+explicacion:
+  es: 'Un `private` no basta: la cabecera también puede contar el secreto ([[ocultacion-de-informacion]]).'
+  en: 'A `private` is not enough: the header can also tell the secret ([[ocultacion-de-informacion|information
+    hiding]]).'

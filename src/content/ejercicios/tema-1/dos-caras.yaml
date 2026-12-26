@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modulo
+enunciado:
+  es: ¿Cuáles son las dos caras de un módulo?
+  en: What are the two sides of a module?
+opciones:
+- texto:
+    es: La interfaz y la implementación
+    en: The interface and the implementation
+  correcta: true
+  porque:
+    es: Lo que se usa y cómo se hace por dentro.
+    en: What is used and how it is done inside.
+- texto:
+    es: El acoplamiento y la cohesión
+    en: Coupling and cohesion
+  porque:
+    es: Son medidas para juzgarlo.
+    en: They are measures to judge it.
+- texto:
+    es: El análisis y las pruebas
+    en: The analysis and the tests
+  porque:
+    es: Son trabajos del desarrollo, no partes de un módulo.
+    en: They are development jobs, not parts of a module.
+- texto:
+    es: El español y el inglés
+    en: Spanish and English
+  porque:
+    es: Un módulo no tiene idioma.
+    en: A module has no language.
+pistas:
+- es: Una se ve desde fuera; la otra, no.
+  en: One can be seen from outside; the other cannot.
+explicacion:
+  es: Si solo se depende de la interfaz del [[modulo|módulo]], la implementación se puede cambiar.
+  en: If only the interface of the [[modulo|module]] is depended on, the implementation can be changed.

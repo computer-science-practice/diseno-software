@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia-circular
+enunciado:
+  es: Se quiere probar `Descuento` sin crear ninguna otra clase del programa. ¿Qué cabecera lo permite?
+  en: We want to test `Discount` without creating any other class of the program. Which header allows
+    it?
+opciones:
+- texto:
+    es: '`int calcular(int importe, int visitas)`'
+    en: '`int calculate(int amount, int visits)`'
+  correcta: true
+  porque:
+    es: La prueba solo necesita dos números.
+    en: The test only needs two numbers.
+- texto:
+    es: '`int calcular()`, que lee `Config.socio`'
+    en: '`int calculate()`, which reads `Config.member`'
+  porque:
+    es: Hay que preparar una variable global antes.
+    en: A global variable has to be prepared first.
+- texto:
+    es: '`int calcular(Entrada entrada)`'
+    en: '`int calculate(Ticket ticket)`'
+  porque:
+    es: Y la entrada necesita su sesión y su sala.
+    en: And the ticket needs its screening and its room.
+- texto:
+    es: '`int calcular(Socio socio)`'
+    en: '`int calculate(Member member)`'
+  porque:
+    es: Hay que crear un socio con sus entradas.
+    en: A member with their tickets has to be created.
+pistas:
+- es: ¿Qué necesita la prueba en cada caso?
+  en: What does the test need in each case?
+explicacion:
+  es: Una clase difícil de probar suele ser una clase muy acoplada, a veces en [[dependencia-circular|círculo]].
+  en: A class that is hard to test is usually a highly coupled one, sometimes in a [[dependencia-circular|circle]].

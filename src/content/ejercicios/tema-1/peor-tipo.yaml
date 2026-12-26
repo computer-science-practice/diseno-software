@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: ¿Qué tipo de acoplamiento es el peor?
+  en: Which type of coupling is the worst?
+opciones:
+- texto:
+    es: 'De control: pasar una marca que dice qué hacer'
+    en: 'Control: passing a flag that says what to do'
+  porque:
+    es: Malo, pero al menos usa la interfaz.
+    en: Bad, but at least it uses the interface.
+- texto:
+    es: 'De datos: pasar justo lo que necesita'
+    en: 'Data: passing just what is needed'
+  porque:
+    es: Es el mejor.
+    en: It is the best.
+- texto:
+    es: 'Estampado: pasar un objeto y usar una parte'
+    en: 'Stamp: passing an object and using a part'
+  porque:
+    es: Muchas veces es razonable.
+    en: It is often reasonable.
+- texto:
+    es: 'De contenido: tocar los datos internos del otro'
+    en: 'Content: touching the other''s internal data'
+  correcta: true
+  porque:
+    es: Se salta la interfaz por completo.
+    en: It bypasses the interface altogether.
+pistas:
+- es: ¿Cuál impide cambiar por dentro el otro módulo?
+  en: Which one stops the other module from being changed inside?
+explicacion:
+  es: 'De peor a mejor: contenido, común, control, estampado y datos ([[tipos-de-acoplamiento]]).'
+  en: 'From worst to best: content, common, control, stamp and data ([[tipos-de-acoplamiento|types of
+    coupling]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion
+enunciado:
+  es: ¿Cuál de estas clases parece tener **más cohesión**, por lo que dicen que hace?
+  en: Which of these classes seems to have **more cohesion**, judging by what it is said to do?
+opciones:
+- texto:
+    es: '`Sala`: sabe qué butacas están ocupadas'
+    en: '`Room`: it knows which seats are taken'
+  correcta: true
+  porque:
+    es: Un solo trabajo.
+    en: A single job.
+- texto:
+    es: '`Utilidades`: redondea, saluda y ordena'
+    en: '`Utilities`: it rounds, says hello and sorts'
+  porque:
+    es: Cosas juntas por nada.
+    en: Things together for no reason.
+- texto:
+    es: '`Gestor`: vende entradas y manda correos'
+    en: '`Manager`: it sells tickets and sends emails'
+  porque:
+    es: Dos trabajos sin relación.
+    en: Two unrelated jobs.
+- texto:
+    es: '`Cine`: calcula nóminas, precios y horarios'
+    en: '`Cinema`: it computes payrolls, prices and timetables'
+  porque:
+    es: Tres trabajos distintos.
+    en: Three different jobs.
+pistas:
+- es: ¿Cuál se describe sin decir "y"?
+  en: Which one can be described without saying "and"?
+explicacion:
+  es: Con mucha [[cohesion|cohesión]], la clase hace una sola cosa.
+  en: With high [[cohesion]], the class does a single thing.

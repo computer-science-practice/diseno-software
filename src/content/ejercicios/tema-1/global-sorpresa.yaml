@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Config {\n    static int precio = 8;\n}\n\nclass Promocion {\n    void aplicar() {\n  \
+      \      Config.precio = Config.precio - 3;\n    }\n}\n\nclass Taquilla {\n    int vender(int cantidad)\
+      \ {\n        return cantidad * Config.precio;\n    }\n}\n\nTaquilla taquilla = new Taquilla();\n\
+      new Promocion().aplicar();\nSystem.out.println(taquilla.vender(2));\n"
+    en: "class Config {\n    static int price = 8;\n}\n\nclass Promotion {\n    void apply() {\n     \
+      \   Config.price = Config.price - 3;\n    }\n}\n\nclass BoxOffice {\n    int sell(int quantity)\
+      \ {\n        return quantity * Config.price;\n    }\n}\n\nBoxOffice boxOffice = new BoxOffice();\n\
+      new Promotion().apply();\nSystem.out.println(boxOffice.sell(2));"
+opciones:
+- texto:
+    es: '`16`'
+    en: '`16`'
+  porque:
+    es: Sería sin la promoción.
+    en: That would be without the offer.
+- texto:
+    es: '`5`'
+    en: '`5`'
+  porque:
+    es: Se venden dos entradas.
+    en: Two tickets are sold.
+- texto:
+    es: '`13`'
+    en: '`13`'
+  porque:
+    es: El descuento es por entrada, no del total.
+    en: The discount is per ticket, not on the total.
+- texto:
+    es: '`10`'
+    en: '`10`'
+  correcta: true
+  porque:
+    es: '`Promocion` ha cambiado el precio que usa `Taquilla`.'
+    en: '`Promotion` has changed the price that `BoxOffice` uses.'
+pistas:
+- es: '`precio` es una sola variable para todo el programa.'
+  en: '`price` is a single variable for the whole program.'
+explicacion:
+  es: 'Nada en `vender(2)` avisa de que otra clase puede cambiar el resultado: es [[tipos-de-acoplamiento|acoplamiento
+    común]].'
+  en: 'Nothing in `sell(2)` warns that another class can change the result: it is [[tipos-de-acoplamiento|common
+    coupling]].'

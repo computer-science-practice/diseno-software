@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acoplamiento
+- cohesion
+enunciado:
+  es: ¿Qué se busca en un buen diseño?
+  en: What do we want in a good design?
+opciones:
+- texto:
+    es: Que las dos medidas valgan cero
+    en: Both measures being zero
+  porque:
+    es: Sin nada de acoplamiento, las piezas no colaboran.
+    en: With no coupling at all, the pieces do not work together.
+- texto:
+    es: Poco acoplamiento y poca cohesión
+    en: Low coupling and low cohesion
+  porque:
+    es: Sin cohesión, cada clase tiene muchas razones para cambiar.
+    en: Without cohesion, each class has many reasons to change.
+- texto:
+    es: Poco acoplamiento y mucha cohesión
+    en: Low coupling and high cohesion
+  correcta: true
+  porque:
+    es: Piezas que hacen una cosa y dependen de poco.
+    en: Pieces that do one thing and depend on little.
+- texto:
+    es: Mucho acoplamiento y mucha cohesión
+    en: High coupling and high cohesion
+  porque:
+    es: El acoplamiento contagia los cambios.
+    en: Coupling spreads changes.
+pistas:
+- es: Una se quiere alta; la otra, baja.
+  en: One is wanted high; the other, low.
+explicacion:
+  es: El [[acoplamiento]] es entre módulos; la [[cohesion|cohesión]], dentro de cada uno.
+  en: '[[acoplamiento|Coupling]] is between modules; [[cohesion]], inside each one.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acoplamiento
+- cohesion
+enunciado:
+  es: Se parte una clase de 12 métodos en 12 clases de un método, y casi todas se llaman entre ellas.
+    ¿Ha mejorado el diseño?
+  en: A class with 12 methods is split into 12 classes with one method each, and almost all of them call
+    each other. Has the design improved?
+opciones:
+- texto:
+    es: 'Sí: con más clases siempre hay menos acoplamiento'
+    en: 'Yes: with more classes there is always less coupling'
+  porque:
+    es: Es justo al revés aquí.
+    en: Here it is just the opposite.
+- texto:
+    es: 'No: ahora un cambio puede afectar a casi todas'
+    en: 'No: now a change may affect almost all of them'
+  correcta: true
+  porque:
+    es: El acoplamiento que estaba dentro ha salido fuera.
+    en: The coupling that was inside has come out.
+- texto:
+    es: 'Sí: cada clase tiene la máxima cohesión posible'
+    en: 'Yes: each class has the highest cohesion possible'
+  porque:
+    es: Pero se ha disparado el acoplamiento.
+    en: But coupling has shot up.
+- texto:
+    es: 'No: una clase tiene que tener al menos dos métodos'
+    en: 'No: a class must have at least two methods'
+  porque:
+    es: No hay ninguna regla así.
+    en: There is no such rule.
+pistas:
+- es: Mira las dos medidas, no solo una.
+  en: Look at both measures, not just one.
+explicacion:
+  es: 'Se reparte por trabajos, no por métodos: se busca el equilibrio entre [[cohesion|cohesión]] y [[acoplamiento]].'
+  en: 'We split by job, not by method: we look for the balance between [[cohesion]] and [[acoplamiento|coupling]].'

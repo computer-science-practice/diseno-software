@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-circular
+enunciado:
+  es: ¿Qué cambio rompe el círculo?
+  en: Which change breaks the circle?
+figura:
+  diagrama:
+    entidades:
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 0.0
+        - 0.0
+      Socio:
+        nombre: Socio|Member
+        en:
+        - 1.0
+        - 0.0
+      Descuento:
+        nombre: Descuento|Discount
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Entrada
+      a: Descuento
+      tipo: dependencia
+    - de: Descuento
+      a: Socio
+      tipo: dependencia
+    - de: Socio
+      a: Entrada
+      tipo: dependencia
+opciones:
+- texto:
+    es: Que las tres clases estén en el mismo archivo
+    en: Having the three classes in the same file
+  porque:
+    es: Las flechas son las mismas.
+    en: The arrows are the same.
+- texto:
+    es: Que `Descuento` guarde el socio en un atributo
+    en: Having `Discount` keep the member in an attribute
+  porque:
+    es: La dependencia sigue, y más fuerte.
+    en: The dependency remains, and stronger.
+- texto:
+    es: Que `Entrada` conozca también a `Socio`
+    en: Having `Ticket` know `Member` as well
+  porque:
+    es: 'Añade una flecha: ahora hay más círculos.'
+    en: 'It adds an arrow: now there are more circles.'
+- texto:
+    es: Que `Descuento` reciba el número de visitas y no el socio
+    en: Having `Discount` receive the number of visits and not the member
+  correcta: true
+  porque:
+    es: Desaparece la flecha de `Descuento` a `Socio`.
+    en: The arrow from `Discount` to `Member` disappears.
+pistas:
+- es: Tiene que desaparecer una de las tres flechas.
+  en: One of the three arrows has to disappear.
+explicacion:
+  es: Pasar el dato en lugar del objeto es una de las maneras de romper una [[dependencia-circular]].
+  en: Passing the data instead of the object is one of the ways to break a [[dependencia-circular|circular
+    dependency]].

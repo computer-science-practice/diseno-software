@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: El precio de la entrada está escrito en la taquilla, en la web y en los informes. ¿Qué parte del
+    coste de cambiarlo es la más peligrosa?
+  en: The ticket price is written in the box office, in the web and in the reports. Which part of the
+    cost of changing it is the most dangerous?
+opciones:
+- texto:
+    es: Olvidar uno de los tres sitios
+    en: Forgetting one of the three places
+  correcta: true
+  porque:
+    es: El programa sigue funcionando, con dos precios distintos.
+    en: The program keeps working, with two different prices.
+- texto:
+    es: Compilar tres veces el programa
+    en: Compiling the program three times
+  porque:
+    es: Se compila una vez.
+    en: It is compiled once.
+- texto:
+    es: Que Java rechace el precio repetido
+    en: Java rejecting the repeated price
+  porque:
+    es: Java no se entera de que está repetido.
+    en: Java does not notice that it is repeated.
+- texto:
+    es: Escribir tres veces el número
+    en: Writing the number three times
+  porque:
+    es: Es poco trabajo.
+    en: It is little work.
+pistas:
+- es: ¿Avisa alguien de que falta un sitio?
+  en: Does anybody warn that a place is missing?
+explicacion:
+  es: Por eso cada decisión conviene que esté en un solo sitio ([[coste-del-cambio]]).
+  en: That is why each decision had better be in a single place ([[coste-del-cambio|cost of change]]).

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-acoplamiento
+- tipos-de-cohesion
+enunciado:
+  es: '`void hacer(int accion, Object datos)` abre la sala si `accion` es 1, imprime si es 2 y manda un
+    correo si es 3. ¿Qué dos defectos tiene?'
+  en: '`void do(int action, Object data)` opens the room if `action` is 1, prints if it is 2 and sends
+    an email if it is 3. Which two defects does it have?'
+opciones:
+- texto:
+    es: Acoplamiento de datos y cohesión temporal
+    en: Data coupling and temporal cohesion
+  porque:
+    es: '`accion` no es un dato, y no se hacen a la vez.'
+    en: '`action` is not data, and they are not done at once.'
+- texto:
+    es: Acoplamiento común y cohesión de comunicación
+    en: Common coupling and communicational cohesion
+  porque:
+    es: No hay variable global ni datos compartidos.
+    en: There is no global variable or shared data.
+- texto:
+    es: Acoplamiento de contenido y cohesión funcional
+    en: Content coupling and functional cohesion
+  porque:
+    es: No toca nada interno, y no hay una sola tarea.
+    en: It touches nothing internal, and there is no single task.
+- texto:
+    es: Acoplamiento de control y cohesión lógica
+    en: Control coupling and logical cohesion
+  correcta: true
+  porque:
+    es: La marca elige, y dentro hay cosas sin relación.
+    en: The flag chooses, and inside there are unrelated things.
+pistas:
+- es: Mira para qué sirve `accion` y qué une los tres casos.
+  en: See what `action` is for and what joins the three cases.
+explicacion:
+  es: 'Suelen ir juntos: un código para elegir entre cosas que solo se parecen ([[tipos-de-acoplamiento]],
+    [[tipos-de-cohesion]]).'
+  en: 'They usually go together: a code to choose between things that are merely alike ([[tipos-de-acoplamiento|types
+    of coupling]], [[tipos-de-cohesion|types of cohesion]]).'

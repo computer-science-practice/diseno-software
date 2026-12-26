@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-del-cambio
+- separacion-de-intereses
+enunciado:
+  es: El IVA de las entradas pasa del 10 % al 21 %. En el código, `importe * 1.10` aparece en 7 clases,
+    y en 2 de ellas ese 1,10 es la propina del bar. ¿Qué enseña el caso?
+  en: VAT on tickets goes from 10 % to 21 %. In the code, `amount * 1.10` appears in 7 classes, and in
+    2 of them that 1,10 is the tip at the bar. What does the case teach?
+opciones:
+- texto:
+    es: Que los porcentajes no se pueden guardar en una clase
+    en: That percentages cannot be kept in a class
+  porque:
+    es: Una clase `Iva` lo arreglaría.
+    en: A `Vat` class would solve it.
+- texto:
+    es: Que el bar y las entradas tienen que compartir la misma cuenta
+    en: That the bar and the tickets have to share the same computation
+  porque:
+    es: Son decisiones distintas que hoy coinciden.
+    en: They are different decisions that happen to coincide today.
+- texto:
+    es: Que buscar y reemplazar no sirve si una decisión está repartida
+    en: That search and replace is no use if a decision is scattered
+  correcta: true
+  porque:
+    es: 'Cambiaría también la propina: hay que entender cada sitio.'
+    en: 'It would change the tip as well: each place has to be understood.'
+- texto:
+    es: Que conviene escribir siempre `1.1` en lugar de `1.10`
+    en: That it is always best to write `1.1` instead of `1.10`
+  porque:
+    es: El problema es la repetición, no cómo se escribe.
+    en: The problem is the repetition, not how it is written.
+pistas:
+- es: ¿Qué pasaría en el bar si se cambian los siete?
+  en: What would happen at the bar if all seven are changed?
+explicacion:
+  es: Con el IVA en un solo sitio, el cambio sería una línea ([[coste-del-cambio]]).
+  en: With VAT in a single place, the change would be one line ([[coste-del-cambio|cost of change]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- medir-dependencias
+enunciado:
+  es: Un módulo A tiene inestabilidad 0,2 y otro B, 0,9. Hay que elegir quién depende de quién. ¿Qué conviene?
+  en: A module A has instability 0,2 and another one B, 0,9. We must choose which depends on which. What
+    is best?
+opciones:
+- texto:
+    es: Que dependan el uno del otro
+    en: Each depending on the other
+  porque:
+    es: Es un círculo.
+    en: That is a circle.
+- texto:
+    es: Que A dependa de B
+    en: A depending on B
+  porque:
+    es: Los cambios frecuentes de B llegarían a A y a todos los que usan A.
+    en: B's frequent changes would reach A and everybody that uses A.
+- texto:
+    es: Da igual, si los dos funcionan
+    en: It does not matter, if both work
+  porque:
+    es: La dirección decide adónde llegan los cambios.
+    en: The direction decides where changes get to.
+- texto:
+    es: Que B dependa de A
+    en: B depending on A
+  correcta: true
+  porque:
+    es: La flecha va de lo inestable a lo estable.
+    en: The arrow goes from the unstable to the stable.
+pistas:
+- es: ¿Cuál de los dos cambia sin molestar a nadie?
+  en: Which of the two changes without bothering anybody?
+explicacion:
+  es: Las dependencias, [[medir-dependencias|hacia lo estable]].
+  en: Dependencies, [[medir-dependencias|towards the stable]].

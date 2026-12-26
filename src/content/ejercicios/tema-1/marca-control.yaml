@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: ¿Qué tipo de acoplamiento hay entre quien llama e `imprimir`?
+  en: Which type of coupling is there between the caller and `print`?
+figura:
+  java:
+    es: "class Impresora {\n    void imprimir(String texto, boolean esWeb) {\n        if (esWeb) {\n \
+      \           System.out.println(\"<p>\" + texto + \"</p>\");\n        } else {\n            System.out.println(texto);\n\
+      \        }\n    }\n}\n\nnew Impresora().imprimir(\"Momo\", true);\n"
+    en: "class Printer {\n    void print(String text, boolean isWeb) {\n        if (isWeb) {\n       \
+      \     System.out.println(\"<p>\" + text + \"</p>\");\n        } else {\n            System.out.println(text);\n\
+      \        }\n    }\n}\n\nnew Printer().print(\"Momo\", true);"
+opciones:
+- texto:
+    es: Común
+    en: Common
+  porque:
+    es: No hay ninguna variable global.
+    en: There is no global variable.
+- texto:
+    es: De control
+    en: Control
+  correcta: true
+  porque:
+    es: '`esWeb` le dice cómo tiene que trabajar.'
+    en: '`isWeb` tells it how to work.'
+- texto:
+    es: De datos
+    en: Data
+  porque:
+    es: El `boolean` no es un dato que imprimir, es una orden.
+    en: The `boolean` is not data to print, it is an instruction.
+- texto:
+    es: De contenido
+    en: Content
+  porque:
+    es: No toca nada interno.
+    en: It touches nothing internal.
+pistas:
+- es: ¿Para qué sirve el segundo parámetro?
+  en: What is the second parameter for?
+explicacion:
+  es: Dos métodos, o dos clases, dejarían más claro qué se pide ([[tipos-de-acoplamiento]]).
+  en: Two methods, or two classes, would make it clearer what is being asked for ([[tipos-de-acoplamiento|types
+    of coupling]]).

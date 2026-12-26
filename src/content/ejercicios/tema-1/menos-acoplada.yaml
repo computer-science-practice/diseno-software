@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- acoplamiento
+enunciado:
+  es: ¿En qué versión `Informe` está **menos** acoplado al resto?
+  en: In which version is `Report` **less** coupled to the rest?
+opciones:
+- texto:
+    es: '`double media(Cine cine)`, que recorre sus salas y sesiones'
+    en: '`double average(Cinema cinema)`, which loops over its rooms and screenings'
+  porque:
+    es: Depende de `Cine`, `Sala` y `Sesion`.
+    en: It depends on `Cinema`, `Room` and `Screening`.
+- texto:
+    es: '`double media()`, que lee `Config.cine.salas`'
+    en: '`double average()`, which reads `Config.cinema.rooms`'
+  porque:
+    es: Añade una variable global.
+    en: It adds a global variable.
+- texto:
+    es: '`double media(Cine cine, boolean esWeb)`'
+    en: '`double average(Cinema cinema, boolean isWeb)`'
+  porque:
+    es: Y además una marca de control.
+    en: And a control flag as well.
+- texto:
+    es: '`double media(List<Integer> ventas)`'
+    en: '`double average(List<Integer> sales)`'
+  correcta: true
+  porque:
+    es: Solo depende de `List` e `Integer`, que no cambian.
+    en: It only depends on `List` and `Integer`, which do not change.
+pistas:
+- es: Cuenta cuántas clases del programa nombra cada una.
+  en: Count how many classes of the program each one names.
+explicacion:
+  es: Pasarle justo los datos es el mejor [[acoplamiento]].
+  en: Passing it just the data is the best [[acoplamiento|coupling]].

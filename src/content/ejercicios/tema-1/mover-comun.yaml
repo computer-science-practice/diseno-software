@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-circular
+enunciado:
+  es: '`Sala` y `Sesion` dependen la una de la otra solo porque las dos usan una constante que está en
+    `Sala` y un cálculo de horas que está en `Sesion`. ¿Qué conviene?'
+  en: '`Room` and `Screening` depend on each other only because both use a constant that is in `Room`
+    and a computation of hours that is in `Screening`. What is best?'
+opciones:
+- texto:
+    es: Hacer públicos todos los atributos de las dos
+    en: Making all the attributes of both public
+  porque:
+    es: Aumenta el acoplamiento.
+    en: It increases coupling.
+- texto:
+    es: Juntar las dos en una clase muy grande
+    en: Joining both in a very large class
+  porque:
+    es: Quita el círculo a costa de la cohesión.
+    en: It removes the circle at the expense of cohesion.
+- texto:
+    es: Llevar lo que comparten a un tercer módulo
+    en: Moving what they share to a third module
+  correcta: true
+  porque:
+    es: Las dos dependen de él, y ya no hay círculo.
+    en: Both depend on it, and there is no circle any more.
+- texto:
+    es: Copiar el código de cada una en la otra
+    en: Copying the code of each one into the other
+  porque:
+    es: Habría que cambiarlo siempre en dos sitios.
+    en: It would always have to be changed in two places.
+pistas:
+- es: Lo compartido no es de ninguna de las dos.
+  en: What is shared belongs to neither of them.
+explicacion:
+  es: Mover lo común es la salida habitual de una [[dependencia-circular]].
+  en: Moving what they share is the usual way out of a [[dependencia-circular|circular dependency]].

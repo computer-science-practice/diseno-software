@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- medir-dependencias
+enunciado:
+  es: De un módulo dependen tres, y él depende de otro. ¿Cuál es su inestabilidad?
+  en: Three modules depend on one, and it depends on another. What is its instability?
+respuestas:
+  es:
+  - 0,25
+  - 1/4
+  en:
+  - 0,25
+  - '0.25'
+  - 1/4
+pistas:
+- es: Salientes entre el total.
+  en: Outgoing divided by the total.
+explicacion:
+  es: 'Una saliente entre cuatro en total: 1/4 = 0,25 ([[medir-dependencias|inestabilidad]]).'
+  en: 'One outgoing out of four in total: 1/4 = 0,25 ([[medir-dependencias|instability]]).'

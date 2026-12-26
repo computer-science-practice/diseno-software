@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- acoplamiento
+enunciado:
+  es: ¿De cuántas clases **del programa** depende `Taquilla`?
+  en: On how many classes **of the program** does `BoxOffice` depend?
+figura:
+  java:
+    es: "class Taquilla {\n    private Sala sala;\n    private List<Integer> ventas = new ArrayList<>();\n\
+      \n    Entrada vender(Cliente cliente, int butaca) {\n        sala.ocupar(butaca);\n        int precio\
+      \ = new Tarifas().precio(cliente);\n        ventas.add(precio);\n        return new Entrada(butaca,\
+      \ precio);\n    }\n}\n"
+    en: "class BoxOffice {\n    private Room room;\n    private List<Integer> sales = new ArrayList<>();\n\
+      \n    Ticket sell(Customer customer, int seat) {\n        room.occupy(seat);\n        int price\
+      \ = new Rates().price(customer);\n        sales.add(price);\n        return new Ticket(seat, price);\n\
+      \    }\n}"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Las de Java no cuentan. Mira atributos, parámetros, resultados y `new`.
+  en: Java's own do not count. Look at attributes, parameters, results and `new`.
+explicacion:
+  es: '`Sala`, `Entrada`, `Cliente` y `Tarifas`. `List`, `ArrayList` e `Integer` son de Java, muy estables
+    ([[acoplamiento]]).'
+  en: '`Room`, `Ticket`, `Customer` and `Rates`. `List`, `ArrayList` and `Integer` are Java''s, very stable
+    ([[acoplamiento|coupling]]).'

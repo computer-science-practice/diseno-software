@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: '`double iva(Pedido pedido)` solo usa `pedido.getImporte()`. ¿Qué tipo de acoplamiento es y cómo
+    se mejora?'
+  en: '`double vat(Order order)` only uses `order.getAmount()`. Which type of coupling is it and how is
+    it improved?'
+opciones:
+- texto:
+    es: Estampado; recibiendo solo el importe
+    en: Stamp; by receiving only the amount
+  correcta: true
+  porque:
+    es: Pasa a ser de datos.
+    en: It becomes data coupling.
+- texto:
+    es: De contenido; haciendo privado el importe
+    en: Content; by making the amount private
+  porque:
+    es: Usa un método público.
+    en: It uses a public method.
+- texto:
+    es: De control; quitando el parámetro
+    en: Control; by removing the parameter
+  porque:
+    es: El pedido no dice cómo trabajar.
+    en: The order does not say how to work.
+- texto:
+    es: Común; copiando el pedido
+    en: Common; by copying the order
+  porque:
+    es: No hay nada global.
+    en: Nothing is global.
+pistas:
+- es: Recibe un objeto entero y usa una parte.
+  en: It receives a whole object and uses a part.
+explicacion:
+  es: Con `iva(double importe)` sirve también para el bar o para las tarjetas regalo ([[tipos-de-acoplamiento]]).
+  en: With `vat(double amount)` it is also of use for the bar or for gift cards ([[tipos-de-acoplamiento|types
+    of coupling]]).

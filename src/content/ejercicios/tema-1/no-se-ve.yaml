@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-de-software
+enunciado:
+  es: Dos programas hacen exactamente lo mismo, pero uno está mejor diseñado. ¿Quién nota la diferencia?
+  en: Two programs do exactly the same, but one is better designed. Who notices the difference?
+opciones:
+- texto:
+    es: Quien tiene que cambiarlo
+    en: Whoever has to change it
+  correcta: true
+  porque:
+    es: Encuentra antes el sitio y rompe menos cosas.
+    en: They find the place sooner and break fewer things.
+- texto:
+    es: El ordenador, que lo ejecuta
+    en: The computer that runs it
+  porque:
+    es: Le da igual cómo esté repartido el código.
+    en: It does not care how the code is split.
+- texto:
+    es: Quien compra una entrada
+    en: Whoever buys a ticket
+  porque:
+    es: Para esa persona, los dos hacen lo mismo.
+    en: For that person, both do the same.
+- texto:
+    es: Nadie, si los dos funcionan
+    en: Nobody, if both work
+  porque:
+    es: Funcionar hoy no dice lo que costará el próximo cambio.
+    en: Working today does not say what the next change will cost.
+pistas:
+- es: ¿Quién lee el código?
+  en: Who reads the code?
+explicacion:
+  es: El [[coste-del-cambio|coste del cambio]] lo paga quien mantiene el programa.
+  en: The [[coste-del-cambio|cost of change]] is paid by whoever maintains the program.

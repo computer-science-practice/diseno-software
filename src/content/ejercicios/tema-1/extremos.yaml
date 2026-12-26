@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- acoplamiento
+- cohesion
+enunciado:
+  es: Un programa entero está en una sola clase de 9000 líneas. ¿Qué se puede decir de él?
+  en: A whole program is in a single class of 9000 lines. What can be said of it?
+opciones:
+- texto:
+    es: Tiene mucha cohesión, porque todo está en el mismo sitio
+    en: It has high cohesion, because everything is in the same place
+  porque:
+    es: Estar cerca no es ir junto.
+    en: Being close is not belonging together.
+- texto:
+    es: Es el diseño ideal, porque no hay ninguna dependencia
+    en: It is the ideal design, because there is no dependency
+  porque:
+    es: Cualquier cambio obliga a entender las 9000 líneas.
+    en: Any change means understanding the 9000 lines.
+- texto:
+    es: No tiene acoplamiento entre clases, pero tampoco cohesión
+    en: It has no coupling between classes, but no cohesion either
+  correcta: true
+  porque:
+    es: No hay con quién acoplarse, y todo está mezclado.
+    en: There is nobody to be coupled to, and everything is mixed.
+- texto:
+    es: Tiene mucho acoplamiento y mucha cohesión entre clases
+    en: It has high coupling and high cohesion between classes
+  porque:
+    es: Solo hay una clase.
+    en: There is only one class.
+pistas:
+- es: ¿Cuántos trabajos hace esa clase?
+  en: How many jobs does that class do?
+explicacion:
+  es: 'Llevar una medida al extremo estropea la otra: se busca el equilibrio entre [[acoplamiento]] y
+    [[cohesion|cohesión]].'
+  en: 'Taking one measure to the extreme spoils the other: we look for a balance between [[acoplamiento|coupling]]
+    and [[cohesion]].'

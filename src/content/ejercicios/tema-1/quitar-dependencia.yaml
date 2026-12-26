@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- medir-dependencias
+enunciado:
+  es: Un módulo tiene 6 dependencias entrantes y 2 salientes. Se quitan las 2 salientes. ¿De cuánto a
+    cuánto pasa su inestabilidad?
+  en: A module has 6 incoming dependencies and 2 outgoing. The 2 outgoing are removed. From what to what
+    does its instability go?
+opciones:
+- texto:
+    es: De 0,33 a 0
+    en: From 0,33 to 0
+  porque:
+    es: El total son las ocho, no solo las seis.
+    en: The total is the eight, not just the six.
+- texto:
+    es: De 0,75 a 1
+    en: From 0,75 to 1
+  porque:
+    es: Son las entrantes entre el total.
+    en: That is incoming over total.
+- texto:
+    es: De 0,25 a 0,75
+    en: From 0,25 to 0,75
+  porque:
+    es: Al quitar salientes, baja.
+    en: When outgoing are removed, it goes down.
+- texto:
+    es: De 0,25 a 0
+    en: From 0,25 to 0
+  correcta: true
+  porque:
+    es: 2/8 y después 0/6.
+    en: 2/8 and then 0/6.
+pistas:
+- es: Salientes entre la suma de las dos.
+  en: Outgoing over the sum of both.
+explicacion:
+  es: 'Ahora nada lo obliga a cambiar: es totalmente [[medir-dependencias|estable]].'
+  en: 'Now nothing forces it to change: it is totally [[medir-dependencias|stable]].'

@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- medir-dependencias
+enunciado:
+  es: '¿Cuál de estos módulos es el **más estable**?
+
+
+    | Módulo | Entrantes | Salientes |
+
+    |---|---|---|
+
+    | Informes | 1 | 4 |
+
+    | Ventas | 3 | 3 |
+
+    | Fechas | 9 | 1 |
+
+    | Web | 0 | 2 |'
+  en: 'Which of these modules is the **most stable**?
+
+
+    | Module | Incoming | Outgoing |
+
+    |---|---|---|
+
+    | Reports | 1 | 4 |
+
+    | Sales | 3 | 3 |
+
+    | Dates | 9 | 1 |
+
+    | Web | 0 | 2 |'
+opciones:
+- texto:
+    es: Web
+    en: Web
+  porque:
+    es: '2/2 = 1: es el más inestable.'
+    en: '2/2 = 1: it is the most unstable.'
+- texto:
+    es: Fechas
+    en: Dates
+  correcta: true
+  porque:
+    es: 1/10 = 0,1, la más baja.
+    en: 1/10 = 0,1, the lowest.
+- texto:
+    es: Informes
+    en: Reports
+  porque:
+    es: 4/5 = 0,8.
+    en: 4/5 = 0,8.
+- texto:
+    es: Ventas
+    en: Sales
+  porque:
+    es: 3/6 = 0,5.
+    en: 3/6 = 0,5.
+pistas:
+- es: Calcula salientes entre total en cada fila.
+  en: Compute outgoing over total in each row.
+explicacion:
+  es: 'Muchos dependen de él: conviene pensar bien su interfaz, porque cambiarla es caro ([[medir-dependencias]]).'
+  en: 'Many depend on it: its interface should be thought out well, because changing it is expensive ([[medir-dependencias|instability]]).'

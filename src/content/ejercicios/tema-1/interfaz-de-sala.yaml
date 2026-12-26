@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modulo
+enunciado:
+  es: ¿Qué forma parte de la **interfaz** de esta clase?
+  en: What is part of the **interface** of this class?
+figura:
+  java:
+    es: "class Contador {\n    private int visitas;\n\n    public void sumarVisita() {\n        visitas++;\n\
+      \    }\n\n    public int getVisitas() {\n        return visitas;\n    }\n}\n"
+    en: "class Counter {\n    private int visits;\n\n    public void addVisit() {\n        visits++;\n\
+      \    }\n\n    public int getVisits() {\n        return visits;\n    }\n}"
+opciones:
+- texto:
+    es: Los métodos `sumarVisita` y `getVisitas`
+    en: The methods `addVisit` and `getVisits`
+  correcta: true
+  porque:
+    es: 'Son públicos: es lo que los demás pueden usar.'
+    en: 'They are public: they are what the others can use.'
+- texto:
+    es: Solo la instrucción `visitas++`
+    en: Only the statement `visits++`
+  porque:
+    es: 'Es el cuerpo de un método: implementación.'
+    en: 'It is the body of a method: implementation.'
+- texto:
+    es: El atributo `visitas` y el método `sumarVisita`
+    en: The attribute `visits` and the method `addVisit`
+  porque:
+    es: El atributo es privado.
+    en: The attribute is private.
+- texto:
+    es: Solo el atributo `visitas`
+    en: Only the attribute `visits`
+  porque:
+    es: Es justo lo que esconde.
+    en: That is exactly what it hides.
+pistas:
+- es: ¿Qué puede usar otra clase?
+  en: What can another class use?
+explicacion:
+  es: Los métodos públicos son la interfaz del [[modulo|módulo]]; lo demás, su implementación.
+  en: The public methods are the interface of the [[modulo|module]]; the rest, its implementation.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ocultacion-de-informacion
+- acoplamiento
+enunciado:
+  es: Para vender hay que llamar siempre a `sala.bloquear()`, `sala.ocupar(n)` y `sala.desbloquear()`,
+    en ese orden, y lo repiten cinco clases. ¿Qué cambio reduce el acoplamiento?
+  en: To sell, `room.lock()`, `room.occupy(n)` and `room.unlock()` always have to be called, in that order,
+    and five classes repeat it. Which change reduces coupling?
+opciones:
+- texto:
+    es: Que las cinco clases hereden de `Sala`
+    en: Having the five classes inherit from `Room`
+  porque:
+    es: Heredar es la dependencia más fuerte.
+    en: Inheriting is the strongest dependency.
+- texto:
+    es: Que `ocupar` bloquee y desbloquee por dentro
+    en: Having `occupy` lock and unlock inside
+  correcta: true
+  porque:
+    es: El orden deja de ser asunto de los demás.
+    en: The order is no longer the others' business.
+- texto:
+    es: Hacer público el atributo que indica el bloqueo
+    en: Making the attribute that shows the lock public
+  porque:
+    es: Cuenta aún más de cómo está hecha.
+    en: It tells even more about how it is made.
+- texto:
+    es: Escribir el orden en un comentario de `Sala`
+    en: Writing the order in a comment in `Room`
+  porque:
+    es: Las cinco siguen dependiendo de él.
+    en: All five still depend on it.
+pistas:
+- es: ¿Quién debería saber que hace falta bloquear?
+  en: Who should know that locking is needed?
+explicacion:
+  es: Un orden obligatorio también es una decisión que conviene [[ocultacion-de-informacion|esconder]].
+  en: A compulsory order is also a decision that is best [[ocultacion-de-informacion|hidden]].

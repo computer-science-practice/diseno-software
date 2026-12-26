@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modulo
+- ocultacion-de-informacion
+enunciado:
+  es: ¿Cuál de estas interfaces de `Sala` deja **más libertad** para cambiar su implementación?
+  en: Which of these interfaces of `Room` leaves **more freedom** to change its implementation?
+opciones:
+- texto:
+    es: '`boolean[] butacas()` y `void setButacas(boolean[] b)`'
+    en: '`boolean[] seats()` and `void setSeats(boolean[] b)`'
+  porque:
+    es: Atan la clase a un vector.
+    en: They tie the class to an array.
+- texto:
+    es: '`ArrayList<Integer> getLista()` y `int libres()`'
+    en: '`ArrayList<Integer> getList()` and `int free()`'
+  porque:
+    es: Atan la clase a esa lista.
+    en: They tie the class to that list.
+- texto:
+    es: '`int primerHuecoDelVector()` y `boolean ocupar(int b)`'
+    en: '`int firstArrayGap()` and `boolean occupy(int b)`'
+  porque:
+    es: El nombre ya cuenta que hay un vector.
+    en: The name already tells that there is an array.
+- texto:
+    es: '`boolean ocupar(int butaca)` e `int libres()`'
+    en: '`boolean occupy(int seat)` and `int free()`'
+  correcta: true
+  porque:
+    es: Dicen qué hace, no cómo.
+    en: They say what it does, not how.
+pistas:
+- es: Imagina guardar las butacas en una base de datos.
+  en: Imagine keeping the seats in a database.
+explicacion:
+  es: Cuanto menos cuenta la interfaz del [[modulo|módulo]], más se puede cambiar por dentro ([[ocultacion-de-informacion]]).
+  en: The less the interface of the [[modulo|module]] tells, the more can be changed inside ([[ocultacion-de-informacion|information
+    hiding]]).

@@ -1,0 +1,75 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-circular
+enunciado:
+  es: ¿Cuáles de estas clases forman una dependencia circular?
+  en: Which of these classes form a circular dependency?
+figura:
+  diagrama:
+    entidades:
+      Pedido:
+        nombre: Pedido|Order
+        en:
+        - 0.0
+        - 0.0
+      Cliente:
+        nombre: Cliente|Customer
+        en:
+        - 1.0
+        - 0.0
+      Factura:
+        nombre: Factura|Invoice
+        en:
+        - 1.0
+        - 1.0
+      Impuesto:
+        nombre: Impuesto|Tax
+        en:
+        - 2.0
+        - 1.0
+    relaciones:
+    - de: Pedido
+      a: Cliente
+      tipo: dependencia
+    - de: Cliente
+      a: Factura
+      tipo: dependencia
+    - de: Factura
+      a: Pedido
+      tipo: dependencia
+    - de: Factura
+      a: Impuesto
+      tipo: dependencia
+opciones:
+- texto:
+    es: '`Pedido`, `Factura` e `Impuesto`'
+    en: '`Order`, `Invoice` and `Tax`'
+  porque:
+    es: A `Impuesto` se llega, pero no se vuelve.
+    en: '`Tax` can be reached, but there is no way back.'
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Prueba a salir de `Pedido` siguiendo las flechas.
+    en: Try leaving `Order` and following the arrows.
+- texto:
+    es: '`Pedido`, `Cliente` y `Factura`'
+    en: '`Order`, `Customer` and `Invoice`'
+  correcta: true
+  porque:
+    es: Siguiendo las flechas se vuelve al pedido.
+    en: Following the arrows we come back to the order.
+- texto:
+    es: Las cuatro
+    en: All four
+  porque:
+    es: De `Impuesto` no sale ninguna flecha.
+    en: No arrow goes out of `Tax`.
+pistas:
+- es: Empieza en una y sigue las flechas.
+  en: Start at one and follow the arrows.
+explicacion:
+  es: Los tres módulos del [[dependencia-circular|círculo]] son, en la práctica, uno solo.
+  en: The three modules in the [[dependencia-circular|circle]] are, in practice, a single one.

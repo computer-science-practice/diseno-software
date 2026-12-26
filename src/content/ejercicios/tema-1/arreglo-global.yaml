@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: '`Socio` pone `Config.descuento` a 0,5 y después llama a `caja.cobrar(importe)`, y el descuento
+    se queda puesto para el cliente siguiente. ¿Qué arreglo quita la causa?'
+  en: '`Member` sets `Config.discount` to 0,5 and then calls `till.charge(amount)`, and the discount stays
+    on for the next customer. Which fix removes the cause?'
+opciones:
+- texto:
+    es: Que `Caja` también ponga la variable a 0,5
+    en: Having `Till` also set the variable to 0,5
+  porque:
+    es: 'Lo empeora: ahora la cambian dos.'
+    en: 'It makes it worse: now two of them change it.'
+- texto:
+    es: Que `Socio` ponga la variable a cero al terminar
+    en: Having `Member` set the variable to zero at the end
+  porque:
+    es: Funciona hasta que alguien se olvide.
+    en: It works until somebody forgets.
+- texto:
+    es: Que la variable se llame `descuentoDelSocio`
+    en: Having the variable called `memberDiscount`
+  porque:
+    es: Sigue siendo global.
+    en: It is still global.
+- texto:
+    es: Que `cobrar` reciba el descuento como parámetro
+    en: Having `charge` receive the discount as a parameter
+  correcta: true
+  porque:
+    es: Desaparece la variable compartida.
+    en: The shared variable disappears.
+pistas:
+- es: ¿Cuál deja de depender de lo que hizo otro?
+  en: Which one stops depending on what somebody else did?
+explicacion:
+  es: Pasa de acoplamiento común a acoplamiento de datos ([[tipos-de-acoplamiento]]).
+  en: It goes from common coupling to data coupling ([[tipos-de-acoplamiento|types of coupling]]).

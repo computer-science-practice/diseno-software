@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-cohesion
+enunciado:
+  es: '`InformeVentas` calcula el total, la media y el día de más ventas a partir de la misma lista. ¿Qué
+    cohesión tiene?'
+  en: '`SalesReport` computes the total, the average and the best-selling day from the same list. Which
+    cohesion does it have?'
+opciones:
+- texto:
+    es: Temporal
+    en: Temporal
+  porque:
+    es: No importa cuándo se calcule cada cosa.
+    en: It does not matter when each thing is computed.
+- texto:
+    es: Lógica
+    en: Logical
+  porque:
+    es: No se elige una según un código.
+    en: One is not chosen depending on a code.
+- texto:
+    es: Casual
+    en: Coincidental
+  porque:
+    es: Tienen algo en común.
+    en: They have something in common.
+- texto:
+    es: De comunicación
+    en: Communicational
+  correcta: true
+  porque:
+    es: Las une que usan los mismos datos.
+    en: What joins them is that they use the same data.
+pistas:
+- es: ¿Qué comparten las tres operaciones?
+  en: What do the three operations share?
+explicacion:
+  es: 'Es de las buenas: solo la supera la funcional ([[tipos-de-cohesion]]).'
+  en: 'It is one of the good ones: only functional is better ([[tipos-de-cohesion|types of cohesion]]).'

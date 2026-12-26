@@ -1,0 +1,80 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia-circular
+enunciado:
+  es: ¿Qué flecha hay que quitar para que no quede **ningún** círculo?
+  en: Which arrow has to be removed for there to be **no** circle left?
+figura:
+  diagrama:
+    entidades:
+      Cine:
+        nombre: Cine|Cinema
+        en:
+        - 0.0
+        - 0.0
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+      Sesion:
+        nombre: Sesion|Screening
+        en:
+        - 1.0
+        - 1.0
+      Pelicula:
+        nombre: Pelicula|Film
+        en:
+        - 0.0
+        - 1.0
+    relaciones:
+    - de: Cine
+      a: Sala
+      tipo: dependencia
+    - de: Sala
+      a: Sesion
+      tipo: dependencia
+    - de: Sesion
+      a: Pelicula
+      tipo: dependencia
+    - de: Sesion
+      a: Cine
+      tipo: dependencia
+    - de: Pelicula
+      a: Sesion
+      tipo: dependencia
+opciones:
+- texto:
+    es: '`Pelicula` → `Sesion`'
+    en: '`Film` → `Screening`'
+  porque:
+    es: Queda el de `Cine`, `Sala` y `Sesion`.
+    en: The one of `Cinema`, `Room` and `Screening` remains.
+- texto:
+    es: Ninguna basta por sí sola
+    en: No single one is enough
+  correcta: true
+  porque:
+    es: Hay dos círculos sin ninguna flecha en común.
+    en: There are two circles with no arrow in common.
+- texto:
+    es: '`Sesion` → `Cine`'
+    en: '`Screening` → `Cinema`'
+  porque:
+    es: Queda el de `Sesion` y `Pelicula`.
+    en: The one of `Screening` and `Film` remains.
+- texto:
+    es: '`Sala` → `Sesion`'
+    en: '`Room` → `Screening`'
+  porque:
+    es: Queda el de `Sesion` y `Pelicula`.
+    en: The one of `Screening` and `Film` remains.
+pistas:
+- es: Busca todos los círculos antes de contestar.
+  en: Look for all the circles before answering.
+explicacion:
+  es: Uno es `Cine`, `Sala`, `Sesion`; el otro, `Sesion`, `Pelicula`. Hay que quitar una flecha de cada
+    [[dependencia-circular|círculo]].
+  en: One is `Cinema`, `Room`, `Screening`; the other, `Screening`, `Film`. One arrow of each [[dependencia-circular|circle]]
+    must be removed.

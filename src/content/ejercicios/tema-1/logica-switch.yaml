@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-cohesion
+enunciado:
+  es: ¿Qué cohesión tiene esta clase?
+  en: Which cohesion does this class have?
+figura:
+  java:
+    es: "class Lector {\n    String leer(int tipo) {\n        switch (tipo) {\n            case 1:\n \
+      \               return \"tarifas de un archivo\";\n            case 2:\n                return \"\
+      tarjeta del socio\";\n            default:\n                return \"código de la entrada\";\n \
+      \       }\n    }\n}\n"
+    en: "class Reader {\n    String read(int type) {\n        switch (type) {\n            case 1:\n \
+      \               return \"rates from a file\";\n            case 2:\n                return \"member's\
+      \ card\";\n            default:\n                return \"ticket code\";\n        }\n    }\n}"
+opciones:
+- texto:
+    es: 'De comunicación: las tres usan los mismos datos'
+    en: 'Communicational: all three use the same data'
+  porque:
+    es: Cada una lee de un sitio.
+    en: Each one reads from a different place.
+- texto:
+    es: 'Funcional: todo contribuye a la tarea de leer'
+    en: 'Functional: everything contributes to the task of reading'
+  porque:
+    es: Leer una tarjeta no ayuda a leer un archivo.
+    en: Reading a card does not help to read a file.
+- texto:
+    es: 'Lógica: son cosas parecidas elegidas con un código'
+    en: 'Logical: they are similar things chosen with a code'
+  correcta: true
+  porque:
+    es: Las tres "leen", pero no tienen que ver.
+    en: All three "read", but are unrelated.
+- texto:
+    es: 'Temporal: se leen las tres cosas al abrir el cine'
+    en: 'Temporal: the three things are read when the cinema opens'
+  porque:
+    es: Se lee una cada vez.
+    en: One is read each time.
+pistas:
+- es: Se parecen en el verbo y en nada más.
+  en: They are alike in the verb and in nothing else.
+explicacion:
+  es: 'Suele ir con acoplamiento de control: quien llama pasa el código ([[tipos-de-cohesion]]).'
+  en: 'It usually comes with control coupling: the caller passes the code ([[tipos-de-cohesion|types of
+    cohesion]]).'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Config {\n    static double descuento = 0;\n}\n\nclass Caja {\n    int cobrar(int importe)\
+      \ {\n        return (int) (importe * (1 - Config.descuento));\n    }\n}\n\nclass Socio {\n    int\
+      \ pagar(Caja caja, int importe) {\n        Config.descuento = 0.5;\n        return caja.cobrar(importe);\n\
+      \    }\n}\n\nCaja caja = new Caja();\nSystem.out.println(caja.cobrar(10));\nSystem.out.println(new\
+      \ Socio().pagar(caja, 10));\nSystem.out.println(caja.cobrar(10));\n"
+    en: "class Config {\n    static double discount = 0;\n}\n\nclass Till {\n    int charge(int amount)\
+      \ {\n        return (int) (amount * (1 - Config.discount));\n    }\n}\n\nclass Member {\n    int\
+      \ pay(Till till, int amount) {\n        Config.discount = 0.5;\n        return till.charge(amount);\n\
+      \    }\n}\n\nTill till = new Till();\nSystem.out.println(till.charge(10));\nSystem.out.println(new\
+      \ Member().pay(till, 10));\nSystem.out.println(till.charge(10));"
+opciones:
+- texto:
+    es: '`10 / 5 / 5`'
+    en: '`10 / 5 / 5`'
+  correcta: true
+  porque:
+    es: Nadie vuelve a poner el descuento a cero.
+    en: Nobody sets the discount back to zero.
+- texto:
+    es: '`10 / 5 / 10`'
+    en: '`10 / 5 / 10`'
+  porque:
+    es: Sería así si el descuento fuera un parámetro.
+    en: It would be so if the discount were a parameter.
+- texto:
+    es: '`5 / 5 / 5`'
+    en: '`5 / 5 / 5`'
+  porque:
+    es: En la primera llamada el descuento todavía es cero.
+    en: In the first call the discount is still zero.
+- texto:
+    es: '`10 / 10 / 5`'
+    en: '`10 / 10 / 5`'
+  porque:
+    es: El socio pone el descuento antes de cobrar.
+    en: The member sets the discount before charging.
+pistas:
+- es: '`Config.descuento` conserva su valor entre llamadas.'
+  en: '`Config.discount` keeps its value between calls.'
+explicacion:
+  es: 'La misma llamada, `cobrar(10)`, da resultados distintos según lo que haya hecho otra clase: el
+    peligro del [[tipos-de-acoplamiento|acoplamiento común]].'
+  en: 'The same call, `charge(10)`, gives different results depending on what another class has done:
+    the danger of [[tipos-de-acoplamiento|common coupling]].'

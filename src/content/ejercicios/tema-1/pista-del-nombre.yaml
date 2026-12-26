@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cohesion
+enunciado:
+  es: ¿Cuál de estas descripciones avisa de que falta cohesión?
+  en: Which of these descriptions warns that cohesion is missing?
+opciones:
+- texto:
+    es: '"Guarda los socios y manda la publicidad del bar"'
+    en: '"It keeps the members and sends the bar''s advertising"'
+  correcta: true
+  porque:
+    es: Dos trabajos unidos con una "y".
+    en: Two jobs joined with an "and".
+- texto:
+    es: '"Sabe qué sesiones hay cada día"'
+    en: '"It knows which screenings there are each day"'
+  porque:
+    es: Un solo trabajo.
+    en: A single job.
+- texto:
+    es: '"Calcula el precio de una entrada con su tarifa"'
+    en: '"It computes the price of a ticket with its rate"'
+  porque:
+    es: Un solo trabajo.
+    en: A single job.
+- texto:
+    es: '"Convierte una entrada en un código para la puerta"'
+    en: '"It turns a ticket into a code for the door"'
+  porque:
+    es: Un solo trabajo.
+    en: A single job.
+pistas:
+- es: Busca la que hace dos cosas sin relación.
+  en: Look for the one that does two unrelated things.
+explicacion:
+  es: Si cuesta describir la clase sin "y", le sobra un trabajo ([[cohesion]]).
+  en: If it is hard to describe the class without "and", it has one job too many ([[cohesion]]).

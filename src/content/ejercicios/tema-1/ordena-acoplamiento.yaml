@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-acoplamiento
+enunciado:
+  es: 'Ordena estas maneras de dar el precio a `Recibo`, de **mejor a peor**: 1) lee `Config.precio`;
+    2) recibe `int precio`; 3) recibe la `Entrada` entera; 4) cambia `taquilla.precio`, que es público.'
+  en: 'Order these ways of giving the price to `Receipt`, from **best to worst**: 1) it reads `Config.price`;
+    2) it receives `int price`; 3) it receives the whole `Ticket`; 4) it changes `boxOffice.price`, which
+    is public.'
+opciones:
+- texto:
+    es: 3, 2, 4, 1
+    en: 3, 2, 4, 1
+  porque:
+    es: Pasar solo el dato es mejor que pasar el objeto.
+    en: Passing just the data is better than passing the object.
+- texto:
+    es: 1, 2, 3, 4
+    en: 1, 2, 3, 4
+  porque:
+    es: La global está entre las peores.
+    en: The global is among the worst.
+- texto:
+    es: 2, 3, 1, 4
+    en: 2, 3, 1, 4
+  correcta: true
+  porque:
+    es: Datos, estampado, común y contenido.
+    en: Data, stamp, common and content.
+- texto:
+    es: 2, 1, 3, 4
+    en: 2, 1, 3, 4
+  porque:
+    es: Una global es peor que un parámetro de más.
+    en: A global is worse than an oversized parameter.
+pistas:
+- es: Pon nombre a cada tipo.
+  en: Name each type.
+explicacion:
+  es: 2 es de datos; 3, estampado; 1, común; 4, de contenido ([[tipos-de-acoplamiento]]).
+  en: 2 is data; 3, stamp; 1, common; 4, content ([[tipos-de-acoplamiento|types of coupling]]).
