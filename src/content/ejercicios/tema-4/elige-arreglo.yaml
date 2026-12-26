@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- envidia-de-datos
+- ley-de-demeter
+enunciado:
+  es: '`Informe.media()` hace `cine.getSalas().get(i).getButacas().size()` para cada sala. ¿Qué arreglo
+    quita **las dos** señales?'
+  en: '`Report.average()` does `cinema.getRooms().get(i).getSeats().size()` for each room. Which fix removes
+    **both** signs?'
+opciones:
+- texto:
+    es: Que `Informe` herede de `Cine` para ver sus salas
+    en: Having `Report` inherit from `Cinema` to see its rooms
+  porque:
+    es: Un informe no es un cine.
+    en: A report is not a cinema.
+- texto:
+    es: '`cine.aforoMedio()`, que pregunta `sala.aforo()` a cada sala'
+    en: '`cinema.averageCapacity()`, which asks each room for `room.capacity()`'
+  correcta: true
+  porque:
+    es: Cada clase habla con su vecina y usa lo suyo.
+    en: Each class talks to its neighbour and uses its own.
+- texto:
+    es: Guardar `cine.getSalas()` en una variable antes del bucle
+    en: Keeping `cinema.getRooms()` in a variable before the loop
+  porque:
+    es: La cadena es la misma.
+    en: The chain is the same.
+- texto:
+    es: '`cine.getButacasDeLaSala(i).size()` en el bucle del informe'
+    en: '`cinema.getSeatsOfRoom(i).size()` in the loop of the report'
+  porque:
+    es: El informe sigue haciendo la cuenta de otro.
+    en: The report is still doing another's sum.
+pistas:
+- es: La cuenta debe estar con los datos y nadie debe llegar a un desconocido.
+  en: The sum must be with the data and nobody must reach a stranger.
+explicacion:
+  es: El informe pide la media y solo conoce `Cine` ([[ley-de-demeter]], [[envidia-de-datos]]).
+  en: The report asks for the average and only knows `Cinema` ([[ley-de-demeter|law of Demeter]], [[envidia-de-datos|feature
+    envy]]).

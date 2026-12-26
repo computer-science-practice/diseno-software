@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: Para no encadenar llamadas, `Reserva` tiene ahora 25 métodos que solo pasan la llamada a su sesión.
+    ¿Qué enseña?
+  en: To avoid chaining calls, `Booking` now has 25 methods that only pass the call on to its screening.
+    What does it show?
+opciones:
+- texto:
+    es: Que el trabajo se decide lejos de los datos
+    en: That the work is decided far from the data
+  correcta: true
+  porque:
+    es: En lugar de pasar datos, hay que mover la decisión.
+    en: Instead of passing data on, the decision has to be moved.
+- texto:
+    es: Que la ley de Demeter está bien aplicada
+    en: That the law of Demeter is well applied
+  porque:
+    es: Se cumple la letra, no la idea.
+    en: The letter is followed, not the idea.
+- texto:
+    es: Que `Reserva` debe heredar de `Sesion`
+    en: That `Booking` must inherit from `Screening`
+  porque:
+    es: Una reserva no es una sesión.
+    en: A booking is not a screening.
+- texto:
+    es: Que faltan otros 25 en `Sesion`
+    en: That another 25 are missing in `Screening`
+  porque:
+    es: Más de lo mismo.
+    en: More of the same.
+pistas:
+- es: ¿Para qué quieren tantos datos los que llaman?
+  en: What do the callers want so much data for?
+explicacion:
+  es: 'Demeter funciona junto con [[pedir-no-preguntar|pedir, no preguntar]]: menos métodos y que hagan
+    más ([[ley-de-demeter]]).'
+  en: 'Demeter works together with [[pedir-no-preguntar|tell, don''t ask]]: fewer methods that do more
+    ([[ley-de-demeter|law of Demeter]]).'

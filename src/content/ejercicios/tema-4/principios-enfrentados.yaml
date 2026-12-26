@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sencillez
+- repeticion-aparente
+enunciado:
+  es: Para no repetir tres líneas, se ha creado una clase genérica con seis parámetros de configuración
+    que solo dos clases usan. ¿Qué principio pesa más aquí?
+  en: To avoid repeating three lines, a generic class with six configuration parameters has been created,
+    used by only two classes. Which principle weighs more here?
+opciones:
+- texto:
+    es: 'Demeter: hay que esconder los seis parámetros'
+    en: 'Demeter: the six parameters must be hidden'
+  porque:
+    es: No habla de eso.
+    en: It is not about that.
+- texto:
+    es: 'DRY: cualquier repetición hay que quitarla'
+    en: 'DRY: any repetition has to be removed'
+  porque:
+    es: Habla de reglas, no de líneas.
+    en: It is about rules, not lines.
+- texto:
+    es: 'Segregación: la clase tiene que partirse en seis'
+    en: 'Segregation: the class must be split into six'
+  porque:
+    es: Habla de interfaces.
+    en: It is about interfaces.
+- texto:
+    es: 'La sencillez: el remedio cuesta más que la repetición'
+    en: 'Simplicity: the remedy costs more than the repetition'
+  correcta: true
+  porque:
+    es: Tres líneas se leen antes.
+    en: Three lines are quicker to read.
+pistas:
+- es: ¿Qué cuesta más de entender?
+  en: Which is harder to understand?
+explicacion:
+  es: Los principios tiran a veces en sentidos opuestos; se elige lo que abarata el próximo cambio ([[sencillez]]).
+  en: Principles sometimes pull in opposite directions; we choose what makes the next change cheaper ([[sencillez|simplicity]]).

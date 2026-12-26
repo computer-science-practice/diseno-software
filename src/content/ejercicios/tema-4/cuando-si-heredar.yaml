@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: ¿En qué caso la herencia es una buena elección?
+  en: In which case is inheritance a good choice?
+opciones:
+- texto:
+    es: '`Socio` necesita mandar correos, como `Correo`'
+    en: '`Member` needs to send emails, like `Email`'
+  porque:
+    es: Un socio no es un correo.
+    en: A member is not an email.
+- texto:
+    es: '`Butaca` y `Sesion` tienen un atributo `numero`'
+    en: '`Seat` and `Screening` have an attribute `number`'
+  porque:
+    es: Compartir un nombre no es nada.
+    en: Sharing a name means nothing.
+- texto:
+    es: '`CajaConRegistro` cobra como `Caja` y además lo apunta'
+    en: '`TillWithLog` charges like `Till` and also notes it down'
+  correcta: true
+  porque:
+    es: Puede sustituirla en todo.
+    en: It can replace it in everything.
+- texto:
+    es: '`Cartelera` quiere aprovechar los métodos de `ArrayList`'
+    en: '`Listings` wants to make use of the methods of `ArrayList`'
+  porque:
+    es: Es solo para aprovechar código.
+    en: It is only to make use of code.
+pistas:
+- es: Aplica la sustitución de Liskov a cada una.
+  en: Apply Liskov substitution to each one.
+explicacion:
+  es: Se hereda para sustituir, no para ahorrar líneas ([[composicion-antes-que-herencia]]).
+  en: We inherit in order to replace, not to save lines ([[composicion-antes-que-herencia|composition
+    over inheritance]]).

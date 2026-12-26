@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-dios
+enunciado:
+  es: '`GestorCine` tiene 3000 líneas y aparece en todos los cambios; las demás clases solo tienen `get`
+    y `set`. ¿Qué señal es?'
+  en: '`CinemaManager` has 3000 lines and turns up in every change; the other classes only have `get`
+    and `set`. Which sign is it?'
+opciones:
+- texto:
+    es: Cirugía dispersa
+    en: Shotgun surgery
+  porque:
+    es: 'Es lo contrario: los cambios se concentran.'
+    en: 'It is the opposite: changes are concentrated.'
+- texto:
+    es: Clase base frágil
+    en: Fragile base class
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+- texto:
+    es: Clase dios
+    en: God class
+  correcta: true
+  porque:
+    es: Lo hace casi todo ella.
+    en: It does almost everything itself.
+- texto:
+    es: Obsesión por los primitivos
+    en: Primitive obsession
+  porque:
+    es: No habla de los tipos.
+    en: It is not about types.
+pistas:
+- es: Una lo sabe todo y las demás, nada.
+  en: One knows everything and the others, nothing.
+explicacion:
+  es: 'Las otras son [[clase-dios|clases de datos]]: se arreglan a la vez.'
+  en: 'The others are [[clase-dios|data classes]]: they are fixed at the same time.'

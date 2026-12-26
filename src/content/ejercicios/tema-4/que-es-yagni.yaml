@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sencillez
+enunciado:
+  es: '"Dejo preparado el programa para diez idiomas, por si algún día abrimos fuera." ¿Qué consejo no
+    se sigue?'
+  en: '"I am preparing the program for ten languages, in case we open abroad some day." Which advice is
+    not followed?'
+opciones:
+- texto:
+    es: YAGNI
+    en: YAGNI
+  correcta: true
+  porque:
+    es: No se programa hoy lo que quizá haga falta.
+    en: What may be needed is not programmed today.
+- texto:
+    es: DRY
+    en: DRY
+  porque:
+    es: No se repite nada.
+    en: Nothing is repeated.
+- texto:
+    es: Sustitución de Liskov
+    en: Liskov substitution
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+- texto:
+    es: Ley de Demeter
+    en: Law of Demeter
+  porque:
+    es: No habla de llamadas entre objetos.
+    en: It is not about calls between objects.
+pistas:
+- es: '"Por si algún día…"'
+  en: '"In case some day…"'
+explicacion:
+  es: Son las siglas de "no lo vas a necesitar" ([[sencillez]]).
+  en: It stands for "you aren't gonna need it" ([[sencillez|simplicity]]).

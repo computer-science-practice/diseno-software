@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion-antes-que-herencia
+- abierto-cerrado
+enunciado:
+  es: Las sesiones tienen un tipo de proyección (2D, 3D, IMAX) y un tipo de tarifa (normal, matinal).
+    ¿Cuál es el diseño más fácil de ampliar?
+  en: Screenings have a type of projection (2D, 3D, IMAX) and a type of rate (regular, morning). Which
+    design is the easiest to extend?
+opciones:
+- texto:
+    es: '`Sesion` con dos atributos, uno por interfaz'
+    en: '`Screening` with two attributes, one for each interface'
+  correcta: true
+  porque:
+    es: Cada eje crece por su lado.
+    en: Each axis grows on its own.
+- texto:
+    es: Herencia para la proyección y otra copia para la tarifa
+    en: Inheritance for the projection and another copy for the rate
+  porque:
+    es: Se repite la mitad.
+    en: Half of it is repeated.
+- texto:
+    es: Una subclase de `Sesion` por cada pareja de valores
+    en: A subclass of `Screening` for each pair of values
+  porque:
+    es: Seis clases, y ocho con otra proyección.
+    en: Six classes, and eight with another projection.
+- texto:
+    es: '`Sesion` con dos textos y un `switch` para cada uno'
+    en: '`Screening` with two texts and a `switch` for each'
+  porque:
+    es: Cada valor nuevo la abre.
+    en: Each new value opens it.
+pistas:
+- es: Dos cosas varían, cada una por su cuenta.
+  en: Two things vary, each on its own.
+explicacion:
+  es: Dos ejes que varían, dos piezas ([[composicion-antes-que-herencia]]).
+  en: Two varying axes, two pieces ([[composicion-antes-que-herencia|composition over inheritance]]).

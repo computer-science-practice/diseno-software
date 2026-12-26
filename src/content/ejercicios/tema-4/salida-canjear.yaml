@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-no-preguntar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Socio {\n    private int puntos;\n\n    void sumar(int cantidad) {\n        puntos += cantidad;\n\
+      \    }\n\n    boolean canjear() {\n        if (puntos < 100) {\n            return false;\n    \
+      \    }\n        puntos -= 100;\n        return true;\n    }\n}\n\nSocio socio = new Socio();\nsocio.sumar(150);\n\
+      System.out.println(socio.canjear());\nSystem.out.println(socio.canjear());\n"
+    en: "class Member {\n    private int points;\n\n    void add(int quantity) {\n        points += quantity;\n\
+      \    }\n\n    boolean redeem() {\n        if (points < 100) {\n            return false;\n     \
+      \   }\n        points -= 100;\n        return true;\n    }\n}\n\nMember member = new Member();\n\
+      member.add(150);\nSystem.out.println(member.redeem());\nSystem.out.println(member.redeem());"
+opciones:
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Los puntos no suben al canjear.
+    en: Points do not go up when redeeming.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: Con 150 hay para uno.
+    en: With 150 there is enough for one.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: El segundo necesitaría 200 puntos.
+    en: The second would need 200 points.
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: Tras el primer canje quedan 50.
+    en: After the first redemption there are 50 left.
+pistas:
+- es: 150 menos 100.
+  en: 150 minus 100.
+explicacion:
+  es: Quien llama no conoce la regla de los 100 puntos ([[pedir-no-preguntar]]).
+  en: The caller does not know the 100 point rule ([[pedir-no-preguntar|tell, don't ask]]).

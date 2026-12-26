@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: Una sesión puede tener o no cada uno de 4 extras. Si cada combinación fuera una clase, contando
+    la sesión sin extras, ¿cuántas harían falta?
+  en: A screening may or may not have each of 4 extras. If each combination were a class, counting the
+    screening without extras, how many would be needed?
+respuestas:
+  es:
+  - '16'
+  en:
+  - '16'
+pistas:
+- es: Cada extra duplica las combinaciones.
+  en: Each extra doubles the combinations.
+explicacion:
+  es: 2 · 2 · 2 · 2 = 16. Con composición son 4 clases de extra y la sesión ([[composicion-antes-que-herencia]]).
+  en: 2 · 2 · 2 · 2 = 16. With composition there are 4 extra classes and the screening ([[composicion-antes-que-herencia|composition
+    over inheritance]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- senal-de-mal-diseno
+enunciado:
+  es: Un método de 60 líneas que lee un archivo paso a paso, claro y sin cambios en años, ¿hay que partirlo?
+  en: 'A 60-line method that reads a file step by step, clear and unchanged for years: must it be split?'
+opciones:
+- texto:
+    es: 'Sí: si no se parte, el programa fallará'
+    en: 'Yes: if it is not split, the program will fail'
+  porque:
+    es: Una señal no es un error.
+    en: A sign is not an error.
+- texto:
+    es: 'Sí: ningún método puede pasar de 20 líneas'
+    en: 'Yes: no method can be longer than 20 lines'
+  porque:
+    es: No hay un número.
+    en: There is no number.
+- texto:
+    es: 'No hace falta: es una señal, pero no duele'
+    en: 'There is no need: it is a sign, but it does not hurt'
+  correcta: true
+  porque:
+    es: Se mira y se deja.
+    en: We look at it and leave it.
+- texto:
+    es: 'No: los métodos largos siempre son mejores'
+    en: 'No: long methods are always better'
+  porque:
+    es: Suelen ser peores.
+    en: They are usually worse.
+pistas:
+- es: Una señal dice dónde mirar.
+  en: A sign tells where to look.
+explicacion:
+  es: Lo que se arregla es el problema ([[senal-de-mal-diseno]]).
+  en: What is fixed is the problem ([[senal-de-mal-diseno|sign of bad design]]).

@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: ¿Verdadero o falso? "Composición antes que herencia" quiere decir que la herencia es siempre un
+    error.
+  en: True or false? "Composition over inheritance" means that inheritance is always a mistake.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa si la subclase puede sustituir a la clase en todo?
+  en: What if the subclass can replace the class in everything?
+explicacion:
+  es: Es la opción por defecto, no la única ([[composicion-antes-que-herencia]]).
+  en: It is the default option, not the only one ([[composicion-antes-que-herencia|composition over inheritance]]).

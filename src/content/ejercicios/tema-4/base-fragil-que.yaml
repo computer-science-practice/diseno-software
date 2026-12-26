@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-base-fragil
+enunciado:
+  es: ¿En qué consiste el problema de la clase base frágil?
+  en: What is the fragile base class problem?
+opciones:
+- texto:
+    es: Una clase sin pruebas falla más que las demás
+    en: A class without tests fails more than the others
+  porque:
+    es: No habla de pruebas.
+    en: It is not about tests.
+- texto:
+    es: La clase no se puede usar sin tener una subclase
+    en: The class cannot be used without having a subclass
+  porque:
+    es: Eso es una clase abstracta.
+    en: That is an abstract class.
+- texto:
+    es: La subclase no puede cambiar ningún método
+    en: The subclass cannot change any method
+  porque:
+    es: Eso pasa con `final`.
+    en: That happens with `final`.
+- texto:
+    es: Un cambio interno de la clase puede romper sus subclases
+    en: An internal change in the class can break its subclasses
+  correcta: true
+  porque:
+    es: Dependen de cómo está hecha.
+    en: They depend on how it is made.
+pistas:
+- es: ¿Quién se rompe y quién ha cambiado?
+  en: Who breaks and who has changed?
+explicacion:
+  es: La herencia es la relación que más acopla ([[clase-base-fragil]]).
+  en: Inheritance is the relationship that couples most ([[clase-base-fragil|fragile base class]]).

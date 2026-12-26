@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-no-preguntar
+- ley-de-demeter
+enunciado:
+  es: Cambiar `Sala` de una lista de butacas a un mapa ha roto 20 clases que usaban `sala.getButacas().get(i)`.
+    ¿Qué lo habría evitado?
+  en: Changing `Room` from a list of seats to a map has broken 20 classes that used `room.getSeats().get(i)`.
+    What would have avoided it?
+opciones:
+- texto:
+    es: Una subclase de `Sala` para el mapa
+    en: A subclass of `Room` for the map
+  porque:
+    es: El `getButacas` seguiría a la vista.
+    en: '`getSeats` would still be in view.'
+- texto:
+    es: Un método `sala.ocupar(i)` en lugar de dar la lista
+    en: A method `room.occupy(i)` instead of giving the list
+  correcta: true
+  porque:
+    es: Nadie sabría cómo se guardan.
+    en: Nobody would know how they are kept.
+- texto:
+    es: Un comentario que pidiera no usar la lista
+    en: A comment asking not to use the list
+  porque:
+    es: No lo impide.
+    en: It does not prevent it.
+- texto:
+    es: Una copia de la lista en cada una de las 20 clases
+    en: A copy of the list in each of the 20 classes
+  porque:
+    es: Sería peor.
+    en: It would be worse.
+pistas:
+- es: ¿Qué sabían esas clases que no les hacía falta?
+  en: What did those classes know that they did not need?
+explicacion:
+  es: Dar la estructura interna acopla a todos ([[ley-de-demeter]], [[pedir-no-preguntar]]).
+  en: Giving out the internal structure couples everybody ([[ley-de-demeter|law of Demeter]], [[pedir-no-preguntar|tell,
+    don't ask]]).

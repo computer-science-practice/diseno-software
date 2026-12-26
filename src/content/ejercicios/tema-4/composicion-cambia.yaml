@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: ¿Qué permite la composición que la herencia de Java no?
+  en: What does composition allow that Java inheritance does not?
+opciones:
+- texto:
+    es: Cambiar la pieza mientras el programa funciona
+    en: Changing the piece while the program is running
+  correcta: true
+  porque:
+    es: Basta con guardar otro objeto en el atributo.
+    en: It is enough to keep another object in the attribute.
+- texto:
+    es: Tener métodos con el mismo nombre
+    en: Having methods with the same name
+  porque:
+    es: Las dos lo permiten.
+    en: Both allow it.
+- texto:
+    es: Usar los atributos privados de la otra clase
+    en: Using the private attributes of the other class
+  porque:
+    es: No se puede de ninguna de las dos formas.
+    en: It cannot be done either way.
+- texto:
+    es: Crear objetos de la clase
+    en: Creating objects of the class
+  porque:
+    es: Las dos lo permiten.
+    en: Both allow it.
+pistas:
+- es: ¿Puede un objeto cambiar de superclase?
+  en: Can an object change its superclass?
+explicacion:
+  es: La herencia se decide al escribir la clase ([[composicion-antes-que-herencia]]).
+  en: Inheritance is decided when writing the class ([[composicion-antes-que-herencia|composition over
+    inheritance]]).

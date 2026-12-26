@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pedir-no-preguntar
+enunciado:
+  es: ¿Qué línea **pide** en lugar de preguntar?
+  en: Which line **tells** instead of asking?
+opciones:
+- texto:
+    es: '`butaca.setOcupada(!butaca.isOcupada());`'
+    en: '`seat.setTaken(!seat.isTaken());`'
+  porque:
+    es: Pregunta y decide fuera.
+    en: It asks and decides outside.
+- texto:
+    es: '`butaca.ocupar();`'
+    en: '`seat.occupy();`'
+  correcta: true
+  porque:
+    es: La butaca decide si puede.
+    en: The seat decides whether it can.
+- texto:
+    es: '`boolean libre = !butaca.isOcupada();`'
+    en: '`boolean free = !seat.isTaken();`'
+  porque:
+    es: Es una pregunta.
+    en: It is a question.
+- texto:
+    es: '`if (!butaca.isOcupada()) butaca.setOcupada(true);`'
+    en: '`if (!seat.isTaken()) seat.setTaken(true);`'
+  porque:
+    es: Pregunta, decide fuera y cambia el dato.
+    en: It asks, decides outside and changes the data.
+pistas:
+- es: ¿Quién toma la decisión?
+  en: Who makes the decision?
+explicacion:
+  es: La regla queda dentro del objeto que tiene el dato ([[pedir-no-preguntar]]).
+  en: The rule stays inside the object that has the data ([[pedir-no-preguntar|tell, don't ask]]).

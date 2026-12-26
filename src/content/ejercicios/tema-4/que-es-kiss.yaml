@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sencillez
+enunciado:
+  es: Dos diseños resuelven lo mismo. Uno se entiende en un minuto y el otro presume de listo. Según KISS,
+    ¿cuál se elige?
+  en: Two designs solve the same thing. One is understood in a minute and the other shows off its cleverness.
+    According to KISS, which one is chosen?
+opciones:
+- texto:
+    es: El que tiene menos líneas
+    en: The one with fewer lines
+  porque:
+    es: Corto no es lo mismo que fácil de entender.
+    en: Short is not the same as easy to understand.
+- texto:
+    es: El que va más rápido
+    en: The one that runs faster
+  porque:
+    es: Solo si la velocidad es un requisito.
+    en: Only if speed is a requirement.
+- texto:
+    es: El que se entiende en un minuto
+    en: The one understood in a minute
+  correcta: true
+  porque:
+    es: Se lee muchas más veces de las que se escribe.
+    en: Code is read many more times than it is written.
+- texto:
+    es: El que usa más patrones
+    en: The one that uses more patterns
+  porque:
+    es: Cada pieza de más se paga.
+    en: Every extra piece is paid for.
+pistas:
+- es: '*Keep it simple*.'
+  en: Keep it simple.
+explicacion:
+  es: Sencillo quiere decir fácil de entender y de cambiar ([[sencillez]]).
+  en: Simple means easy to understand and to change ([[sencillez|simplicity]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- obsesion-por-los-primitivos
+enunciado:
+  es: '`descuento(int edad, int precio)` se llama por error como `descuento(9, 30)`. ¿Por qué no avisa
+    Java?'
+  en: '`discount(int age, int price)` is called by mistake as `discount(9, 30)`. Why does Java not warn?'
+opciones:
+- texto:
+    es: Porque los dos son `int` y para Java valen igual
+    en: Because both are `int` and to Java they are equally valid
+  correcta: true
+  porque:
+    es: Con `Edad` y `Precio` no compilaría.
+    en: With `Age` and `Price` it would not compile.
+- texto:
+    es: Porque el método no tiene comentarios
+    en: Because the method has no comments
+  porque:
+    es: Java no los lee.
+    en: Java does not read them.
+- texto:
+    es: Porque los parámetros se pueden dar en cualquier orden
+    en: Because parameters can be given in any order
+  porque:
+    es: Importa el orden.
+    en: The order matters.
+- texto:
+    es: Porque 9 y 30 son números pequeños
+    en: Because 9 and 30 are small numbers
+  porque:
+    es: No influye.
+    en: It has no influence.
+pistas:
+- es: ¿Qué sabe Java de una edad?
+  en: What does Java know about an age?
+explicacion:
+  es: Con tipos propios, el compilador encuentra el error ([[obsesion-por-los-primitivos]]).
+  en: With our own types, the compiler finds the mistake ([[obsesion-por-los-primitivos|primitive obsession]]).

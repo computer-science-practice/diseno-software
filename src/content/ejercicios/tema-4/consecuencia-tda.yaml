@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pedir-no-preguntar
+enunciado:
+  es: Dos taquillas ejecutan a la vez `if (sala.libres() > 0) sala.setLibres(sala.libres() - 1);` y venden
+    la última butaca dos veces. ¿Por qué ayuda `sala.ocupar()`?
+  en: Two box offices run `if (room.free() > 0) room.setFree(room.free() - 1);` at the same time and sell
+    the last seat twice. Why does `room.occupy()` help?
+opciones:
+- texto:
+    es: Hay un solo sitio donde proteger la comprobación y el cambio
+    en: There is a single place to protect the check and the change
+  correcta: true
+  porque:
+    es: Antes estaban separados y por todo el programa.
+    en: Before they were apart and all over the program.
+- texto:
+    es: Porque así la sala no guarda cuántas quedan
+    en: Because then the room does not keep how many are left
+  porque:
+    es: Las sigue guardando.
+    en: It still keeps them.
+- texto:
+    es: Porque es más corto y no da tiempo a que se crucen
+    en: Because it is shorter and there is no time for them to cross
+  porque:
+    es: La suerte no es un diseño.
+    en: Luck is not a design.
+- texto:
+    es: Porque un método nunca se ejecuta dos veces a la vez
+    en: Because a method never runs twice at the same time
+  porque:
+    es: Sí puede; hay que protegerlo.
+    en: It can; it has to be protected.
+pistas:
+- es: El arreglo completo necesita algo más, pero ¿dónde se pondría?
+  en: The complete fix needs something more, but where would it go?
+explicacion:
+  es: Con la decisión dentro del objeto, cualquier arreglo se hace una vez ([[pedir-no-preguntar]]).
+  en: With the decision inside the object, any fix is made once ([[pedir-no-preguntar|tell, don't ask]]).

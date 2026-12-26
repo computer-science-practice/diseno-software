@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-base-fragil
+- acoplamiento
+enunciado:
+  es: ¿Por qué se dice que la herencia acopla más que usar la clase desde fuera?
+  en: Why is inheritance said to couple more than using the class from outside?
+opciones:
+- texto:
+    es: La subclase puede usar lo `protected` y depende de qué método llama a cuál
+    en: The subclass can use what is `protected` and depends on which method calls which
+  correcta: true
+  porque:
+    es: Desde fuera solo se ven los métodos públicos.
+    en: From outside only the public methods are seen.
+- texto:
+    es: La clase tiene que nombrar a cada una de sus subclases en su código
+    en: The class has to name each of its subclasses in its code
+  porque:
+    es: La clase no las conoce.
+    en: The class does not know them.
+- texto:
+    es: La subclase puede usar los atributos privados de la clase sin pedirlos
+    en: The subclass can use the private attributes of the class without asking
+  porque:
+    es: Los privados no se ven.
+    en: Private ones are not seen.
+- texto:
+    es: Cada subclase obliga a compilar todo el programa otra vez
+    en: Each subclass forces the whole program to be compiled again
+  porque:
+    es: No es eso.
+    en: It is not that.
+pistas:
+- es: ¿Qué sabe una subclase que no sabe un cliente?
+  en: What does a subclass know that a client does not?
+explicacion:
+  es: Por eso le afectan los cambios internos ([[clase-base-fragil]]).
+  en: That is why internal changes affect it ([[clase-base-fragil|fragile base class]]).

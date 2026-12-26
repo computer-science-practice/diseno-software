@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repeticion-aparente
+- no-repetirse
+enunciado:
+  es: La web comprueba que el correo lleva `@` para avisar al momento, y el servidor lo vuelve a comprobar
+    antes de guardarlo. ¿Es una repetición mala?
+  en: The web checks that the email has an `@` to warn at once, and the server checks it again before
+    saving it. Is it a bad repetition?
+opciones:
+- texto:
+    es: 'No: son dos reglas que coinciden por casualidad'
+    en: 'No: they are two rules that match by chance'
+  porque:
+    es: 'Es la misma: si cambia, cambian las dos.'
+    en: 'It is the same one: if it changes, both change.'
+- texto:
+    es: 'Sí: hay que quitar la del servidor, que llega más tarde'
+    en: 'Yes: the one on the server must be removed, as it comes later'
+  porque:
+    es: Cualquiera puede saltarse la web.
+    en: Anybody can bypass the web.
+- texto:
+    es: 'Sí: hay que quitar la de la web, que no es segura'
+    en: 'Yes: the one on the web must be removed, as it is not secure'
+  porque:
+    es: Se perdería el aviso inmediato.
+    en: The immediate warning would be lost.
+- texto:
+    es: Cada comprobación hace falta, pero la regla debe salir de un sitio
+    en: Each check is needed, but the rule must come from one place
+  correcta: true
+  porque:
+    es: Comprobar dos veces no es escribir la regla dos veces.
+    en: Checking twice is not writing the rule twice.
+pistas:
+- es: Distingue ejecutar una regla dos veces de escribirla dos veces.
+  en: Tell running a rule twice from writing it twice.
+explicacion:
+  es: Lo ideal es que las dos usen la misma definición ([[no-repetirse]]).
+  en: Ideally both use the same definition ([[no-repetirse|don't repeat yourself]]).

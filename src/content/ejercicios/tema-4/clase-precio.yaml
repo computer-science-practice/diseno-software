@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- obsesion-por-los-primitivos
+enunciado:
+  es: ¿Qué se gana con esta clase frente a usar un `int`?
+  en: What is gained with this class compared with using an `int`?
+figura:
+  java:
+    es: "class Precio {\n    private int centimos;\n\n    Precio(int centimos) {\n        if (centimos\
+      \ < 0) {\n            throw new IllegalArgumentException();\n        }\n        this.centimos =\
+      \ centimos;\n    }\n\n    Precio mas(Precio otro) {\n        return new Precio(centimos + otro.centimos);\n\
+      \    }\n\n    int getCentimos() {\n        return centimos;\n    }\n}\n\nSystem.out.println(new\
+      \ Precio(900).mas(new Precio(250)).getCentimos());\n"
+    en: "class Price {\n    private int cents;\n\n    Price(int cents) {\n        if (cents < 0) {\n \
+      \           throw new IllegalArgumentException();\n        }\n        this.cents = cents;\n    }\n\
+      \n    Price plus(Price other) {\n        return new Price(cents + other.cents);\n    }\n\n    int\
+      \ getCents() {\n        return cents;\n    }\n}\n\nSystem.out.println(new Price(900).plus(new Price(250)).getCents());"
+opciones:
+- texto:
+    es: No puede haber un precio negativo ni sumarse una edad
+    en: There cannot be a negative price, nor can an age be added
+  correcta: true
+  porque:
+    es: La regla se comprueba al crear y el tipo protege.
+    en: The rule is checked on creation and the type protects.
+- texto:
+    es: El programa ocupa menos memoria y va más deprisa
+    en: The program takes less memory and runs faster
+  porque:
+    es: Al contrario, aunque apenas se nota.
+    en: On the contrary, although it is hardly noticeable.
+- texto:
+    es: Java suma los precios con el operador `+`
+    en: Java adds the prices with the `+` operator
+  porque:
+    es: Hay que llamar a `mas`.
+    en: You have to call `plus`.
+- texto:
+    es: Se puede heredar de `int` y añadir métodos
+    en: It is possible to inherit from `int` and add methods
+  porque:
+    es: '`int` no es una clase.'
+    en: '`int` is not a class.'
+pistas:
+- es: ¿Dónde está ahora la comprobación?
+  en: Where is the check now?
+explicacion:
+  es: Un dato con reglas merece una clase ([[obsesion-por-los-primitivos]]).
+  en: Data with rules deserves a class ([[obsesion-por-los-primitivos|primitive obsession]]).

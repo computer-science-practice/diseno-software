@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- envidia-de-datos
+enunciado:
+  es: '¿A qué clase hay que llevar `puedeEntrar`?
+
+
+    El método devuelve `!e.isUsada() && !e.isCaducada()`.'
+  en: 'To which class should `canEnter` be taken?
+
+
+    The method returns `!e.isUsed() && !e.isExpired()`.'
+figura:
+  diagrama:
+    entidades:
+      Torno:
+        nombre: Torno|Turnstile
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-abierto: boolean|-open: boolean'
+        operaciones:
+        - '+puedeEntrar(e: Entrada): boolean|+canEnter(e: Ticket): boolean'
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-usada: boolean|-used: boolean'
+        - '-caducada: boolean|-expired: boolean'
+        - '-sala: int|-room: int'
+        operaciones:
+        - '+isUsada(): boolean|+isUsed(): boolean'
+        - '+isCaducada(): boolean|+isExpired(): boolean'
+        - '+getSala(): int|+getRoom(): int'
+    relaciones:
+    - de: Torno
+      a: Entrada
+      tipo: dependencia
+opciones:
+- texto:
+    es: A una subclase de `Torno` que conozca las entradas
+    en: To a subclass of `Turnstile` that knows tickets
+  porque:
+    es: Sigue lejos de los datos.
+    en: It is still far from the data.
+- texto:
+    es: 'A `Entrada`: solo usa datos suyos'
+    en: 'To `Ticket`: it only uses its data'
+  correcta: true
+  porque:
+    es: El torno le preguntaría si vale.
+    en: The turnstile would ask it whether it is valid.
+- texto:
+    es: A una clase nueva `Utilidades` con métodos sueltos
+    en: To a new class `Utilities` with loose methods
+  porque:
+    es: Tendría envidia igual.
+    en: It would have the same envy.
+- texto:
+    es: 'A ninguna: está bien en `Torno`, que es quien abre'
+    en: 'To neither: it is fine in `Turnstile`, which is the one that opens'
+  porque:
+    es: No usa nada del torno.
+    en: It uses nothing from the turnstile.
+pistas:
+- es: ¿De quién son `usada` y `caducada`?
+  en: Whose are `used` and `expired`?
+explicacion:
+  es: Y además se pueden quitar dos `get` ([[envidia-de-datos]]).
+  en: And two accessors can be removed as well ([[envidia-de-datos|feature envy]]).

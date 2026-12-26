@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- senal-de-mal-diseno
+enunciado:
+  es: ¿Qué es una señal de mal diseño?
+  en: What is a sign of bad design?
+opciones:
+- texto:
+    es: Un aviso que escribe el compilador de Java
+    en: A warning written by the Java compiler
+  porque:
+    es: No lo detecta.
+    en: It does not detect it.
+- texto:
+    es: Una prueba que falla de vez en cuando
+    en: A test that fails every now and then
+  porque:
+    es: Eso es un fallo.
+    en: That is a failure.
+- texto:
+    es: Un error que impide compilar el programa
+    en: An error that prevents compiling the program
+  porque:
+    es: El programa funciona.
+    en: The program works.
+- texto:
+    es: Algo del código que avisa de un posible problema
+    en: Something in the code that warns of a possible problem
+  correcta: true
+  porque:
+    es: Dice dónde mirar.
+    en: It tells where to look.
+pistas:
+- es: En inglés lo llaman "mal olor".
+  en: It is also called a "bad smell".
+explicacion:
+  es: Hay que mirar si de verdad duele ([[senal-de-mal-diseno]]).
+  en: We have to see whether it really hurts ([[senal-de-mal-diseno|sign of bad design]]).

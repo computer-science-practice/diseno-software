@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- obsesion-por-los-primitivos
+enunciado:
+  es: '`reservar(int sala, int fila, int numero, String nombre)` y otros cuatro métodos reciben siempre
+    `sala`, `fila` y `numero`. ¿Qué falta?'
+  en: '`book(int room, int row, int number, String name)` and four other methods always receive `room`,
+    `row` and `number`. What is missing?'
+opciones:
+- texto:
+    es: Un método con más parámetros
+    en: A method with more parameters
+  porque:
+    es: Empeora la lista.
+    en: It makes the list worse.
+- texto:
+    es: Una clase `Butaca` con los tres
+    en: A class `Seat` with the three
+  correcta: true
+  porque:
+    es: Siempre viajan juntos.
+    en: They always travel together.
+- texto:
+    es: Una interfaz sin métodos
+    en: An interface without methods
+  porque:
+    es: No guarda nada.
+    en: It keeps nothing.
+- texto:
+    es: Tres variables globales
+    en: Three global variables
+  porque:
+    es: Empeora el acoplamiento.
+    en: It worsens the coupling.
+pistas:
+- es: ¿Qué cosa del cine forman entre los tres?
+  en: Which thing in the cinema do the three make up?
+explicacion:
+  es: Una lista larga de parámetros suele esconder una clase ([[obsesion-por-los-primitivos]]).
+  en: A long parameter list usually hides a class ([[obsesion-por-los-primitivos|primitive obsession]]).

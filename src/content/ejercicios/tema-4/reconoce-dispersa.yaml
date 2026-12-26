@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cirugia-dispersa
+enunciado:
+  es: Añadir una forma de pago ha obligado a tocar nueve clases, un poco cada una. ¿Qué señal es?
+  en: Adding a payment method has meant touching nine classes, a little each. Which sign is it?
+opciones:
+- texto:
+    es: Cambio divergente
+    en: Divergent change
+  porque:
+    es: 'Es al revés: muchos motivos, una clase.'
+    en: 'It is the other way round: many reasons, one class.'
+- texto:
+    es: Cirugía dispersa
+    en: Shotgun surgery
+  correcta: true
+  porque:
+    es: Un cambio, muchos sitios.
+    en: One change, many places.
+- texto:
+    es: Envidia de datos
+    en: Feature envy
+  porque:
+    es: Habla de un método que usa datos ajenos.
+    en: That is about a method using another's data.
+- texto:
+    es: Clase de datos
+    en: Data class
+  porque:
+    es: No habla de los cambios.
+    en: It is not about changes.
+pistas:
+- es: Un solo cambio y muchos sitios.
+  en: A single change and many places.
+explicacion:
+  es: Lo que cambia junto está separado ([[cirugia-dispersa]]).
+  en: What changes together is apart ([[cirugia-dispersa|shotgun surgery]]).

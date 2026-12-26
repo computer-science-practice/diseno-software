@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase-base-fragil
+enunciado:
+  es: Una clase `Pedido` tiene `anadirDos`, que llama a `anadir`; su subclase `PedidoConBolsa` sobrescribe
+    solo `anadir`, para sumar un euro. Alguien cambia `anadirDos` en `Pedido` para que haga `total +=
+    2 * precio`. ¿Qué pasa?
+  en: A class `Order` has `addTwo`, which calls `add`; its subclass `OrderWithBag` overrides only `add`,
+    to add one euro. Somebody changes `addTwo` in `Order` to do `total += 2 * price`. What happens?
+opciones:
+- texto:
+    es: Java llama a los dos métodos y cobra el doble
+    en: Java calls both methods and charges double
+  porque:
+    es: Solo se ejecuta uno.
+    en: Only one runs.
+- texto:
+    es: La subclase deja de compilar y hay que cambiarla
+    en: The subclass stops compiling and has to be changed
+  porque:
+    es: 'Compila igual: por eso es peligroso.'
+    en: 'It compiles all the same: that is why it is dangerous.'
+- texto:
+    es: 'No pasa nada: el resultado de `Pedido` es el mismo'
+    en: 'Nothing: the result of `Order` is the same'
+  porque:
+    es: El de `Pedido` sí; el de la subclase, no.
+    en: That of `Order` is; that of the subclass is not.
+- texto:
+    es: La subclase deja de sumar la bolsa sin que nadie la toque
+    en: The subclass stops adding the bag without anybody touching it
+  correcta: true
+  porque:
+    es: '`anadirDos` ya no pasa por su `anadir`.'
+    en: '`addTwo` no longer goes through its `add`.'
+pistas:
+- es: ¿Quién llamaba al método de la subclase?
+  en: Who used to call the method of the subclass?
+explicacion:
+  es: La clase no ha cambiado lo que ofrece, y aun así rompe a su hija ([[clase-base-fragil]]).
+  en: The class has not changed what it offers, and even so it breaks its child ([[clase-base-fragil|fragile
+    base class]]).

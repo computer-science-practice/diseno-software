@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: Con 5 extras independientes, ¿cuántas clases **menos** hacen falta con composición (una por extra,
+    la interfaz y `Sesion`) que con una clase por combinación, contando la sesión sin extras?
+  en: With 5 independent extras, how many **fewer** classes are needed with composition (one for each
+    extra, the interface and `Screening`) than with one class for each combination, counting the screening
+    without extras?
+respuestas:
+  es:
+  - '25'
+  en:
+  - '25'
+pistas:
+- es: 2 elevado a 5, menos las de la composición.
+  en: 2 to the power of 5, minus those of the composition.
+explicacion:
+  es: 32 combinaciones frente a 5 + 1 + 1 = 7 ([[composicion-antes-que-herencia]]).
+  en: 32 combinations against 5 + 1 + 1 = 7 ([[composicion-antes-que-herencia|composition over inheritance]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: ¿Qué línea no sigue la ley de Demeter?
+  en: Which line does not follow the law of Demeter?
+opciones:
+- texto:
+    es: '`this.calcularTotal()`'
+    en: '`this.calculateTotal()`'
+  porque:
+    es: Habla con su propio objeto.
+    en: It talks to its own object.
+- texto:
+    es: '`reserva.getSesion().getSala().encenderLuces()`'
+    en: '`booking.getScreening().getRoom().turnOnLights()`'
+  correcta: true
+  porque:
+    es: Llega a la sala pasando por la sesión.
+    en: It reaches the room through the screening.
+- texto:
+    es: '`reserva.cancelar()`, con `reserva` como parámetro'
+    en: '`booking.cancel()`, with `booking` as a parameter'
+  porque:
+    es: Un parámetro es un vecino.
+    en: A parameter is a neighbour.
+- texto:
+    es: '`new Recibo().imprimir(reserva.getTitulo())`'
+    en: '`new Receipt().print(booking.getTitle())`'
+  porque:
+    es: Lo acaba de crear.
+    en: It has just created it.
+pistas:
+- es: ¿Dónde se llega a un objeto pidiéndoselo a otro?
+  en: Where is an object reached by asking another one for it?
+explicacion:
+  es: La sala es una desconocida ([[ley-de-demeter]]).
+  en: The room is a stranger ([[ley-de-demeter|law of Demeter]]).

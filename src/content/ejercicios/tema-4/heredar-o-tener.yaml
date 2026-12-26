@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: '`Taquilla` necesita el método `imprimir` de `Impresora`. ¿Cómo se reutiliza mejor?'
+  en: '`BoxOffice` needs the method `print` from `Printer`. How is it best reused?'
+opciones:
+- texto:
+    es: '`Taquilla` tiene un atributo `Impresora` y la llama'
+    en: '`BoxOffice` has an attribute `Printer` and calls it'
+  correcta: true
+  porque:
+    es: Es composición.
+    en: It is composition.
+- texto:
+    es: Se copia el método `imprimir` en `Taquilla`
+    en: The method `print` is copied into `BoxOffice`
+  porque:
+    es: Se repite.
+    en: It is repeated.
+- texto:
+    es: '`Impresora` hereda de `Taquilla`'
+    en: '`Printer` inherits from `BoxOffice`'
+  porque:
+    es: Tampoco es una taquilla.
+    en: It is not a box office either.
+- texto:
+    es: '`Taquilla` hereda de `Impresora`'
+    en: '`BoxOffice` inherits from `Printer`'
+  porque:
+    es: Una taquilla no es una impresora.
+    en: A box office is not a printer.
+pistas:
+- es: ¿Una taquilla es una impresora o tiene una impresora?
+  en: Is a box office a printer or does it have a printer?
+explicacion:
+  es: Para aprovechar código, se tiene un objeto ([[composicion-antes-que-herencia]]).
+  en: To make use of code, we have an object ([[composicion-antes-que-herencia|composition over inheritance]]).

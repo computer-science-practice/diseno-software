@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senal-de-mal-diseno
+enunciado:
+  es: Alguien arregla un método largo partiéndolo en `parte1()`, `parte2()` y `parte3()`, que comparten
+    ocho atributos nuevos. ¿Qué ha conseguido?
+  en: Somebody fixes a long method by splitting it into `part1()`, `part2()` and `part3()`, which share
+    eight new attributes. What have they achieved?
+opciones:
+- texto:
+    es: Quitar la señal y empeorar el problema
+    en: Removing the sign and making the problem worse
+  correcta: true
+  porque:
+    es: Ahora hay que leer las tres y seguir ocho datos.
+    en: Now all three have to be read and eight pieces of data followed.
+- texto:
+    es: Que cada parte se pueda reutilizar por separado
+    en: That each part can be reused separately
+  porque:
+    es: Dependen unas de otras.
+    en: They depend on each other.
+- texto:
+    es: Un diseño mejor, porque cada método es corto
+    en: A better design, because each method is short
+  porque:
+    es: Corto no es comprensible.
+    en: Short is not understandable.
+- texto:
+    es: Una clase con más cohesión, al compartir datos
+    en: A class with more cohesion, by sharing data
+  porque:
+    es: Es un truco, no un asunto común.
+    en: It is a trick, not a common matter.
+pistas:
+- es: ¿Se entiende `parte2()` sin leer lo demás?
+  en: Can `part2()` be understood without reading the rest?
+explicacion:
+  es: Se parte por lo que hace cada trozo, y se nota en los nombres ([[senal-de-mal-diseno]]).
+  en: We split by what each piece does, and it shows in the names ([[senal-de-mal-diseno|sign of bad design]]).

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senal-de-mal-diseno
+enunciado:
+  es: ¿Qué señales hay en este método?
+  en: Which signs are there in this method?
+figura:
+  java:
+    es: "class GestorCine {\n    int total(Pedido pedido, String tipo) {\n        int suma = pedido.getEntradas()\
+      \ * pedido.getPrecio() - pedido.getDescuento();\n        if (tipo.equals(\"web\")) {\n         \
+      \   suma += 1;\n        }\n        return suma;\n    }\n}\n"
+    en: "class CinemaManager {\n    int total(Order order, String type) {\n        int sum = order.getTickets()\
+      \ * order.getPrice() - order.getDiscount();\n        if (type.equals(\"web\")) {\n            sum\
+      \ += 1;\n        }\n        return sum;\n    }\n}"
+opciones:
+- texto:
+    es: 'Ninguna: es corto y se entiende'
+    en: 'None: it is short and easy to follow'
+  porque:
+    es: Tres `get` seguidos y un tipo escrito como texto.
+    en: Three accessors in a row and a type written as text.
+- texto:
+    es: Cirugía dispersa y clase base frágil
+    en: Shotgun surgery and fragile base class
+  porque:
+    es: No se ven cambios ni herencia.
+    en: No changes or inheritance can be seen.
+- texto:
+    es: Envidia de datos y obsesión por los primitivos
+    en: Feature envy and primitive obsession
+  correcta: true
+  porque:
+    es: Hace cuentas con `Pedido` y usa un texto como tipo.
+    en: It does sums with `Order` and uses a text as a type.
+- texto:
+    es: Cadena de llamadas y clase base frágil
+    en: Chain of calls and fragile base class
+  porque:
+    es: Todo se le pide a `pedido`, un parámetro.
+    en: Everything is asked of `order`, a parameter.
+pistas:
+- es: Mira de quién son los datos y qué es `tipo`.
+  en: Look at whose the data is and what `type` is.
+explicacion:
+  es: La suma va a `Pedido`, y el canal de venta pide un tipo propio ([[envidia-de-datos]], [[obsesion-por-los-primitivos]]).
+  en: The sum goes to `Order`, and the sales channel calls for its own type ([[envidia-de-datos|feature
+    envy]], [[obsesion-por-los-primitivos|primitive obsession]]).

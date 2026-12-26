@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: ¿Cómo se arregla `pedido.getCliente().getTarjeta().descontar(9)`?
+  en: How is `order.getCustomer().getCard().discount(9)` fixed?
+opciones:
+- texto:
+    es: Guardando cada paso en una variable distinta
+    en: Keeping each step in a different variable
+  porque:
+    es: Se conocen las mismas clases.
+    en: The same classes are known.
+- texto:
+    es: Con `pedido.cobrar(9)`, que se lo pide al cliente
+    en: With `order.charge(9)`, which asks the customer to do it
+  correcta: true
+  porque:
+    es: Cada uno habla con su vecino.
+    en: Each one talks to its neighbour.
+- texto:
+    es: Haciendo públicos los atributos para quitar los `get`
+    en: Making the attributes public to remove the `get` calls
+  porque:
+    es: Es peor.
+    en: It is worse.
+- texto:
+    es: Poniendo los tres `get` dentro de un `try`
+    en: Putting the three calls inside a `try`
+  porque:
+    es: No cambia el acoplamiento.
+    en: It does not change the coupling.
+pistas:
+- es: ¿A quién se le pide el trabajo?
+  en: Who is asked to do the work?
+explicacion:
+  es: Quien llama ya no sabe que hay una tarjeta ([[ley-de-demeter]]).
+  en: The caller no longer knows there is a card ([[ley-de-demeter|law of Demeter]]).

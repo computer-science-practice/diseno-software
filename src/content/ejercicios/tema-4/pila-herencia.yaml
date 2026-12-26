@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: ¿Qué escribe este programa y qué enseña?
+  en: What does this program print and what does it show?
+figura:
+  java:
+    es: "class ColaTaquilla extends ArrayList<String> {\n    void llegar(String nombre) {\n        add(nombre);\n\
+      \    }\n\n    String atender() {\n        return remove(0);\n    }\n}\n\nColaTaquilla cola = new\
+      \ ColaTaquilla();\ncola.llegar(\"Ana\");\ncola.llegar(\"Luis\");\ncola.add(0, \"Listo\");\nSystem.out.println(cola.atender());\n"
+    en: "class BoxOfficeQueue extends ArrayList<String> {\n    void arrive(String name) {\n        add(name);\n\
+      \    }\n\n    String serve() {\n        return remove(0);\n    }\n}\n\nBoxOfficeQueue queue = new\
+      \ BoxOfficeQueue();\nqueue.arrive(\"Ana\");\nqueue.arrive(\"Luis\");\nqueue.add(0, \"Clever\");\n\
+      System.out.println(queue.serve());"
+opciones:
+- texto:
+    es: '`Luis`: se atiende al último que ha llegado'
+    en: '`Luis`: the last to arrive is served'
+  porque:
+    es: '`remove(0)` quita el primero.'
+    en: '`remove(0)` removes the first.'
+- texto:
+    es: '`Listo`: al heredar, cualquiera puede colarse'
+    en: '`Clever`: by inheriting, anybody can jump the queue'
+  correcta: true
+  porque:
+    es: '`add(0, …)` viene de `ArrayList`.'
+    en: '`add(0, …)` comes from `ArrayList`.'
+- texto:
+    es: '`Ana`: la cola respeta el orden de llegada'
+    en: '`Ana`: the queue respects the order of arrival'
+  porque:
+    es: No si se usa `add(0, …)`.
+    en: Not if `add(0, …)` is used.
+- texto:
+    es: 'No compila: `add` no está en `ColaTaquilla`'
+    en: 'It does not compile: `add` is not in `BoxOfficeQueue`'
+  porque:
+    es: Lo hereda.
+    en: It is inherited.
+pistas:
+- es: ¿Qué métodos tiene la cola además de los suyos?
+  en: Which methods does the queue have besides its own?
+explicacion:
+  es: Con un atributo privado de tipo lista solo se podría llegar y atender ([[composicion-antes-que-herencia]]).
+  en: With a private list attribute only arriving and serving would be possible ([[composicion-antes-que-herencia|composition
+    over inheritance]]).

@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- envidia-de-datos
+enunciado:
+  es: Tras mover el método, ¿qué escribe el programa?
+  en: After moving the method, what does the program print?
+figura:
+  java:
+    es: "class Linea {\n    private int precio;\n    private int cantidad;\n\n    Linea(int precio, int\
+      \ cantidad) {\n        this.precio = precio;\n        this.cantidad = cantidad;\n    }\n\n    int\
+      \ total() {\n        return cantidad >= 3 ? precio * (cantidad - 1) : precio * cantidad;\n    }\n\
+      }\n\nclass Pedido {\n    private List<Linea> lineas = new ArrayList<>();\n\n    void anadir(Linea\
+      \ linea) {\n        lineas.add(linea);\n    }\n\n    int total() {\n        int suma = 0;\n    \
+      \    for (Linea linea : lineas) {\n            suma += linea.total();\n        }\n        return\
+      \ suma;\n    }\n}\n\nPedido pedido = new Pedido();\npedido.anadir(new Linea(5, 3));\npedido.anadir(new\
+      \ Linea(2, 2));\nSystem.out.println(pedido.total());\n"
+    en: "class Line {\n    private int price;\n    private int quantity;\n\n    Line(int price, int quantity)\
+      \ {\n        this.price = price;\n        this.quantity = quantity;\n    }\n\n    int total() {\n\
+      \        return quantity >= 3 ? price * (quantity - 1) : price * quantity;\n    }\n}\n\nclass Order\
+      \ {\n    private List<Line> lines = new ArrayList<>();\n\n    void add(Line line) {\n        lines.add(line);\n\
+      \    }\n\n    int total() {\n        int sum = 0;\n        for (Line line : lines) {\n         \
+      \   sum += line.total();\n        }\n        return sum;\n    }\n}\n\nOrder order = new Order();\n\
+      order.add(new Line(5, 3));\norder.add(new Line(2, 2));\nSystem.out.println(order.total());"
+respuestas:
+  es:
+  - '14'
+  en:
+  - '14'
+pistas:
+- es: Con tres o más unidades, una es gratis.
+  en: With three or more units, one is free.
+explicacion:
+  es: '5 · 2 = 10 y 2 · 2 = 4. `Pedido` no conoce la oferta: es cosa de `Linea` ([[envidia-de-datos]]).'
+  en: '5 · 2 = 10 and 2 · 2 = 4. `Order` does not know the offer: it is the business of `Line` ([[envidia-de-datos|feature
+    envy]]).'

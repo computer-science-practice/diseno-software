@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clase-base-fragil
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Registro {\n    protected int lineas = 0;\n\n    void apuntar(String texto) {\n       \
+      \ lineas++;\n    }\n\n    void apuntarTodo(List<String> textos) {\n        for (String texto : textos)\
+      \ {\n            apuntar(texto);\n        }\n    }\n}\n\nclass RegistroDoble extends Registro {\n\
+      \    void apuntar(String texto) {\n        lineas += 2;\n    }\n\n    void apuntarTodo(List<String>\
+      \ textos) {\n        super.apuntarTodo(textos);\n        lineas += textos.size();\n    }\n}\n\n\
+      Registro registro = new RegistroDoble();\nregistro.apuntarTodo(List.of(\"a\", \"b\"));\nSystem.out.println(registro.lineas);\n"
+    en: "class Log {\n    protected int lines = 0;\n\n    void note(String text) {\n        lines++;\n\
+      \    }\n\n    void noteAll(List<String> texts) {\n        for (String text : texts) {\n        \
+      \    note(text);\n        }\n    }\n}\n\nclass DoubleLog extends Log {\n    void note(String text)\
+      \ {\n        lines += 2;\n    }\n\n    void noteAll(List<String> texts) {\n        super.noteAll(texts);\n\
+      \        lines += texts.size();\n    }\n}\n\nLog log = new DoubleLog();\nlog.noteAll(List.of(\"\
+      a\", \"b\"));\nSystem.out.println(log.lines);"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: Al llamar a `super`, ¿qué `apuntar` se ejecuta?
+  en: When calling `super`, which `note` runs?
+explicacion:
+  es: 'El de la subclase, que suma 2 por texto: 4. Y después 2 más ([[clase-base-fragil]]).'
+  en: 'The one in the subclass, which adds 2 for each text: 4. And then 2 more ([[clase-base-fragil|fragile
+    base class]]).'

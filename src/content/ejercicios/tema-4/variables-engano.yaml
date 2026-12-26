@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: ¿Sigue este método la ley de Demeter?
+  en: Does this method follow the law of Demeter?
+figura:
+  java:
+    es: "int plazas(Reserva reserva) {\n    Sesion sesion = reserva.getSesion();\n    Sala sala = sesion.getSala();\n\
+      \    return sala.getAforo();\n}\n"
+    en: "int places(Booking booking) {\n    Screening screening = booking.getScreening();\n    Room room\
+      \ = screening.getRoom();\n    return room.getCapacity();\n}"
+opciones:
+- texto:
+    es: 'Sí: usa solo variables suyas'
+    en: 'Yes: it only uses its own variables'
+  porque:
+    es: Las variables son suyas, los objetos no.
+    en: The variables are its own, the objects are not.
+- texto:
+    es: 'Sí: en ninguna línea hay dos puntos seguidos'
+    en: 'Yes: no line has two calls in a row'
+  porque:
+    es: No se cuentan puntos.
+    en: Dots are not counted.
+- texto:
+    es: 'No: un método no puede tener variables'
+    en: 'No: a method cannot have variables'
+  porque:
+    es: Puede tener las que quiera.
+    en: It may have as many as it wants.
+- texto:
+    es: 'No: llega a la sala a través de otros dos objetos'
+    en: 'No: it reaches the room through two other objects'
+  correcta: true
+  porque:
+    es: Es la misma cadena en tres líneas.
+    en: It is the same chain in three lines.
+pistas:
+- es: ¿Cuántas clases tiene que conocer?
+  en: How many classes does it have to know?
+explicacion:
+  es: Conoce `Reserva`, `Sesion` y `Sala` ([[ley-de-demeter]]).
+  en: It knows `Booking`, `Screening` and `Room` ([[ley-de-demeter|law of Demeter]]).

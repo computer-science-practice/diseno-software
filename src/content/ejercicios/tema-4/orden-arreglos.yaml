@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-dios
+- no-repetirse
+enunciado:
+  es: Un programa tiene una clase dios sin pruebas. ¿Qué se hace **primero**?
+  en: A program has a god class without tests. What is done **first**?
+opciones:
+- texto:
+    es: Mover la mitad de los métodos de una vez
+    en: Moving half of the methods at once
+  porque:
+    es: Un paso enorme y a ciegas.
+    en: A huge step, in the dark.
+- texto:
+    es: Añadir comentarios a los 40 métodos
+    en: Adding comments to the 40 methods
+  porque:
+    es: No cambia el diseño.
+    en: It does not change the design.
+- texto:
+    es: Borrarla y escribir el programa otra vez
+    en: Deleting it and writing the program again
+  porque:
+    es: Se pierden reglas que nadie recuerda.
+    en: Rules nobody remembers are lost.
+- texto:
+    es: Escribir pruebas de lo que hace ahora
+    en: Writing tests for what it does now
+  correcta: true
+  porque:
+    es: Sin ellas no se sabe si se ha roto algo.
+    en: Without them we do not know whether something has been broken.
+pistas:
+- es: Refactorizar es cambiar el diseño sin cambiar lo que hace.
+  en: Refactoring is changing the design without changing what it does.
+explicacion:
+  es: 'Después, pasos pequeños: mover un método y volver a probar ([[clase-dios]]).'
+  en: 'Then, small steps: moving one method and testing again ([[clase-dios|god class]]).'

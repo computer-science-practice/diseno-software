@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cirugia-dispersa
+enunciado:
+  es: El formato de las fechas está escrito en 14 clases y cambiarlo cuesta un día. ¿Qué arreglo ataca
+    el problema?
+  en: The date format is written in 14 classes and changing it takes a day. Which fix tackles the problem?
+opciones:
+- texto:
+    es: Prohibir que se vuelva a cambiar el formato
+    en: Forbidding any further change of the format
+  porque:
+    es: Los cambios llegan igual.
+    en: Changes come anyway.
+- texto:
+    es: Llevar el formato a una clase y que las demás la usen
+    en: Taking the format to one class and having the others use it
+  correcta: true
+  porque:
+    es: El próximo cambio toca un sitio.
+    en: The next change touches one place.
+- texto:
+    es: Partir cada una de las 14 clases en dos
+    en: Splitting each of the 14 classes in two
+  porque:
+    es: Serían 28 sitios.
+    en: There would be 28 places.
+- texto:
+    es: Apuntar en un documento la lista de las 14 clases
+    en: Noting the list of the 14 classes in a document
+  porque:
+    es: Sigue costando un día.
+    en: It still takes a day.
+pistas:
+- es: Lo que cambia junto…
+  en: What changes together…
+explicacion:
+  es: …debe estar junto ([[cirugia-dispersa]]).
+  en: …must be together ([[cirugia-dispersa|shotgun surgery]]).

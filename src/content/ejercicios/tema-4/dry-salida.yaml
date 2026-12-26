@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-repetirse
+enunciado:
+  es: ¿Qué enseña lo que escribe este programa?
+  en: What does the output of this program show?
+figura:
+  java:
+    es: "class Taquilla {\n    boolean esSenior(int edad) {\n        return edad >= 65;\n    }\n}\n\n\
+      class PaginaWeb {\n    boolean esSenior(int edad) {\n        return edad > 65;\n    }\n}\n\nSystem.out.println(new\
+      \ Taquilla().esSenior(65));\nSystem.out.println(new PaginaWeb().esSenior(65));\n"
+    en: "class BoxOffice {\n    boolean isSenior(int age) {\n        return age >= 65;\n    }\n}\n\nclass\
+      \ WebPage {\n    boolean isSenior(int age) {\n        return age > 65;\n    }\n}\n\nSystem.out.println(new\
+      \ BoxOffice().isSenior(65));\nSystem.out.println(new WebPage().isSenior(65));"
+opciones:
+- texto:
+    es: Que falta una subclase para los mayores
+    en: That a subclass for seniors is missing
+  porque:
+    es: No es el problema.
+    en: That is not the problem.
+- texto:
+    es: Que un método no puede llamarse igual en dos clases
+    en: That a method cannot have the same name in two classes
+  porque:
+    es: Puede.
+    en: It can.
+- texto:
+    es: Que las dos clases tienen reglas distintas a propósito
+    en: That both classes have different rules on purpose
+  porque:
+    es: Es la misma tarifa.
+    en: It is the same rate.
+- texto:
+    es: Que la misma regla está escrita dos veces y ya no coincide
+    en: That the same rule is written twice and no longer matches
+  correcta: true
+  porque:
+    es: Sale `true` y `false`.
+    en: It prints `true` and `false`.
+pistas:
+- es: Compara `>=` con `>` a los 65 años.
+  en: Compare `>=` with `>` at 65.
+explicacion:
+  es: La regla tiene que estar en un solo sitio ([[no-repetirse]]).
+  en: The rule has to be in a single place ([[no-repetirse|don't repeat yourself]]).

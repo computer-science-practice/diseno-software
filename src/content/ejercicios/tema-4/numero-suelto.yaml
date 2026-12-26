@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-repetirse
+enunciado:
+  es: El número 12 (edad infantil) aparece en 5 clases. ¿Basta con poner en cada una `static final int
+    EDAD = 12`?
+  en: The number 12 (child age) appears in 5 classes. Is it enough to put `static final int AGE = 12`
+    in each one?
+opciones:
+- texto:
+    es: 'Sí: ahora tiene nombre, y eso es DRY'
+    en: 'Yes: it now has a name, and that is DRY'
+  porque:
+    es: Tener nombre ayuda, pero no es DRY.
+    en: Having a name helps, but it is not DRY.
+- texto:
+    es: 'Sí: una constante nunca cambia'
+    en: 'Yes: a constant never changes'
+  porque:
+    es: La edad de la tarifa sí puede cambiar.
+    en: The age for the rate can change.
+- texto:
+    es: 'No: las constantes no pueden ser `int`'
+    en: 'No: constants cannot be `int`'
+  porque:
+    es: Sí pueden.
+    en: They can.
+- texto:
+    es: 'No: la regla sigue escrita cinco veces'
+    en: 'No: the rule is still written five times'
+  correcta: true
+  porque:
+    es: Hay que cambiar las cinco.
+    en: All five have to be changed.
+pistas:
+- es: ¿Cuántos sitios se tocan si pasa a ser 14?
+  en: How many places are touched if it becomes 14?
+explicacion:
+  es: Un solo sitio, y que los demás lo usen ([[no-repetirse]]).
+  en: A single place, and let the others use it ([[no-repetirse|don't repeat yourself]]).

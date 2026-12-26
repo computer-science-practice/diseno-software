@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cirugia-dispersa
+enunciado:
+  es: 'En el historial de cambios, ¿qué clases tienen que ver con una cirugía dispersa y cuál con un cambio
+    divergente?
+
+
+    | Motivo | Clases tocadas |
+
+    |---|---|
+
+    | Nuevo idioma | A, B, C, D |
+
+    | Subida del IVA | E |
+
+    | Otro proyector | E |
+
+    | Otro idioma más | A, B, C, D |'
+  en: 'In the history of changes, which classes have to do with shotgun surgery and which with divergent
+    change?
+
+
+    | Reason | Classes touched |
+
+    |---|---|
+
+    | New language | A, B, C, D |
+
+    | VAT increase | E |
+
+    | Another projector | E |
+
+    | Yet another language | A, B, C, D |'
+opciones:
+- texto:
+    es: 'Dispersa: E. Divergente: A, B, C y D'
+    en: 'Shotgun: E. Divergent: A, B, C and D'
+  porque:
+    es: Está al revés.
+    en: It is the other way round.
+- texto:
+    es: 'Dispersa: A, B, C y D. Divergente: E'
+    en: 'Shotgun: A, B, C and D. Divergent: E'
+  correcta: true
+  porque:
+    es: Un motivo, cuatro clases; dos motivos, una clase.
+    en: One reason, four classes; two reasons, one class.
+- texto:
+    es: Las cinco tienen las dos señales
+    en: All five have both signs
+  porque:
+    es: E no se toca por el idioma.
+    en: E is not touched because of the language.
+- texto:
+    es: 'Ninguna: cada cambio se terminó'
+    en: 'None: every change was completed'
+  porque:
+    es: La señal es lo que costó.
+    en: The sign is what it cost.
+pistas:
+- es: Lee la tabla por filas y luego por clases.
+  en: Read the table by rows and then by classes.
+explicacion:
+  es: A, B, C y D piden juntar lo del idioma; E, partirse ([[cirugia-dispersa]]).
+  en: A, B, C and D call for bringing the language part together; E, for splitting ([[cirugia-dispersa|shotgun
+    surgery]]).

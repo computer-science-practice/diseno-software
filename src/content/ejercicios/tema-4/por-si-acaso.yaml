@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sencillez
+enunciado:
+  es: Hay un parámetro `moneda` que siempre vale "EUR" y nadie ha pedido otra. ¿Qué conviene?
+  en: There is a parameter `currency` that is always "EUR" and nobody has asked for another. What is best?
+opciones:
+- texto:
+    es: Ponerlo en una variable global
+    en: Putting it in a global variable
+  porque:
+    es: Empeora el acoplamiento.
+    en: It worsens the coupling.
+- texto:
+    es: Dejarlo, porque quitar código siempre es peligroso
+    en: Leaving it, because removing code is always dangerous
+  porque:
+    es: Hay pruebas y control de versiones.
+    en: There are tests and version control.
+- texto:
+    es: Añadir ya el cambio a dólares para darle uso
+    en: Adding the conversion to dollars now to give it some use
+  porque:
+    es: Más trabajo sin que nadie lo pida.
+    en: More work nobody asks for.
+- texto:
+    es: Quitarlo, y añadirlo si algún día se cobra en otra moneda
+    en: Removing it, and adding it if some day another currency is charged
+  correcta: true
+  porque:
+    es: Mientras, solo estorba.
+    en: Meanwhile, it is only in the way.
+pistas:
+- es: ¿Quién lo ha pedido?
+  en: Who has asked for it?
+explicacion:
+  es: Cada llamada lo escribe para nada ([[sencillez]]).
+  en: Every call writes it for nothing ([[sencillez|simplicity]]).

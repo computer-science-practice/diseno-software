@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senal-de-mal-diseno
+enunciado:
+  es: ¿Qué comentario es una señal de mal diseño?
+  en: Which comment is a sign of bad design?
+opciones:
+- texto:
+    es: '`// la ley obliga a guardar las facturas cuatro años`'
+    en: '`// the law requires keeping invoices for four years`'
+  porque:
+    es: Explica un porqué que el código no dice.
+    en: It explains a reason the code does not tell.
+- texto:
+    es: '`// el proyector tarda 3 segundos en contestar`'
+    en: '`// the projector takes 3 seconds to answer`'
+  porque:
+    es: Avisa de algo de fuera.
+    en: It warns about something external.
+- texto:
+    es: '`// algoritmo de ordenación de la revista de 1998`'
+    en: '`// sorting algorithm from the 1998 journal`'
+  porque:
+    es: Da una referencia útil.
+    en: It gives a useful reference.
+- texto:
+    es: '`// si cambias esto, cambia también Web, Bar y Recibo`'
+    en: '`// if you change this, change Web, Bar and Receipt too`'
+  correcta: true
+  porque:
+    es: Confiesa una regla repetida en cuatro sitios.
+    en: It confesses a rule repeated in four places.
+pistas:
+- es: ¿Cuál describe un problema del código?
+  en: Which one describes a problem in the code?
+explicacion:
+  es: Es [[cirugia-dispersa|cirugía dispersa]] por escrito ([[senal-de-mal-diseno]]).
+  en: It is [[cirugia-dispersa|shotgun surgery]] in writing ([[senal-de-mal-diseno|sign of bad design]]).

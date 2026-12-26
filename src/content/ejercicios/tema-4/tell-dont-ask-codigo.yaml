@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-no-preguntar
+enunciado:
+  es: Un programa hace esto en seis sitios. ¿Qué cambio lo mejora más?
+  en: A program does this in six places. Which change improves it most?
+figura:
+  java:
+    es: "if (socio.getPuntos() >= 100) {\n    socio.setPuntos(socio.getPuntos() - 100);\n    socio.setEntradas(socio.getEntradas()\
+      \ + 1);\n}\n"
+    en: "if (member.getPoints() >= 100) {\n    member.setPoints(member.getPoints() - 100);\n    member.setTickets(member.getTickets()\
+      \ + 1);\n}"
+opciones:
+- texto:
+    es: Un método `getSobran()` que diga los puntos de más
+    en: A method `getExtra()` that tells the extra points
+  porque:
+    es: Se seguiría decidiendo fuera.
+    en: The decision would still be made outside.
+- texto:
+    es: Una clase que herede de `Socio` y tenga los `set`
+    en: A class that inherits from `Member` and has the `set` methods
+  porque:
+    es: No aporta nada.
+    en: It adds nothing.
+- texto:
+    es: Cambiar el 100 por una constante en cada sitio
+    en: Replacing the 100 with a constant in each place
+  porque:
+    es: La regla sigue en seis sitios.
+    en: The rule is still in six places.
+- texto:
+    es: Un método `canjear()` en `Socio` con todo eso dentro
+    en: A method `redeem()` in `Member` with all of that inside
+  correcta: true
+  porque:
+    es: La regla queda con los puntos.
+    en: The rule stays with the points.
+pistas:
+- es: ¿Quién tiene todos los datos?
+  en: Who has all the data?
+explicacion:
+  es: Se pide, y además deja de repetirse ([[pedir-no-preguntar]], [[no-repetirse]]).
+  en: We tell, and it is no longer repeated either ([[pedir-no-preguntar|tell, don't ask]], [[no-repetirse|don't
+    repeat yourself]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- obsesion-por-los-primitivos
+enunciado:
+  es: El teléfono se guarda en un `String` y seis métodos comprueban que tiene nueve cifras. ¿Cómo se
+    arregla?
+  en: The phone number is kept in a `String` and six methods check that it has nine digits. How is it
+    fixed?
+opciones:
+- texto:
+    es: Con un `int` en lugar de usar un `String`
+    en: With an `int` instead of using a `String`
+  porque:
+    es: Sigue sin reglas.
+    en: It still has no rules.
+- texto:
+    es: Con una subclase de `String`
+    en: With a subclass of `String`
+  porque:
+    es: '`String` no se puede heredar.'
+    en: '`String` cannot be inherited from.'
+- texto:
+    es: Con un comentario en cada método
+    en: With a comment in each method
+  porque:
+    es: No evita la repetición.
+    en: It does not avoid the repetition.
+- texto:
+    es: Con una clase `Telefono` que lo compruebe
+    en: With a class `Phone` that checks it
+  correcta: true
+  porque:
+    es: La regla queda en un sitio.
+    en: The rule stays in one place.
+pistas:
+- es: El dato tiene su propia regla.
+  en: The piece of data has its own rule.
+explicacion:
+  es: Es la [[obsesion-por-los-primitivos|obsesión por los primitivos]].
+  en: It is [[obsesion-por-los-primitivos|primitive obsession]].

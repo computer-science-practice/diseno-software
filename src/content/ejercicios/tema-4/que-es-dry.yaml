@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-repetirse
+enunciado:
+  es: ¿Qué es lo que no hay que repetir según DRY?
+  en: What must not be repeated according to DRY?
+opciones:
+- texto:
+    es: Una misma regla del programa
+    en: The same rule of the program
+  correcta: true
+  porque:
+    es: Tiene que estar en un solo sitio.
+    en: It must be in a single place.
+- texto:
+    es: Una palabra de Java
+    en: A Java keyword
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Una llamada a un método
+    en: A call to a method
+  porque:
+    es: Llamarlo varias veces es la solución, no el problema.
+    en: Calling it several times is the solution, not the problem.
+- texto:
+    es: El nombre de una variable
+    en: The name of a variable
+  porque:
+    es: Muchos métodos usan `total`, y no pasa nada.
+    en: Many methods use `total`, and that is fine.
+pistas:
+- es: Piensa en qué duele el día que hay un cambio.
+  en: Think of what hurts the day there is a change.
+explicacion:
+  es: Se repite el conocimiento, no las letras ([[no-repetirse]]).
+  en: It is knowledge that is repeated, not letters ([[no-repetirse|don't repeat yourself]]).

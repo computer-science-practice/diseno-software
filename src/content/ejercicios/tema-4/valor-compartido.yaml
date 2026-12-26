@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- obsesion-por-los-primitivos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Horario {\n    private int minutos;\n\n    Horario(int horas, int minutos) {\n        this.minutos\
+      \ = horas * 60 + minutos;\n    }\n\n    private Horario(int minutos) {\n        this.minutos = minutos;\n\
+      \    }\n\n    Horario mas(int cantidad) {\n        return new Horario((minutos + cantidad) % 1440);\n\
+      \    }\n\n    String texto() {\n        return minutos / 60 + \":\" + minutos % 60;\n    }\n}\n\n\
+      Horario inicio = new Horario(22, 30);\nHorario fin = inicio.mas(125);\nSystem.out.println(inicio.texto());\n\
+      System.out.println(fin.texto());\n"
+    en: "class Schedule {\n    private int minutes;\n\n    Schedule(int hours, int minutes) {\n      \
+      \  this.minutes = hours * 60 + minutes;\n    }\n\n    private Schedule(int minutes) {\n        this.minutes\
+      \ = minutes;\n    }\n\n    Schedule plus(int quantity) {\n        return new Schedule((minutes +\
+      \ quantity) % 1440);\n    }\n\n    String text() {\n        return minutes / 60 + \":\" + minutes\
+      \ % 60;\n    }\n}\n\nSchedule start = new Schedule(22, 30);\nSchedule end = start.plus(125);\nSystem.out.println(start.text());\n\
+      System.out.println(end.text());"
+opciones:
+- texto:
+    es: '`22:30 / 0:35`'
+    en: '`22:30 / 0:35`'
+  correcta: true
+  porque:
+    es: 1350 + 125 = 1475, y 1475 − 1440 = 35.
+    en: 1350 + 125 = 1475, and 1475 − 1440 = 35.
+- texto:
+    es: '`22:30 / 22:155`'
+    en: '`22:30 / 22:155`'
+  porque:
+    es: Suma minutos totales, no solo los sueltos.
+    en: It adds total minutes, not just the loose ones.
+- texto:
+    es: '`0:35 / 0:35`'
+    en: '`0:35 / 0:35`'
+  porque:
+    es: '`mas` crea otro objeto.'
+    en: '`plus` creates another object.'
+- texto:
+    es: '`22:30 / 24:35`'
+    en: '`22:30 / 24:35`'
+  porque:
+    es: El resto con 1440 vuelve a empezar el día.
+    en: The remainder with 1440 starts the day again.
+pistas:
+- es: Un día tiene 1440 minutos.
+  en: A day has 1440 minutes.
+explicacion:
+  es: La medianoche se resuelve en un sitio, y no en cada método que recibe horas y minutos ([[obsesion-por-los-primitivos]]).
+  en: Midnight is solved in one place, and not in every method that receives hours and minutes ([[obsesion-por-los-primitivos|primitive
+    obsession]]).

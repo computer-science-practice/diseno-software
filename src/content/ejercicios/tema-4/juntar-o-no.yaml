@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- repeticion-aparente
+enunciado:
+  es: ¿En qué caso conviene **juntar** el código repetido?
+  en: In which case is it best to **merge** the repeated code?
+opciones:
+- texto:
+    es: El precio de una butaca y el del menú del bar son 9 euros
+    en: The price of a seat and that of the bar menu are 9 euros
+  porque:
+    es: Los cambia gente distinta.
+    en: Different people change them.
+- texto:
+    es: Taquilla y web calculan el IVA de la entrada con la misma fórmula
+    en: Box office and web compute the VAT of the ticket with the same formula
+  correcta: true
+  porque:
+    es: Si cambia el IVA, cambian las dos.
+    en: If the VAT changes, both change.
+- texto:
+    es: Dos informes de departamentos distintos tienen hoy tres columnas
+    en: Two reports from different departments have three columns today
+  porque:
+    es: Mañana uno pedirá otra.
+    en: Tomorrow one will ask for another.
+- texto:
+    es: El aforo mínimo y la edad mínima de los socios son 18
+    en: The minimum capacity and the minimum age of members are 18
+  porque:
+    es: Coinciden por casualidad.
+    en: They match by chance.
+pistas:
+- es: ¿Cuáles cambian siempre por la misma razón?
+  en: Which ones always change for the same reason?
+explicacion:
+  es: En las otras la repetición es solo [[repeticion-aparente|aparente]].
+  en: In the others the repetition is only [[repeticion-aparente|apparent]].

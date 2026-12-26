@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cirugia-dispersa
+enunciado:
+  es: '`Sesion` se ha tocado por el IVA, por el diseño de la web y por el proyector. ¿Qué señal es?'
+  en: '`Screening` has been touched because of the VAT, the design of the web and the projector. Which
+    sign is it?'
+opciones:
+- texto:
+    es: Cambio divergente
+    en: Divergent change
+  correcta: true
+  porque:
+    es: Una clase, muchos motivos.
+    en: One class, many reasons.
+- texto:
+    es: Cirugía dispersa
+    en: Shotgun surgery
+  porque:
+    es: 'Es al revés: un motivo, muchas clases.'
+    en: 'It is the other way round: one reason, many classes.'
+- texto:
+    es: Clase base frágil
+    en: Fragile base class
+  porque:
+    es: No habla de subclases.
+    en: It is not about subclasses.
+- texto:
+    es: Obsesión por los primitivos
+    en: Primitive obsession
+  porque:
+    es: No habla de los tipos.
+    en: It is not about types.
+pistas:
+- es: ¿Qué principio SOLID incumple?
+  en: Which SOLID principle does it break?
+explicacion:
+  es: 'Es la responsabilidad única vista en los cambios: se parte ([[cirugia-dispersa]]).'
+  en: 'It is single responsibility seen in the changes: it is split ([[cirugia-dispersa|divergent change]]).'

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: ¿Verdadero o falso? `titulo.trim().toUpperCase()`, con `titulo` de tipo `String`, incumple la ley
+    de Demeter porque tiene dos puntos.
+  en: True or false? `title.trim().toUpperCase()`, with `title` of type `String`, breaks the law of Demeter
+    because it has two dots.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿A cuántas clases distintas conoce esa línea?
+  en: How many different classes does that line know?
+explicacion:
+  es: 'Siempre es un `String`: no aparece ningún desconocido ([[ley-de-demeter]]).'
+  en: 'It is always a `String`: no stranger turns up ([[ley-de-demeter|law of Demeter]]).'

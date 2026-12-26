@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase-dios
+enunciado:
+  es: ¿Cómo se empieza a arreglar una clase dios de 40 métodos?
+  en: How do we start fixing a god class with 40 methods?
+opciones:
+- texto:
+    es: Creando una subclase para los métodos nuevos
+    en: By creating a subclass for the new methods
+  porque:
+    es: Crece todavía más.
+    en: It grows even more.
+- texto:
+    es: Llevando métodos a las clases que tienen los datos que usan
+    en: By taking methods to the classes that have the data they use
+  correcta: true
+  porque:
+    es: Ella adelgaza y las de datos cobran vida.
+    en: It gets thinner and the data classes come to life.
+- texto:
+    es: Cambiando su nombre por uno más corto
+    en: By changing its name to a shorter one
+  porque:
+    es: Arregla la señal, no el problema.
+    en: It fixes the sign, not the problem.
+- texto:
+    es: Partiéndola en dos mitades de 20 métodos por orden
+    en: By splitting it into two halves of 20 methods in order
+  porque:
+    es: Quedan dos mitades sin sentido.
+    en: Two meaningless halves are left.
+pistas:
+- es: ¿Con qué datos trabaja cada método?
+  en: Which data does each method work with?
+explicacion:
+  es: Se hace poco a poco y con pruebas ([[clase-dios]]).
+  en: It is done little by little and with tests ([[clase-dios|god class]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: Doce clases heredan de `Comunes`, que solo tiene métodos sueltos para formatear textos. ¿Qué problema
+    hay?
+  en: Twelve classes inherit from `Commons`, which only has loose methods for formatting texts. What is
+    the problem?
+opciones:
+- texto:
+    es: Que Java solo permite diez subclases por clase
+    en: That Java only allows ten subclasses for each class
+  porque:
+    es: No hay límite.
+    en: There is no limit.
+- texto:
+    es: 'Ninguno: es la forma normal de no repetir código'
+    en: 'None: it is the normal way of not repeating code'
+  porque:
+    es: Ninguna es "una especie de" `Comunes`.
+    en: None of them is "a kind of" `Commons`.
+- texto:
+    es: Han gastado su única superclase y dependen de cómo está hecha
+    en: They have used up their only superclass and depend on how it is made
+  correcta: true
+  porque:
+    es: Podrían tener un objeto que formatee.
+    en: They could have an object that formats.
+- texto:
+    es: Que `Comunes` tendría que ser una interfaz sin código
+    en: That `Commons` should be an interface without code
+  porque:
+    es: El código tendría que estar en algún sitio.
+    en: The code would have to be somewhere.
+pistas:
+- es: ¿Puede una entrada sustituir a un `Comunes`?
+  en: Can a ticket replace a `Commons`?
+explicacion:
+  es: Se hereda para sustituir ([[composicion-antes-que-herencia]]).
+  en: We inherit in order to replace ([[composicion-antes-que-herencia|composition over inheritance]]).

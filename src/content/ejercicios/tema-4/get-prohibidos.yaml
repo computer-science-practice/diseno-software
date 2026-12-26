@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pedir-no-preguntar
+enunciado:
+  es: ¿Verdadero o falso? Seguir "pedir, no preguntar" quiere decir que ninguna clase puede tener métodos
+    `get`.
+  en: True or false? Following "tell, don't ask" means that no class can have `get` methods.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cómo se enseña un precio en la pantalla?
+  en: How is a price shown on the screen?
+explicacion:
+  es: Preguntar para mostrar está bien. Lo que se evita es decidir fuera ([[pedir-no-preguntar]]).
+  en: Asking in order to show is fine. What is avoided is deciding outside ([[pedir-no-preguntar|tell,
+    don't ask]]).

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pedir-no-preguntar
+- envidia-de-datos
+enunciado:
+  es: Este diagrama tiene envidia de datos. ¿Con qué mensaje se cambian los cuatro?
+  en: This diagram has feature envy. Which message replaces the four?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      v: :Venta|:Sale
+      m: :Monedero|:Wallet
+    mensajes:
+    - de: v
+      a: m
+      texto: getSaldo()|getBalance()
+    - de: m
+      a: v
+      texto: 20|20
+      tipo: respuesta
+    - de: v
+      a: m
+      texto: setSaldo(11)|setBalance(11)
+opciones:
+- texto:
+    es: '`getSaldoFinal()`'
+    en: '`getFinalBalance()`'
+  porque:
+    es: Pregunta otra vez.
+    en: It asks again.
+- texto:
+    es: '`recargar(9)`'
+    en: '`topUp(9)`'
+  porque:
+    es: Sumaría.
+    en: It would add.
+- texto:
+    es: '`pagar(9)`'
+    en: '`pay(9)`'
+  correcta: true
+  porque:
+    es: El monedero comprueba y resta.
+    en: The wallet checks and subtracts.
+- texto:
+    es: '`setSaldo(9)`'
+    en: '`setBalance(9)`'
+  porque:
+    es: Dejaría 9, no 11.
+    en: It would leave 9, not 11.
+pistas:
+- es: 20 menos algo da 11.
+  en: 20 minus something gives 11.
+explicacion:
+  es: La resta es del que tiene el saldo ([[pedir-no-preguntar]]).
+  en: The subtraction belongs to whoever has the balance ([[pedir-no-preguntar|tell, don't ask]]).

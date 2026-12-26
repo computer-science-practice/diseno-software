@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion-antes-que-herencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Sonido {\n    String tipo();\n}\n\nclass Estereo implements Sonido {\n    public String\
+      \ tipo() {\n        return \"2.0\";\n    }\n}\n\nclass Envolvente implements Sonido {\n    public\
+      \ String tipo() {\n        return \"7.1\";\n    }\n}\n\nclass Sala {\n    private Sonido sonido\
+      \ = new Estereo();\n\n    void cambiar(Sonido sonido) {\n        this.sonido = sonido;\n    }\n\n\
+      \    String equipo() {\n        return sonido.tipo();\n    }\n}\n\nSala sala = new Sala();\nSystem.out.println(sala.equipo());\n\
+      sala.cambiar(new Envolvente());\nSystem.out.println(sala.equipo());\n"
+    en: "interface Sound {\n    String type();\n}\n\nclass Stereo implements Sound {\n    public String\
+      \ type() {\n        return \"2.0\";\n    }\n}\n\nclass Surround implements Sound {\n    public String\
+      \ type() {\n        return \"7.1\";\n    }\n}\n\nclass Room {\n    private Sound sound = new Stereo();\n\
+      \n    void change(Sound sound) {\n        this.sound = sound;\n    }\n\n    String team() {\n  \
+      \      return sound.type();\n    }\n}\n\nRoom room = new Room();\nSystem.out.println(room.team());\n\
+      room.change(new Surround());\nSystem.out.println(room.team());"
+opciones:
+- texto:
+    es: '`2.0 / 7.1`'
+    en: '`2.0 / 7.1`'
+  correcta: true
+  porque:
+    es: La misma sala cambia de equipo.
+    en: The same room changes its equipment.
+- texto:
+    es: '`2.0 / 2.0`'
+    en: '`2.0 / 2.0`'
+  porque:
+    es: El segundo cambio sí se nota.
+    en: The second change does show.
+- texto:
+    es: '`7.1 / 7.1`'
+    en: '`7.1 / 7.1`'
+  porque:
+    es: Al principio es estéreo.
+    en: At first it is stereo.
+- texto:
+    es: 'No compila: una sala no puede cambiar de tipo'
+    en: 'It does not compile: a room cannot change its type'
+  porque:
+    es: Cambia su atributo, no su tipo.
+    en: Its attribute changes, not its type.
+pistas:
+- es: ¿Qué objeto hay en el atributo en cada momento?
+  en: Which object is in the attribute at each moment?
+explicacion:
+  es: Con `SalaEstereo extends Sala` habría que construir otra sala ([[composicion-antes-que-herencia]]).
+  en: With `StereoRoom extends Room` another room would have to be built ([[composicion-antes-que-herencia|composition
+    over inheritance]]).

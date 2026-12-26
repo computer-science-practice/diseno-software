@@ -16,3 +16,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 1. [Qué es diseñar bien: acoplamiento y cohesión](tema-1/) · [examen](tema-1/examen/)
 2. [Diagramas de diseño: clases y secuencia](tema-2/) · [examen](tema-2/examen/)
 3. [Principios SOLID](tema-3/) · [examen](tema-3/examen/)
+4. [Otros principios y señales de mal diseño](tema-4/) · [examen](tema-4/examen/)

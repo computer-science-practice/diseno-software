@@ -1,0 +1,89 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-dios
+enunciado:
+  es: ¿Qué cambio mejora más este diseño?
+  en: Which change improves this design most?
+figura:
+  diagrama:
+    entidades:
+      Gestor:
+        nombre: Gestor|Manager
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+ocupar(s: Sala)|+occupy(s: Room)'
+        - '+sumar(x: Socio)|+add(x: Member)'
+        - '+cobrar(p: Pago)|+charge(p: Payment)'
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-libres: int|-free: int'
+        operaciones:
+        - '+getLibres(): int|+getFree(): int'
+      Socio:
+        nombre: Socio|Member
+        en:
+        - 1.0
+        - 1.0
+        atributos:
+        - '-puntos: int|-points: int'
+        operaciones:
+        - '+getPuntos(): int|+getPoints(): int'
+      Pago:
+        nombre: Pago|Payment
+        en:
+        - 1.0
+        - 2.0
+        atributos:
+        - '-importe: int|-amount: int'
+        operaciones:
+        - '+getImporte(): int|+getAmount(): int'
+    relaciones:
+    - de: Gestor
+      a: Sala
+      tipo: dependencia
+    - de: Gestor
+      a: Socio
+      tipo: dependencia
+    - de: Gestor
+      a: Pago
+      tipo: dependencia
+opciones:
+- texto:
+    es: Llevar cada método de `Gestor` a la clase que recibe
+    en: Taking each method of `Manager` to the class it receives
+  correcta: true
+  porque:
+    es: Cada una tiene ya los datos.
+    en: Each one already has the data.
+- texto:
+    es: Hacer que `Sala`, `Socio` y `Pago` hereden de `Gestor`
+    en: Making `Room`, `Member` and `Payment` inherit from `Manager`
+  porque:
+    es: Una sala no es un gestor.
+    en: A room is not a manager.
+- texto:
+    es: Poner una interfaz delante de `Gestor`
+    en: Putting an interface in front of `Manager`
+  porque:
+    es: No reparte el trabajo.
+    en: It does not share out the work.
+- texto:
+    es: Unir las cuatro clases en `Gestor`
+    en: Merging the four classes into `Manager`
+  porque:
+    es: Más grande todavía.
+    en: Even larger.
+pistas:
+- es: Mira el parámetro de cada método.
+  en: Look at the parameter of each method.
+explicacion:
+  es: 'Es la pareja típica: clase dios y [[clase-dios|clases de datos]].'
+  en: 'It is the typical pair: god class and [[clase-dios|data classes]].'

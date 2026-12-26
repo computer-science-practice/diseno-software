@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sencillez
+enunciado:
+  es: ¿Qué frase es un buen uso de YAGNI?
+  en: Which sentence is a good use of YAGNI?
+opciones:
+- texto:
+    es: '"Guardamos en un archivo, detrás de una interfaz; si hace falta, ya vendrá la base de datos"'
+    en: '"We save to a file, behind an interface; if needed, the database will come later"'
+  correcta: true
+  porque:
+    es: No se hace lo de mañana ni se cierra la puerta.
+    en: Tomorrow's work is not done and the door is not closed.
+- texto:
+    es: '"Hacemos ya la versión para diez cadenas de cines, y así no hay que volver"'
+    en: '"We make the version for ten cinema chains now, so there is no need to come back"'
+  porque:
+    es: Es justo lo que evita.
+    en: That is precisely what it avoids.
+- texto:
+    es: '"No hacemos pruebas, porque hoy el programa funciona y quizá no se cambie"'
+    en: '"We write no tests, because today the program works and may not change"'
+  porque:
+    es: Las pruebas hacen falta hoy.
+    en: The tests are needed today.
+- texto:
+    es: '"No pensamos el diseño, porque no sabemos qué vendrá mañana"'
+    en: '"We do not think about design, because we do not know what tomorrow brings"'
+  porque:
+    es: No va contra diseñar.
+    en: It is not against designing.
+pistas:
+- es: No hacerlo todavía, pero sin impedirlo.
+  en: Not doing it yet, but without preventing it.
+explicacion:
+  es: Un diseño desacoplado es lo que permite esperar ([[sencillez]]).
+  en: A decoupled design is what allows waiting ([[sencillez|simplicity]]).

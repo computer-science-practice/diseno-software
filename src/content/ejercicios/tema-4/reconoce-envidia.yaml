@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- envidia-de-datos
+enunciado:
+  es: Un método de `Recibo` llama a cinco `get` de `Entrada` y no usa nada de `Recibo`. ¿Qué señal es?
+  en: A method in `Receipt` calls five `get` methods of `Ticket` and uses nothing from `Receipt`. Which
+    sign is it?
+opciones:
+- texto:
+    es: Clase dios
+    en: God class
+  porque:
+    es: No hace demasiadas cosas.
+    en: It does not do too many things.
+- texto:
+    es: Repetición aparente
+    en: Apparent repetition
+  porque:
+    es: No hay nada repetido.
+    en: There is nothing repeated.
+- texto:
+    es: Cambio divergente
+    en: Divergent change
+  porque:
+    es: No se dice por qué se cambia.
+    en: Nothing is said about why it changes.
+- texto:
+    es: Envidia de datos
+    en: Feature envy
+  correcta: true
+  porque:
+    es: Trabaja con los datos de otra.
+    en: It works with another class's data.
+pistas:
+- es: ¿En qué clase estaría más cómodo?
+  en: In which class would it be more at home?
+explicacion:
+  es: Se arregla moviéndolo a `Entrada` ([[envidia-de-datos]]).
+  en: It is fixed by moving it to `Ticket` ([[envidia-de-datos|feature envy]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- repeticion-aparente
+enunciado:
+  es: Dos métodos parecidos se juntaron en uno que ahora tiene cinco parámetros `boolean` para los casos
+    especiales. ¿Qué pasó?
+  en: Two similar methods were merged into one that now has five `boolean` parameters for the special
+    cases. What happened?
+opciones:
+- texto:
+    es: Que falta un sexto parámetro
+    en: A sixth parameter is missing
+  porque:
+    es: Cada uno lo complica más.
+    en: Each one complicates it more.
+- texto:
+    es: Que los métodos tenían que ser privados
+    en: The methods had to be private
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que DRY obliga siempre a hacerlo así
+    en: DRY always forces it to be done like that
+  porque:
+    es: Habla de conocimiento, no de letras.
+    en: It is about knowledge, not letters.
+- texto:
+    es: Eran reglas distintas que se parecían
+    en: They were different rules that looked alike
+  correcta: true
+  porque:
+    es: Cada una cambia por su lado.
+    en: Each one changes on its own.
+pistas:
+- es: ¿De dónde salen tantos casos especiales?
+  en: Where do so many special cases come from?
+explicacion:
+  es: Repetir un poco puede salir más barato que una mala unión ([[repeticion-aparente]]).
+  en: Repeating a little may be cheaper than a bad merge ([[repeticion-aparente|apparent repetition]]).

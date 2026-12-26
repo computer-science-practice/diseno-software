@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- ley-de-demeter
+enunciado:
+  es: ¿Qué enseña este diagrama?
+  en: What does this diagram show?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      t: :Taquilla|:BoxOffice
+      r: :Reserva|:Booking
+      s: :Sesion|:Screening
+    mensajes:
+    - de: t
+      a: r
+      texto: getSesion()|getScreening()
+    - de: r
+      a: t
+      texto: sesion|screening
+      tipo: respuesta
+    - de: t
+      a: s
+      texto: cabe(2)|fits(2)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+opciones:
+- texto:
+    es: Que `Sesion` depende de `Taquilla`
+    en: That `Screening` depends on `BoxOffice`
+  porque:
+    es: Solo contesta.
+    en: It only answers.
+- texto:
+    es: Que falta la respuesta del segundo mensaje
+    en: That the reply to the second message is missing
+  porque:
+    es: 'Está: `true`.'
+    en: 'It is there: `true`.'
+- texto:
+    es: Que `Taquilla` habla con un objeto que le ha dado otro
+    en: That `BoxOffice` talks to an object given to it by another
+  correcta: true
+  porque:
+    es: La sesión es una desconocida.
+    en: The screening is a stranger.
+- texto:
+    es: Que `Reserva` habla con la sesión, como debe
+    en: That `Booking` talks to the screening, as it should
+  porque:
+    es: Es la taquilla quien le habla.
+    en: It is the box office that talks to it.
+pistas:
+- es: ¿De dónde saca la taquilla la sesión?
+  en: Where does the box office get the screening from?
+explicacion:
+  es: Mejor `reserva.cabe(2)`, y que la reserva pregunte a su sesión ([[ley-de-demeter]]).
+  en: '`booking.fits(2)` is better, and let the booking ask its screening ([[ley-de-demeter|law of Demeter]]).'
