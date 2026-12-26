@@ -1,0 +1,9 @@
+nombre: { es: "new y acoplamiento", en: "new and coupling" }
+tipo: definicion
+definicion:
+  es: "Escribir new une la clase que lo escribe con la clase concreta que crea. Molesta cuando elige entre variantes o crea algo inestable."
+  en: "Writing new joins the class that writes it to the concrete class it creates. It is a nuisance when it chooses among variants or creates something unstable."
+ejemplo:
+  es: "new Correo() dentro de Reservas impide probarla sin mandar correos."
+  en: "new Email() inside Bookings makes it impossible to test it without sending emails."
+relacionados: [acoplamiento, inversion-de-dependencias, factoria-simple]

@@ -1,0 +1,39 @@
+entidades:
+  Sala:
+    nombre: Sala|Room
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+ficha(): String|+card(): String'
+  FabricaEquipos:
+    nombre: FabricaEquipos|EquipmentFactory
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+crearPantalla(): Pantalla|+createScreen(): Screen'
+    - '+crearSonido(): Sonido|+createSound(): Sound'
+    estereotipo: interface
+  FabricaNormal:
+    nombre: FabricaNormal|RegularFactory
+    en:
+    - 1.0
+    - 1.0
+  FabricaGigante:
+    nombre: FabricaGigante|GiantFactory
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Sala
+  a: FabricaEquipos
+  tipo: dependencia
+jerarquias:
+- general: FabricaEquipos
+  especificas:
+  - FabricaNormal
+  - FabricaGigante
+  realizacion: true

@@ -1,0 +1,10 @@
+nombre: { es: "Método de creación", en: "Creation method" }
+tipo: regla
+definicion:
+  es: "Método static que devuelve un objeto de su propia clase. Tiene un nombre claro y puede devolver uno que ya existe."
+  en: "Static method that returns an object of its own class. It has a clear name and may return one that already exists."
+ejemplo:
+  es: "Precio.deEuros(9) y Precio.deCentimos(900)."
+  en: "Price.fromEuros(9) and Price.fromCents(900)."
+alias: { es: ["Método estático de fabricación"], en: ["Static factory method"] }
+relacionados: [factoria-simple, metodo-factoria, { id: programacion-orientada-objetos/metodo-de-clase, nombre: { es: "Método de clase", en: "Class method" } }]

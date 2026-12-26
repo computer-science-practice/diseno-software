@@ -1,0 +1,13 @@
+nombre: { es: "Factoría simple", en: "Simple factory" }
+tipo: regla
+definicion:
+  es: "Clase o método que elige la variante y hace el new. Las demás clases reciben el objeto con el tipo de la interfaz."
+  en: "Class or method that chooses the variant and does the new. The other classes receive the object with the type of the interface."
+ejemplo:
+  es: "FabricaTarifas.para(edad) devuelve una Tarifa."
+  en: "RateFactory.forAge(age) returns a Rate."
+alias: { es: ["Fábrica simple"], en: ["Factory"] }
+relacionados: [metodo-factoria, elegir-como-crear, abierto-cerrado]
+errores:
+  - es: "Creer que elimina el if: lo deja en un solo sitio."
+    en: "Believing that it removes the if: it leaves it in a single place."

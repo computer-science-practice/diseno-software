@@ -1,0 +1,13 @@
+nombre: { es: "Fábrica abstracta", en: "Abstract factory" }
+tipo: definicion
+definicion:
+  es: "Patrón de creación: una interfaz con un método por cada pieza de una familia, y una clase por familia. El cliente no puede mezclar familias."
+  en: "Creational pattern: an interface with a method for each piece of a family, and one class for each family. The client cannot mix families."
+ejemplo:
+  es: "FabricaGigante crea la pantalla curva y el sonido envolvente."
+  en: "GiantFactory creates the curved screen and the surround sound."
+alias: { es: ["Abstract factory"], en: ["Kit"] }
+relacionados: [metodo-factoria, clases-de-patrones-de-diseno]
+errores:
+  - es: "Olvidar que una pieza nueva obliga a cambiar todas las fábricas."
+    en: "Forgetting that a new piece means changing all the factories."

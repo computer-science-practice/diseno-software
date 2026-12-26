@@ -1,0 +1,363 @@
+---
+title: 'Tema 8. Crear objetos: factorías e instancia única'
+description: 'Quién hace los new y cómo: la factoría simple, el método factoría, la fábrica abstracta, los métodos de creación y la instancia única, con los problemas que trae esta última.'
+sidebar:
+  label: '8. Crear objetos: factorías e instancia única'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Una clase puede usar una interfaz para no depender de nadie, pero en algún sitio alguien tiene que escribir `new` con una **clase concreta**. Los patrones de creación deciden cuál es
+ese sitio.
+
+<Explica concepto="new-y-acoplamiento">
+
+Escribir `new Correo()` une la clase que lo escribe con `Correo`: tiene que conocer su nombre, su constructor y sus parámetros. Con una interfaz se protege el **uso**, pero no la
+**creación**.
+
+No todos los `new` molestan. Crear una `ArrayList`, un objeto valor o una parte propia está bien. Molesta el que elige **entre variantes** o el que crea algo inestable: el banco, la
+red, el reloj.
+
+</Explica>
+
+## Factoría simple
+
+<Explica concepto="factoria-simple">
+
+Una **factoría simple** es una clase, o un método, que se encarga de elegir la variante y hacer el `new`. Las demás piden el objeto y lo reciben con el tipo de la interfaz.
+
+El `if` o el `switch` no desaparece: queda **en un solo sitio**. Es lo más sencillo y lo que más se usa. No está en el catálogo de GoF, y muchas veces basta.
+
+</Explica>
+
+```java
+interface Tarifa {
+    int aplicar(int precio);
+}
+
+class TarifaNormal implements Tarifa {
+    public int aplicar(int precio) {
+        return precio;
+    }
+}
+
+class TarifaInfantil implements Tarifa {
+    public int aplicar(int precio) {
+        return precio / 2;
+    }
+}
+
+class FabricaTarifas {
+    Tarifa para(int edad) {
+        return edad < 12 ? new TarifaInfantil() : new TarifaNormal();
+    }
+}
+
+FabricaTarifas fabrica = new FabricaTarifas();
+System.out.println(fabrica.para(8).aplicar(10));
+System.out.println(fabrica.para(30).aplicar(10));
+```
+
+```text
+5
+10
+```
+
+Una tarifa para mayores será una clase nueva y una línea en `FabricaTarifas`. La caja, la web y el bar no se enteran.
+
+<Explica concepto="metodo-de-creacion">
+
+Un **método de creación** es un método `static` que devuelve un objeto de su propia clase, con el constructor en `private`. Tiene ventajas sobre el constructor:
+
+- Tiene **nombre**: `Precio.deEuros(9)` y `Precio.deCentimos(900)` no se confunden.
+- Puede **no crear** nada y devolver uno que ya existe.
+
+Java los usa mucho: `List.of(…)`, `LocalDate.of(…)`. No es el patrón método factoría, aunque el nombre se parezca.
+
+</Explica>
+
+```java
+class Precio {
+    private final int centimos;
+
+    private Precio(int centimos) {
+        this.centimos = centimos;
+    }
+
+    static Precio deEuros(int euros) {
+        return new Precio(euros * 100);
+    }
+
+    static Precio deCentimos(int centimos) {
+        return new Precio(centimos);
+    }
+
+    int getCentimos() {
+        return centimos;
+    }
+}
+
+System.out.println(Precio.deEuros(9).getCentimos());
+System.out.println(Precio.deCentimos(9).getCentimos());
+```
+
+```text
+900
+9
+```
+
+## Método factoría
+
+<Explica concepto="metodo-factoria">
+
+**Problema:** una clase sabe **cuándo** hace falta un objeto y qué hacer con él, pero no **de qué clase** es.
+
+**Solución:** la clase deja la creación en un método que las subclases sobrescriben. Cada subclase decide qué se crea.
+
+| Papel | Qué hace |
+|---|---|
+| Producto | La interfaz de lo que se crea |
+| Producto concreto | Cada variante |
+| Creador | Tiene el trabajo común y llama al método factoría |
+| Creador concreto | Sobrescribe el método factoría |
+
+**Consecuencias:** el trabajo común no nombra ninguna clase concreta. A cambio, cada producto nuevo suele pedir otra subclase del creador.
+
+</Explica>
+
+Cerrar una venta es igual en todas partes; el recibo, no:
+
+```java
+interface Recibo {
+    String texto(int total);
+}
+
+class ReciboPapel implements Recibo {
+    public String texto(int total) {
+        return "Papel: " + total;
+    }
+}
+
+class ReciboPdf implements Recibo {
+    public String texto(int total) {
+        return "PDF: " + total;
+    }
+}
+
+abstract class Venta {
+    private int total = 0;
+
+    void anadir(int precio) {
+        total += precio;
+    }
+
+    String cerrar() {
+        Recibo recibo = crearRecibo();
+        return recibo.texto(total);
+    }
+
+    protected abstract Recibo crearRecibo();
+}
+
+class VentaTaquilla extends Venta {
+    protected Recibo crearRecibo() {
+        return new ReciboPapel();
+    }
+}
+
+class VentaWeb extends Venta {
+    protected Recibo crearRecibo() {
+        return new ReciboPdf();
+    }
+}
+
+Venta venta = new VentaWeb();
+venta.anadir(9);
+venta.anadir(5);
+System.out.println(venta.cerrar());
+```
+
+```text
+PDF: 14
+```
+
+<Diagrama nombre="tema-8/factoria" />
+
+El método factoría puede tener también un valor por defecto, en lugar de ser abstracto.
+
+## Fábrica abstracta
+
+<Explica concepto="fabrica-abstracta">
+
+**Problema:** hay que crear **varios objetos que van juntos**, en familias, y no se pueden mezclar piezas de familias distintas.
+
+**Solución:** una interfaz con un método de creación por pieza, y una clase que la cumple por cada familia. El cliente recibe una fábrica y crea con ella todo lo que necesita.
+
+**Consecuencias:** cambiar de familia es cambiar un solo objeto, y es imposible mezclarlas. A cambio, añadir una **pieza** nueva obliga a cambiar la interfaz y todas las fábricas.
+
+</Explica>
+
+La sala normal lleva pantalla plana y sonido estéreo; la gigante, pantalla curva y sonido envolvente:
+
+```java
+interface Pantalla {
+    String tipo();
+}
+
+interface Sonido {
+    String tipo();
+}
+
+class PantallaPlana implements Pantalla {
+    public String tipo() {
+        return "plana";
+    }
+}
+
+class PantallaCurva implements Pantalla {
+    public String tipo() {
+        return "curva";
+    }
+}
+
+class Estereo implements Sonido {
+    public String tipo() {
+        return "2.0";
+    }
+}
+
+class Envolvente implements Sonido {
+    public String tipo() {
+        return "7.1";
+    }
+}
+
+interface FabricaEquipos {
+    Pantalla crearPantalla();
+
+    Sonido crearSonido();
+}
+
+class FabricaNormal implements FabricaEquipos {
+    public Pantalla crearPantalla() {
+        return new PantallaPlana();
+    }
+
+    public Sonido crearSonido() {
+        return new Estereo();
+    }
+}
+
+class FabricaGigante implements FabricaEquipos {
+    public Pantalla crearPantalla() {
+        return new PantallaCurva();
+    }
+
+    public Sonido crearSonido() {
+        return new Envolvente();
+    }
+}
+
+class Sala {
+    private Pantalla pantalla;
+    private Sonido sonido;
+
+    Sala(FabricaEquipos fabrica) {
+        pantalla = fabrica.crearPantalla();
+        sonido = fabrica.crearSonido();
+    }
+
+    String ficha() {
+        return pantalla.tipo() + " + " + sonido.tipo();
+    }
+}
+
+System.out.println(new Sala(new FabricaNormal()).ficha());
+System.out.println(new Sala(new FabricaGigante()).ficha());
+```
+
+```text
+plana + 2.0
+curva + 7.1
+```
+
+<Diagrama nombre="tema-8/abstracta" />
+
+Los dos patrones se confunden a menudo:
+
+| | Método factoría | Fábrica abstracta |
+|---|---|---|
+| Qué crea | Un producto | Una familia de productos |
+| Cómo varía | Con una subclase del creador | Con otro objeto fábrica |
+| Qué cuesta añadir | Una subclase por producto | Una pieza nueva toca todas las fábricas |
+
+## Instancia única
+
+<Explica concepto="instancia-unica">
+
+**Problema:** tiene que haber **un solo** objeto de una clase, y se tiene que poder llegar a él.
+
+**Solución** (en inglés, *singleton*): el constructor es `private`, la clase guarda su único objeto en un atributo `static` y lo da con un método `static`.
+
+</Explica>
+
+```java
+class Numerador {
+    private static final Numerador UNICO = new Numerador();
+    private int ultimo = 0;
+
+    private Numerador() {
+    }
+
+    static Numerador get() {
+        return UNICO;
+    }
+
+    int siguiente() {
+        ultimo++;
+        return ultimo;
+    }
+}
+
+System.out.println(Numerador.get().siguiente());
+System.out.println(Numerador.get().siguiente());
+System.out.println(Numerador.get() == Numerador.get());
+```
+
+```text
+1
+2
+true
+```
+
+Si el objeto se crea la primera vez que se pide, con `if (unico == null)`, dos hilos a la vez podrían crear dos. Crearlo en el atributo, como aquí, evita el problema.
+
+<Explica concepto="problemas-de-la-instancia-unica">
+
+La instancia única es el patrón que **más se usa mal**:
+
+- Es una **variable global**: cualquiera la usa sin decirlo en su constructor ni en sus parámetros, y las dependencias quedan escondidas.
+- **Estorba en las pruebas:** no se puede cambiar por una falsa, y lo que hace una prueba queda para la siguiente.
+- "Solo hace falta uno" no es "no puede haber dos". Si basta con uno, se **crea uno** al empezar y se pasa a quien lo necesite.
+
+Antes de usarla, la pregunta es: ¿qué se rompe si hay dos?
+
+</Explica>
+
+## Cuál elegir
+
+<Explica concepto="elegir-como-crear">
+
+De menos a más:
+
+1. `new` directo, si la clase es estable o es una parte propia.
+2. **Método de creación**, si hace falta un nombre claro o controlar qué se crea.
+3. **Factoría simple**, si hay que elegir entre variantes con un dato.
+4. **Método factoría**, si el trabajo común está en una superclase y cada subclase crea lo suyo.
+5. **Fábrica abstracta**, si hay familias de objetos que van juntos.
+
+Se empieza arriba y se baja solo cuando duele. Quien decide **qué fábrica** se usa es el arranque del programa, como se ve en el tema 15.
+
+</Explica>

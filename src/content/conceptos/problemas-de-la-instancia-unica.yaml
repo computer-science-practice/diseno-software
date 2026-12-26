@@ -1,0 +1,12 @@
+nombre: { es: "Problemas de la instancia única", en: "Problems of the singleton" }
+tipo: definicion
+definicion:
+  es: "Es una variable global: esconde quién depende de ella, no se puede cambiar en las pruebas y arrastra su estado de una a otra."
+  en: "It is a global variable: it hides who depends on it, it cannot be replaced in tests and it carries its state from one to the next."
+ejemplo:
+  es: "Una prueba espera el número 1 y sale el 4, porque otras ya lo han usado."
+  en: "A test expects number 1 and gets 4, because others have already used it."
+relacionados: [instancia-unica, tipos-de-acoplamiento]
+errores:
+  - es: "Usarla porque solo hace falta uno: basta con crear uno."
+    en: "Using it because only one is needed: creating one is enough."

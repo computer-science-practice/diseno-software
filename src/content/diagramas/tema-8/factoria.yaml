@@ -1,0 +1,49 @@
+entidades:
+  Venta:
+    nombre: Venta|Sale
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+cerrar(): String|+close(): String'
+    - texto: '#crearRecibo(): Recibo|#createReceipt(): Receipt'
+      abstracto: true
+    abstracta: true
+  VentaWeb:
+    nombre: VentaWeb|WebSale
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '#crearRecibo(): Recibo|#createReceipt(): Receipt'
+  Recibo:
+    nombre: Recibo|Receipt
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+texto(total: int): String|+text(total: int): String'
+    estereotipo: interface
+  ReciboPdf:
+    nombre: ReciboPdf|PdfReceipt
+    en:
+    - 1.0
+    - 1.0
+relaciones:
+- de: Venta
+  a: Recibo
+  tipo: dependencia
+- de: VentaWeb
+  a: ReciboPdf
+  tipo: dependencia
+jerarquias:
+- general: Venta
+  especificas:
+  - VentaWeb
+- general: Recibo
+  especificas:
+  - ReciboPdf
+  realizacion: true

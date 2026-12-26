@@ -1,0 +1,13 @@
+nombre: { es: "Método factoría", en: "Factory method" }
+tipo: definicion
+definicion:
+  es: "Patrón de creación: una clase deja la creación de un objeto en un método que las subclases sobrescriben, y ella hace el trabajo común."
+  en: "Creational pattern: a class leaves the creation of an object in a method that the subclasses override, and does the common work itself."
+ejemplo:
+  es: "Venta.cerrar() llama a crearRecibo(); VentaWeb devuelve un ReciboPdf."
+  en: "Sale.close() calls createReceipt(); WebSale returns a PdfReceipt."
+alias: { es: ["Factory method"], en: ["Factory method pattern"] }
+relacionados: [fabrica-abstracta, factoria-simple, clases-de-patrones-de-diseno]
+errores:
+  - es: "Llamar así a cualquier método que hace new."
+    en: "Giving this name to any method that does new."

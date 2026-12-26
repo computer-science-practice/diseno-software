@@ -23,7 +23,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Patrones de diseño
 
-8. Crear objetos: factorías e instancia única
+8. [Crear objetos: factorías e instancia única](tema-8/)
 9. Conectar piezas: adaptador, fachada y representante
 10. Componer objetos: objeto compuesto y decorador
 11. Cambiar el comportamiento: estrategia, método plantilla y estado

@@ -1,0 +1,9 @@
+nombre: { es: "Elegir cómo crear", en: "Choosing how to create" }
+tipo: metodo
+definicion:
+  es: "De lo más sencillo a lo más complejo: new directo, método de creación, factoría simple, método factoría y fábrica abstracta."
+  en: "From the simplest to the most complex: direct new, creation method, simple factory, factory method and abstract factory."
+ejemplo:
+  es: "Para elegir una tarifa por la edad basta una factoría simple."
+  en: "To choose a rate by age a simple factory is enough."
+relacionados: [creador, factoria-simple, metodo-factoria, fabrica-abstracta, exceso-de-patrones]

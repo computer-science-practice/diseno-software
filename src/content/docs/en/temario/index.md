@@ -23,7 +23,7 @@ A full explanation of each topic in the subject.
 
 ## Design patterns
 
-8. Creating objects: factories and singleton
+8. [Creating objects: factories and singleton](tema-8/)
 9. Connecting pieces: adapter, facade and proxy
 10. Composing objects: composite and decorator
 11. Changing behaviour: strategy, template method and state

@@ -1,0 +1,363 @@
+---
+title: 'Topic 8. Creating objects: factories and singleton'
+description: 'Who does the new calls and how: the simple factory, the factory method, the abstract factory, creation methods and the singleton, with the problems the last one brings.'
+sidebar:
+  label: '8. Creating objects: factories and singleton'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A class can use an interface so as not to depend on anybody, but somewhere somebody has to write `new` with a **concrete class**. Creational patterns decide which
+place that is.
+
+<Explica concepto="new-y-acoplamiento">
+
+Writing `new Email()` joins the class that writes it to `Email`: it has to know its name, its constructor and its parameters. An interface protects the **use**, but not the
+**creation**.
+
+Not every `new` is a nuisance. Creating an `ArrayList`, a value object or a part of its own is fine. The nuisance is the one that chooses **among variants** or creates something unstable: the bank, the
+network, the clock.
+
+</Explica>
+
+## Simple factory
+
+<Explica concepto="factoria-simple">
+
+A **simple factory** is a class, or a method, in charge of choosing the variant and doing the `new`. The others ask for the object and receive it with the type of the interface.
+
+The `if` or the `switch` does not disappear: it stays **in a single place**. It is the simplest option and the one used most. It is not in the GoF catalogue, and it is often enough.
+
+</Explica>
+
+```java
+interface Rate {
+    int apply(int price);
+}
+
+class RegularRate implements Rate {
+    public int apply(int price) {
+        return price;
+    }
+}
+
+class ChildRate implements Rate {
+    public int apply(int price) {
+        return price / 2;
+    }
+}
+
+class RateFactory {
+    Rate forAge(int age) {
+        return age < 12 ? new ChildRate() : new RegularRate();
+    }
+}
+
+RateFactory factory = new RateFactory();
+System.out.println(factory.forAge(8).apply(10));
+System.out.println(factory.forAge(30).apply(10));
+```
+
+```text
+5
+10
+```
+
+A rate for seniors will be a new class and a line in `RateFactory`. The till, the web and the bar do not notice.
+
+<Explica concepto="metodo-de-creacion">
+
+A **creation method** is a `static` method that returns an object of its own class, with the constructor set to `private`. It has advantages over the constructor:
+
+- It has a **name**: `Price.fromEuros(9)` and `Price.fromCents(900)` cannot be confused.
+- It may **create nothing** and return one that already exists.
+
+Java uses them a lot: `List.of(…)`, `LocalDate.of(…)`. It is not the factory method pattern, even if the names are similar.
+
+</Explica>
+
+```java
+class Price {
+    private final int cents;
+
+    private Price(int cents) {
+        this.cents = cents;
+    }
+
+    static Price fromEuros(int euros) {
+        return new Price(euros * 100);
+    }
+
+    static Price fromCents(int cents) {
+        return new Price(cents);
+    }
+
+    int getCents() {
+        return cents;
+    }
+}
+
+System.out.println(Price.fromEuros(9).getCents());
+System.out.println(Price.fromCents(9).getCents());
+```
+
+```text
+900
+9
+```
+
+## Factory method
+
+<Explica concepto="metodo-factoria">
+
+**Problem:** a class knows **when** an object is needed and what to do with it, but not **of which class** it is.
+
+**Solution:** the class leaves the creation in a method that the subclasses override. Each subclass decides what is created.
+
+| Role | What it does |
+|---|---|
+| Product | The interface of what is created |
+| Concrete product | Each variant |
+| Creator | Has the common work and calls the factory method |
+| Concrete creator | Overrides the factory method |
+
+**Consequences:** the common work names no concrete class. In exchange, each new product usually calls for another subclass of the creator.
+
+</Explica>
+
+Closing a sale is the same everywhere; the receipt is not:
+
+```java
+interface Receipt {
+    String text(int total);
+}
+
+class PaperReceipt implements Receipt {
+    public String text(int total) {
+        return "Paper: " + total;
+    }
+}
+
+class PdfReceipt implements Receipt {
+    public String text(int total) {
+        return "PDF: " + total;
+    }
+}
+
+abstract class Sale {
+    private int total = 0;
+
+    void add(int price) {
+        total += price;
+    }
+
+    String close() {
+        Receipt receipt = createReceipt();
+        return receipt.text(total);
+    }
+
+    protected abstract Receipt createReceipt();
+}
+
+class BoxOfficeSale extends Sale {
+    protected Receipt createReceipt() {
+        return new PaperReceipt();
+    }
+}
+
+class WebSale extends Sale {
+    protected Receipt createReceipt() {
+        return new PdfReceipt();
+    }
+}
+
+Sale sale = new WebSale();
+sale.add(9);
+sale.add(5);
+System.out.println(sale.close());
+```
+
+```text
+PDF: 14
+```
+
+<Diagrama nombre="tema-8/factoria" />
+
+The factory method may also have a default version, instead of being abstract.
+
+## Abstract factory
+
+<Explica concepto="fabrica-abstracta">
+
+**Problem:** we have to create **several objects that go together**, in families, and pieces from different families cannot be mixed.
+
+**Solution:** an interface with a creation method for each piece, and a class that fulfils it for each family. The client receives a factory and creates everything it needs with it.
+
+**Consequences:** changing family means changing a single object, and it is impossible to mix them. In exchange, adding a new **piece** means changing the interface and all the factories.
+
+</Explica>
+
+The regular room has a flat screen and stereo sound; the giant one, a curved screen and surround sound:
+
+```java
+interface Screen {
+    String type();
+}
+
+interface Sound {
+    String type();
+}
+
+class FlatScreen implements Screen {
+    public String type() {
+        return "flat";
+    }
+}
+
+class CurvedScreen implements Screen {
+    public String type() {
+        return "curved";
+    }
+}
+
+class Stereo implements Sound {
+    public String type() {
+        return "2.0";
+    }
+}
+
+class Surround implements Sound {
+    public String type() {
+        return "7.1";
+    }
+}
+
+interface EquipmentFactory {
+    Screen createScreen();
+
+    Sound createSound();
+}
+
+class RegularFactory implements EquipmentFactory {
+    public Screen createScreen() {
+        return new FlatScreen();
+    }
+
+    public Sound createSound() {
+        return new Stereo();
+    }
+}
+
+class GiantFactory implements EquipmentFactory {
+    public Screen createScreen() {
+        return new CurvedScreen();
+    }
+
+    public Sound createSound() {
+        return new Surround();
+    }
+}
+
+class Room {
+    private Screen screen;
+    private Sound sound;
+
+    Room(EquipmentFactory factory) {
+        screen = factory.createScreen();
+        sound = factory.createSound();
+    }
+
+    String card() {
+        return screen.type() + " + " + sound.type();
+    }
+}
+
+System.out.println(new Room(new RegularFactory()).card());
+System.out.println(new Room(new GiantFactory()).card());
+```
+
+```text
+flat + 2.0
+curved + 7.1
+```
+
+<Diagrama nombre="tema-8/abstracta" />
+
+The two patterns are often confused:
+
+| | Factory method | Abstract factory |
+|---|---|---|
+| What it creates | One product | A family of products |
+| How it varies | With a subclass of the creator | With another factory object |
+| What is costly to add | One subclass for each product | A new piece touches all the factories |
+
+## Singleton
+
+<Explica concepto="instancia-unica">
+
+**Problem:** there must be **a single** object of a class, and it must be possible to reach it.
+
+**Solution**, known as *singleton*: the constructor is `private`, the class keeps its only object in a `static` attribute and gives it with a `static` method.
+
+</Explica>
+
+```java
+class Numberer {
+    private static final Numberer ONLY = new Numberer();
+    private int last = 0;
+
+    private Numberer() {
+    }
+
+    static Numberer get() {
+        return ONLY;
+    }
+
+    int next() {
+        last++;
+        return last;
+    }
+}
+
+System.out.println(Numberer.get().next());
+System.out.println(Numberer.get().next());
+System.out.println(Numberer.get() == Numberer.get());
+```
+
+```text
+1
+2
+true
+```
+
+If the object is created the first time it is asked for, with `if (only == null)`, two threads at once could create two. Creating it in the attribute, as here, avoids the problem.
+
+<Explica concepto="problemas-de-la-instancia-unica">
+
+The singleton is the pattern **misused most often**:
+
+- It is a **global variable**: anybody uses it without saying so in its constructor or its parameters, and dependencies are hidden.
+- **It gets in the way of tests:** it cannot be replaced with a fake one, and what one test does remains for the next.
+- "Only one is needed" is not "there cannot be two". If one is enough, **one is created** at the start and passed to whoever needs it.
+
+Before using it, the question is: what breaks if there are two?
+
+</Explica>
+
+## Which one to choose
+
+<Explica concepto="elegir-como-crear">
+
+From less to more:
+
+1. A direct `new`, if the class is stable or is a part of its own.
+2. **Creation method**, if a clear name is needed or we want to control what is created.
+3. **Simple factory**, if a piece of data decides among variants.
+4. **Factory method**, if the common work is in a superclass and each subclass creates its own.
+5. **Abstract factory**, if there are families of objects that go together.
+
+We start at the top and only go down when it hurts. **Which factory** is used is decided when the program starts, as seen in topic 15.
+
+</Explica>

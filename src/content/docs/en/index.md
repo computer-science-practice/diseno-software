@@ -49,7 +49,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Design patterns
 
-8. Creating objects: factories and singleton
+8. [Creating objects: factories and singleton](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
 9. Connecting pieces: adapter, facade and proxy
 10. Composing objects: composite and decorator
 11. Changing behaviour: strategy, template method and state

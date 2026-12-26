@@ -1,0 +1,10 @@
+nombre: { es: "Instancia única", en: "Singleton" }
+tipo: definicion
+definicion:
+  es: "Patrón de creación que garantiza un solo objeto de una clase y da acceso a él: constructor privado y un método static."
+  en: "Creational pattern that guarantees a single object of a class and gives access to it: private constructor and a static method."
+ejemplo:
+  es: "Numerador.get() devuelve siempre el mismo objeto."
+  en: "Numberer.get() always returns the same object."
+alias: { es: ["Singleton"], en: ["Single instance"] }
+relacionados: [problemas-de-la-instancia-unica, clases-de-patrones-de-diseno]
