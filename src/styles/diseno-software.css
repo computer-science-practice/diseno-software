@@ -1,0 +1,14 @@
+/* Estilos propios de Diseño de Software. */
+
+/* Paleta: el marfil de su logo (tono 43). En modo claro, un tono oscuro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(43, 25%, 14%);
+	--sl-color-accent: hsl(43, 36%, 66%);
+	--sl-color-accent-high: hsl(44, 70%, 88%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(44, 52%, 90%);
+	--sl-color-accent: hsl(41, 45%, 27%);
+	--sl-color-accent-high: hsl(41, 45%, 17%);
+}
