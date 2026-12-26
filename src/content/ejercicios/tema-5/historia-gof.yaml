@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clases-de-patrones-de-diseno
+enunciado:
+  es: ¿Qué es el catálogo de GoF?
+  en: What is the GoF catalogue?
+opciones:
+- texto:
+    es: Una lista de 23 antipatrones que se deben evitar
+    en: A list of 23 anti-patterns to be avoided
+  porque:
+    es: Son soluciones buenas.
+    en: They are good solutions.
+- texto:
+    es: Una norma que obliga a usar 23 patrones
+    en: A standard that makes using 23 patterns compulsory
+  porque:
+    es: No obliga a nada.
+    en: It makes nothing compulsory.
+- texto:
+    es: Un libro de 1994 con 23 patrones de diseño
+    en: A 1994 book with 23 design patterns
+  correcta: true
+  porque:
+    es: 'Lo firman cuatro personas: la "banda de los cuatro".'
+    en: 'It is signed by four people: the "gang of four".'
+- texto:
+    es: Una biblioteca de Java con 23 clases ya hechas
+    en: A Java library with 23 ready-made classes
+  porque:
+    es: Son ideas, y es anterior a Java.
+    en: They are ideas, and it predates Java.
+pistas:
+- es: '*Gang of four*.'
+  en: Gang of four.
+explicacion:
+  es: Los reparte en creación, estructura y comportamiento ([[clases-de-patrones-de-diseno]]).
+  en: It divides them into creational, structural and behavioural ([[clases-de-patrones-de-diseno|kinds
+    of patterns]]).

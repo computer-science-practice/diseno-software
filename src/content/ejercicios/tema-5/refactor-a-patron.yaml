@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-un-patron
+- abierto-cerrado
+enunciado:
+  es: ¿Qué patrón pide este código y por qué?
+  en: Which pattern does this code call for and why?
+figura:
+  java:
+    es: "class Cartel {\n    String texto(String idioma, String titulo) {\n        if (idioma.equals(\"\
+      es\")) {\n            return \"Hoy: \" + titulo;\n        } else if (idioma.equals(\"en\")) {\n\
+      \            return \"Now: \" + titulo;\n        }\n        return titulo;\n    }\n\n    String\
+      \ fin(String idioma) {\n        if (idioma.equals(\"es\")) {\n            return \"Fin\";\n    \
+      \    } else if (idioma.equals(\"en\")) {\n            return \"End\";\n        }\n        return\
+      \ \"\";\n    }\n}\n\nSystem.out.println(new Cartel().texto(\"en\", \"Momo\"));\n"
+    en: "class Label {\n    String text(String language, String title) {\n        if (language.equals(\"\
+      es\")) {\n            return \"Hoy: \" + title;\n        } else if (language.equals(\"en\")) {\n\
+      \            return \"Now: \" + title;\n        }\n        return title;\n    }\n\n    String end(String\
+      \ language) {\n        if (language.equals(\"es\")) {\n            return \"Fin\";\n        } else\
+      \ if (language.equals(\"en\")) {\n            return \"End\";\n        }\n        return \"\";\n\
+      \    }\n}\n\nSystem.out.println(new Label().text(\"en\", \"Momo\"));"
+opciones:
+- texto:
+    es: 'Observador: el cartel tiene que avisar al cambiar de idioma'
+    en: 'Observer: the poster has to tell when the language changes'
+  porque:
+    es: Nadie está esperando un aviso.
+    en: Nobody is waiting for a notice.
+- texto:
+    es: 'Ninguno: dos `if` iguales no son un problema'
+    en: 'None: two equal `if` chains are not a problem'
+  porque:
+    es: Otro idioma tocaría los dos.
+    en: Another language would touch both.
+- texto:
+    es: 'Instancia única: solo debe haber un cartel en el programa'
+    en: 'Singleton: there must be only one poster in the program'
+  porque:
+    es: El problema no es cuántos hay.
+    en: The problem is not how many there are.
+- texto:
+    es: 'Estrategia: hay una forma de escribir por idioma, y el `if` se repite'
+    en: 'Strategy: there is one way of writing for each language, and the `if` is repeated'
+  correcta: true
+  porque:
+    es: Una clase por idioma con `texto` y `fin`.
+    en: One class for each language with `text` and `end`.
+pistas:
+- es: ¿Qué varía? ¿Cuántas veces se pregunta?
+  en: What varies? How many times is it asked?
+explicacion:
+  es: Qué duele, qué varía, qué patrón ([[elegir-un-patron]]).
+  en: What hurts, what varies, which pattern ([[elegir-un-patron|choosing a pattern]]).

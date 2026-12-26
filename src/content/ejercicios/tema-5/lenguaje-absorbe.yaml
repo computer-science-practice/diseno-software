@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- niveles-de-patrones
+enunciado:
+  es: 'Recorrer una colección con un objeto aparte era un patrón que había que escribir; en Java, `for
+    (X x : lista)` ya lo hace. ¿Qué enseña?'
+  en: 'Going through a collection with a separate object was a pattern that had to be written; in Java,
+    `for (X x : list)` already does it. What does it show?'
+opciones:
+- texto:
+    es: Que ese patrón estaba mal y Java lo ha tenido que quitar
+    en: That that pattern was wrong and Java had to remove it
+  porque:
+    es: Lo ha incorporado.
+    en: It has incorporated it.
+- texto:
+    es: Que los patrones solo sirven en lenguajes antiguos
+    en: That patterns are only useful in old languages
+  porque:
+    es: Siguen haciendo falta muchos.
+    en: Many are still needed.
+- texto:
+    es: Que un lenguaje puede incluir un patrón y convertirlo en una costumbre
+    en: That a language can include a pattern and turn it into a habit
+  correcta: true
+  porque:
+    es: El problema sigue, pero ya viene resuelto.
+    en: The problem is still there, but it comes already solved.
+- texto:
+    es: Que `for` es un framework que llama a tu colección
+    en: That `for` is a framework that calls your collection
+  porque:
+    es: Es parte del lenguaje.
+    en: It is part of the language.
+pistas:
+- es: ¿Ha desaparecido el problema o ya está resuelto?
+  en: Has the problem gone or is it already solved?
+explicacion:
+  es: Un patrón depende también del lenguaje ([[niveles-de-patrones]]).
+  en: A pattern also depends on the language ([[niveles-de-patrones|levels of patterns]]).

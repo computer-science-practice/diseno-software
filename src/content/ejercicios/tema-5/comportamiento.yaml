@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-patrones-de-diseno
+enunciado:
+  es: Un patrón resuelve cómo **avisa** un objeto a otros de que ha cambiado. ¿De qué clase es?
+  en: A pattern solves how an object **tells** others that it has changed. Which kind is it?
+opciones:
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  correcta: true
+  porque:
+    es: Trata de cómo se comunican.
+    en: It is about how they communicate.
+- texto:
+    es: De creación
+    en: Creational
+  porque:
+    es: No crea nada.
+    en: It creates nothing.
+- texto:
+    es: De estructura
+    en: Structural
+  porque:
+    es: No forma algo mayor.
+    en: It does not form something larger.
+- texto:
+    es: Un idioma de Java
+    en: A Java idiom
+  porque:
+    es: Vale para cualquier lenguaje con objetos.
+    en: It is valid for any language with objects.
+pistas:
+- es: Se reparten el trabajo y se avisan.
+  en: They share out the work and notify each other.
+explicacion:
+  es: Es el observador, del tema 12 ([[clases-de-patrones-de-diseno]]).
+  en: It is the observer, from topic 12 ([[clases-de-patrones-de-diseno|kinds of patterns]]).

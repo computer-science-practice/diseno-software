@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- antipatron
+enunciado:
+  es: ¿Por qué se repiten los antipatrones, si salen caros?
+  en: Why are anti-patterns repeated, if they turn out expensive?
+opciones:
+- texto:
+    es: Porque al principio funcionan y el coste llega después
+    en: Because at first they work and the cost comes later
+  correcta: true
+  porque:
+    es: Copiar y pegar es rapidísimo el primer día.
+    en: Copying and pasting is very quick on the first day.
+- texto:
+    es: Porque el compilador de Java los recomienda
+    en: Because the Java compiler recommends them
+  porque:
+    es: No opina sobre el diseño.
+    en: It has no opinion about design.
+- texto:
+    es: Porque están en el catálogo de GoF con los demás
+    en: Because they are in the GoF catalogue with the rest
+  porque:
+    es: Ese catálogo es de patrones.
+    en: That catalogue is about patterns.
+- texto:
+    es: Porque solo los usa quien no sabe programar
+    en: Because they are only used by people who cannot program
+  porque:
+    es: Los usa todo el mundo con prisa.
+    en: Everybody in a hurry uses them.
+pistas:
+- es: ¿Cuándo se nota el daño?
+  en: When does the damage show?
+explicacion:
+  es: 'Parecen buenos: esa es la trampa ([[antipatron]]).'
+  en: 'They look good: that is the trap ([[antipatron|anti-pattern]]).'

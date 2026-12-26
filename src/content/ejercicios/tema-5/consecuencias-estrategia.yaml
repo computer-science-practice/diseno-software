@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: ¿Cuál es una consecuencia **negativa** de poner cada tarifa en su clase?
+  en: Which one is a **negative** consequence of putting each rate in its own class?
+opciones:
+- texto:
+    es: Hay más clases, y alguien tiene que elegir cuál se crea
+    en: There are more classes, and somebody has to choose which one is created
+  correcta: true
+  porque:
+    es: Es lo que se paga.
+    en: That is what is paid.
+- texto:
+    es: Las tarifas no se pueden cambiar con el programa en marcha
+    en: Rates cannot be changed while the program is running
+  porque:
+    es: Sí se puede.
+    en: They can.
+- texto:
+    es: No se pueden probar las tarifas una por una
+    en: The rates cannot be tested one by one
+  porque:
+    es: Al contrario, es más fácil.
+    en: On the contrary, it is easier.
+- texto:
+    es: La caja tiene que cambiar con cada tarifa nueva
+    en: The till has to change with each new rate
+  porque:
+    es: Es justo lo que se evita.
+    en: That is precisely what is avoided.
+pistas:
+- es: Busca un coste, no un error.
+  en: Look for a cost, not a mistake.
+explicacion:
+  es: Un patrón se elige sabiendo lo que se paga ([[partes-de-un-patron]]).
+  en: A pattern is chosen knowing what is paid ([[partes-de-un-patron|parts of a pattern]]).

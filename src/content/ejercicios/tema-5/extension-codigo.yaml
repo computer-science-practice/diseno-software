@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- punto-de-extension
+enunciado:
+  es: ¿Cuál es el punto de extensión de este pequeño framework?
+  en: Which is the extension point of this small framework?
+figura:
+  java:
+    es: "interface Regla {\n    boolean permite(int edad);\n}\n\nclass Puerta {\n    private List<Regla>\
+      \ reglas = new ArrayList<>();\n\n    void registrar(Regla regla) {\n        reglas.add(regla);\n\
+      \    }\n\n    boolean pasar(int edad) {\n        for (Regla regla : reglas) {\n            if (!regla.permite(edad))\
+      \ {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n\n\
+      class MayorDeEdad implements Regla {\n    public boolean permite(int edad) {\n        return edad\
+      \ >= 18;\n    }\n}\n\nPuerta puerta = new Puerta();\npuerta.registrar(new MayorDeEdad());\nSystem.out.println(puerta.pasar(17));\n"
+    en: "interface Rule {\n    boolean allows(int age);\n}\n\nclass Door {\n    private List<Rule> rules\
+      \ = new ArrayList<>();\n\n    void register(Rule rule) {\n        rules.add(rule);\n    }\n\n  \
+      \  boolean pass(int age) {\n        for (Rule rule : rules) {\n            if (!rule.allows(age))\
+      \ {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n\n\
+      class OfAge implements Rule {\n    public boolean allows(int age) {\n        return age >= 18;\n\
+      \    }\n}\n\nDoor door = new Door();\ndoor.register(new OfAge());\nSystem.out.println(door.pass(17));"
+opciones:
+- texto:
+    es: La interfaz `Regla`
+    en: The interface `Rule`
+  correcta: true
+  porque:
+    es: Se rellena con clases propias.
+    en: It is filled in with our own classes.
+- texto:
+    es: El método `pasar`
+    en: The method `pass`
+  porque:
+    es: Es la parte fija.
+    en: It is the fixed part.
+- texto:
+    es: La clase `MayorDeEdad`
+    en: The class `OfAge`
+  porque:
+    es: Es lo que se ha puesto en el hueco.
+    en: It is what has been put in the gap.
+- texto:
+    es: La lista privada `reglas`
+    en: The private list `rules`
+  porque:
+    es: No se puede tocar desde fuera.
+    en: It cannot be touched from outside.
+pistas:
+- es: ¿Qué hay que escribir para añadir otra regla?
+  en: What has to be written to add another rule?
+explicacion:
+  es: '`Puerta` no cambia al añadir reglas ([[punto-de-extension]]).'
+  en: '`Door` does not change when rules are added ([[punto-de-extension|extension point]]).'

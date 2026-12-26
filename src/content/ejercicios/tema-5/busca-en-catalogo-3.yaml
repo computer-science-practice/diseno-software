@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: 'Cuando se vende una entrada tienen que enterarse la pantalla del vestíbulo, la web y el contador.
+    Mañana habrá más. ¿Qué patrón tiene este problema?
+
+
+    | Patrón | Problema que resuelve |
+
+    |---|---|
+
+    | Observador | Avisar a muchos de un cambio |
+
+    | Estado | Que un objeto se comporte según su estado |
+
+    | Orden | Guardar una petición como un objeto |
+
+    | Objeto compuesto | Tratar igual una pieza y un grupo de piezas |'
+  en: 'When a ticket is sold, the screen in the lobby, the web and the counter have to find out. Tomorrow
+    there will be more. Which pattern has this problem?
+
+
+    | Pattern | Problem it solves |
+
+    |---|---|
+
+    | Observer | Telling many about a change |
+
+    | State | Having an object behave according to its state |
+
+    | Command | Keeping a request as an object |
+
+    | Composite | Treating a piece and a group of pieces alike |'
+opciones:
+- texto:
+    es: Orden
+    en: Command
+  porque:
+    es: No se guardan peticiones.
+    en: No requests are kept.
+- texto:
+    es: Observador
+    en: Observer
+  correcta: true
+  porque:
+    es: Un cambio y muchos interesados.
+    en: One change and many interested parties.
+- texto:
+    es: Objeto compuesto
+    en: Composite
+  porque:
+    es: No hay grupos dentro de grupos.
+    en: There are no groups within groups.
+- texto:
+    es: Estado
+    en: State
+  porque:
+    es: No cambia cómo se comporta la entrada.
+    en: The way the ticket behaves does not change.
+pistas:
+- es: ¿Quiénes están pendientes de la venta?
+  en: Who is waiting for the sale?
+explicacion:
+  es: Lo que varía es la lista de interesados ([[elegir-un-patron]]).
+  en: What varies is the list of interested parties ([[elegir-un-patron|choosing a pattern]]).

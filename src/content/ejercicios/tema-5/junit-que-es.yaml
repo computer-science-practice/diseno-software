@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- framework
+enunciado:
+  es: ¿Qué es JUnit, que busca tus métodos de prueba y los ejecuta?
+  en: What is JUnit, which finds your test methods and runs them?
+opciones:
+- texto:
+    es: Un patrón de diseño
+    en: A design pattern
+  porque:
+    es: Es código que se ejecuta.
+    en: It is code that runs.
+- texto:
+    es: Un framework
+    en: A framework
+  correcta: true
+  porque:
+    es: Es él quien llama a tus métodos.
+    en: It is the one that calls your methods.
+- texto:
+    es: Un antipatrón
+    en: An anti-pattern
+  porque:
+    es: Al contrario, es muy útil.
+    en: On the contrary, it is very useful.
+- texto:
+    es: Una biblioteca
+    en: A library
+  porque:
+    es: Tú no llamas a tus pruebas.
+    en: You do not call your tests.
+pistas:
+- es: ¿Quién llama a quién?
+  en: Who calls whom?
+explicacion:
+  es: Tú solo pones `@Test` en el hueco ([[framework]]).
+  en: You only put `@Test` in the gap ([[framework]]).

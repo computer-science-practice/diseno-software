@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- framework
+enunciado:
+  es: ¿Qué distingue un framework de una biblioteca?
+  en: What distinguishes a framework from a library?
+opciones:
+- texto:
+    es: El framework llama a tu código
+    en: The framework calls your code
+  correcta: true
+  porque:
+    es: A la biblioteca la llamas tú.
+    en: You call the library.
+- texto:
+    es: El framework siempre se paga
+    en: The framework always has to be paid for
+  porque:
+    es: Muchos son gratis.
+    en: Many are free.
+- texto:
+    es: La biblioteca es más nueva
+    en: The library is newer
+  porque:
+    es: No es cuestión de fechas.
+    en: It is not a matter of dates.
+- texto:
+    es: La biblioteca no tiene clases
+    en: The library has no classes
+  porque:
+    es: Es un conjunto de clases.
+    en: It is a set of classes.
+pistas:
+- es: ¿Quién lleva el control?
+  en: Who is in control?
+explicacion:
+  es: Es la inversión de control ([[framework]]).
+  en: It is inversion of control ([[framework]]).

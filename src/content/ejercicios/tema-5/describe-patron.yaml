@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: 'En esta ficha falta una de las cuatro partes. ¿Cuál?
+
+
+    | Ficha |
+
+    |---|
+
+    | **Fachada.** Muchas clases usan un conjunto complicado y dependen de todas sus piezas. |
+
+    | Se pone delante una clase con pocos métodos, que llama a las piezas. |'
+  en: 'One of the four parts is missing from this card. Which one?
+
+
+    | Card |
+
+    |---|
+
+    | **Facade.** Many classes use a complicated set and depend on all its pieces. |
+
+    | A class with few methods is put in front, and calls the pieces. |'
+opciones:
+- texto:
+    es: Las consecuencias
+    en: The consequences
+  correcta: true
+  porque:
+    es: No dice qué se gana ni qué se paga.
+    en: It does not say what is gained or paid.
+- texto:
+    es: El nombre
+    en: The name
+  porque:
+    es: Está en negrita.
+    en: It is in bold.
+- texto:
+    es: La solución
+    en: The solution
+  porque:
+    es: Es la segunda fila.
+    en: It is the second row.
+- texto:
+    es: El problema
+    en: The problem
+  porque:
+    es: Es la primera frase tras el nombre.
+    en: It is the first sentence after the name.
+pistas:
+- es: 'Ve tachando: nombre, problema…'
+  en: 'Cross them off: name, problem…'
+explicacion:
+  es: Sin ellas no se puede decidir si compensa ([[partes-de-un-patron]]).
+  en: Without them we cannot decide whether it is worth it ([[partes-de-un-patron|parts of a pattern]]).

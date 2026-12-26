@@ -17,3 +17,4 @@ slash (" / ") separates the lines.
 2. [Design diagrams: class and sequence](tema-2/) · [exam](tema-2/examen/)
 3. [SOLID principles](tema-3/) · [exam](tema-3/examen/)
 4. [Other principles and signs of bad design](tema-4/) · [exam](tema-4/examen/)
+5. [What a pattern is and how to choose one](tema-5/) · [exam](tema-5/examen/)

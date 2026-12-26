@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: ¿Qué parte de un patrón dice si encaja en tu caso?
+  en: Which part of a pattern tells whether it fits your case?
+opciones:
+- texto:
+    es: El nombre
+    en: The name
+  porque:
+    es: Sirve para hablar de él.
+    en: It is used to talk about it.
+- texto:
+    es: El año
+    en: The year
+  porque:
+    es: No es una parte.
+    en: It is not a part.
+- texto:
+    es: El problema
+    en: The problem
+  correcta: true
+  porque:
+    es: Se compara con lo que te duele.
+    en: It is compared with what hurts you.
+- texto:
+    es: La solución
+    en: The solution
+  porque:
+    es: Varios patrones tienen soluciones parecidas.
+    en: Several patterns have similar solutions.
+pistas:
+- es: Se mira antes que el diagrama.
+  en: It is looked at before the diagram.
+explicacion:
+  es: Primero el [[partes-de-un-patron|problema]], después la solución.
+  en: First the [[partes-de-un-patron|problem]], then the solution.

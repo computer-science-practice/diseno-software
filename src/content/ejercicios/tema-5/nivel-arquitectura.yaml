@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-de-patrones
+enunciado:
+  es: '"Todo el programa se organiza en tres capas, y cada una solo llama a la de abajo." ¿De qué nivel
+    es este patrón?'
+  en: '"The whole program is organised in three layers, and each one only calls the one below." Which
+    level is this pattern?'
+opciones:
+- texto:
+    es: Un idioma
+    en: An idiom
+  porque:
+    es: Es una costumbre de un lenguaje.
+    en: That is a habit of a language.
+- texto:
+    es: De arquitectura
+    en: Architectural
+  correcta: true
+  porque:
+    es: Organiza el programa entero.
+    en: It organises the whole program.
+- texto:
+    es: De análisis
+    en: Analysis
+  porque:
+    es: Trata de representar el mundo real.
+    en: That is about representing the real world.
+- texto:
+    es: De diseño
+    en: Design
+  porque:
+    es: Trata de unas pocas clases.
+    en: That is about a few classes.
+pistas:
+- es: ¿A cuánto programa afecta?
+  en: How much of the program does it affect?
+explicacion:
+  es: El nivel depende de la escala ([[niveles-de-patrones]]).
+  en: The level depends on the scale ([[niveles-de-patrones|levels of patterns]]).

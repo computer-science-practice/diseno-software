@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- framework
+- inversion-de-control
+enunciado:
+  es: '`Collections.sort(lista, comparador)` llama a tu método `compare`. ¿Es un framework?'
+  en: '`Collections.sort(list, comparator)` calls your method `compare`. Is it a framework?'
+opciones:
+- texto:
+    es: No, porque `compare` no es código tuyo
+    en: No, because `compare` is not your code
+  porque:
+    es: Lo escribes tú.
+    en: You write it.
+- texto:
+    es: 'Sí: todo lo que llama a tu código es un framework'
+    en: 'Yes: everything that calls your code is a framework'
+  porque:
+    es: Un framework lleva el control del programa entero.
+    en: A framework controls the whole program.
+- texto:
+    es: No, aunque en ese momento sí hay inversión de control
+    en: No, although at that moment there is inversion of control
+  correcta: true
+  porque:
+    es: Tú decides cuándo ordenar; ella, cuándo comparar.
+    en: You decide when to sort; it decides when to compare.
+- texto:
+    es: 'Sí: `Collections` es el framework de Java'
+    en: 'Yes: `Collections` is Java''s framework'
+  porque:
+    es: Es una biblioteca.
+    en: It is a library.
+pistas:
+- es: ¿Quién lleva el programa en general?
+  en: Who runs the program overall?
+explicacion:
+  es: La inversión de control puede darse en pequeño ([[inversion-de-control]]).
+  en: Inversion of control can happen on a small scale ([[inversion-de-control|inversion of control]]).

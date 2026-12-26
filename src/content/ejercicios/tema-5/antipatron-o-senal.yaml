@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- antipatron
+enunciado:
+  es: ¿Cuál de estas cosas es un **antipatrón** y no solo una señal?
+  en: Which of these is an **anti-pattern** and not just a sign?
+opciones:
+- texto:
+    es: Una cadena de tres `get` en la clase de la taquilla
+    en: A chain of three `get` calls in the box office class
+  porque:
+    es: Es una señal.
+    en: It is a sign.
+- texto:
+    es: Un método con siete parámetros en una clase del programa
+    en: A method with seven parameters in a class of the program
+  porque:
+    es: 'Es una señal: dice dónde mirar.'
+    en: 'It is a sign: it tells where to look.'
+- texto:
+    es: Resolver cada función nueva copiando otra parecida y retocándola
+    en: Solving each new function by copying a similar one and touching it up
+  correcta: true
+  porque:
+    es: Es una forma equivocada de trabajar que se repite.
+    en: It is a wrong way of working that is repeated.
+- texto:
+    es: Un nombre de variable de una sola letra en un bucle
+    en: A single-letter variable name in a loop
+  porque:
+    es: Ni siquiera es un problema.
+    en: It is not even a problem.
+pistas:
+- es: Un antipatrón es una "solución".
+  en: An anti-pattern is a "solution".
+explicacion:
+  es: La señal se ve; el [[antipatron]] se practica.
+  en: A sign is seen; an [[antipatron|anti-pattern]] is practised.

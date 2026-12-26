@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punto-de-extension
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "abstract class Informe {\n    String crear() {\n        return \"<\" + cuerpo() + \">\";\n  \
+      \  }\n\n    protected abstract String cuerpo();\n}\n\nclass InformeVentas extends Informe {\n  \
+      \  protected String cuerpo() {\n        return \"v\" + pie();\n    }\n\n    private String pie()\
+      \ {\n        return \"!\";\n    }\n}\n\nInforme informe = new InformeVentas();\nSystem.out.println(informe.crear());\n"
+    en: "abstract class Report {\n    String create() {\n        return \"<\" + body() + \">\";\n    }\n\
+      \n    protected abstract String body();\n}\n\nclass SalesReport extends Report {\n    protected\
+      \ String body() {\n        return \"v\" + footer();\n    }\n\n    private String footer() {\n  \
+      \      return \"!\";\n    }\n}\n\nReport report = new SalesReport();\nSystem.out.println(report.create());"
+opciones:
+- texto:
+    es: '`<v!>`'
+    en: '`<v!>`'
+  correcta: true
+  porque:
+    es: La parte fija pone los signos y llama al hueco.
+    en: The fixed part adds the signs and calls the gap.
+- texto:
+    es: '`v!`'
+    en: '`v!`'
+  porque:
+    es: '`crear` añade los signos.'
+    en: '`create` adds the signs.'
+- texto:
+    es: '`<v>`'
+    en: '`<v>`'
+  porque:
+    es: '`cuerpo` también llama a `pie`.'
+    en: '`body` also calls `footer`.'
+- texto:
+    es: 'No compila: `Informe` es abstracta'
+    en: 'It does not compile: `Report` is abstract'
+  porque:
+    es: Se crea una subclase.
+    en: A subclass is created.
+pistas:
+- es: ¿Quién llama a `cuerpo`?
+  en: Who calls `body`?
+explicacion:
+  es: 'El punto de extensión es el método abstracto: la superclase llama a la subclase ([[punto-de-extension]]).'
+  en: 'The extension point is the abstract method: the superclass calls the subclass ([[punto-de-extension|extension
+    point]]).'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: Hay una interfaz `Guardable` con las implementaciones `Pelicula` y `Socio`. ¿Es estrategia?
+  en: There is an interface `Savable` with the implementations `Film` and `Member`. Is it strategy?
+opciones:
+- texto:
+    es: 'Sí: hay una interfaz y dos clases que la cumplen'
+    en: 'Yes: there is an interface and two classes that fulfil it'
+  porque:
+    es: El dibujo no basta.
+    en: The drawing is not enough.
+- texto:
+    es: 'No: para ser estrategia tendría que ser clase abstracta'
+    en: 'No: to be strategy it would have to be an abstract class'
+  porque:
+    es: Puede ser interfaz.
+    en: It can be an interface.
+- texto:
+    es: Sí, si se añade una tercera clase que la cumpla
+    en: Yes, if a third class that fulfils it is added
+  porque:
+    es: No es el número.
+    en: It is not the number.
+- texto:
+    es: 'No: no son dos formas de hacer un mismo trabajo'
+    en: 'No: they are not two ways of doing the same job'
+  correcta: true
+  porque:
+    es: Son dos cosas distintas que se guardan.
+    en: They are two different things that are saved.
+pistas:
+- es: ¿Se podría cambiar una por otra para hacer el mismo trabajo?
+  en: Could one be swapped for the other to do the same job?
+explicacion:
+  es: 'Es polimorfismo normal: no todo lo que tiene interfaz es un patrón ([[elegir-un-patron]]).'
+  en: 'It is ordinary polymorphism: not everything with an interface is a pattern ([[elegir-un-patron|choosing
+    a pattern]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-de-patrones
+enunciado:
+  es: ¿Qué orden va de la escala más grande a la más pequeña?
+  en: Which order goes from the largest scale to the smallest?
+opciones:
+- texto:
+    es: Arquitectura, diseño, idioma
+    en: Architectural, design, idiom
+  correcta: true
+  porque:
+    es: El programa entero, unas clases, unas líneas.
+    en: The whole program, a few classes, a few lines.
+- texto:
+    es: Diseño, arquitectura, idioma
+    en: Design, architectural, idiom
+  porque:
+    es: La arquitectura abarca más.
+    en: Architecture covers more.
+- texto:
+    es: Arquitectura, idioma, diseño
+    en: Architectural, idiom, design
+  porque:
+    es: Un idioma es más pequeño.
+    en: An idiom is smaller.
+- texto:
+    es: Idioma, diseño, arquitectura
+    en: Idiom, design, architectural
+  porque:
+    es: Es el orden contrario.
+    en: It is the opposite order.
+pistas:
+- es: ¿Cuánto programa toca cada uno?
+  en: How much of the program does each one touch?
+explicacion:
+  es: 'Los de análisis van aparte: hablan del mundo real ([[niveles-de-patrones]]).'
+  en: 'Analysis patterns are apart: they are about the real world ([[niveles-de-patrones|levels of patterns]]).'

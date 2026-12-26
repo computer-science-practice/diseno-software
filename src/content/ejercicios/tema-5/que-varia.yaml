@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: '"Todos los informes se abren, se rellenan y se cierran igual; solo cambia cómo se rellenan." ¿Qué
+    hay que aislar?'
+  en: '"All the reports are opened, filled in and closed in the same way; only how they are filled in
+    changes." What has to be isolated?'
+opciones:
+- texto:
+    es: La forma de rellenarlos
+    en: The way they are filled in
+  correcta: true
+  porque:
+    es: Es lo que varía.
+    en: It is what varies.
+- texto:
+    es: El nombre del informe
+    en: The name of the report
+  porque:
+    es: Es un dato.
+    en: It is a piece of data.
+- texto:
+    es: La forma de abrirlos
+    en: The way they are opened
+  porque:
+    es: Es igual en todos.
+    en: It is the same in all of them.
+- texto:
+    es: Los tres pasos juntos
+    en: The three steps together
+  porque:
+    es: Se repetirían dos en cada informe.
+    en: Two would be repeated in each report.
+pistas:
+- es: Lee la segunda parte de la frase.
+  en: Read the second part of the sentence.
+explicacion:
+  es: Se separa lo que varía de lo que se queda igual ([[elegir-un-patron]]).
+  en: What varies is separated from what stays the same ([[elegir-un-patron|choosing a pattern]]).

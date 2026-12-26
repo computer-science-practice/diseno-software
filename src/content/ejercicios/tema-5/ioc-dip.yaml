@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Qué diferencia hay entre inversión de control e inversión de dependencias?
+  en: What is the difference between inversion of control and dependency inversion?
+opciones:
+- texto:
+    es: Una es de Java y la otra se usa en los demás lenguajes
+    en: One belongs to Java and the other is used in all other languages
+  porque:
+    es: Valen para todos.
+    en: They are valid for all.
+- texto:
+    es: Una es un antipatrón y la otra, un principio
+    en: One is an anti-pattern and the other, a principle
+  porque:
+    es: Ninguna es un antipatrón.
+    en: Neither is an anti-pattern.
+- texto:
+    es: 'Ninguna: son dos nombres para la misma idea'
+    en: 'None: they are two names for the same idea'
+  porque:
+    es: Se parecen solo en el nombre.
+    en: They are only alike in name.
+- texto:
+    es: Una habla de quién llama; la otra, de quién conoce a quién
+    en: One is about who calls; the other, about who knows whom
+  correcta: true
+  porque:
+    es: Se pueden dar por separado.
+    en: They can happen separately.
+pistas:
+- es: Llamar y conocer no son lo mismo.
+  en: Calling and knowing are not the same.
+explicacion:
+  es: Un framework suele usar las dos ([[inversion-de-control]], [[inversion-de-dependencias]]).
+  en: A framework usually uses both ([[inversion-de-control|inversion of control]], [[inversion-de-dependencias|dependency
+    inversion]]).

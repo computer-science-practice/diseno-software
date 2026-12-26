@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- exceso-de-patrones
+enunciado:
+  es: Un `if` con dos tarifas lleva un año sin tocarse. Este mes han pedido tres tarifas más. ¿Cuándo
+    tiene sentido pasar a estrategia?
+  en: An `if` with two rates has not been touched for a year. This month three more rates have been requested.
+    When does it make sense to move to strategy?
+opciones:
+- texto:
+    es: Cuando haya más de diez tarifas, no antes
+    en: When there are more than ten rates, not before
+  porque:
+    es: No hay un número mágico.
+    en: There is no magic number.
+- texto:
+    es: 'Ahora: el cambio que duele ya ha llegado'
+    en: 'Now: the change that hurts has already arrived'
+  correcta: true
+  porque:
+    es: Hay problema, y se ve qué varía.
+    en: There is a problem, and what varies can be seen.
+- texto:
+    es: 'Nunca: el `if` ya funcionaba con dos'
+    en: 'Never: the `if` already worked with two'
+  porque:
+    es: Con cinco, y creciendo, ya duele.
+    en: With five, and growing, it does hurt.
+- texto:
+    es: 'Hace un año: había que haberlo previsto'
+    en: 'A year ago: it should have been foreseen'
+  porque:
+    es: Se habría pagado un año para nada.
+    en: It would have been paid for a year for nothing.
+pistas:
+- es: Se llega a un patrón, no se empieza por él.
+  en: We arrive at a pattern, we do not start from it.
+explicacion:
+  es: Se refactoriza hacia el patrón cuando hace falta ([[exceso-de-patrones]]).
+  en: We refactor towards the pattern when it is needed ([[exceso-de-patrones|pattern overuse]]).

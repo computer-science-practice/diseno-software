@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punto-de-extension
+- sencillez
+enunciado:
+  es: ¿Qué problema tiene un framework casero con 40 puntos de extensión para un solo programa?
+  en: What is the problem with a home-made framework with 40 extension points for a single program?
+opciones:
+- texto:
+    es: Un framework solo puede tener un punto de extensión
+    en: A framework can only have one extension point
+  porque:
+    es: Puede tener muchos.
+    en: It may have many.
+- texto:
+    es: Los huecos se rellenan solos al arrancar el programa
+    en: The gaps fill themselves in when the program starts
+  porque:
+    es: Los rellena alguien.
+    en: Somebody fills them in.
+- texto:
+    es: Se han preparado huecos sin saber si alguien los usará
+    en: Gaps have been made ready without knowing whether anybody will use them
+  correcta: true
+  porque:
+    es: Es YAGNI a lo grande.
+    en: It is YAGNI on a large scale.
+- texto:
+    es: Java no deja tener tantas interfaces en un programa
+    en: Java does not allow so many interfaces in a program
+  porque:
+    es: No hay ese límite.
+    en: There is no such limit.
+pistas:
+- es: ¿Cuántos se usan hoy?
+  en: How many are used today?
+explicacion:
+  es: Un framework se saca de varios programas que ya se parecen, no se adivina ([[punto-de-extension]],
+    [[sencillez]]).
+  en: A framework is drawn from several programs that are already alike, not guessed ([[punto-de-extension|extension
+    point]], [[sencillez|simplicity]]).

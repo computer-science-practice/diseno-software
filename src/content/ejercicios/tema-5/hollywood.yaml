@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Qué resume la frase "no nos llames, ya te llamaremos"?
+  en: What does the phrase "don't call us, we'll call you" sum up?
+opciones:
+- texto:
+    es: La responsabilidad única
+    en: Single responsibility
+  porque:
+    es: Habla de motivos para cambiar.
+    en: That is about reasons to change.
+- texto:
+    es: La ley de Demeter
+    en: The law of Demeter
+  porque:
+    es: Se resume en "no hables con desconocidos".
+    en: That is summed up as "don't talk to strangers".
+- texto:
+    es: La inversión de control
+    en: Inversion of control
+  correcta: true
+  porque:
+    es: El framework decide cuándo se ejecuta lo tuyo.
+    en: The framework decides when your code runs.
+- texto:
+    es: La sustitución de Liskov
+    en: Liskov substitution
+  porque:
+    es: Habla de subclases.
+    en: That is about subclasses.
+pistas:
+- es: Es lo que se dice tras una audición.
+  en: It is what is said after an audition.
+explicacion:
+  es: También se llama principio de Hollywood ([[inversion-de-control]]).
+  en: It is also called the Hollywood principle ([[inversion-de-control|inversion of control]]).

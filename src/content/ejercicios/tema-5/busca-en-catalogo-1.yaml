@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: 'La empresa que hace las pantallas da una clase con el método `print_line`, y el programa usa una
+    interfaz con `escribir`. No se puede tocar esa clase. ¿Qué patrón del catálogo tiene este problema?
+
+
+    | Patrón | Problema que resuelve |
+
+    |---|---|
+
+    | Adaptador | Usar una clase que tiene otra interfaz |
+
+    | Fachada | Dar una entrada sencilla a un conjunto complicado |
+
+    | Decorador | Añadir funciones a un objeto sin tocar su clase |
+
+    | Observador | Avisar a muchos de un cambio |'
+  en: 'The company that makes the screens provides a class with a method `print_line`, and the program
+    uses an interface with `write`. That class cannot be touched. Which pattern in the catalogue has this
+    problem?
+
+
+    | Pattern | Problem it solves |
+
+    |---|---|
+
+    | Adapter | Using a class that has another interface |
+
+    | Facade | Giving a simple entrance to a complicated set |
+
+    | Decorator | Adding functions to an object without touching its class |
+
+    | Observer | Telling many about a change |'
+opciones:
+- texto:
+    es: Observador
+    en: Observer
+  porque:
+    es: No hay que avisar a nadie.
+    en: Nobody has to be told.
+- texto:
+    es: Adaptador
+    en: Adapter
+  correcta: true
+  porque:
+    es: Las dos hacen lo mismo con otro nombre.
+    en: Both do the same under another name.
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: Es una sola clase, y no es complicada.
+    en: It is a single class, and it is not complicated.
+- texto:
+    es: Decorador
+    en: Decorator
+  porque:
+    es: No se quiere añadir nada.
+    en: Nothing is to be added.
+pistas:
+- es: ¿Qué es lo que no encaja?
+  en: What is it that does not fit?
+explicacion:
+  es: Se compara la frase del problema con lo que duele ([[elegir-un-patron]]).
+  en: The sentence of the problem is compared with what hurts ([[elegir-un-patron|choosing a pattern]]).

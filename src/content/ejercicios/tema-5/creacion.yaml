@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-patrones-de-diseno
+enunciado:
+  es: ¿De qué clase es un patrón que resuelve **quién hace los `new`**?
+  en: Which kind is a pattern that solves **who does the `new` calls**?
+opciones:
+- texto:
+    es: De estructura
+    en: Structural
+  porque:
+    es: Trata de cómo se unen.
+    en: That is about how they are joined.
+- texto:
+    es: De análisis
+    en: Analysis
+  porque:
+    es: No es una de las tres clases de GoF.
+    en: It is not one of the three GoF kinds.
+- texto:
+    es: De creación
+    en: Creational
+  correcta: true
+  porque:
+    es: Trata de crear objetos.
+    en: It is about creating objects.
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  porque:
+    es: Trata de cómo colaboran.
+    en: That is about how they work together.
+pistas:
+- es: '`new` es…'
+  en: '`new` is…'
+explicacion:
+  es: Las tres clases del catálogo son creación, estructura y comportamiento ([[clases-de-patrones-de-diseno]]).
+  en: The three kinds in the catalogue are creational, structural and behavioural ([[clases-de-patrones-de-diseno|kinds
+    of patterns]]).

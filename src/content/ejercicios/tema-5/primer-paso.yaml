@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: ¿Por dónde se empieza a elegir un patrón?
+  en: Where do we start when choosing a pattern?
+opciones:
+- texto:
+    es: Por decir en una frase qué duele
+    en: By saying in one sentence what hurts
+  correcta: true
+  porque:
+    es: Sin problema no hay patrón.
+    en: Without a problem there is no pattern.
+- texto:
+    es: Por orden alfabético en el catálogo
+    en: By alphabetical order in the catalogue
+  porque:
+    es: No tiene sentido.
+    en: It makes no sense.
+- texto:
+    es: Por el último que se ha estudiado
+    en: By the last one studied
+  porque:
+    es: Es la causa típica de usarlos mal.
+    en: That is the typical cause of misusing them.
+- texto:
+    es: Por el que tenga el diagrama más bonito
+    en: By the one with the nicest diagram
+  porque:
+    es: El diagrama no dice para qué sirve.
+    en: The diagram does not say what it is for.
+pistas:
+- es: No se empieza por el patrón.
+  en: We do not start from the pattern.
+explicacion:
+  es: Después se busca qué varía ([[elegir-un-patron]]).
+  en: Then we look for what varies ([[elegir-un-patron|choosing a pattern]]).

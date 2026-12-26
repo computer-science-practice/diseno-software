@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: 'Abrir una sala obliga a llamar en orden a luces, sonido, proyector, puertas y pantalla desde cuatro
+    sitios. ¿Qué patrón tiene este problema?
+
+
+    | Patrón | Problema que resuelve |
+
+    |---|---|
+
+    | Fachada | Dar una entrada sencilla a un conjunto complicado |
+
+    | Estrategia | Cambiar una forma de hacer algo por otra |
+
+    | Instancia única | Que haya un solo objeto de una clase |
+
+    | Iterador | Recorrer una colección sin saber cómo está hecha |'
+  en: 'Opening a room means calling lights, sound, projector, doors and screen in order from four places.
+    Which pattern has this problem?
+
+
+    | Pattern | Problem it solves |
+
+    |---|---|
+
+    | Facade | Giving a simple entrance to a complicated set |
+
+    | Strategy | Replacing one way of doing something with another |
+
+    | Singleton | Having a single object of a class |
+
+    | Iterator | Going through a collection without knowing how it is made |'
+opciones:
+- texto:
+    es: Iterador
+    en: Iterator
+  porque:
+    es: No se recorre una colección.
+    en: No collection is gone through.
+- texto:
+    es: Fachada
+    en: Facade
+  correcta: true
+  porque:
+    es: Una clase con `abrirSala()` esconde los cinco pasos.
+    en: A class with `openRoom()` hides the five steps.
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: No importa cuántos objetos hay.
+    en: It does not matter how many objects there are.
+- texto:
+    es: Estrategia
+    en: Strategy
+  porque:
+    es: No hay varias formas de abrir.
+    en: There are not several ways of opening.
+pistas:
+- es: Un conjunto complicado y muchos que lo usan.
+  en: A complicated set and many who use it.
+explicacion:
+  es: Primero la frase del dolor, después el catálogo ([[elegir-un-patron]]).
+  en: First the sentence about the pain, then the catalogue ([[elegir-un-patron|choosing a pattern]]).

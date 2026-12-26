@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: Un `switch` con 6 formas de avisar, en una sola clase, se cambia por estrategia con interfaz. ¿Cuántos
+    tipos (clases e interfaces) **nuevos** aparecen?
+  en: A `switch` with 6 ways of notifying, in a single class, is replaced with strategy using an interface.
+    How many **new** types (classes and interfaces) appear?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Una por forma de avisar y algo más.
+  en: One for each way of notifying and something else.
+explicacion:
+  es: 'Seis estrategias concretas y la interfaz: es la consecuencia que hay que valorar ([[partes-de-un-patron]]).'
+  en: 'Six concrete strategies and the interface: that is the consequence to be weighed up ([[partes-de-un-patron|parts
+    of a pattern]]).'

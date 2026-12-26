@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- exceso-de-patrones
+enunciado:
+  es: 'En una reunión alguien dice: "Vamos a usar un observador; ahora hay que ver dónde". ¿Qué falla
+    en ese plan?'
+  en: 'In a meeting somebody says: "Let''s use an observer; now we have to see where". What is wrong with
+    that plan?'
+opciones:
+- texto:
+    es: Empieza por la solución y busca después el problema
+    en: It starts from the solution and then looks for the problem
+  correcta: true
+  porque:
+    es: El orden es el contrario.
+    en: The order is the opposite.
+- texto:
+    es: El observador es de comportamiento y hace falta uno de creación
+    en: Observer is behavioural and a creational one is needed
+  porque:
+    es: No se sabe qué hace falta.
+    en: We do not know what is needed.
+- texto:
+    es: Los patrones se deciden al acabar el programa, no antes
+    en: Patterns are decided when the program is finished, not before
+  porque:
+    es: Se deciden cuando aparece el problema.
+    en: They are decided when the problem appears.
+- texto:
+    es: Hay que elegir al menos dos patrones para que colaboren
+    en: At least two patterns must be chosen so that they work together
+  porque:
+    es: No hace falta ninguno.
+    en: None is compulsory.
+pistas:
+- es: ¿Qué se dice en el primer paso?
+  en: What is said in the first step?
+explicacion:
+  es: Lo primero es qué duele ([[elegir-un-patron]]).
+  en: The first thing is what hurts ([[elegir-un-patron|choosing a pattern]]).

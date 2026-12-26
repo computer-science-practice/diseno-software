@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- punto-de-extension
+enunciado:
+  es: ¿Qué es un punto de extensión de un framework?
+  en: What is an extension point of a framework?
+opciones:
+- texto:
+    es: El archivo donde se guarda el programa entero
+    en: The file where the whole program is saved
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Una clase del framework que se puede borrar
+    en: A class of the framework that can be deleted
+  porque:
+    es: No se tocan sus clases.
+    en: Its classes are not touched.
+- texto:
+    es: Un hueco preparado para poner tu código
+    en: A gap made ready to put your code in
+  correcta: true
+  porque:
+    es: Una interfaz, un método abstracto o una anotación.
+    en: An interface, an abstract method or an annotation.
+- texto:
+    es: Un error del framework que hay que arreglar
+    en: A bug in the framework that has to be fixed
+  porque:
+    es: No es un fallo.
+    en: It is not a fault.
+pistas:
+- es: '"Extender" es añadir.'
+  en: '"Extending" is adding.'
+explicacion:
+  es: Lo demás está cerrado a cambios ([[punto-de-extension]]).
+  en: The rest is closed to changes ([[punto-de-extension|extension point]]).

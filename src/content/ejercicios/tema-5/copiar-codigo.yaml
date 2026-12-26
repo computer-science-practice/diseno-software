@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-de-diseno
+enunciado:
+  es: ¿Verdadero o falso? Usar un patrón es copiar su código de un catálogo y cambiar los nombres.
+  en: True or false? Using a pattern is copying its code from a catalogue and changing the names.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Podría haber patrones para lenguajes que aún no existen?
+  en: Could there be patterns for languages that do not exist yet?
+explicacion:
+  es: Es una idea de cómo repartir el trabajo ([[patron-de-diseno]]).
+  en: It is an idea of how to share out the work ([[patron-de-diseno|design pattern]]).

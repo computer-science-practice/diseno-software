@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-de-patrones
+enunciado:
+  es: ¿Cuál es un **idioma** de Java?
+  en: Which one is a Java **idiom**?
+opciones:
+- texto:
+    es: Organizar el programa en capas
+    en: Organising the program in layers
+  porque:
+    es: Es de arquitectura.
+    en: It is architectural.
+- texto:
+    es: Cambiar una tarifa por otra detrás de una interfaz
+    en: Swapping one rate for another behind an interface
+  porque:
+    es: Es de diseño.
+    en: It is a design one.
+- texto:
+    es: Traducir los mensajes al español y al inglés
+    en: Translating the messages into Spanish and English
+  porque:
+    es: No habla de esos idiomas.
+    en: It is not about those languages.
+- texto:
+    es: 'Recorrer una lista con `for (X x : lista)`'
+    en: 'Going through a list with `for (X x : list)`'
+  correcta: true
+  porque:
+    es: Es una costumbre del lenguaje.
+    en: It is a habit of the language.
+pistas:
+- es: En este sentido, "idioma" es una forma de hablar propia de un lenguaje.
+  en: Here an "idiom" is a way of speaking typical of one language.
+explicacion:
+  es: Son los patrones más pequeños ([[niveles-de-patrones]]).
+  en: They are the smallest patterns ([[niveles-de-patrones|levels of patterns]]).

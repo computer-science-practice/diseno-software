@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- framework
+enunciado:
+  es: ¿Cuándo cuesta más trabajar con un framework?
+  en: When is it harder to work with a framework?
+opciones:
+- texto:
+    es: Cuando el programa encaja en lo que él esperaba
+    en: When the program fits what it expected
+  porque:
+    es: Ahí es cuando se avanza deprisa.
+    en: That is when progress is fast.
+- texto:
+    es: Cuando el programa necesita algo que él no había previsto
+    en: When the program needs something it had not foreseen
+  correcta: true
+  porque:
+    es: Hay que pelearse con su estructura.
+    en: You have to fight its structure.
+- texto:
+    es: Cuando el programa tiene pruebas automáticas
+    en: When the program has automatic tests
+  porque:
+    es: Suelen facilitarlas.
+    en: They usually make them easier.
+- texto:
+    es: Cuando el programa usa también alguna biblioteca
+    en: When the program also uses some library
+  porque:
+    es: Es lo normal.
+    en: That is normal.
+pistas:
+- es: Él decide la estructura.
+  en: It decides the structure.
+explicacion:
+  es: Un framework decide mucho por ti, para bien y para mal ([[framework]]).
+  en: A framework decides a lot for you, for better and for worse ([[framework]]).

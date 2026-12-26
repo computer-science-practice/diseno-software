@@ -17,3 +17,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 2. [Diagramas de diseño: clases y secuencia](tema-2/) · [examen](tema-2/examen/)
 3. [Principios SOLID](tema-3/) · [examen](tema-3/examen/)
 4. [Otros principios y señales de mal diseño](tema-4/) · [examen](tema-4/examen/)
+5. [Qué es un patrón y cómo se elige](tema-5/) · [examen](tema-5/examen/)

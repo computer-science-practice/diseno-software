@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: ¿Es `Impresion` un ejemplo de estrategia?
+  en: Is `Printing` an example of strategy?
+figura:
+  java:
+    es: "interface Papel {\n    String poner(String texto);\n}\n\nclass PapelNormal implements Papel {\n\
+      \    public String poner(String texto) {\n        return texto;\n    }\n}\n\nclass PapelConMarco\
+      \ implements Papel {\n    public String poner(String texto) {\n        return \"[\" + texto + \"\
+      ]\";\n    }\n}\n\nclass Impresion {\n    private Papel papel = new PapelNormal();\n\n    void usar(Papel\
+      \ papel) {\n        this.papel = papel;\n    }\n\n    String imprimir(String texto) {\n        return\
+      \ papel.poner(texto);\n    }\n}\n\nImpresion impresion = new Impresion();\nimpresion.usar(new PapelConMarco());\n\
+      System.out.println(impresion.imprimir(\"Momo\"));\n"
+    en: "interface Paper {\n    String put(String text);\n}\n\nclass PlainPaper implements Paper {\n \
+      \   public String put(String text) {\n        return text;\n    }\n}\n\nclass FramedPaper implements\
+      \ Paper {\n    public String put(String text) {\n        return \"[\" + text + \"]\";\n    }\n}\n\
+      \nclass Printing {\n    private Paper paper = new PlainPaper();\n\n    void use(Paper paper) {\n\
+      \        this.paper = paper;\n    }\n\n    String print(String text) {\n        return paper.put(text);\n\
+      \    }\n}\n\nPrinting printing = new Printing();\nprinting.use(new FramedPaper());\nSystem.out.println(printing.print(\"\
+      Momo\"));"
+opciones:
+- texto:
+    es: 'No: la estrategia se cambia después de crear el objeto'
+    en: 'No: the strategy is changed after creating the object'
+  porque:
+    es: Se puede dar en el constructor o después.
+    en: It can be given in the constructor or later.
+- texto:
+    es: 'Sí: cambia la forma de hacer algo y ella no sabe cuál tiene'
+    en: 'Yes: the way of doing something changes and it does not know which it has'
+  correcta: true
+  porque:
+    es: Es el contexto.
+    en: It is the context.
+- texto:
+    es: Sí, porque hay una interfaz, y eso ya es estrategia
+    en: Yes, because there is an interface, and that is already strategy
+  porque:
+    es: Muchos patrones tienen interfaces.
+    en: Many patterns have interfaces.
+- texto:
+    es: 'No: ninguna clase se llama `Estrategia`'
+    en: 'No: no class is called `Strategy`'
+  porque:
+    es: Los nombres son del programa.
+    en: The names belong to the program.
+pistas:
+- es: Busca el problema, no los nombres.
+  en: Look for the problem, not the names.
+explicacion:
+  es: 'Se reconoce por la intención: variantes de un mismo trabajo ([[elegir-un-patron]], [[participante-de-un-patron]]).'
+  en: 'It is recognised by its intention: variants of the same job ([[elegir-un-patron|choosing a pattern]],
+    [[participante-de-un-patron|participant]]).'

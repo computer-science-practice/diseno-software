@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Dónde se ve la inversión de control en este diagrama?
+  en: Where is inversion of control seen in this diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      f: :Framework|:Framework
+      m: :MiTarea|:MyTask
+      l: :Lista|:List
+    mensajes:
+    - de: f
+      a: m
+      texto: empezar()|start()
+    - de: m
+      a: l
+      texto: add("a")|add("a")
+    - de: l
+      a: m
+      texto: true|true
+      tipo: respuesta
+    - de: m
+      a: f
+      tipo: respuesta
+opciones:
+- texto:
+    es: 'En `add("a")`: mi clase llama a la lista'
+    en: 'In `add("a")`: my class calls the list'
+  porque:
+    es: Es una llamada normal a una biblioteca.
+    en: It is an ordinary call to a library.
+- texto:
+    es: 'En ninguno: hay tres objetos distintos'
+    en: 'In none: there are three different objects'
+  porque:
+    es: El número no importa.
+    en: The number does not matter.
+- texto:
+    es: 'En `true`: la lista contesta a mi clase'
+    en: 'In `true`: the list answers my class'
+  porque:
+    es: Es una respuesta.
+    en: It is a reply.
+- texto:
+    es: 'En `empezar()`: el framework llama a mi clase'
+    en: 'In `start()`: the framework calls my class'
+  correcta: true
+  porque:
+    es: Decide él cuándo.
+    en: It decides when.
+pistas:
+- es: ¿Qué mensaje llega a mi código sin que yo lo pida?
+  en: Which message reaches my code without my asking for it?
+explicacion:
+  es: Los otros mensajes son llamadas de las de siempre ([[inversion-de-control]]).
+  en: The other messages are ordinary calls ([[inversion-de-control|inversion of control]]).

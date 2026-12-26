@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- antipatron
+enunciado:
+  es: Un programa sin clases claras salta de un método a otro con variables globales, y nadie puede seguir
+    una venta de principio a fin. ¿Qué antipatrón es?
+  en: A program without clear classes jumps from method to method with global variables, and nobody can
+    follow a sale from start to finish. Which anti-pattern is it?
+opciones:
+- texto:
+    es: Martillo de oro
+    en: Golden hammer
+  porque:
+    es: Habla de usar siempre la misma solución.
+    en: That is about always using the same solution.
+- texto:
+    es: Código espagueti
+    en: Spaghetti code
+  correcta: true
+  porque:
+    es: No hay por dónde seguirlo.
+    en: There is no way to follow it.
+- texto:
+    es: Clase dios
+    en: God class
+  porque:
+    es: No hay una clase que lo concentre.
+    en: There is no class concentrating it.
+- texto:
+    es: Copiar y pegar
+    en: Copy and paste
+  porque:
+    es: No se habla de código repetido.
+    en: Repeated code is not mentioned.
+pistas:
+- es: Tira de un hilo y sale todo el plato.
+  en: Pull a thread and the whole plate comes out.
+explicacion:
+  es: Tiene mucho acoplamiento y ninguna estructura ([[antipatron]]).
+  en: It has high coupling and no structure ([[antipatron|anti-pattern]]).

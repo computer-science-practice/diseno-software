@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-de-diseno
+enunciado:
+  es: ¿Qué es un patrón de diseño?
+  en: What is a design pattern?
+opciones:
+- texto:
+    es: Un diagrama que tienen que seguir todos los programas
+    en: A diagram all programs have to follow
+  porque:
+    es: Nadie está obligado.
+    en: Nobody is obliged.
+- texto:
+    es: Una clase ya hecha que se copia en el programa
+    en: A ready-made class that is copied into the program
+  porque:
+    es: Es una idea, no código.
+    en: It is an idea, not code.
+- texto:
+    es: Una regla que comprueba el compilador de Java
+    en: A rule checked by the Java compiler
+  porque:
+    es: Java no sabe de patrones.
+    en: Java knows nothing about patterns.
+- texto:
+    es: Una solución conocida a un problema que se repite
+    en: A well-known solution to a problem that comes up again and again
+  correcta: true
+  porque:
+    es: Se ha visto en muchos programas.
+    en: It has been seen in many programs.
+pistas:
+- es: Se repite el problema, y también la solución.
+  en: The problem comes up again, and so does the solution.
+explicacion:
+  es: Cada programa lo escribe a su manera ([[patron-de-diseno]]).
+  en: Each program writes it in its own way ([[patron-de-diseno|design pattern]]).

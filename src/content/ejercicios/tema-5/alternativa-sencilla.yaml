@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-un-patron
+- sencillez
+enunciado:
+  es: Hay que aplicar un descuento distinto según el día. Los siete descuentos son porcentajes fijos.
+    ¿Qué solución es más sencilla que siete clases de estrategia?
+  en: A different discount has to be applied depending on the day. The seven discounts are fixed percentages.
+    Which solution is simpler than seven strategy classes?
+opciones:
+- texto:
+    es: Un `switch` con siete casos en cada clase que cobre
+    en: A `switch` with seven cases in each class that charges
+  porque:
+    es: Se repetiría.
+    en: It would be repeated.
+- texto:
+    es: Un mapa de cada día a su porcentaje
+    en: A map from each day to its percentage
+  correcta: true
+  porque:
+    es: Varía un dato, no una forma de calcular.
+    en: A piece of data varies, not a way of computing.
+- texto:
+    es: Una subclase de `Entrada` por cada día
+    en: A subclass of `Ticket` for each day
+  porque:
+    es: Son siete clases igual.
+    en: There are still seven classes.
+- texto:
+    es: Un framework de descuentos con anotaciones
+    en: A discount framework with annotations
+  porque:
+    es: Mucho más complicado.
+    en: Much more complicated.
+pistas:
+- es: ¿Varía el código o varía un número?
+  en: Does the code vary or does a number vary?
+explicacion:
+  es: Estrategia es para cuando cambia el **cómo** ([[elegir-un-patron]], [[sencillez]]).
+  en: Strategy is for when the **how** changes ([[elegir-un-patron|choosing a pattern]], [[sencillez|simplicity]]).

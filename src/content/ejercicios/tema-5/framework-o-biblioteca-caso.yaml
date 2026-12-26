@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- framework
+enunciado:
+  es: '"Escribo una clase con un método `alPulsar`, se la doy al sistema de ventanas y él la llama cuando
+    alguien toca el botón." ¿Qué es ese sistema?'
+  en: '"I write a class with a method `onPress`, give it to the window system and it calls it when somebody
+    touches the button." What is that system?'
+opciones:
+- texto:
+    es: Un idioma
+    en: An idiom
+  porque:
+    es: Es una costumbre del lenguaje.
+    en: That is a habit of the language.
+- texto:
+    es: Un patrón
+    en: A pattern
+  porque:
+    es: Es un programa, no una idea.
+    en: It is a program, not an idea.
+- texto:
+    es: Un framework
+    en: A framework
+  correcta: true
+  porque:
+    es: Llama a tu código en el momento que decide.
+    en: It calls your code when it decides.
+- texto:
+    es: Una biblioteca
+    en: A library
+  porque:
+    es: No la llamas tú para que pase.
+    en: You do not call it to make it happen.
+pistas:
+- es: ¿Quién espera a quién?
+  en: Who waits for whom?
+explicacion:
+  es: Tu código espera a que lo llamen ([[framework]]).
+  en: Your code waits to be called ([[framework]]).

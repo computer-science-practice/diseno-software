@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-un-patron
+enunciado:
+  es: 'Dos patrones tienen el mismo diagrama: una clase con un atributo de tipo interfaz y varias implementaciones.
+    ¿Cómo se sabe cuál es?'
+  en: 'Two patterns have the same diagram: a class with an attribute of an interface type and several
+    implementations. How do we know which one it is?'
+opciones:
+- texto:
+    es: Son el mismo patrón, si coincide el diagrama
+    en: They are the same pattern, if the diagram matches
+  porque:
+    es: Es el error típico.
+    en: That is the typical mistake.
+- texto:
+    es: Por el problema que resuelve
+    en: By the problem it solves
+  correcta: true
+  porque:
+    es: El dibujo no lo dice.
+    en: The drawing does not tell.
+- texto:
+    es: Por los nombres de las clases
+    en: By the names of the classes
+  porque:
+    es: Se llaman como pida el programa.
+    en: They are named as the program requires.
+- texto:
+    es: Por el número de implementaciones
+    en: By the number of implementations
+  porque:
+    es: Puede ser el mismo.
+    en: It may be the same.
+pistas:
+- es: ¿Qué parte del patrón dice para qué sirve?
+  en: Which part of the pattern says what it is for?
+explicacion:
+  es: Estrategia y estado, del tema 11, se parecen así ([[elegir-un-patron]]).
+  en: Strategy and state, from topic 11, are alike in this way ([[elegir-un-patron|choosing a pattern]]).

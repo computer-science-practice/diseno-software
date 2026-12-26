@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- participante-de-un-patron
+enunciado:
+  es: ¿Qué papel hace `Combo` en este programa, y qué se escribe?
+  en: What role does `Combo` play in this program, and what is printed?
+figura:
+  java:
+    es: "interface Descuento {\n    int aplicar(int precio);\n}\n\nclass Menos2 implements Descuento {\n\
+      \    public int aplicar(int precio) {\n        return precio - 2;\n    }\n}\n\nclass Combo implements\
+      \ Descuento {\n    private Descuento otro;\n\n    Combo(Descuento otro) {\n        this.otro = otro;\n\
+      \    }\n\n    public int aplicar(int precio) {\n        return otro.aplicar(precio) / 2;\n    }\n\
+      }\n\nSystem.out.println(new Combo(new Menos2()).aplicar(12));\n"
+    en: "interface Discount {\n    int apply(int price);\n}\n\nclass Minus2 implements Discount {\n  \
+      \  public int apply(int price) {\n        return price - 2;\n    }\n}\n\nclass Combo implements\
+      \ Discount {\n    private Discount other;\n\n    Combo(Discount other) {\n        this.other = other;\n\
+      \    }\n\n    public int apply(int price) {\n        return other.apply(price) / 2;\n    }\n}\n\n\
+      System.out.println(new Combo(new Minus2()).apply(12));"
+opciones:
+- texto:
+    es: 'Solo estrategia: es un `Descuento`; sale `4`'
+    en: 'Only strategy: it is a `Discount`; `4` is printed'
+  porque:
+    es: Primero resta y después divide.
+    en: First it subtracts and then it divides.
+- texto:
+    es: 'Solo contexto: usa un `Descuento`; sale `5`'
+    en: 'Only context: it uses a `Discount`; `5` is printed'
+  porque:
+    es: También implementa la interfaz.
+    en: It also implements the interface.
+- texto:
+    es: 'Los dos, pero no compila: no puede contenerse'
+    en: 'Both, but it does not compile: it cannot contain itself'
+  porque:
+    es: Contiene otro objeto.
+    en: It contains another object.
+- texto:
+    es: 'Los dos: usa un `Descuento` y también lo es; sale `5`'
+    en: 'Both: it uses a `Discount` and is also one; `5` is printed'
+  correcta: true
+  porque:
+    es: (12 − 2) / 2.
+    en: (12 − 2) / 2.
+pistas:
+- es: Mira el atributo y la cabecera de la clase.
+  en: Look at the attribute and the header of the class.
+explicacion:
+  es: Una clase puede tener dos papeles ([[participante-de-un-patron]]); esta idea vuelve en el tema 10.
+  en: A class can play two roles ([[participante-de-un-patron|participant]]); this idea returns in topic
+    10.

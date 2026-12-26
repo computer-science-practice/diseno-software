@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- participante-de-un-patron
+enunciado:
+  es: ¿Qué papel hace `Ordenacion` en este programa, y qué se escribe en pantalla?
+  en: What role does `Ordering` play in this program, and what is printed on screen?
+figura:
+  java:
+    es: "interface Ordenacion {\n    boolean antes(int a, int b);\n}\n\nclass DeMenorAMayor implements\
+      \ Ordenacion {\n    public boolean antes(int a, int b) {\n        return a < b;\n    }\n}\n\nclass\
+      \ DeMayorAMenor implements Ordenacion {\n    public boolean antes(int a, int b) {\n        return\
+      \ a > b;\n    }\n}\n\nclass Pareja {\n    private int a;\n    private int b;\n\n    Pareja(int a,\
+      \ int b) {\n        this.a = a;\n        this.b = b;\n    }\n\n    int primero(Ordenacion orden)\
+      \ {\n        return orden.antes(a, b) ? a : b;\n    }\n}\n\nPareja pareja = new Pareja(7, 9);\n\
+      System.out.println(pareja.primero(new DeMayorAMenor()));\n"
+    en: "interface Ordering {\n    boolean before(int a, int b);\n}\n\nclass Ascending implements Ordering\
+      \ {\n    public boolean before(int a, int b) {\n        return a < b;\n    }\n}\n\nclass Descending\
+      \ implements Ordering {\n    public boolean before(int a, int b) {\n        return a > b;\n    }\n\
+      }\n\nclass Pair {\n    private int a;\n    private int b;\n\n    Pair(int a, int b) {\n        this.a\
+      \ = a;\n        this.b = b;\n    }\n\n    int first(Ordering command) {\n        return command.before(a,\
+      \ b) ? a : b;\n    }\n}\n\nPair pair = new Pair(7, 9);\nSystem.out.println(pair.first(new Descending()));"
+opciones:
+- texto:
+    es: Es el contexto, y se escribe `7`
+    en: It is the context, and `7` is printed
+  porque:
+    es: El contexto es `Pareja`, y sale el mayor.
+    en: The context is `Pair`, and the larger one comes out.
+- texto:
+    es: Es la estrategia, y se escribe `7`
+    en: It is the strategy, and `7` is printed
+  porque:
+    es: Sería con `DeMenorAMayor`.
+    en: That would be with `Ascending`.
+- texto:
+    es: Es el contexto, y se escribe `9`
+    en: It is the context, and `9` is printed
+  porque:
+    es: El contexto es `Pareja`.
+    en: The context is `Pair`.
+- texto:
+    es: Es la estrategia, y se escribe `9`
+    en: It is the strategy, and `9` is printed
+  correcta: true
+  porque:
+    es: 7 no va antes que 9 de mayor a menor.
+    en: 7 does not go before 9 in descending order.
+pistas:
+- es: ¿Qué es lo que varía?
+  en: What is it that varies?
+explicacion:
+  es: La forma de ordenar es lo que se cambia ([[participante-de-un-patron]]).
+  en: The way of sorting is what is swapped ([[participante-de-un-patron|participant]]).

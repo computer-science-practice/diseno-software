@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- participante-de-un-patron
+enunciado:
+  es: En este diagrama de estrategia, ¿qué clase hace de **contexto**?
+  en: In this strategy diagram, which class plays the **context**?
+figura:
+  diagrama:
+    entidades:
+      Altavoz:
+        nombre: Altavoz|Speaker
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+sonar(): void|+play(): void'
+      Efecto:
+        nombre: Efecto|Effect
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+aplicar(): void|+apply(): void'
+        estereotipo: interface
+      Eco:
+        nombre: Eco|Echo
+        en:
+        - 1.0
+        - 1.0
+      Coro:
+        nombre: Coro|Chorus
+        en:
+        - 2.0
+        - 1.0
+    relaciones:
+    - de: Altavoz
+      a: Efecto
+      flecha: a
+    jerarquias:
+    - general: Efecto
+      especificas:
+      - Eco
+      - Coro
+      realizacion: true
+opciones:
+- texto:
+    es: '`Eco`'
+    en: '`Echo`'
+  porque:
+    es: Es una estrategia concreta.
+    en: It is a concrete strategy.
+- texto:
+    es: '`Altavoz`'
+    en: '`Speaker`'
+  correcta: true
+  porque:
+    es: Usa un `Efecto` sin saber cuál es.
+    en: It uses an `Effect` without knowing which one.
+- texto:
+    es: '`Efecto`'
+    en: '`Effect`'
+  porque:
+    es: Es la estrategia.
+    en: It is the strategy.
+- texto:
+    es: '`Coro`'
+    en: '`Chorus`'
+  porque:
+    es: Es una estrategia concreta.
+    en: It is a concrete strategy.
+pistas:
+- es: Es quien tiene la interfaz como atributo.
+  en: It is the one that has the interface as an attribute.
+explicacion:
+  es: Los [[participante-de-un-patron|papeles]] se reconocen por las relaciones, no por los nombres.
+  en: The [[participante-de-un-patron|roles]] are recognised by the relationships, not by the names.

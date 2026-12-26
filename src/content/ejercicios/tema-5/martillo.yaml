@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- antipatron
+enunciado:
+  es: Un equipo aprendió a usar mapas y ahora guarda en mapas hasta el nombre del cine. ¿Qué antipatrón
+    es?
+  en: A team learnt to use maps and now keeps even the name of the cinema in maps. Which anti-pattern
+    is it?
+opciones:
+- texto:
+    es: Código espagueti
+    en: Spaghetti code
+  porque:
+    es: Habla de la falta de estructura.
+    en: That is about a lack of structure.
+- texto:
+    es: Copiar y pegar
+    en: Copy and paste
+  porque:
+    es: No se dice que se copie.
+    en: Nothing is said about copying.
+- texto:
+    es: Clase dios
+    en: God class
+  porque:
+    es: No hay una clase que lo haga todo.
+    en: There is no class that does everything.
+- texto:
+    es: Martillo de oro
+    en: Golden hammer
+  correcta: true
+  porque:
+    es: Para quien solo tiene un martillo, todo son clavos.
+    en: To whoever only has a hammer, everything looks like a nail.
+pistas:
+- es: Una sola herramienta para todo.
+  en: A single tool for everything.
+explicacion:
+  es: Es elegir por costumbre, no por el problema ([[antipatron]]).
+  en: It is choosing by habit, not by the problem ([[antipatron|anti-pattern]]).

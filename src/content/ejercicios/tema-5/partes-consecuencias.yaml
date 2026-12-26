@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: '"Habrá una clase más por cada variante, pero se podrán añadir sin tocar las demás." ¿De qué parte
+    de un patrón es esta frase?'
+  en: '"There will be one more class for each variant, but they can be added without touching the others."
+    Which part of a pattern does this sentence belong to?'
+opciones:
+- texto:
+    es: Nombre
+    en: Name
+  porque:
+    es: No le pone nombre.
+    en: It gives it no name.
+- texto:
+    es: Solución
+    en: Solution
+  porque:
+    es: No dice cómo se habla cada clase.
+    en: It does not say how each class talks.
+- texto:
+    es: Problema
+    en: Problem
+  porque:
+    es: No dice qué dolía.
+    en: It does not say what hurt.
+- texto:
+    es: Consecuencias
+    en: Consequences
+  correcta: true
+  porque:
+    es: Dice lo que se paga y lo que se gana.
+    en: It tells what is paid and what is gained.
+pistas:
+- es: Hay un coste y un beneficio.
+  en: There is a cost and a benefit.
+explicacion:
+  es: Todos los patrones cuestan algo ([[partes-de-un-patron]]).
+  en: Every pattern costs something ([[partes-de-un-patron|parts of a pattern]]).

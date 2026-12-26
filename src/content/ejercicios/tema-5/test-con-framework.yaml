@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Por qué un método de prueba de JUnit no tiene que aparecer en ningún `main`?
+  en: Why does a JUnit test method not have to appear in any `main`?
+opciones:
+- texto:
+    es: Porque Java ejecuta todos los métodos públicos al empezar
+    en: Because Java runs all the public methods at the start
+  porque:
+    es: Solo ejecuta `main`.
+    en: It only runs `main`.
+- texto:
+    es: Porque cada prueba tiene un `main` escondido dentro
+    en: Because each test has a `main` hidden inside
+  porque:
+    es: No lo tiene.
+    en: It does not.
+- texto:
+    es: Porque JUnit lo busca por su anotación y lo llama
+    en: Because JUnit finds it by its annotation and calls it
+  correcta: true
+  porque:
+    es: El control lo tiene el framework.
+    en: The framework is in control.
+- texto:
+    es: Porque las pruebas no se ejecutan nunca de verdad
+    en: Because tests never really run
+  porque:
+    es: Se ejecutan todas.
+    en: They all run.
+pistas:
+- es: ¿Qué quiere decir `@Test` para JUnit?
+  en: What does `@Test` mean to JUnit?
+explicacion:
+  es: La anotación es el punto de extensión ([[inversion-de-control]], [[punto-de-extension]]).
+  en: The annotation is the extension point ([[inversion-de-control|inversion of control]], [[punto-de-extension|extension
+    point]]).

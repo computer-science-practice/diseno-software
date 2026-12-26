@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-de-un-patron
+enunciado:
+  es: ¿Para qué sirve sobre todo que un patrón tenga nombre?
+  en: What is the main use of a pattern having a name?
+opciones:
+- texto:
+    es: Para que Java lo reconozca y lo ejecute antes
+    en: For Java to recognise it and run it faster
+  porque:
+    es: Java no lo sabe.
+    en: Java does not know.
+- texto:
+    es: Para que un equipo se entienda en pocas palabras
+    en: For a team to understand each other in a few words
+  correcta: true
+  porque:
+    es: '"Las tarifas son una estrategia."'
+    en: '"The rates are a strategy."'
+- texto:
+    es: Para poder registrarlo y cobrar por su uso
+    en: To be able to register it and charge for its use
+  porque:
+    es: Son de todos.
+    en: They belong to everybody.
+- texto:
+    es: Para que las clases del programa se llamen igual
+    en: For the classes of the program to be called the same
+  porque:
+    es: Se llaman según el programa.
+    en: They are named after the program.
+pistas:
+- es: Piensa en una reunión.
+  en: Think of a meeting.
+explicacion:
+  es: Es vocabulario común ([[partes-de-un-patron]]).
+  en: It is shared vocabulary ([[partes-de-un-patron|parts of a pattern]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- partes-de-un-patron
+- elegir-un-patron
+enunciado:
+  es: Dos patrones resuelven tu problema. ¿Qué se compara para decidir?
+  en: Two patterns solve your problem. What is compared to decide?
+opciones:
+- texto:
+    es: Sus consecuencias en tu caso
+    en: Their consequences in your case
+  correcta: true
+  porque:
+    es: Los dos quitan el dolor, pero cuestan distinto.
+    en: Both remove the pain, but at a different cost.
+- texto:
+    es: Cuál aparece antes en el catálogo
+    en: Which one appears first in the catalogue
+  porque:
+    es: El orden no dice nada.
+    en: The order says nothing.
+- texto:
+    es: El número de clases de sus diagramas
+    en: The number of classes in their diagrams
+  porque:
+    es: Es solo una parte del coste.
+    en: It is only part of the cost.
+- texto:
+    es: Cuál conoce mejor el que programa
+    en: Which one the programmer knows better
+  porque:
+    es: Lleva al martillo de oro.
+    en: It leads to the golden hammer.
+pistas:
+- es: Es la cuarta parte de un patrón.
+  en: It is the fourth part of a pattern.
+explicacion:
+  es: Por eso las consecuencias se escriben ([[partes-de-un-patron]]).
+  en: That is why consequences are written down ([[partes-de-un-patron|parts of a pattern]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-diseno
+- partes-de-un-patron
+enunciado:
+  es: Un compañero dice "he usado una fachada", y resulta que ha hecho otra cosa. ¿Qué daño causa?
+  en: A colleague says "I used a facade", and it turns out they did something else. What harm does it
+    cause?
+opciones:
+- texto:
+    es: Los demás esperan un reparto de clases que no está
+    en: The others expect an arrangement of classes that is not there
+  correcta: true
+  porque:
+    es: El nombre resume una promesa.
+    en: The name sums up a promise.
+- texto:
+    es: El programa deja de compilar hasta que se corrige
+    en: The program stops compiling until it is corrected
+  porque:
+    es: El compilador no lo sabe.
+    en: The compiler does not know.
+- texto:
+    es: Hay que cambiar el catálogo para añadir ese uso
+    en: The catalogue has to be changed to add that use
+  porque:
+    es: El catálogo no cambia.
+    en: The catalogue does not change.
+- texto:
+    es: 'Ninguno: el nombre de un patrón es solo decoración'
+    en: 'None: the name of a pattern is just decoration'
+  porque:
+    es: Es lo que ahorra explicaciones.
+    en: It is what saves explanations.
+pistas:
+- es: ¿Para qué sirve el vocabulario común?
+  en: What is shared vocabulary for?
+explicacion:
+  es: Un nombre mal usado confunde más que no usarlo ([[partes-de-un-patron]]).
+  en: A misused name confuses more than not using it ([[partes-de-un-patron|parts of a pattern]]).

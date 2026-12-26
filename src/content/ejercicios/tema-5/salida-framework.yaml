@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Pregunta {\n    boolean vale(int numero);\n}\n\nclass Buscador {\n    int contar(int\
+      \ hasta, Pregunta pregunta) {\n        int cuantos = 0;\n        for (int i = 1; i <= hasta; i++)\
+      \ {\n            if (pregunta.vale(i)) {\n                cuantos++;\n            }\n        }\n\
+      \        return cuantos;\n    }\n}\n\nclass EsPar implements Pregunta {\n    public boolean vale(int\
+      \ numero) {\n        return numero % 2 == 0;\n    }\n}\n\nSystem.out.println(new Buscador().contar(9,\
+      \ new EsPar()));\n"
+    en: "interface Question {\n    boolean valid(int number);\n}\n\nclass Searcher {\n    int count(int\
+      \ to, Question question) {\n        int howMany = 0;\n        for (int i = 1; i <= to; i++) {\n\
+      \            if (question.valid(i)) {\n                howMany++;\n            }\n        }\n  \
+      \      return howMany;\n    }\n}\n\nclass IsEven implements Question {\n    public boolean valid(int\
+      \ number) {\n        return number % 2 == 0;\n    }\n}\n\nSystem.out.println(new Searcher().count(9,\
+      \ new IsEven()));"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: ¿Cuántos pares hay del 1 al 9?
+  en: How many even numbers are there from 1 to 9?
+explicacion:
+  es: '2, 4, 6 y 8. `EsPar` no llama a nadie: la llama `Buscador` ([[inversion-de-control]]).'
+  en: '2, 4, 6 and 8. `IsEven` calls nobody: `Searcher` calls it ([[inversion-de-control|inversion of
+    control]]).'

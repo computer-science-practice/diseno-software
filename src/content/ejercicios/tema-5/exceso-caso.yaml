@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- exceso-de-patrones
+enunciado:
+  es: Un programa que solo escribe "Bienvenidos" tiene una interfaz `Saludo`, una fábrica, un gestor y
+    una estrategia. ¿Qué diagnóstico es correcto?
+  en: A program that only prints "Welcome" has an interface `Greeting`, a factory, a manager and a strategy.
+    Which diagnosis is right?
+opciones:
+- texto:
+    es: 'Cirugía dispersa: hay que juntar las clases en dos'
+    en: 'Shotgun surgery: the classes must be merged into two'
+  porque:
+    es: No se ha dicho que un cambio toque muchas.
+    en: Nothing was said about one change touching many.
+- texto:
+    es: 'Exceso de patrones: no había ningún problema que resolver'
+    en: 'Pattern overuse: there was no problem to solve'
+  correcta: true
+  porque:
+    es: Una línea bastaba.
+    en: One line was enough.
+- texto:
+    es: 'Buen diseño: está preparado para cualquier cambio'
+    en: 'Good design: it is ready for any change'
+  porque:
+    es: Está preparado para cambios que nadie espera.
+    en: It is ready for changes nobody expects.
+- texto:
+    es: 'Falta un patrón: no hay ninguno de estructura'
+    en: 'A pattern is missing: there is no structural one'
+  porque:
+    es: No se coleccionan.
+    en: They are not collected.
+pistas:
+- es: ¿Qué dolía antes de poner los patrones?
+  en: What hurt before the patterns were added?
+explicacion:
+  es: Primero algo sencillo ([[exceso-de-patrones]]).
+  en: Something simple first ([[exceso-de-patrones|pattern overuse]]).

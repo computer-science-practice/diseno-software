@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-patrones-de-diseno
+enunciado:
+  es: Un patrón permite **unir** al programa una clase ajena que tiene otra interfaz. ¿De qué clase es?
+  en: A pattern allows **joining** somebody else's class, which has another interface, to the program.
+    Which kind is it?
+opciones:
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  porque:
+    es: No reparte un trabajo.
+    en: It does not share out a job.
+- texto:
+    es: De estructura
+    en: Structural
+  correcta: true
+  porque:
+    es: Trata de cómo se unen las piezas.
+    en: It is about how pieces are joined.
+- texto:
+    es: De creación
+    en: Creational
+  porque:
+    es: No habla de crear.
+    en: It is not about creating.
+- texto:
+    es: De arquitectura
+    en: Architectural
+  porque:
+    es: No organiza el programa entero.
+    en: It does not organise the whole program.
+pistas:
+- es: La palabra clave es "unir".
+  en: The key word is "joining".
+explicacion:
+  es: Es el adaptador, del tema 9 ([[clases-de-patrones-de-diseno]]).
+  en: It is the adapter, from topic 9 ([[clases-de-patrones-de-diseno|kinds of patterns]]).

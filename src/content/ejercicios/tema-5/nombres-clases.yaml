@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- participante-de-un-patron
+enunciado:
+  es: En estrategia hay un papel llamado "contexto". ¿Cómo conviene llamar a la clase que lo hace en una
+    taquilla?
+  en: In strategy there is a role called "context". What is the best name for the class that plays it
+    in a box office?
+opciones:
+- texto:
+    es: '`Caja`'
+    en: '`Till`'
+  correcta: true
+  porque:
+    es: Dice lo que es en el programa.
+    en: It says what it is in the program.
+- texto:
+    es: '`Contexto`'
+    en: '`Context`'
+  porque:
+    es: Es el papel; no dice nada del cine.
+    en: It is the role; it says nothing about the cinema.
+- texto:
+    es: '`CajaContextoEstrategia`'
+    en: '`TillContextStrategy`'
+  porque:
+    es: Demasiado largo, y cuenta el patrón.
+    en: Too long, and it tells the pattern.
+- texto:
+    es: '`Clase1`'
+    en: '`Class1`'
+  porque:
+    es: No dice nada.
+    en: It says nothing.
+pistas:
+- es: ¿Qué nombre entendería quien lleva el cine?
+  en: Which name would whoever runs the cinema understand?
+explicacion:
+  es: Un [[participante-de-un-patron|participante]] es un papel, no un nombre de clase.
+  en: A [[participante-de-un-patron|participant]] is a role, not a class name.

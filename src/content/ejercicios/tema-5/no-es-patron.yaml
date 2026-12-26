@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-diseno
+enunciado:
+  es: Una empresa inventa una organización de clases muy original y la llama "patrón Bambalina" tras usarla
+    una vez. ¿Es un patrón?
+  en: A company invents a very original arrangement of classes and calls it the "Bambalina pattern" after
+    using it once. Is it a pattern?
+opciones:
+- texto:
+    es: 'No: solo los 23 del catálogo de GoF son patrones'
+    en: 'No: only the 23 in the GoF catalogue are patterns'
+  porque:
+    es: Hay muchos más.
+    en: There are many more.
+- texto:
+    es: Sí, si la dirección de la empresa lo aprueba
+    en: Yes, if the company's management approves it
+  porque:
+    es: No se deciden así.
+    en: They are not decided like that.
+- texto:
+    es: 'Todavía no: falta que se repita y funcione en más sitios'
+    en: 'Not yet: it has to come up again and work in more places'
+  correcta: true
+  porque:
+    es: Los patrones se descubren, no se inventan.
+    en: Patterns are discovered, not invented.
+- texto:
+    es: 'Sí: tiene nombre y una solución original'
+    en: 'Yes: it has a name and an original solution'
+  porque:
+    es: No basta con el nombre.
+    en: The name is not enough.
+pistas:
+- es: ¿Qué quiere decir "patrón"?
+  en: What does "pattern" mean?
+explicacion:
+  es: Lo que lo hace patrón es que se repite ([[patron-de-diseno]]).
+  en: What makes it a pattern is that it comes up again and again ([[patron-de-diseno|design pattern]]).

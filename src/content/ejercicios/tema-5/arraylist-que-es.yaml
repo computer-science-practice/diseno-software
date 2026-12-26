@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- framework
+enunciado:
+  es: Tu programa hace `lista.add(entrada)`, con una `ArrayList`. ¿Qué papel tiene `ArrayList`?
+  en: Your program does `list.add(ticket)`, with an `ArrayList`. What role does `ArrayList` play?
+opciones:
+- texto:
+    es: 'Es un framework: te llama ella'
+    en: 'It is a framework: it calls you'
+  porque:
+    es: No llama a tu código.
+    en: It does not call your code.
+- texto:
+    es: 'Es un punto de extensión: hay que rellenarlo'
+    en: 'It is an extension point: it has to be filled in'
+  porque:
+    es: Se usa tal cual.
+    en: It is used as it is.
+- texto:
+    es: 'Es de una biblioteca: la llamas tú'
+    en: 'It belongs to a library: you call it'
+  correcta: true
+  porque:
+    es: Tu código lleva el control.
+    en: Your code is in control.
+- texto:
+    es: 'Es un antipatrón: hay que evitarla'
+    en: 'It is an anti-pattern: it must be avoided'
+  porque:
+    es: Es de uso normal.
+    en: Its use is normal.
+pistas:
+- es: ¿Quién escribe la llamada?
+  en: Who writes the call?
+explicacion:
+  es: Una biblioteca espera a que la llamen ([[framework]]).
+  en: A library waits to be called ([[framework]]).

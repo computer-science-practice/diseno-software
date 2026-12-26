@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-dependencias
+- framework
+enunciado:
+  es: Un framework de avisos define la interfaz `Canal`; tú escribes `CanalMovil`. ¿Qué depende de qué?
+  en: A notice framework defines the interface `Channel`; you write `MobileChannel`. What depends on what?
+opciones:
+- texto:
+    es: Tu clase depende del framework, y él no te conoce
+    en: Your class depends on the framework, and it does not know you
+  correcta: true
+  porque:
+    es: Te llama a través de su interfaz.
+    en: It calls you through its interface.
+- texto:
+    es: El framework depende de tu clase, porque la llama
+    en: The framework depends on your class, because it calls it
+  porque:
+    es: Llamar no es conocer.
+    en: Calling is not knowing.
+- texto:
+    es: Ninguno depende del otro, gracias a la interfaz
+    en: Neither depends on the other, thanks to the interface
+  porque:
+    es: Tu clase nombra `Canal`.
+    en: Your class names `Channel`.
+- texto:
+    es: Dependen el uno del otro, porque los dos se usan
+    en: They depend on each other, because they both use each other
+  porque:
+    es: Él no nombra `CanalMovil`.
+    en: It does not name `MobileChannel`.
+pistas:
+- es: ¿Quién nombra a quién en su código?
+  en: Who names whom in their code?
+explicacion:
+  es: Las llamadas van en un sentido y las dependencias, en el otro ([[framework]], [[inversion-de-dependencias]]).
+  en: Calls go one way and dependencies, the other ([[framework]], [[inversion-de-dependencias|dependency
+    inversion]]).

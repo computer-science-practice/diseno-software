@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- antipatron
+enunciado:
+  es: ¿Qué es un antipatrón?
+  en: What is an anti-pattern?
+opciones:
+- texto:
+    es: Un error de compilación que se repite mucho
+    en: A compilation error that comes up a lot
+  porque:
+    es: El programa funciona.
+    en: The program works.
+- texto:
+    es: Un programa que no usa ningún patrón de diseño
+    en: A program that uses no design pattern
+  porque:
+    es: Puede estar muy bien diseñado.
+    en: It may be very well designed.
+- texto:
+    es: Una solución habitual que da más problemas de los que quita
+    en: A common solution that brings more problems than it removes
+  correcta: true
+  porque:
+    es: Parece buena, y por eso se repite.
+    en: It looks good, and that is why it is repeated.
+- texto:
+    es: Un patrón que se usa para deshacer otro patrón anterior
+    en: A pattern used to undo another previous pattern
+  porque:
+    es: No funcionan así.
+    en: They do not work like that.
+pistas:
+- es: Se repite tanto que tiene nombre.
+  en: It is so common that it has a name.
+explicacion:
+  es: Se describe junto con la forma de salir de él ([[antipatron]]).
+  en: It is described together with the way out of it ([[antipatron|anti-pattern]]).

@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exceso-de-patrones
+enunciado:
+  es: ¿Verdadero o falso? Cuantos más patrones tiene un programa, mejor diseñado está.
+  en: True or false? The more patterns a program has, the better designed it is.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué se paga por cada uno?
+  en: What is paid for each one?
+explicacion:
+  es: Un patrón sin su problema solo añade clases y saltos ([[exceso-de-patrones]]).
+  en: A pattern without its problem only adds classes and jumps ([[exceso-de-patrones|pattern overuse]]).

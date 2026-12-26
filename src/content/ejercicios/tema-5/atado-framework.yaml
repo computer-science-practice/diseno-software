@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- framework
+enunciado:
+  es: Todas las reglas de negocio del cine heredan de clases de un framework. ¿Qué riesgo hay?
+  en: All the business rules of the cinema inherit from classes of a framework. What is the risk?
+opciones:
+- texto:
+    es: Que cambiar de framework, o de versión, obligue a tocar las reglas
+    en: That changing framework, or version, means touching the rules
+  correcta: true
+  porque:
+    es: El alto nivel depende de un detalle.
+    en: The high level depends on a detail.
+- texto:
+    es: 'Ninguno: heredar de un framework nunca acopla'
+    en: 'None: inheriting from a framework never couples'
+  porque:
+    es: La herencia es lo que más acopla.
+    en: Inheritance is what couples most.
+- texto:
+    es: Que el framework no pueda llamar a las clases del cine
+    en: That the framework cannot call the cinema's classes
+  porque:
+    es: Sí las llama.
+    en: It does call them.
+- texto:
+    es: Que las reglas se ejecuten dos veces, una por cada clase
+    en: That the rules run twice, once for each class
+  porque:
+    es: No pasa.
+    en: That does not happen.
+pistas:
+- es: '¿Qué durará más: las reglas del cine o el framework?'
+  en: 'What will last longer: the cinema''s rules or the framework?'
+explicacion:
+  es: Conviene que solo los bordes del programa conozcan el framework ([[framework]], [[inversion-de-dependencias]]).
+  en: It is best for only the edges of the program to know the framework ([[framework]], [[inversion-de-dependencias|dependency
+    inversion]]).

@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- inversion-de-control
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Paso {\n    void hacer(List<String> notas);\n}\n\nclass Cadena {\n    private List<Paso>\
+      \ pasos = new ArrayList<>();\n\n    void primero(Paso paso) {\n        pasos.add(0, paso);\n   \
+      \ }\n\n    List<String> ejecutar() {\n        List<String> notas = new ArrayList<>();\n        for\
+      \ (Paso paso : pasos) {\n            paso.hacer(notas);\n        }\n        return notas;\n    }\n\
+      }\n\nclass Contar implements Paso {\n    public void hacer(List<String> notas) {\n        notas.add(\"\
+      n\" + notas.size());\n    }\n}\n\nclass Limpiar implements Paso {\n    public void hacer(List<String>\
+      \ notas) {\n        notas.clear();\n    }\n}\n\nCadena cadena = new Cadena();\ncadena.primero(new\
+      \ Contar());\ncadena.primero(new Limpiar());\ncadena.primero(new Contar());\nSystem.out.println(cadena.ejecutar().size());\n"
+    en: "interface Step {\n    void perform(List<String> ratings);\n}\n\nclass Chain {\n    private List<Step>\
+      \ steps = new ArrayList<>();\n\n    void first(Step step) {\n        steps.add(0, step);\n    }\n\
+      \n    List<String> execute() {\n        List<String> ratings = new ArrayList<>();\n        for (Step\
+      \ step : steps) {\n            step.perform(ratings);\n        }\n        return ratings;\n    }\n\
+      }\n\nclass Count implements Step {\n    public void perform(List<String> ratings) {\n        ratings.add(\"\
+      n\" + ratings.size());\n    }\n}\n\nclass Clean implements Step {\n    public void perform(List<String>\
+      \ ratings) {\n        ratings.clear();\n    }\n}\n\nChain chain = new Chain();\nchain.first(new\
+      \ Count());\nchain.first(new Clean());\nchain.first(new Count());\nSystem.out.println(chain.execute().size());"
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: Cada paso se pone delante. ¿En qué orden los llama la cadena?
+  en: Each step is put in front. In which order does the chain call them?
+explicacion:
+  es: 'El orden es contar, limpiar y contar: queda una nota. Lo decide `Cadena`, no los pasos ([[inversion-de-control]]).'
+  en: 'The order is count, clean and count: one note is left. `Chain` decides it, not the steps ([[inversion-de-control|inversion
+    of control]]).'
