@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: Una prueba comprueba que `Pedidos` llama a `leer`, `leer`, `sumar` y `guardar` en ese orden exacto.
+    Se cambia `Pedidos` por dentro, sigue haciendo lo mismo, y la prueba falla. ¿Qué está mal?
+  en: A test checks that `Orders` calls `read`, `read`, `add` and `save` in that exact order. `Orders`
+    is changed inside, it still does the same, and the test fails. What is wrong?
+opciones:
+- texto:
+    es: El cambio, porque una clase probada ya no se puede tocar
+    en: The change, because a tested class can no longer be touched
+  porque:
+    es: Para eso están las pruebas.
+    en: That is what tests are for.
+- texto:
+    es: El doble, que tendría que ser siempre el objeto real
+    en: The double, which should always be the real object
+  porque:
+    es: Un doble está bien; lo que se mira, no.
+    en: A double is fine; what is looked at is not.
+- texto:
+    es: La prueba mira cómo se hace, y no qué se consigue
+    en: The test looks at how it is done, and not at what is achieved
+  correcta: true
+  porque:
+    es: Impide mejorar el código.
+    en: It prevents improving the code.
+- texto:
+    es: La inyección, que obliga a escribir pruebas tan largas
+    en: The injection, which forces such long tests
+  porque:
+    es: No obliga.
+    en: It does not.
+pistas:
+- es: ¿Ha cambiado algo para quien usa `Pedidos`?
+  en: Has anything changed for whoever uses `Orders`?
+explicacion:
+  es: Se comprueba el resultado, y solo las llamadas que importan ([[doble-de-prueba]]).
+  en: The result is checked, and only the calls that matter ([[doble-de-prueba|test double]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: '`Motor` tiene `ponerBomba`, `ponerFiltro` y `arrancar`. Unas veces se olvida el filtro. ¿Qué diseño
+    hace **imposible** el olvido?'
+  en: '`Engine` has `setPump`, `putFilter` and `start`. Sometimes the filter is forgotten. Which design
+    makes the oversight **impossible**?'
+opciones:
+- texto:
+    es: Que `arrancar` cree el filtro si falta
+    en: That `start` creates the filter if missing
+  porque:
+    es: Lo ataría a un filtro concreto.
+    en: It would tie it to a specific filter.
+- texto:
+    es: Un `if` en `arrancar` que lance una excepción
+    en: An `if` in `start` that throws an exception
+  porque:
+    es: Avisa tarde, al ejecutar.
+    en: It warns late, at run time.
+- texto:
+    es: Pedir la bomba y el filtro en el constructor
+    en: Asking for the pump and the filter in the constructor
+  correcta: true
+  porque:
+    es: Sin ellos no compila.
+    en: Without them it does not compile.
+- texto:
+    es: Un comentario que recuerde llamar a los tres
+    en: A comment reminding us to call all three
+  porque:
+    es: Se puede olvidar.
+    en: It can be forgotten.
+pistas:
+- es: '¿Quién avisa antes: el compilador o la ejecución?'
+  en: 'Who warns first: the compiler or the running program?'
+explicacion:
+  es: Un objeto debe nacer completo ([[formas-de-inyectar]]).
+  en: An object should be born complete ([[formas-de-inyectar|ways of injecting]]).

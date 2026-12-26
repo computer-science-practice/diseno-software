@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: El método de pago lo elige el usuario en cada compra, entre cuatro. ¿Se puede inyectar por constructor
+    el `Pago`?
+  en: The user chooses the payment method for each purchase, among four. Can `Payment` be injected through
+    the constructor?
+opciones:
+- texto:
+    es: Sí, si se vuelve a arrancar el programa en cada una de las compras
+    en: Yes, if the program is started again for each of the purchases
+  porque:
+    es: No tiene sentido.
+    en: It makes no sense.
+- texto:
+    es: No; en este caso la única salida es un `new` dentro de la clase
+    en: No; in this case the only way out is a `new` inside the class
+  porque:
+    es: Hay otras.
+    en: There are others.
+- texto:
+    es: Sí, inyectando el primero de los cuatro y olvidando los demás
+    en: Yes, injecting the first of the four and forgetting the others
+  porque:
+    es: El usuario no podría elegir.
+    en: The user could not choose.
+- texto:
+    es: No; se pasa como parámetro, o se inyecta quien sepa elegirlo
+    en: No; it is passed as a parameter, or whoever can choose it is injected
+  correcta: true
+  porque:
+    es: Al montar aún no se sabe cuál es.
+    en: When assembling it is not yet known which one it is.
+pistas:
+- es: ¿Cuándo se sabe cuál es?
+  en: When is it known which one it is?
+explicacion:
+  es: Es una estrategia que se elige en marcha ([[formas-de-inyectar]], [[estrategia]]).
+  en: It is a strategy chosen while running ([[formas-de-inyectar|ways of injecting]], [[estrategia|strategy]]).

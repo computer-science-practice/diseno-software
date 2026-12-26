@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: Para probar qué pasa si no quedan butacas, se usa un objeto que siempre contesta 0. ¿Qué tipo de
+    doble es?
+  en: To test what happens if no seats are left, an object that always answers 0 is used. Which type of
+    double is it?
+opciones:
+- texto:
+    es: El que funciona de forma simplificada (*fake*)
+    en: The one that works in a simplified way (*fake*)
+  porque:
+    es: No lleva cuentas.
+    en: It keeps no count.
+- texto:
+    es: El que contesta lo que se le ha dicho (*stub*)
+    en: The one that answers what it was told (*stub*)
+  correcta: true
+  porque:
+    es: Prepara la situación.
+    en: It sets up the situation.
+- texto:
+    es: Un localizador de servicios
+    en: A service locator
+  porque:
+    es: No busca objetos.
+    en: It does not look for objects.
+- texto:
+    es: El que apunta lo que le piden (*spy*)
+    en: The one that writes down what it is asked (*spy*)
+  porque:
+    es: No guarda nada.
+    en: It keeps nothing.
+pistas:
+- es: La respuesta está preparada.
+  en: The answer is prepared.
+explicacion:
+  es: Es más fácil que vaciar una sala de verdad ([[doble-de-prueba]]).
+  en: It is easier than emptying a real room ([[doble-de-prueba|test double]]).

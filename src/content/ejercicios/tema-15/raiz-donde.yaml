@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: ¿Dónde suele estar la raíz de composición?
+  en: Where is the composition root usually?
+opciones:
+- texto:
+    es: En cada clase del dominio
+    en: In each domain class
+  porque:
+    es: Son las que no deben hacer los `new`.
+    en: Those are the ones that should not do the `new` calls.
+- texto:
+    es: En `main` o cerca de él
+    en: In `main` or close to it
+  correcta: true
+  porque:
+    es: Al arrancar el programa.
+    en: When the program starts.
+- texto:
+    es: En la base de datos
+    en: In the database
+  porque:
+    es: No crea objetos.
+    en: It creates no objects.
+- texto:
+    es: En la interfaz que se inyecta
+    en: In the interface that is injected
+  porque:
+    es: No conoce a quien la cumple.
+    en: It does not know who fulfils it.
+pistas:
+- es: ¿Cuándo se monta todo?
+  en: When is everything put together?
+explicacion:
+  es: Es el único sitio que conoce las clases concretas ([[raiz-de-composicion]]).
+  en: It is the only place that knows the concrete classes ([[raiz-de-composicion|composition root]]).

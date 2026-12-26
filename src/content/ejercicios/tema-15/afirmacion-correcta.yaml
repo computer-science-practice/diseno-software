@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Qué afirmación es correcta?
+  en: Which statement is correct?
+opciones:
+- texto:
+    es: Con inyección, ya no hacen falta interfaces
+    en: With injection, interfaces are no longer needed
+  porque:
+    es: Hacen falta para cambiar de objeto.
+    en: They are needed to swap objects.
+- texto:
+    es: La inyección obliga a usar una instancia única
+    en: Injection forces the use of a singleton
+  porque:
+    es: Más bien la evita.
+    en: It rather avoids it.
+- texto:
+    es: Sin inyección, una interfaz puede no servir de mucho
+    en: Without injection, an interface may not be of much use
+  correcta: true
+  porque:
+    es: Si el `new` está dentro, sigue atada.
+    en: If the `new` is inside, it is still tied.
+- texto:
+    es: La inyección quita todas las dependencias
+    en: Injection removes all dependencies
+  porque:
+    es: Las deja a la vista.
+    en: It leaves them in sight.
+pistas:
+- es: ¿Qué hace la inyección con las dependencias?
+  en: What does injection do with dependencies?
+explicacion:
+  es: 'No las quita: las enseña y deja elegirlas fuera ([[inyeccion-de-dependencias]]).'
+  en: 'It does not remove them: it shows them and lets them be chosen outside ([[inyeccion-de-dependencias|dependency
+    injection]]).'

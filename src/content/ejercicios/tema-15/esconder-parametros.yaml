@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- demasiadas-dependencias
+enunciado:
+  es: Un compañero mete los ocho parámetros de un constructor en un objeto `Todo` y deja un solo parámetro.
+    ¿Qué ha mejorado?
+  en: A colleague puts the eight parameters of a constructor into an object `Whole` and leaves a single
+    parameter. What has improved?
+opciones:
+- texto:
+    es: 'La cohesión: la clase hace menos cosas'
+    en: 'Cohesion: the class does fewer things'
+  porque:
+    es: Hace las mismas.
+    en: It does the same.
+- texto:
+    es: 'Nada: la clase sigue necesitando las ocho cosas'
+    en: 'Nothing: the class still needs the eight things'
+  correcta: true
+  porque:
+    es: Ahora se ve menos.
+    en: Now it is harder to see.
+- texto:
+    es: 'Las pruebas: ya no hacen falta dobles'
+    en: 'Tests: doubles are no longer needed'
+  porque:
+    es: Hay que montar los ocho igual.
+    en: All eight still have to be set up.
+- texto:
+    es: 'El acoplamiento: depende de una sola clase'
+    en: 'Coupling: it depends on a single class'
+  porque:
+    es: Depende de `Todo` y de las ocho.
+    en: It depends on `Whole` and on the eight.
+pistas:
+- es: ¿Cuántas cosas usa por dentro?
+  en: How many things does it use inside?
+explicacion:
+  es: Hay que dividir la clase ([[demasiadas-dependencias]]).
+  en: The class has to be split ([[demasiadas-dependencias|too many dependencies]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- demasiadas-dependencias
+enunciado:
+  es: Una clase tiene nueve parámetros en su constructor. ¿Qué suele indicar?
+  en: A class has nine parameters in its constructor. What does it usually show?
+opciones:
+- texto:
+    es: Que hay que usar menos interfaces
+    en: That fewer interfaces should be used
+  porque:
+    es: No cambiaría cuántas cosas necesita.
+    en: It would not change how many things it needs.
+- texto:
+    es: Que está muy bien diseñada
+    en: That it is very well designed
+  porque:
+    es: Es una señal de alarma.
+    en: It is a warning sign.
+- texto:
+    es: Que hace demasiadas cosas
+    en: That it does too many things
+  correcta: true
+  porque:
+    es: Conviene dividirla.
+    en: It should be split.
+- texto:
+    es: Que le falta un método `main`
+    en: That it lacks a `main` method
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: ¿Para qué necesita tanto?
+  en: Why does it need so much?
+explicacion:
+  es: La inyección enseña el problema ([[demasiadas-dependencias]]).
+  en: Injection shows the problem ([[demasiadas-dependencias|too many dependencies]]).

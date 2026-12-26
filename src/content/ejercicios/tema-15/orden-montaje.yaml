@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: '`Pantalla` necesita `Reservas`; `Reservas` necesita `Almacen` y `Aviso`; `Aviso` necesita `Correo`.
+    ¿En qué orden se pueden crear?'
+  en: '`Screen` needs `Bookings`; `Bookings` needs `Warehouse` and `Notice`; `Notice` needs `Email`. In
+    which order can they be created?'
+opciones:
+- texto:
+    es: '`Almacen`, `Aviso`, `Correo`, `Reservas`, `Pantalla`'
+    en: '`Warehouse`, `Notice`, `Email`, `Bookings`, `Screen`'
+  porque:
+    es: '`Aviso` va antes que su `Correo`.'
+    en: '`Notice` goes before its `Email`.'
+- texto:
+    es: '`Pantalla`, `Reservas`, `Almacen`, `Aviso`, `Correo`'
+    en: '`Screen`, `Bookings`, `Warehouse`, `Notice`, `Email`'
+  porque:
+    es: Está justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`Correo`, `Aviso`, `Reservas`, `Almacen`, `Pantalla`'
+    en: '`Email`, `Notice`, `Bookings`, `Warehouse`, `Screen`'
+  porque:
+    es: '`Reservas` necesita antes el `Almacen`.'
+    en: '`Bookings` needs the `Warehouse` first.'
+- texto:
+    es: '`Correo`, `Aviso`, `Almacen`, `Reservas`, `Pantalla`'
+    en: '`Email`, `Notice`, `Warehouse`, `Bookings`, `Screen`'
+  correcta: true
+  porque:
+    es: Cada uno encuentra hecho lo que necesita.
+    en: Each one finds what it needs ready-made.
+pistas:
+- es: Empieza por lo que no necesita a nadie.
+  en: Start with whatever needs nobody.
+explicacion:
+  es: De dentro hacia fuera ([[raiz-de-composicion]]).
+  en: From the inside out ([[raiz-de-composicion|composition root]]).

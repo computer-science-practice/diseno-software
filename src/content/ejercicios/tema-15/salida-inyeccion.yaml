@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Tarifa {\n    int precio();\n}\n\nclass Normal implements Tarifa {\n    public int\
+      \ precio() {\n        return 10;\n    }\n}\n\nclass Rebajada implements Tarifa {\n    public int\
+      \ precio() {\n        return 7;\n    }\n}\n\nclass Caja {\n    private final Tarifa tarifa;\n\n\
+      \    Caja(Tarifa tarifa) {\n        this.tarifa = tarifa;\n    }\n\n    int cobrar(int unidades)\
+      \ {\n        return unidades * tarifa.precio();\n    }\n}\n\nCaja a = new Caja(new Normal());\n\
+      Caja b = new Caja(new Rebajada());\nSystem.out.println(a.cobrar(2) + b.cobrar(3));\n"
+    en: "interface Rate {\n    int price();\n}\n\nclass Regular implements Rate {\n    public int price()\
+      \ {\n        return 10;\n    }\n}\n\nclass Discounted implements Rate {\n    public int price()\
+      \ {\n        return 7;\n    }\n}\n\nclass Till {\n    private final Rate rate;\n\n    Till(Rate\
+      \ rate) {\n        this.rate = rate;\n    }\n\n    int charge(int units) {\n        return units\
+      \ * rate.price();\n    }\n}\n\nTill a = new Till(new Regular());\nTill b = new Till(new Discounted());\n\
+      System.out.println(a.charge(2) + b.charge(3));"
+respuestas:
+  es:
+  - '41'
+  en:
+  - '41'
+pistas:
+- es: Cada caja tiene su tarifa.
+  en: Each till has its rate.
+explicacion:
+  es: '20 + 21 = 41: la misma clase con dos dependencias distintas ([[inyeccion-de-dependencias]]).'
+  en: '20 + 21 = 41: the same class with two different dependencies ([[inyeccion-de-dependencias|dependency
+    injection]]).'

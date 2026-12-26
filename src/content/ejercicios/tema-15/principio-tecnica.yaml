@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-e-inversion
+enunciado:
+  es: ¿Qué son la inversión y la inyección de dependencias?
+  en: What are dependency inversion and dependency injection?
+opciones:
+- texto:
+    es: Dos nombres de lo mismo
+    en: Two names for the same thing
+  porque:
+    es: Se puede tener una sin la otra.
+    en: One can be had without the other.
+- texto:
+    es: Una técnica y un principio
+    en: A technique and a principle
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Un principio y una técnica
+    en: A principle and a technique
+  correcta: true
+  porque:
+    es: Suelen ir juntas.
+    en: They usually go together.
+- texto:
+    es: Dos patrones de GoF
+    en: Two GoF patterns
+  porque:
+    es: No están entre los 23.
+    en: They are not among the 23.
+pistas:
+- es: ¿Cuál dice de qué depender y cuál cómo recibirlo?
+  en: Which one says what to depend on and which how to receive it?
+explicacion:
+  es: Una dice qué, y la otra, cómo ([[inyeccion-e-inversion]]).
+  en: One says what, and the other, how ([[inyeccion-e-inversion|injection and inversion]]).

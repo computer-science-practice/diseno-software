@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ciclo-de-vida-de-los-objetos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Sesion {\n    private final String usuario;\n\n    Sesion(String usuario) {\n        this.usuario\
+      \ = usuario;\n    }\n\n    String usuario() {\n        return usuario;\n    }\n}\n\nclass Saludo\
+      \ {\n    private final Sesion sesion;\n\n    Saludo(Sesion sesion) {\n        this.sesion = sesion;\n\
+      \    }\n\n    String decir() {\n        return \"Hola, \" + sesion.usuario();\n    }\n}\n\nclass\
+      \ Servidor {\n    private Saludo comun;\n\n    String atender(String usuario) {\n        if (comun\
+      \ == null) {\n            comun = new Saludo(new Sesion(usuario));\n        }\n        return comun.decir();\n\
+      \    }\n}\n\nServidor servidor = new Servidor();\nSystem.out.println(servidor.atender(\"Ana\"));\n\
+      System.out.println(servidor.atender(\"Leo\"));\n"
+    en: "class Screening {\n    private final String user;\n\n    Screening(String user) {\n        this.user\
+      \ = user;\n    }\n\n    String user() {\n        return user;\n    }\n}\n\nclass Greeting {\n  \
+      \  private final Screening screening;\n\n    Greeting(Screening screening) {\n        this.screening\
+      \ = screening;\n    }\n\n    String say() {\n        return \"Hello, \" + screening.user();\n  \
+      \  }\n}\n\nclass Server {\n    private Greeting common;\n\n    String serve(String user) {\n   \
+      \     if (common == null) {\n            common = new Greeting(new Screening(user));\n        }\n\
+      \        return common.say();\n    }\n}\n\nServer server = new Server();\nSystem.out.println(server.serve(\"\
+      Ana\"));\nSystem.out.println(server.serve(\"Leo\"));"
+opciones:
+- texto:
+    es: '`Hola, Ana / Hola, Ana`'
+    en: '`Hello, Ana / Hello, Ana`'
+  correcta: true
+  porque:
+    es: El objeto compartido se quedó con la primera sesión.
+    en: The shared object kept the first session.
+- texto:
+    es: '`Hola, Leo / Hola, Leo`'
+    en: '`Hello, Leo / Hello, Leo`'
+  porque:
+    es: El primero se monta con Ana.
+    en: The first one is built with Ana.
+- texto:
+    es: '`Hola, Ana / Hola, null`'
+    en: '`Hello, Ana / Hello, null`'
+  porque:
+    es: Hay una sesión, la de Ana.
+    en: There is a session, Ana's.
+- texto:
+    es: '`Hola, Ana / Hola, Leo`'
+    en: '`Hello, Ana / Hello, Leo`'
+  porque:
+    es: El saludo solo se crea una vez.
+    en: The greeting is only created once.
+pistas:
+- es: ¿Cuántos `Saludo` se crean?
+  en: How many `Greeting` objects are created?
+explicacion:
+  es: Un objeto de larga vida no debe guardar uno de corta vida ([[ciclo-de-vida-de-los-objetos]]).
+  en: A long-lived object must not keep a short-lived one ([[ciclo-de-vida-de-los-objetos|how many objects]]).

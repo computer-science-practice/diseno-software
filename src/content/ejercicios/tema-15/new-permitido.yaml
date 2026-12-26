@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: En una clase con todo inyectado se lee `new ArrayList<Linea>()`. ¿Hay que inyectar esa lista?
+  en: In a class with everything injected we read `new ArrayList<Line>()`. Does that list have to be injected?
+opciones:
+- texto:
+    es: 'Sí: `ArrayList` es una clase concreta'
+    en: 'Yes: `ArrayList` is a concrete class'
+  porque:
+    es: Es estable y de la biblioteca de Java.
+    en: It is stable and from the Java library.
+- texto:
+    es: 'No: las listas no se pueden inyectar'
+    en: 'No: lists cannot be injected'
+  porque:
+    es: Se podría, pero no aporta.
+    en: It could be done, but contributes nothing.
+- texto:
+    es: 'No: es una parte suya, no un colaborador'
+    en: 'No: it is a part of its own, not a collaborator'
+  correcta: true
+  porque:
+    es: Ni cambia ni estorba al probar.
+    en: It neither changes nor gets in the way when testing.
+- texto:
+    es: 'Sí: ninguna clase puede tener un `new`'
+    en: 'Yes: no class may have a `new`'
+  porque:
+    es: Es una exageración.
+    en: That is an exaggeration.
+pistas:
+- es: ¿Querrías otra lista en una prueba?
+  en: Would you want another list in a test?
+explicacion:
+  es: Se inyecta lo que hace un trabajo que puede cambiar ([[inyeccion-de-dependencias]]).
+  en: What is injected is what does a job that may change ([[inyeccion-de-dependencias|dependency injection]]).

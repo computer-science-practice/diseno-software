@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- contenedor-de-inyeccion
+enunciado:
+  es: Se olvida decirle al contenedor qué clase cumple `Pago`. ¿Cuándo se nota, normalmente?
+  en: Somebody forgets to tell the container which class fulfils `Payment`. When is it usually noticed?
+opciones:
+- texto:
+    es: Al arrancar el programa
+    en: On starting the program
+  correcta: true
+  porque:
+    es: El compilador no sabe de la configuración.
+    en: The compiler knows nothing about the configuration.
+- texto:
+    es: Al compilar
+    en: On compiling
+  porque:
+    es: Eso pasaría montando a mano.
+    en: That would happen when assembling by hand.
+- texto:
+    es: 'Nunca: elige una al azar'
+    en: 'Never: it chooses one at random'
+  porque:
+    es: Da un error.
+    en: It gives an error.
+- texto:
+    es: Al escribir la interfaz
+    en: On writing the interface
+  porque:
+    es: La interfaz está bien.
+    en: The interface is fine.
+pistas:
+- es: ¿Quién lee la configuración y cuándo?
+  en: Who reads the configuration and when?
+explicacion:
+  es: Es parte de su precio ([[contenedor-de-inyeccion]]).
+  en: It is part of its price ([[contenedor-de-inyeccion|injection container]]).

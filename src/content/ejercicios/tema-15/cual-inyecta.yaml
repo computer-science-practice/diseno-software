@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Cuál de estos constructores usa inyección?
+  en: Which of these constructors uses injection?
+opciones:
+- texto:
+    es: '`Tienda() { pago = Pago.unico(); }`'
+    en: '`Shop() { payment = Payment.only(); }`'
+  porque:
+    es: Va a buscarlo.
+    en: It goes to look for it.
+- texto:
+    es: '`Tienda() { pago = null; }`'
+    en: '`Shop() { payment = null; }`'
+  porque:
+    es: No tiene ninguno.
+    en: It has none.
+- texto:
+    es: '`Tienda() { pago = new PagoTarjeta(); }`'
+    en: '`Shop() { payment = new CardPayment(); }`'
+  porque:
+    es: Lo crea ella.
+    en: It creates it itself.
+- texto:
+    es: '`Tienda(Pago pago) { this.pago = pago; }`'
+    en: '`Shop(Payment payment) { this.payment = payment; }`'
+  correcta: true
+  porque:
+    es: El pago llega desde fuera.
+    en: The payment comes from outside.
+pistas:
+- es: Busca un parámetro.
+  en: Look for a parameter.
+explicacion:
+  es: Quien crea la tienda elige el pago ([[inyeccion-de-dependencias]]).
+  en: Whoever creates the shop chooses the payment ([[inyeccion-de-dependencias|dependency injection]]).

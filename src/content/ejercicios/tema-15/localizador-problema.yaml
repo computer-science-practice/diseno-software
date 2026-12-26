@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- localizador-de-servicios
+enunciado:
+  es: ¿Qué problema tiene un localizador de servicios?
+  en: What is the problem with a service locator?
+opciones:
+- texto:
+    es: Solo puede guardar objetos del mismo tipo
+    en: It can only keep objects of the same type
+  porque:
+    es: Guarda de varios.
+    en: It keeps several types.
+- texto:
+    es: No se ve desde fuera qué necesita la clase
+    en: What the class needs cannot be seen from outside
+  correcta: true
+  porque:
+    es: El constructor está vacío.
+    en: The constructor is empty.
+- texto:
+    es: Hay que escribir más parámetros que antes
+    en: More parameters have to be written than before
+  porque:
+    es: Hay menos.
+    en: There are fewer.
+- texto:
+    es: No funciona con interfaces
+    en: It does not work with interfaces
+  porque:
+    es: Funciona.
+    en: It works.
+pistas:
+- es: Mira el constructor de una clase que lo usa.
+  en: Look at the constructor of a class that uses it.
+explicacion:
+  es: Va a buscar en lugar de recibir ([[localizador-de-servicios]]).
+  en: It goes to look instead of receiving ([[localizador-de-servicios|service locator]]).

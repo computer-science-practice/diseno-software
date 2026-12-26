@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- contenedor-de-inyeccion
+enunciado:
+  es: 'Dos clases cumplen `Pago`: `PagoTarjeta` y `PagoMovil`. El contenedor encuentra un constructor
+    `Tienda(Pago pago)`. ¿Qué necesita?'
+  en: 'Two classes fulfil `Payment`: `CardPayment` and `PhonePayment`. The container finds a constructor
+    `Shop(Payment payment)`. What does it need?'
+opciones:
+- texto:
+    es: Que `Pago` sea una clase
+    en: '`Payment` being a class'
+  porque:
+    es: No resolvería la duda.
+    en: It would not settle the question.
+- texto:
+    es: Una tercera clase que las junte
+    en: A third class that joins them
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Que se le diga cuál usar
+    en: Being told which one to use
+  correcta: true
+  porque:
+    es: Las dos encajan.
+    en: Both fit.
+- texto:
+    es: Que se borre una de las dos
+    en: One of the two being deleted
+  porque:
+    es: Pueden existir las dos.
+    en: Both may exist.
+pistas:
+- es: ¿Podrías decidirlo tú sin más datos?
+  en: Could you decide without more data?
+explicacion:
+  es: Decidir la clase concreta es de quien monta ([[contenedor-de-inyeccion]]).
+  en: Deciding the concrete class belongs to whoever assembles ([[contenedor-de-inyeccion|injection container]]).

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: ¿Qué línea monta bien un `Reloj` que suena por un `Altavoz`?
+  en: Which line correctly puts together a `Clock` that sounds through an `Speaker`?
+figura:
+  java:
+    es: "interface Altavoz {\n    void sonar();\n}\n\nclass AltavozCasa implements Altavoz {\n    public\
+      \ void sonar() {\n        System.out.println(\"bip\");\n    }\n}\n\nclass Reloj {\n    private final\
+      \ Altavoz altavoz;\n\n    Reloj(Altavoz altavoz) {\n        this.altavoz = altavoz;\n    }\n\n \
+      \   void marcarHora() {\n        altavoz.sonar();\n    }\n}\n"
+    en: "interface Speaker {\n    void play();\n}\n\nclass HomeSpeaker implements Speaker {\n    public\
+      \ void play() {\n        System.out.println(\"bip\");\n    }\n}\n\nclass Clock {\n    private final\
+      \ Speaker speaker;\n\n    Clock(Speaker speaker) {\n        this.speaker = speaker;\n    }\n\n \
+      \   void tickHour() {\n        speaker.play();\n    }\n}"
+opciones:
+- texto:
+    es: '`new AltavozCasa(new Reloj()).sonar();`'
+    en: '`new HomeSpeaker(new Clock()).play();`'
+  porque:
+    es: Es el reloj quien necesita el altavoz.
+    en: It is the clock that needs the speaker.
+- texto:
+    es: '`new Reloj(new AltavozCasa()).marcarHora();`'
+    en: '`new Clock(new HomeSpeaker()).tickHour();`'
+  correcta: true
+  porque:
+    es: Se le da un altavoz hecho.
+    en: It is given a ready-made speaker.
+- texto:
+    es: '`new Reloj(new Altavoz()).marcarHora();`'
+    en: '`new Clock(new Speaker()).tickHour();`'
+  porque:
+    es: De una interfaz no se hacen objetos.
+    en: Objects are not made from an interface.
+- texto:
+    es: '`new Reloj().marcarHora();`'
+    en: '`new Clock().tickHour();`'
+  porque:
+    es: 'Falta el parámetro: no compila.'
+    en: 'The parameter is missing: it does not compile.'
+pistas:
+- es: ¿Quién necesita a quién?
+  en: Who needs whom?
+explicacion:
+  es: El compilador avisa si falta algo ([[raiz-de-composicion]]).
+  en: The compiler warns if something is missing ([[raiz-de-composicion|composition root]]).

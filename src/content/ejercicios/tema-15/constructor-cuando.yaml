@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: ¿Para qué va mejor la inyección por constructor?
+  en: What is constructor injection best for?
+opciones:
+- texto:
+    es: Para lo que es opcional
+    en: For what is optional
+  porque:
+    es: Mejor por método.
+    en: Better through a method.
+- texto:
+    es: Para lo que hace falta siempre
+    en: For what is always needed
+  correcta: true
+  porque:
+    es: El objeto nace completo.
+    en: The object is born complete.
+- texto:
+    es: Para lo que cambia en marcha
+    en: For what changes while running
+  porque:
+    es: Mejor por método.
+    en: Better through a method.
+- texto:
+    es: Para lo que usa una sola llamada
+    en: For what a single call uses
+  porque:
+    es: Mejor por parámetro.
+    en: Better through a parameter.
+pistas:
+- es: ¿Puede quedarse sin ello el objeto?
+  en: Can the object be without it?
+explicacion:
+  es: Es la forma habitual ([[formas-de-inyectar]]).
+  en: It is the usual way ([[formas-de-inyectar|ways of injecting]]).

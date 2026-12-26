@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Precios {\n    int de(String codigo);\n}\n\nclass PreciosLentos implements Precios\
+      \ {\n    public int de(String codigo) {\n        System.out.print(\"? \");\n        return codigo.length();\n\
+      \    }\n}\n\nclass PreciosConMemoria implements Precios {\n    private final Precios dentro;\n \
+      \   private final Map<String, Integer> vistos = new HashMap<>();\n\n    PreciosConMemoria(Precios\
+      \ dentro) {\n        this.dentro = dentro;\n    }\n\n    public int de(String codigo) {\n      \
+      \  return vistos.computeIfAbsent(codigo, c -> dentro.de(c));\n    }\n}\n\nclass Tienda {\n    private\
+      \ final Precios precios;\n\n    Tienda(Precios precios) {\n        this.precios = precios;\n   \
+      \ }\n\n    int total(List<String> codigos) {\n        int total = 0;\n        for (String codigo\
+      \ : codigos) {\n            total += precios.de(codigo);\n        }\n        return total;\n   \
+      \ }\n}\n\nList<String> codigos = List.of(\"ab\", \"abc\", \"ab\");\nSystem.out.println(new Tienda(new\
+      \ PreciosLentos()).total(codigos));\nSystem.out.println(new Tienda(new PreciosConMemoria(new PreciosLentos())).total(codigos));\n"
+    en: "interface Prices {\n    int of(String code);\n}\n\nclass SlowPrices implements Prices {\n   \
+      \ public int of(String code) {\n        System.out.print(\"? \");\n        return code.length();\n\
+      \    }\n}\n\nclass CachedPrices implements Prices {\n    private final Prices inner;\n    private\
+      \ final Map<String, Integer> seen = new HashMap<>();\n\n    CachedPrices(Prices inner) {\n     \
+      \   this.inner = inner;\n    }\n\n    public int of(String code) {\n        return seen.computeIfAbsent(code,\
+      \ c -> inner.of(c));\n    }\n}\n\nclass Shop {\n    private final Prices prices;\n\n    Shop(Prices\
+      \ prices) {\n        this.prices = prices;\n    }\n\n    int total(List<String> codes) {\n     \
+      \   int total = 0;\n        for (String code : codes) {\n            total += prices.of(code);\n\
+      \        }\n        return total;\n    }\n}\n\nList<String> codes = List.of(\"ab\", \"abc\", \"\
+      ab\");\nSystem.out.println(new Shop(new SlowPrices()).total(codes));\nSystem.out.println(new Shop(new\
+      \ CachedPrices(new SlowPrices())).total(codes));"
+opciones:
+- texto:
+    es: '`? ? ? 7 / ? ? 7`'
+    en: '`? ? ? 7 / ? ? 7`'
+  correcta: true
+  porque:
+    es: El total es el mismo, con una consulta menos.
+    en: The total is the same, with one query fewer.
+- texto:
+    es: '`? ? ? 7 / ? ? ? 7`'
+    en: '`? ? ? 7 / ? ? ? 7`'
+  porque:
+    es: '"ab" se repite y ya está guardado.'
+    en: '"ab" is repeated and already kept.'
+- texto:
+    es: '`? ? ? 7 / ? ? 5`'
+    en: '`? ? ? 7 / ? ? 5`'
+  porque:
+    es: El valor guardado también se suma.
+    en: The kept value is also added.
+- texto:
+    es: '`? ? ? 7 / 7`'
+    en: '`? ? ? 7 / 7`'
+  porque:
+    es: La memoria empieza vacía.
+    en: The cache starts empty.
+pistas:
+- es: '`Tienda` no cambia: cambia lo que se le pasa.'
+  en: '`Shop` does not change: what it is passed does.'
+explicacion:
+  es: La inyección permite envolver un objeto sin que nadie lo note ([[raiz-de-composicion]], [[tipos-de-representante]]).
+  en: Injection allows wrapping an object without anybody noticing ([[raiz-de-composicion|composition
+    root]], [[tipos-de-representante|types of proxy]]).

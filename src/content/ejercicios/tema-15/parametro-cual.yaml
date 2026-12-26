@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: Un informe se imprime cada vez en una impresora distinta. ¿Qué forma encaja mejor?
+  en: A report is printed on a different printer each time. Which way fits best?
+opciones:
+- texto:
+    es: Con un `new` dentro de `imprimir`
+    en: With a `new` inside `print`
+  porque:
+    es: Quedaría atado a una.
+    en: It would be tied to one.
+- texto:
+    es: 'Por parámetro: `imprimir(impresora)`'
+    en: 'Through a parameter: `print(printer)`'
+  correcta: true
+  porque:
+    es: Solo le importa a esa llamada.
+    en: It only matters to that call.
+- texto:
+    es: Por constructor, una vez para siempre
+    en: Through the constructor, once and for all
+  porque:
+    es: Cambia en cada llamada.
+    en: It changes at each call.
+- texto:
+    es: Con un atributo `static`
+    en: With a `static` attribute
+  porque:
+    es: Sería global.
+    en: It would be global.
+pistas:
+- es: ¿Cuánto dura la relación?
+  en: How long does the relation last?
+explicacion:
+  es: Lo que solo usa una llamada va en esa llamada ([[formas-de-inyectar]]).
+  en: What only one call uses goes in that call ([[formas-de-inyectar|ways of injecting]]).

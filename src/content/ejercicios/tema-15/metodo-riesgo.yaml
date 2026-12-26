@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: ¿Qué riesgo tiene inyectar con un método `poner…`?
+  en: What is the risk of injecting with a `set…` method?
+opciones:
+- texto:
+    es: Que no compile
+    en: That it does not compile
+  porque:
+    es: Compila, y falla después.
+    en: It compiles, and fails later.
+- texto:
+    es: Que se olvide llamarlo
+    en: That calling it is forgotten
+  correcta: true
+  porque:
+    es: El objeto queda a medias.
+    en: The object is left incomplete.
+- texto:
+    es: Que cree dos objetos
+    en: That it creates two objects
+  porque:
+    es: No crea ninguno.
+    en: It creates none.
+- texto:
+    es: Que nadie pueda cambiarlo
+    en: That nobody can change it
+  porque:
+    es: Es justo lo que permite.
+    en: That is exactly what it allows.
+pistas:
+- es: ¿Qué pasa entre el `new` y la llamada?
+  en: What happens between the `new` and the call?
+explicacion:
+  es: Se deja para lo opcional ([[formas-de-inyectar]]).
+  en: It is left for what is optional ([[formas-de-inyectar|ways of injecting]]).

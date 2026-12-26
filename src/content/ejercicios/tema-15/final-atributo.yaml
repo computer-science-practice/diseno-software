@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: ¿Con qué forma de inyectar puede ser `final` el atributo?
+  en: With which way of injecting can the attribute be `final`?
+opciones:
+- texto:
+    es: Con cualquiera
+    en: With any
+  porque:
+    es: Con un método no compila.
+    en: With a method it does not compile.
+- texto:
+    es: Por constructor
+    en: Through the constructor
+  correcta: true
+  porque:
+    es: Se le da valor una sola vez, al crear.
+    en: It is given a value just once, on creation.
+- texto:
+    es: Con ninguna
+    en: With none
+  porque:
+    es: Con una sí.
+    en: With one it can.
+- texto:
+    es: Por método
+    en: Through a method
+  porque:
+    es: Un `final` no se puede cambiar después.
+    en: A `final` cannot be changed later.
+pistas:
+- es: ¿Cuándo se le puede dar valor a un `final`?
+  en: When can a `final` be given a value?
+explicacion:
+  es: Así nadie lo cambia por error ([[formas-de-inyectar]]).
+  en: That way nobody changes it by mistake ([[formas-de-inyectar|ways of injecting]]).

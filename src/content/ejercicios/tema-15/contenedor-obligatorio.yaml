@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contenedor-de-inyeccion
+enunciado:
+  es: ¿Verdadero o falso? Para usar inyección de dependencias hace falta un framework.
+  en: True or false? To use dependency injection a framework is needed.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hace falta para pasar un objeto a un constructor?
+  en: What is needed to pass an object to a constructor?
+explicacion:
+  es: Basta con pasar objetos a los constructores en `main` ([[contenedor-de-inyeccion]], [[raiz-de-composicion]]).
+  en: Passing objects to the constructors in `main` is enough ([[contenedor-de-inyeccion|injection container]],
+    [[raiz-de-composicion|composition root]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: '`Pantalla` recibe un `Correo` solo para pasárselo a `Reservas`, que crea ella misma. ¿Cómo se arregla?'
+  en: '`Screen` receives a `Email` only to pass it to `Bookings`, which it creates itself. How is it fixed?'
+opciones:
+- texto:
+    es: Que `Pantalla` guarde el correo en un atributo público para quien lo quiera
+    en: That `Screen` keeps the email in a public attribute for whoever wants it
+  porque:
+    es: Sigue sin usarlo.
+    en: It still does not use it.
+- texto:
+    es: Que la raíz cree `Reservas` con su correo y se la dé hecha a `Pantalla`
+    en: That the root creates `Bookings` with its email and gives it ready-made to `Screen`
+  correcta: true
+  porque:
+    es: Cada una recibe solo lo que usa.
+    en: Each one receives only what it uses.
+- texto:
+    es: Que el correo sea una instancia única y nadie tenga que pasarlo
+    en: That the email is a singleton and nobody has to pass it
+  porque:
+    es: Quedaría escondido.
+    en: It would be hidden.
+- texto:
+    es: Que `Reservas` le pida el correo a `Pantalla` cada vez que lo necesite
+    en: That `Bookings` asks `Screen` for the email each time it needs it
+  porque:
+    es: Dependería de la pantalla.
+    en: It would depend on the screen.
+pistas:
+- es: ¿Usa `Pantalla` el correo para algo?
+  en: Does `Screen` use the email for anything?
+explicacion:
+  es: Se inyecta el colaborador, no sus piezas ([[raiz-de-composicion]]).
+  en: The collaborator is injected, not its pieces ([[raiz-de-composicion|composition root]]).

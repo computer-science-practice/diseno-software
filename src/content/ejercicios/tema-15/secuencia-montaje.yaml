@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: En este diagrama, ¿quién decide que se use `CorreoReal`?
+  en: In this diagram, who decides that `RealEmail` is used?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      m: :Principal|:Principal
+      c: :CorreoReal|:RealEmail
+      v: :Ventas|:Sales
+    mensajes:
+    - de: m
+      a: c
+      texto: crear|create
+      tipo: crear
+    - de: m
+      a: v
+      texto: crear(c)|create(c)
+      tipo: crear
+    - de: m
+      a: v
+      texto: vender(2)|sell(2)
+    - de: v
+      a: c
+      texto: enviar("18")|send("18")
+opciones:
+- texto:
+    es: '`c`, que se crea a sí mismo'
+    en: '`c`, which creates itself'
+  porque:
+    es: Lo crea `m`.
+    en: '`m` creates it.'
+- texto:
+    es: '`m`, que lo crea y se lo pasa a `v`'
+    en: '`m`, which creates it and passes it to `v`'
+  correcta: true
+  porque:
+    es: Es la raíz de composición.
+    en: It is the composition root.
+- texto:
+    es: '`v`, que es quien le pide enviar'
+    en: '`v`, which is the one asking it to send'
+  porque:
+    es: Usa el que ha recibido.
+    en: It uses the one it has received.
+- texto:
+    es: 'Nadie: se elige al compilar'
+    en: 'Nobody: it is chosen on compiling'
+  porque:
+    es: Se ve quién hace el `new`.
+    en: We can see who does the `new`.
+pistas:
+- es: ¿De quién sale la flecha de crear?
+  en: Whom does the creation arrow come from?
+explicacion:
+  es: '`v` solo sabe que es algo que envía ([[raiz-de-composicion]]).'
+  en: '`v` only knows it is something that sends ([[raiz-de-composicion|composition root]]).'

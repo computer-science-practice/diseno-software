@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Dado {\n    int tirar();\n}\n\nclass Partida {\n    private final Dado dado;\n    private\
+      \ int casilla = 0;\n\n    Partida(Dado dado) {\n        this.dado = dado;\n    }\n\n    int turno()\
+      \ {\n        int valor = dado.tirar();\n        casilla += valor;\n        if (valor == 6) {\n \
+      \           casilla += dado.tirar();\n        }\n        return casilla;\n    }\n}\n\nclass DadoPreparado\
+      \ implements Dado {\n    private final Iterator<Integer> valores = List.of(6, 2, 5).iterator();\n\
+      \n    public int tirar() {\n        return valores.next();\n    }\n}\n\nPartida partida = new Partida(new\
+      \ DadoPreparado());\nSystem.out.println(partida.turno());\nSystem.out.println(partida.turno());\n"
+    en: "interface Die {\n    int roll();\n}\n\nclass Match {\n    private final Die die;\n    private\
+      \ int square = 0;\n\n    Match(Die die) {\n        this.die = die;\n    }\n\n    int shift() {\n\
+      \        int value = die.roll();\n        square += value;\n        if (value == 6) {\n        \
+      \    square += die.roll();\n        }\n        return square;\n    }\n}\n\nclass PreparedDie implements\
+      \ Die {\n    private final Iterator<Integer> values = List.of(6, 2, 5).iterator();\n\n    public\
+      \ int roll() {\n        return values.next();\n    }\n}\n\nMatch match = new Match(new PreparedDie());\n\
+      System.out.println(match.shift());\nSystem.out.println(match.shift());"
+opciones:
+- texto:
+    es: '`6 / 8`'
+    en: '`6 / 8`'
+  porque:
+    es: Con un 6 se tira otra vez.
+    en: With a 6 you roll again.
+- texto:
+    es: '`8 / 5`'
+    en: '`8 / 5`'
+  porque:
+    es: La casilla se acumula.
+    en: The square accumulates.
+- texto:
+    es: '`6 / 13`'
+    en: '`6 / 13`'
+  porque:
+    es: El segundo tiro va en el mismo turno.
+    en: The second roll is in the same turn.
+- texto:
+    es: '`8 / 13`'
+    en: '`8 / 13`'
+  correcta: true
+  porque:
+    es: 6 + 2 en el primer turno, y 5 en el segundo.
+    en: 6 + 2 in the first turn, and 5 in the second.
+pistas:
+- es: Los tiros son 6, 2 y 5.
+  en: The rolls are 6, 2 and 5.
+explicacion:
+  es: Con un dado de verdad no se podría probar ([[doble-de-prueba]]).
+  en: With a real die it could not be tested ([[doble-de-prueba|test double]]).

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Medida {\n    int ancho(String texto);\n}\n\nclass Titulo {\n    private final Medida\
+      \ medida;\n\n    Titulo() {\n        this(texto -> texto.length());\n    }\n\n    Titulo(Medida\
+      \ medida) {\n        this.medida = medida;\n    }\n\n    String centrar(String texto, int total)\
+      \ {\n        int huecos = (total - medida.ancho(texto)) / 2;\n        return \".\".repeat(huecos)\
+      \ + texto;\n    }\n}\n\nSystem.out.println(new Titulo().centrar(\"abcd\", 10));\nSystem.out.println(new\
+      \ Titulo(texto -> 2 * texto.length()).centrar(\"abcd\", 10));\n"
+    en: "interface Measure {\n    int width(String text);\n}\n\nclass Title {\n    private final Measure\
+      \ measure;\n\n    Title() {\n        this(text -> text.length());\n    }\n\n    Title(Measure measure)\
+      \ {\n        this.measure = measure;\n    }\n\n    String centre(String text, int total) {\n   \
+      \     int gaps = (total - measure.width(text)) / 2;\n        return \".\".repeat(gaps) + text;\n\
+      \    }\n}\n\nSystem.out.println(new Title().centre(\"abcd\", 10));\nSystem.out.println(new Title(text\
+      \ -> 2 * text.length()).centre(\"abcd\", 10));"
+opciones:
+- texto:
+    es: '`...abcd / ...abcd`'
+    en: '`...abcd / ...abcd`'
+  porque:
+    es: El segundo recibe otra medida.
+    en: The second one receives another measure.
+- texto:
+    es: '`...abcd / .abcd`'
+    en: '`...abcd / .abcd`'
+  correcta: true
+  porque:
+    es: (10 − 4) / 2 = 3 y (10 − 8) / 2 = 1.
+    en: (10 − 4) / 2 = 3 and (10 − 8) / 2 = 1.
+- texto:
+    es: '`......abcd / ..abcd`'
+    en: '`......abcd / ..abcd`'
+  porque:
+    es: Falta partir por dos.
+    en: Halving is missing.
+- texto:
+    es: '`.abcd / ...abcd`'
+    en: '`.abcd / ...abcd`'
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: El constructor vacío usa `length`.
+  en: The empty constructor uses `length`.
+explicacion:
+  es: Un valor por defecto razonable no impide inyectar otro ([[inyeccion-de-dependencias]]).
+  en: A reasonable default does not prevent injecting another ([[inyeccion-de-dependencias|dependency
+    injection]]).

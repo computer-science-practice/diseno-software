@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-vida-de-los-objetos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Cesta {\n    private int productos = 0;\n\n    int meter() {\n        productos++;\n  \
+      \      return productos;\n    }\n}\n\nclass Compra {\n    private final Cesta cesta;\n\n    Compra(Cesta\
+      \ cesta) {\n        this.cesta = cesta;\n    }\n\n    int meter() {\n        return cesta.meter();\n\
+      \    }\n}\n\nCesta comun = new Cesta();\nCompra ana = new Compra(comun);\nCompra leo = new Compra(comun);\n\
+      ana.meter();\nana.meter();\nSystem.out.println(leo.meter());\n"
+    en: "class Basket {\n    private int products = 0;\n\n    int put() {\n        products++;\n     \
+      \   return products;\n    }\n}\n\nclass Purchase {\n    private final Basket basket;\n\n    Purchase(Basket\
+      \ basket) {\n        this.basket = basket;\n    }\n\n    int put() {\n        return basket.put();\n\
+      \    }\n}\n\nBasket common = new Basket();\nPurchase ana = new Purchase(common);\nPurchase leo =\
+      \ new Purchase(common);\nana.put();\nana.put();\nSystem.out.println(leo.put());"
+opciones:
+- texto:
+    es: '`1`: cada compra tiene su cesta'
+    en: '`1`: each purchase has its basket'
+  porque:
+    es: Las dos reciben la misma.
+    en: Both receive the same one.
+- texto:
+    es: '`0`: Leo no ha metido nada'
+    en: '`0`: Leo has put in nothing'
+  porque:
+    es: Mete uno.
+    en: He puts in one.
+- texto:
+    es: '`3`: Ana y Leo comparten la cesta'
+    en: '`3`: Ana and Leo share the basket'
+  correcta: true
+  porque:
+    es: Se ha creado una sola.
+    en: Only one has been created.
+- texto:
+    es: '`2`: solo cuentan los de Ana'
+    en: '`2`: only Ana''s count'
+  porque:
+    es: El de Leo también se suma.
+    en: Leo's is also added.
+pistas:
+- es: ¿Cuántos `new Cesta()` hay?
+  en: How many `new Basket()` are there?
+explicacion:
+  es: Lo que guarda datos de alguien no se comparte ([[ciclo-de-vida-de-los-objetos]]).
+  en: What keeps somebody's data is not shared ([[ciclo-de-vida-de-los-objetos|how many objects]]).

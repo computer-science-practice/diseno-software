@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- localizador-de-servicios
+enunciado:
+  es: Para no escribir tantos parámetros, un equipo inyecta en todas las clases el propio contenedor,
+    y cada una le pide lo que quiere. ¿Qué han hecho?
+  en: To avoid writing so many parameters, a team injects the container itself into all the classes, and
+    each one asks it for what it wants. What have they done?
+opciones:
+- texto:
+    es: Convertir el contenedor en un localizador de servicios
+    en: Turn the container into a service locator
+  correcta: true
+  porque:
+    es: Las dependencias vuelven a estar escondidas.
+    en: The dependencies are hidden again.
+- texto:
+    es: Reducir el acoplamiento, porque hay una sola flecha
+    en: Reduce coupling, because there is a single arrow
+  porque:
+    es: Ahora todas dependen del framework.
+    en: Now they all depend on the framework.
+- texto:
+    es: Una raíz de composición en cada una de las clases
+    en: A composition root in each of the classes
+  porque:
+    es: Buscan, no montan.
+    en: They look for things, they do not assemble.
+- texto:
+    es: Una inyección por constructor más limpia que la de antes
+    en: A cleaner constructor injection than before
+  porque:
+    es: El constructor ya no dice nada.
+    en: The constructor no longer says anything.
+pistas:
+- es: ¿Qué se lee en el constructor?
+  en: What can be read in the constructor?
+explicacion:
+  es: Solo la raíz debe conocer el contenedor ([[localizador-de-servicios]], [[contenedor-de-inyeccion]]).
+  en: Only the root should know the container ([[localizador-de-servicios|service locator]], [[contenedor-de-inyeccion|injection
+    container]]).

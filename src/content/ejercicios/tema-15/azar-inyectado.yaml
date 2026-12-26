@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: ¿Qué línea hace que este juego **no** se pueda probar de forma fiable?
+  en: Which line makes this game **impossible** to test reliably?
+figura:
+  java:
+    es: "int premio(int apuesta) {\n    int numero = new Random().nextInt(10);\n    if (numero == apuesta)\
+      \ {\n        return 100;\n    }\n    return 0;\n}\n"
+    en: "int prize(int bet) {\n    int number = new Random().nextInt(10);\n    if (number == bet) {\n\
+      \        return 100;\n    }\n    return 0;\n}"
+opciones:
+- texto:
+    es: La del `return 0`
+    en: The one with `return 0`
+  porque:
+    es: Devuelve siempre lo mismo.
+    en: It always returns the same.
+- texto:
+    es: La del `return 100`
+    en: The one with `return 100`
+  porque:
+    es: Devuelve siempre lo mismo.
+    en: It always returns the same.
+- texto:
+    es: La del `new Random()`
+    en: The one with `new Random()`
+  correcta: true
+  porque:
+    es: El resultado cambia cada vez y no se puede fijar.
+    en: The result changes each time and cannot be fixed.
+- texto:
+    es: La del `if`
+    en: The one with the `if`
+  porque:
+    es: Con el número conocido, es fácil de probar.
+    en: With a known number, it is easy to test.
+pistas:
+- es: ¿Qué no controla la prueba?
+  en: What does the test not control?
+explicacion:
+  es: Se inyecta quien da el número ([[doble-de-prueba]], [[inyeccion-de-dependencias]]).
+  en: Whoever gives the number is injected ([[doble-de-prueba|test double]], [[inyeccion-de-dependencias|dependency
+    injection]]).

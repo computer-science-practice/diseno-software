@@ -1,0 +1,84 @@
+tipo: test
+dificultad: media
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: ¿Qué clase es la raíz de composición?
+  en: Which class is the composition root?
+figura:
+  diagrama:
+    entidades:
+      Fabrica:
+        nombre: Fabrica|Factory
+        en:
+        - 0.0
+        - 0.0
+      Motor:
+        nombre: Motor|Engine
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+girar(): void|+turn(): void'
+        estereotipo: interface
+      Arranque:
+        nombre: Arranque|Startup
+        en:
+        - 0.0
+        - 1.0
+      MotorAire:
+        nombre: MotorAire|AirEngine
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+girar(): void|+turn(): void'
+    relaciones:
+    - de: Fabrica
+      a: Motor
+      flecha: a
+    - de: Arranque
+      a: Fabrica
+      tipo: dependencia
+    - de: Arranque
+      a: MotorAire
+      tipo: dependencia
+    jerarquias:
+    - general: Motor
+      especificas:
+      - MotorAire
+      realizacion: true
+opciones:
+- texto:
+    es: '`MotorAire`'
+    en: '`AirEngine`'
+  porque:
+    es: Es lo que se inyecta.
+    en: It is what is injected.
+- texto:
+    es: '`Arranque`'
+    en: '`Startup`'
+  correcta: true
+  porque:
+    es: Conoce la clase concreta y la fábrica.
+    en: It knows the concrete class and the factory.
+- texto:
+    es: '`Fabrica`'
+    en: '`Factory`'
+  porque:
+    es: Solo conoce la interfaz.
+    en: It only knows the interface.
+- texto:
+    es: '`Motor`'
+    en: '`Engine`'
+  porque:
+    es: Es la interfaz.
+    en: It is the interface.
+pistas:
+- es: ¿Quién tiene una flecha hacia `MotorAire`?
+  en: Who has an arrow to `AirEngine`?
+explicacion:
+  es: Es la única que nombra clases concretas ([[raiz-de-composicion]]).
+  en: It is the only one that names concrete classes ([[raiz-de-composicion|composition root]]).

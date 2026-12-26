@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Qué es inyectar una dependencia?
+  en: What is injecting a dependency?
+opciones:
+- texto:
+    es: Copiar el código de una clase dentro de otra
+    en: Copying the code of one class into another
+  porque:
+    es: Sería repetirse.
+    en: That would be repetition.
+- texto:
+    es: Crear dentro de un objeto otro con el que trabaja
+    en: Creating inside an object another one it works with
+  porque:
+    es: Es lo que se evita.
+    en: That is what is avoided.
+- texto:
+    es: Hacer que una clase herede de la que necesita
+    en: Making a class inherit from the one it needs
+  porque:
+    es: Eso es herencia.
+    en: That is inheritance.
+- texto:
+    es: Darle a un objeto, desde fuera, otro con el que trabaja
+    en: Giving an object, from outside, another one it works with
+  correcta: true
+  porque:
+    es: No lo crea él.
+    en: It does not create it itself.
+pistas:
+- es: ¿Quién hace el `new`?
+  en: Who does the `new`?
+explicacion:
+  es: La clase lo recibe ya hecho ([[inyeccion-de-dependencias]]).
+  en: The class receives it ready-made ([[inyeccion-de-dependencias|dependency injection]]).

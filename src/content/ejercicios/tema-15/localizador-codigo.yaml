@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- localizador-de-servicios
+enunciado:
+  es: Al crear `new Pedido()` todo va bien, pero al llamar a `enviar()` aparece "servicio Correo no registrado".
+    ¿Qué hay dentro?
+  en: Creating `new Order()` works fine, but calling `send()` gives "service Correo not registered". What
+    is inside?
+opciones:
+- texto:
+    es: Una inyección por parámetro
+    en: A parameter injection
+  porque:
+    es: Se vería en `enviar(correo)`.
+    en: It would be seen in `send(email)`.
+- texto:
+    es: Un localizador de servicios
+    en: A service locator
+  correcta: true
+  porque:
+    es: La dependencia estaba escondida.
+    en: The dependency was hidden.
+- texto:
+    es: Una inyección por constructor
+    en: A constructor injection
+  porque:
+    es: El error saldría al crearlo.
+    en: The mistake would appear on creating it.
+- texto:
+    es: Un doble de prueba
+    en: A test double
+  porque:
+    es: No tendría que registrarse.
+    en: It would not have to be registered.
+pistas:
+- es: ¿Avisa el constructor de lo que necesita?
+  en: Does the constructor say what it needs?
+explicacion:
+  es: El error llega tarde ([[localizador-de-servicios]]).
+  en: The mistake comes late ([[localizador-de-servicios|service locator]]).

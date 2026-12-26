@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demasiadas-dependencias
+enunciado:
+  es: '`Pedidos(almacen, precios, impuestos, banco, correo, imprenta, etiquetas)`. `cobrar` usa `precios`,
+    `impuestos` y `banco`; `preparar` usa `almacen`, `etiquetas` e `imprenta`; los dos usan `correo`.
+    ¿Cómo se divide?'
+  en: '`Orders(warehouse, prices, taxes, bank, email, printer, tags)`. `charge` uses `prices`, `taxes`
+    and `bank`; `prepare` uses `warehouse`, `tags` and `printer`; both use `email`. How is it split?'
+opciones:
+- texto:
+    es: En dos clases, y el correo como variable global de las dos
+    en: Into two classes, with the email as a global variable of both
+  porque:
+    es: El correo se inyecta en las dos.
+    en: The email is injected into both.
+- texto:
+    es: 'No se puede: las dos partes comparten el correo'
+    en: 'It cannot be split: both parts share the email'
+  porque:
+    es: Compartir una no lo impide.
+    en: Sharing one does not prevent it.
+- texto:
+    es: En siete clases con una dependencia cada una de ellas
+    en: Into seven classes with one dependency each
+  porque:
+    es: Cada trabajo necesita varias.
+    en: Each job needs several.
+- texto:
+    es: En dos clases de cuatro dependencias, con el correo en las dos
+    en: Into two classes with four dependencies, with the email in both
+  correcta: true
+  porque:
+    es: Se separa por lo que se usa junto.
+    en: It is split by what is used together.
+pistas:
+- es: Agrupa por métodos que usan lo mismo.
+  en: Group by methods that use the same things.
+explicacion:
+  es: Cobrar y preparar son dos responsabilidades ([[demasiadas-dependencias]], [[cohesion]]).
+  en: Charging and preparing are two responsibilities ([[demasiadas-dependencias|too many dependencies]],
+    [[cohesion]]).

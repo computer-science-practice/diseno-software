@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: '`Taquilla` tiene un descuento de 10 a 12 h. ¿Cómo se prueba a cualquier hora?'
+  en: '`BoxOffice` has a discount from 10 to 12 h. How is it tested at any time?'
+opciones:
+- texto:
+    es: Inyectando un reloj y, en la prueba, uno que diga las 11
+    en: Injecting a clock and, in the test, one that says it is 11
+  correcta: true
+  porque:
+    es: La prueba no depende de cuándo se ejecuta.
+    en: The test does not depend on when it is run.
+- texto:
+    es: Ejecutando la prueba solo entre las 10 y las 12 de la mañana
+    en: Running the test only between 10 and 12 in the morning
+  porque:
+    es: No se podría probar por la tarde.
+    en: It could not be tested in the afternoon.
+- texto:
+    es: Cambiando la hora del ordenador antes de cada prueba
+    en: Changing the computer's time before each test
+  porque:
+    es: Afecta a todo lo demás.
+    en: It affects everything else.
+- texto:
+    es: Quitando el descuento mientras se hacen las pruebas
+    en: Removing the discount while testing
+  porque:
+    es: No se probaría.
+    en: It would not be tested.
+pistas:
+- es: ¿De qué depende la clase además del precio?
+  en: What does the class depend on besides the price?
+explicacion:
+  es: El reloj es una dependencia más ([[doble-de-prueba]], [[inyeccion-de-dependencias]]).
+  en: The clock is one more dependency ([[doble-de-prueba|test double]], [[inyeccion-de-dependencias|dependency
+    injection]]).

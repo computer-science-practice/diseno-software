@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: Para probar las reservas se usa un almacén que guarda en un `Map` en lugar de en la base de datos.
+    Guarda y busca de verdad. ¿Qué tipo de doble es?
+  en: To test the bookings, a store that saves in a `Map` instead of in the database is used. It really
+    saves and looks up. Which type of double is it?
+opciones:
+- texto:
+    es: El simplificado (*fake*)
+    en: The simplified one (*fake*)
+  correcta: true
+  porque:
+    es: Funciona, pero no vale para producción.
+    en: It works, but is no good for production.
+- texto:
+    es: El que contesta lo preparado (*stub*)
+    en: The one with prepared answers (*stub*)
+  porque:
+    es: Contesta lo que se ha guardado.
+    en: It answers what has been saved.
+- texto:
+    es: El que apunta (*spy*)
+    en: The one that writes down (*spy*)
+  porque:
+    es: No apunta las peticiones.
+    en: It does not write down the requests.
+- texto:
+    es: El objeto real
+    en: The real object
+  porque:
+    es: El real usa la base de datos.
+    en: The real one uses the database.
+pistas:
+- es: ¿Hace el trabajo de verdad?
+  en: Does it really do the job?
+explicacion:
+  es: Es rápido y no deja restos ([[doble-de-prueba]]).
+  en: It is fast and leaves nothing behind ([[doble-de-prueba|test double]]).

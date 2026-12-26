@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclo-de-vida-de-los-objetos
+enunciado:
+  es: ¿Qué objeto se puede compartir entre todos los usuarios de una web?
+  en: Which object can be shared among all the users of a website?
+opciones:
+- texto:
+    es: El nombre de quien ha entrado
+    en: The name of whoever has logged in
+  porque:
+    es: Es de una persona.
+    en: It belongs to one person.
+- texto:
+    es: El formulario a medio rellenar
+    en: The half-filled form
+  porque:
+    es: Es de una persona.
+    en: It belongs to one person.
+- texto:
+    es: La cesta de la compra
+    en: The shopping basket
+  porque:
+    es: Se mezclarían.
+    en: They would get mixed up.
+- texto:
+    es: El que calcula el IVA de un precio
+    en: The one that works out the VAT of a price
+  correcta: true
+  porque:
+    es: No guarda nada de nadie.
+    en: It keeps nothing belonging to anybody.
+pistas:
+- es: ¿Cuál no guarda datos de una persona?
+  en: Which one keeps no personal data?
+explicacion:
+  es: Uno para todos, creado una vez e inyectado ([[ciclo-de-vida-de-los-objetos]]).
+  en: One for all, created once and injected ([[ciclo-de-vida-de-los-objetos|how many objects]]).

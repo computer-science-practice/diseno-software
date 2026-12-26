@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: '`A` recibe un `B` por el constructor, y `B` recibe un `A` por el constructor. ¿Qué pasa al montarlos?'
+  en: '`A` receives a `B` through the constructor, and `B` receives an `A` through the constructor. What
+    happens when putting them together?'
+opciones:
+- texto:
+    es: 'Nada: Java permite usar uno antes de crearlo'
+    en: 'Nothing: Java allows one to be used before being created'
+  porque:
+    es: No lo permite.
+    en: It does not.
+- texto:
+    es: Se crean los dos a la vez con un solo `new`
+    en: Both are created at once with a single `new`
+  porque:
+    es: Cada `new` crea uno.
+    en: Each `new` creates one.
+- texto:
+    es: 'No se puede empezar por ninguno: hay un ciclo'
+    en: 'Neither can go first: there is a cycle'
+  correcta: true
+  porque:
+    es: La inyección lo saca a la luz.
+    en: Injection brings it to light.
+- texto:
+    es: El contenedor lo arregla creando dos de cada uno
+    en: The container fixes it by creating two of each
+  porque:
+    es: El problema sería el mismo.
+    en: The problem would be the same.
+pistas:
+- es: Intenta escribir el primer `new`.
+  en: Try to write the first `new`.
+explicacion:
+  es: Se rompe con una interfaz, un aviso o sacando lo común a otra clase ([[raiz-de-composicion]], [[dependencia-circular]]).
+  en: It is broken with an interface, a notification or taking the common part to another class ([[raiz-de-composicion|composition
+    root]], [[dependencia-circular|circular dependency]]).

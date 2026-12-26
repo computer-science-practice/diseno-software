@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: '`Catalogo(BaseDatos base)` recibe la base de datos y, en el propio constructor, carga un millón
+    de filas. ¿Qué problema trae?'
+  en: '`Catalogue(Database base)` receives the database and, in the constructor itself, loads a million
+    rows. What problem does it bring?'
+opciones:
+- texto:
+    es: El atributo `base` ya no puede ser `final` nunca más
+    en: The attribute `base` can never be `final` again
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Montar el programa o una prueba tarda, aunque no se use
+    en: Assembling the program or a test takes long, even if it is not used
+  correcta: true
+  porque:
+    es: El constructor solo debería guardar lo que recibe.
+    en: The constructor should only keep what it receives.
+- texto:
+    es: La dependencia ya no se ve desde fuera de la clase
+    en: The dependency can no longer be seen from outside the class
+  porque:
+    es: Está en el constructor.
+    en: It is in the constructor.
+- texto:
+    es: La base de datos deja de poder compartirse con otras clases
+    en: The database can no longer be shared with other classes
+  porque:
+    es: Se puede compartir.
+    en: It can be shared.
+pistas:
+- es: ¿Qué cuesta un `new Catalogo(…)`?
+  en: What does a `new Catalogue(…)` cost?
+explicacion:
+  es: Se carga la primera vez que haga falta ([[inyeccion-de-dependencias]], [[tipos-de-representante]]).
+  en: It is loaded the first time it is needed ([[inyeccion-de-dependencias|dependency injection]], [[tipos-de-representante|types
+    of proxy]]).

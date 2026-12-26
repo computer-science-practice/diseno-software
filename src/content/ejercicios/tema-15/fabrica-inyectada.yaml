@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: '`Juego` tiene que crear un enemigo **nuevo** cada diez segundos, de una clase que no debe conocer.
+    ¿Qué se le inyecta?'
+  en: '`Game` has to create a **new** enemy every ten seconds, of a class it must not know. What is injected
+    into it?'
+opciones:
+- texto:
+    es: Una lista con cien enemigos ya creados
+    en: A list with a hundred enemies already created
+  porque:
+    es: Quizá falten o sobren.
+    en: There may be too few or too many.
+- texto:
+    es: 'Nada: hace `new` de la clase concreta'
+    en: 'Nothing: it does `new` of the concrete class'
+  porque:
+    es: No debe conocerla.
+    en: It must not know it.
+- texto:
+    es: Una factoría que cree enemigos
+    en: A factory that creates enemies
+  correcta: true
+  porque:
+    es: No sabe cuántos hará falta.
+    en: It does not know how many will be needed.
+- texto:
+    es: Un enemigo, y lo usa todas las veces
+    en: One enemy, used every time
+  porque:
+    es: Siempre sería el mismo.
+    en: It would always be the same.
+pistas:
+- es: No necesita un objeto, sino poder crearlos.
+  en: It does not need an object, but to be able to create them.
+explicacion:
+  es: Se inyecta quien sabe crear ([[inyeccion-de-dependencias]], [[metodo-factoria]]).
+  en: Whoever knows how to create is injected ([[inyeccion-de-dependencias|dependency injection]], [[metodo-factoria|factory
+    method]]).

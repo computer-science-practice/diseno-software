@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contenedor-de-inyeccion
+enunciado:
+  es: ¿Qué hace un contenedor de inyección?
+  en: What does an injection container do?
+opciones:
+- texto:
+    es: Guarda los objetos en una base de datos
+    en: It stores the objects in a database
+  porque:
+    es: Eso es la persistencia.
+    en: That is persistence.
+- texto:
+    es: Crea los objetos y les pasa lo que necesitan
+    en: It creates the objects and passes them what they need
+  correcta: true
+  porque:
+    es: Mira los parámetros de los constructores.
+    en: It looks at the parameters of the constructors.
+- texto:
+    es: Dibuja las ventanas del programa
+    en: It draws the program's windows
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Comprueba que las reglas sean correctas
+    en: It checks that the rules are correct
+  porque:
+    es: Eso lo hacen las pruebas.
+    en: Tests do that.
+pistas:
+- es: Monta las piezas él solo.
+  en: It puts the pieces together by itself.
+explicacion:
+  es: Es un framework ([[contenedor-de-inyeccion]]).
+  en: It is a framework ([[contenedor-de-inyeccion|injection container]]).

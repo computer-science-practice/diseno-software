@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: Un editor puede llevar un corrector o no. ¿Qué combinación evita olvidos y preguntas por `null`?
+  en: An editor may have a spell checker or not. Which combination avoids oversights and questions about
+    `null`?
+opciones:
+- texto:
+    es: Crear el corrector con `new` dentro del editor, por si acaso
+    en: Creating the checker with `new` inside the editor, just in case
+  porque:
+    es: Lo ataría a uno.
+    en: It would tie it to one.
+- texto:
+    es: Obligar a pasar uno de verdad en el constructor siempre
+    en: Always forcing a real one to be passed in the constructor
+  porque:
+    es: Es opcional.
+    en: It is optional.
+- texto:
+    es: Empezar con un corrector que no hace nada y un método para cambiarlo
+    en: Starting with a checker that does nothing and a method to change it
+  correcta: true
+  porque:
+    es: Siempre hay uno.
+    en: There is always one.
+- texto:
+    es: Empezar con `null` y comprobarlo en cada llamada del editor
+    en: Starting with `null` and checking it at each call in the editor
+  porque:
+    es: Basta un olvido.
+    en: One oversight is enough.
+pistas:
+- es: ¿Qué patrón evita preguntar por `null`?
+  en: Which pattern avoids asking about `null`?
+explicacion:
+  es: Objeto nulo e inyección por método ([[formas-de-inyectar]], [[objeto-nulo]]).
+  en: Null object and injection through a method ([[formas-de-inyectar|ways of injecting]], [[objeto-nulo|null
+    object]]).

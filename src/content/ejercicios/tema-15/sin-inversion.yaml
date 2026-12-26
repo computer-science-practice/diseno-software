@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- inyeccion-e-inversion
+enunciado:
+  es: '`Taller(BaseDatosMySql base)` recibe por el constructor una clase concreta. ¿Qué tiene y qué le
+    falta?'
+  en: '`Workshop(MySqlDatabase base)` receives a concrete class through the constructor. What does it
+    have and what does it lack?'
+opciones:
+- texto:
+    es: 'No tiene ninguna: es como un `new` dentro'
+    en: 'It has neither: it is like a `new` inside'
+  porque:
+    es: No lo crea ella.
+    en: It does not create it itself.
+- texto:
+    es: Tiene inyección, y le falta la inversión
+    en: It has injection, and lacks inversion
+  correcta: true
+  porque:
+    es: Depende de una clase concreta.
+    en: It depends on a concrete class.
+- texto:
+    es: Tiene inversión, y le falta la inyección
+    en: It has inversion, and lacks injection
+  porque:
+    es: El objeto llega desde fuera.
+    en: The object comes from outside.
+- texto:
+    es: Tiene las dos cosas y no le falta nada
+    en: It has both and lacks nothing
+  porque:
+    es: No hay ninguna interfaz.
+    en: There is no interface.
+pistas:
+- es: ¿De qué tipo es el parámetro?
+  en: What type is the parameter?
+explicacion:
+  es: Con una interfaz `Almacen` tendría las dos ([[inyeccion-e-inversion]]).
+  en: With an interface `Warehouse` it would have both ([[inyeccion-e-inversion|injection and inversion]]).

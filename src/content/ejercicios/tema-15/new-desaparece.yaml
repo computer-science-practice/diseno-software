@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: ¿Verdadero o falso? Con la inyección de dependencias ya no hay ningún `new` en el programa.
+  en: True or false? With dependency injection there is no longer any `new` in the program.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién crea los objetos?
+  en: Who creates the objects?
+explicacion:
+  es: Se juntan en un sitio ([[raiz-de-composicion]]).
+  en: They are gathered in one place ([[raiz-de-composicion|composition root]]).

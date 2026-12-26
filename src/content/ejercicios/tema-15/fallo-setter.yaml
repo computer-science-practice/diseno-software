@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- formas-de-inyectar
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "interface Idioma {\n    String hola();\n}\n\nclass Saludo {\n    private Idioma idioma;\n\n \
+      \   void ponerIdioma(Idioma idioma) {\n        this.idioma = idioma;\n    }\n\n    String decir(String\
+      \ nombre) {\n        return idioma.hola() + \" \" + nombre;\n    }\n}\n\nSaludo saludo = new Saludo();\n\
+      System.out.println(saludo.decir(\"Ana\"));\n"
+    en: "interface Language {\n    String hello();\n}\n\nclass Greeting {\n    private Language language;\n\
+      \n    void putLanguage(Language language) {\n        this.language = language;\n    }\n\n    String\
+      \ say(String name) {\n        return language.hello() + \" \" + name;\n    }\n}\n\nGreeting greeting\
+      \ = new Greeting();\nSystem.out.println(greeting.say(\"Ana\"));"
+opciones:
+- texto:
+    es: Escribe `null Ana`
+    en: It prints `null Ana`
+  porque:
+    es: Se llama a un método de `null`.
+    en: A method of `null` is called.
+- texto:
+    es: Lanza `NullPointerException`
+    en: It throws `NullPointerException`
+  correcta: true
+  porque:
+    es: Nadie ha puesto el idioma.
+    en: Nobody has set the language.
+- texto:
+    es: Escribe solo `Ana`
+    en: It prints just `Ana`
+  porque:
+    es: Falla antes.
+    en: It fails first.
+- texto:
+    es: El compilador avisa del olvido
+    en: The compiler warns of the oversight
+  porque:
+    es: Con el constructor sí avisaría.
+    en: With the constructor it would.
+pistas:
+- es: ¿Quién le da valor a `idioma`?
+  en: Who gives `language` a value?
+explicacion:
+  es: Lo que hace falta siempre va en el constructor ([[formas-de-inyectar]]).
+  en: What is always needed goes in the constructor ([[formas-de-inyectar|ways of injecting]]).

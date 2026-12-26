@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-vida-de-los-objetos
+enunciado:
+  es: Solo debe haber un objeto `Configuracion`. ¿Cómo se consigue sin el patrón instancia única?
+  en: There must be only one `Configuration` object. How is that achieved without the singleton pattern?
+opciones:
+- texto:
+    es: Creando uno en cada clase que lo necesite
+    en: Creating one in each class that needs it
+  porque:
+    es: Habría muchos.
+    en: There would be many.
+- texto:
+    es: 'No se puede: hace falta un constructor privado'
+    en: 'It cannot be done: a private constructor is needed'
+  porque:
+    es: Basta con no crear más.
+    en: Not creating more is enough.
+- texto:
+    es: Creando uno en la raíz y pasándolo a quien lo use
+    en: Creating one in the root and passing it to whoever uses it
+  correcta: true
+  porque:
+    es: Las pruebas pueden pasar otro.
+    en: Tests can pass another one.
+- texto:
+    es: Poniendo todos sus atributos como `public static`
+    en: Making all its attributes `public static`
+  porque:
+    es: Serían variables globales.
+    en: They would be global variables.
+pistas:
+- es: ¿Quién decide cuántos `new` se hacen?
+  en: Who decides how many `new` calls are made?
+explicacion:
+  es: Se elige al montar, no en la clase ([[ciclo-de-vida-de-los-objetos]], [[problemas-de-la-instancia-unica]]).
+  en: It is chosen when assembling, not in the class ([[ciclo-de-vida-de-los-objetos|how many objects]],
+    [[problemas-de-la-instancia-unica|problems of the singleton]]).

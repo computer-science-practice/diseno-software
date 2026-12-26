@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: Un objeto guarda en una lista cada correo que se le pide enviar, y no envía ninguno. ¿Qué tipo de
+    doble es?
+  en: An object keeps in a list each email it is asked to send, and sends none. Which type of double is
+    it?
+opciones:
+- texto:
+    es: 'Ninguno: es el objeto real'
+    en: 'None: it is the real object'
+  porque:
+    es: El real envía.
+    en: The real one sends.
+- texto:
+    es: El que apunta lo que le piden (*spy*)
+    en: The one that writes down what it is asked (*spy*)
+  correcta: true
+  porque:
+    es: Después se mira la lista.
+    en: The list is looked at afterwards.
+- texto:
+    es: El que contesta lo que se le ha dicho (*stub*)
+    en: The one that answers what it was told (*stub*)
+  porque:
+    es: No contesta nada.
+    en: It answers nothing.
+- texto:
+    es: El que funciona de forma simplificada (*fake*)
+    en: The one that works in a simplified way (*fake*)
+  porque:
+    es: No envía de ninguna forma.
+    en: It does not send in any way.
+pistas:
+- es: ¿Para qué sirve la lista?
+  en: What is the list for?
+explicacion:
+  es: Permite comprobar que se pidió ([[doble-de-prueba]]).
+  en: It allows checking that it was asked for ([[doble-de-prueba|test double]]).

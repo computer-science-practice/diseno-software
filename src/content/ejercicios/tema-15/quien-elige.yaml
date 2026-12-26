@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: Con inyección, ¿quién decide si los avisos van por correo o por móvil?
+  en: With injection, who decides whether notices go by email or by phone?
+opciones:
+- texto:
+    es: El propio aviso
+    en: The notice itself
+  porque:
+    es: No sabe quién lo usa.
+    en: It does not know who uses it.
+- texto:
+    es: La interfaz `Aviso`
+    en: The interface `Notice`
+  porque:
+    es: No conoce a quien la cumple.
+    en: It does not know who fulfils it.
+- texto:
+    es: Quien crea ese objeto
+    en: Whoever creates that object
+  correcta: true
+  porque:
+    es: Le pasa uno u otro.
+    en: It passes one or the other.
+- texto:
+    es: El objeto que los usa
+    en: The object that uses them
+  porque:
+    es: Solo conoce la interfaz.
+    en: It only knows the interface.
+pistas:
+- es: ¿Dónde está el `new`?
+  en: Where is the `new`?
+explicacion:
+  es: Usar y elegir quedan separados ([[inyeccion-de-dependencias]]).
+  en: Using and choosing are kept apart ([[inyeccion-de-dependencias|dependency injection]]).

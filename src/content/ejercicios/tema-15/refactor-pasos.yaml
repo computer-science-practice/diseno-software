@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: '`Facturas` hace `new Correo()` en su constructor vacío y la usan 80 sitios con `new Facturas()`.
+    ¿Cómo se pasa a la inyección **poco a poco**, sin romper los 80?'
+  en: '`Invoices` does `new Email()` in its empty constructor and is used in 80 places with `new Invoices()`.
+    How is it moved to injection **bit by bit**, without breaking the 80?'
+opciones:
+- texto:
+    es: Añadiendo un constructor con parámetro y haciendo que el vacío lo llame
+    en: Adding a constructor with a parameter and making the empty one call it
+  correcta: true
+  porque:
+    es: Los sitios se cambian uno a uno.
+    en: The places are changed one by one.
+- texto:
+    es: Haciendo que `Correo` sea una variable `public static` de `Facturas`
+    en: Making `Email` a `public static` variable of `Invoices`
+  porque:
+    es: Es una variable global.
+    en: It is a global variable.
+- texto:
+    es: Copiando `Facturas` en otra clase con inyección y dejando las dos
+    en: Copying `Invoices` into another class with injection and leaving both
+  porque:
+    es: Se repite el código.
+    en: The code is repeated.
+- texto:
+    es: Quitando el constructor vacío y arreglando los 80 en el mismo día
+    en: Removing the empty constructor and fixing the 80 on the same day
+  porque:
+    es: Es un cambio enorme.
+    en: It is a huge change.
+pistas:
+- es: '`Facturas() { this(new Correo()); }`'
+  en: '`Invoices() { this(new Email()); }`'
+explicacion:
+  es: Al final se borra el vacío ([[inyeccion-de-dependencias]]).
+  en: In the end the empty one is deleted ([[inyeccion-de-dependencias|dependency injection]]).

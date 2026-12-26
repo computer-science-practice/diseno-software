@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Verdadero o falso? Con el atributo `private Aviso aviso = new Correo();`, donde `Aviso` es una
+    interfaz, la clase ya no depende de `Correo`.
+  en: True or false? With the attribute `private Notice notice = new Email();`, where `Notice` is an interface,
+    the class no longer depends on `Email`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Aparece el nombre `Correo` en la clase?
+  en: Does the name `Email` appear in the class?
+explicacion:
+  es: El `new` la sigue atando ([[inyeccion-de-dependencias]]).
+  en: The `new` still ties it ([[inyeccion-de-dependencias|dependency injection]]).

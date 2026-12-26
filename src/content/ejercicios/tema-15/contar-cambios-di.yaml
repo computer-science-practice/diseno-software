@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: Doce clases reciben un `Aviso` por el constructor, y la raíz de composición crea un solo objeto
+    y lo pasa a todas. Se cambia de correo a mensajes de móvil, con una clase nueva. ¿Cuántas clases que
+    ya existían hay que tocar?
+  en: Twelve classes receive an `Notice` through the constructor, and the composition root creates a single
+    object and passes it to them all. The email is changed for phone messages, with a new class. How many
+    already existing classes have to be touched?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: ¿Quién hace el `new`?
+  en: Who does the `new`?
+explicacion:
+  es: Solo la raíz de composición ([[raiz-de-composicion]]).
+  en: Only the composition root ([[raiz-de-composicion|composition root]]).

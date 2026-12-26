@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- ciclo-de-vida-de-los-objetos
+enunciado:
+  es: Un contenedor crea `Precios` compartido y `Cesta` por petición. Cada petición crea también un `Compra`,
+    que recibe los dos. Tras 50 peticiones, ¿cuántos objetos de esas tres clases se han creado?
+  en: A container creates a shared `Prices` and one `Basket` for each request. Each request also creates
+    a `Purchase`, which receives both. After 50 requests, how many objects of those three classes have
+    been created?
+respuestas:
+  es:
+  - '101'
+  en:
+  - '101'
+pistas:
+- es: 1 compartido y 2 por petición.
+  en: 1 shared and 2 for each request.
+explicacion:
+  es: 1 + 50 + 50 = 101 ([[ciclo-de-vida-de-los-objetos]]).
+  en: 1 + 50 + 50 = 101 ([[ciclo-de-vida-de-los-objetos|how many objects]]).

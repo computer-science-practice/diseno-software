@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- contenedor-de-inyeccion
+enunciado:
+  es: ¿Por qué un contenedor es un ejemplo de inversión de control?
+  en: Why is a container an example of inversion of control?
+opciones:
+- texto:
+    es: Las interfaces dependen de las clases que las cumplen
+    en: The interfaces depend on the classes that fulfil them
+  porque:
+    es: No es así.
+    en: That is not so.
+- texto:
+    es: El programa deja de tener un método principal
+    en: The program no longer has a main method
+  porque:
+    es: Lo tiene.
+    en: It has one.
+- texto:
+    es: Nuestras clases le piden a él cada objeto que necesitan
+    en: Our classes ask it for each object they need
+  porque:
+    es: Eso sería un localizador.
+    en: That would be a locator.
+- texto:
+    es: Es él quien llama a los constructores de nuestras clases
+    en: It is the one that calls our classes' constructors
+  correcta: true
+  porque:
+    es: Nosotros solo decimos qué hay.
+    en: We only say what there is.
+pistas:
+- es: '"No nos llames, ya te llamaremos".'
+  en: '"Don''t call us, we''ll call you".'
+explicacion:
+  es: Es un framework ([[contenedor-de-inyeccion]], [[inversion-de-control]]).
+  en: It is a framework ([[contenedor-de-inyeccion|injection container]], [[inversion-de-control|inversion
+    of control]]).

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-e-inversion
+enunciado:
+  es: Una clase `CalculoIva`, sin acceso a nada externo y con una sola versión, se inyecta en tres clases.
+    ¿Le hace falta una interfaz?
+  en: A class `VatCalculation`, with no access to anything external and only one version, is injected
+    into three classes. Does it need an interface?
+opciones:
+- texto:
+    es: 'No: el cálculo tendría que copiarse en las tres clases'
+    en: 'No: the calculation should be copied into the three classes'
+  porque:
+    es: Se repetiría.
+    en: It would be repeated.
+- texto:
+    es: 'Sí: toda clase del programa tiene que tener su interfaz'
+    en: 'Yes: every class in the program has to have its interface'
+  porque:
+    es: Sería doblar las clases sin motivo.
+    en: That would double the classes for no reason.
+- texto:
+    es: 'Sí: sin interfaz no se puede inyectar nada en otra clase'
+    en: 'Yes: without an interface nothing can be injected into another class'
+  porque:
+    es: Se puede inyectar una clase concreta.
+    en: A concrete class can be injected.
+- texto:
+    es: 'No todavía: es estable, rápida y no estorba al probar'
+    en: 'Not yet: it is stable, fast and does not get in the way of tests'
+  correcta: true
+  porque:
+    es: Se añade el día que haya otra.
+    en: It is added the day there is another one.
+pistas:
+- es: ¿Qué se gana hoy con la interfaz?
+  en: What is gained today with the interface?
+explicacion:
+  es: Inyección sin inversión, y está bien ([[inyeccion-e-inversion]], [[sencillez]]).
+  en: Injection without inversion, and that is fine ([[inyeccion-e-inversion|injection and inversion]],
+    [[sencillez|simplicity]]).

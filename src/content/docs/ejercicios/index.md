@@ -36,3 +36,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 
 13. [Arquitectura en capas](tema-13/) · [examen](tema-13/examen/)
 14. [Modelo, vista y controlador](tema-14/) · [examen](tema-14/examen/)
+15. [Inyección de dependencias](tema-15/) · [examen](tema-15/examen/)

@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: ¿Qué escribe esta prueba?
+  en: What does this test print?
+figura:
+  java:
+    es: "interface Banco {\n    boolean cobrar(int euros);\n}\n\nclass Compra {\n    private final Banco\
+      \ banco;\n\n    Compra(Banco banco) {\n        this.banco = banco;\n    }\n\n    boolean pagar(int\
+      \ euros) {\n        for (int i = 0; i < 3; i++) {\n            if (banco.cobrar(euros)) {\n    \
+      \            return true;\n            }\n        }\n        return false;\n    }\n}\n\nclass BancoDeMentira\
+      \ implements Banco {\n    int llamadas = 0;\n    private final int fallos;\n\n    BancoDeMentira(int\
+      \ fallos) {\n        this.fallos = fallos;\n    }\n\n    public boolean cobrar(int euros) {\n  \
+      \      llamadas++;\n        return llamadas > fallos;\n    }\n}\n\nBancoDeMentira uno = new BancoDeMentira(1);\n\
+      System.out.println(new Compra(uno).pagar(20) + \" \" + uno.llamadas);\nBancoDeMentira cinco = new\
+      \ BancoDeMentira(5);\nSystem.out.println(new Compra(cinco).pagar(20) + \" \" + cinco.llamadas);\n"
+    en: "interface Bank {\n    boolean charge(int euros);\n}\n\nclass Purchase {\n    private final Bank\
+      \ bank;\n\n    Purchase(Bank bank) {\n        this.bank = bank;\n    }\n\n    boolean pay(int euros)\
+      \ {\n        for (int i = 0; i < 3; i++) {\n            if (bank.charge(euros)) {\n            \
+      \    return true;\n            }\n        }\n        return false;\n    }\n}\n\nclass FakeBank implements\
+      \ Bank {\n    int calls = 0;\n    private final int failures;\n\n    FakeBank(int failures) {\n\
+      \        this.failures = failures;\n    }\n\n    public boolean charge(int euros) {\n        calls++;\n\
+      \        return calls > failures;\n    }\n}\n\nFakeBank one = new FakeBank(1);\nSystem.out.println(new\
+      \ Purchase(one).pay(20) + \" \" + one.calls);\nFakeBank five = new FakeBank(5);\nSystem.out.println(new\
+      \ Purchase(five).pay(20) + \" \" + five.calls);"
+opciones:
+- texto:
+    es: '`true 1 / false 3`'
+    en: '`true 1 / false 3`'
+  porque:
+    es: El primer intento falla.
+    en: The first attempt fails.
+- texto:
+    es: '`true 2 / false 5`'
+    en: '`true 2 / false 5`'
+  porque:
+    es: Solo hay tres intentos.
+    en: There are only three attempts.
+- texto:
+    es: '`true 3 / false 3`'
+    en: '`true 3 / false 3`'
+  porque:
+    es: Para en cuanto va bien.
+    en: It stops as soon as it works.
+- texto:
+    es: '`true 2 / false 3`'
+    en: '`true 2 / false 3`'
+  correcta: true
+  porque:
+    es: Al segundo intento va bien; con cinco fallos se rinde al tercero.
+    en: The second attempt works; with five failures it gives up at the third.
+pistas:
+- es: El doble falla las primeras veces y cuenta.
+  en: The double fails the first times and counts.
+explicacion:
+  es: Un doble puede contestar y apuntar a la vez ([[doble-de-prueba]]).
+  en: A double can answer and write down at once ([[doble-de-prueba|test double]]).

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: Hay 200 pruebas y cada una tarda 3 segundos por la base de datos. Con dobles, 190 tardan 0,01 segundos
+    y las otras 10 siguen igual. ¿Cuántos segundos tardan ahora, en total?
+  en: There are 200 tests and each takes 3 seconds because of the database. With doubles, 190 take 0,01
+    seconds and the other 10 stay the same. How many seconds do they take now, in total?
+respuestas:
+  es:
+  - 31,9
+  en:
+  - 31,9
+pistas:
+- es: 190 × 0,01 más 10 × 3.
+  en: 190 × 0,01 plus 10 × 3.
+explicacion:
+  es: 1,9 + 30 = 31,9, en lugar de 600 ([[doble-de-prueba]]).
+  en: 1,9 + 30 = 31,9, instead of 600 ([[doble-de-prueba|test double]]).

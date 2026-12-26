@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raiz-de-composicion
+enunciado:
+  es: Un programa funciona con botones y menús claros u oscuros, según un archivo de configuración. ¿Dónde
+    se lee el archivo?
+  en: A program works with light or dark buttons and menus, depending on a configuration file. Where is
+    the file read?
+opciones:
+- texto:
+    es: En la clase de los botones oscuros
+    en: In the dark buttons' class
+  porque:
+    es: Ella ya es una de las opciones.
+    en: It is already one of the options.
+- texto:
+    es: En cada ventana, antes de crear cada botón
+    en: In each window, before creating each button
+  porque:
+    es: El `if` se repetiría.
+    en: The `if` would be repeated.
+- texto:
+    es: En la interfaz de la fábrica
+    en: In the factory's interface
+  porque:
+    es: Una interfaz no decide.
+    en: An interface does not decide.
+- texto:
+    es: 'En la raíz: elige una fábrica y la inyecta'
+    en: 'In the root: it chooses a factory and injects it'
+  correcta: true
+  porque:
+    es: Los demás no saben que hay opciones.
+    en: The rest do not know there are options.
+pistas:
+- es: ¿Quién elige las clases concretas?
+  en: Who chooses the concrete classes?
+explicacion:
+  es: Fábrica abstracta e inyección se combinan bien ([[raiz-de-composicion]], [[fabrica-abstracta]]).
+  en: Abstract factory and injection combine well ([[raiz-de-composicion|composition root]], [[fabrica-abstracta|abstract
+    factory]]).

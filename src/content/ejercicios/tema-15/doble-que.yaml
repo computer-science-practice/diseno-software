@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- doble-de-prueba
+enunciado:
+  es: ¿Qué es un doble de prueba?
+  en: What is a test double?
+opciones:
+- texto:
+    es: Un número con decimales en una prueba
+    en: A number with decimals in a test
+  porque:
+    es: Eso es el tipo `double`.
+    en: That is the type `double`.
+- texto:
+    es: Un objeto que sustituye al real
+    en: An object that replaces the real one
+  correcta: true
+  porque:
+    es: Como un doble en el cine.
+    en: Like a stunt double in a film.
+- texto:
+    es: Una prueba que se ejecuta dos veces
+    en: A test that is run twice
+  porque:
+    es: No va de repetir.
+    en: It is not about repeating.
+- texto:
+    es: Una copia de seguridad de las pruebas
+    en: A backup copy of the tests
+  porque:
+    es: No es una copia.
+    en: It is not a copy.
+pistas:
+- es: En las escenas peligrosas no sale el actor.
+  en: The actor does not appear in the dangerous scenes.
+explicacion:
+  es: Se pasa al constructor en lugar del real ([[doble-de-prueba]]).
+  en: It is passed to the constructor instead of the real one ([[doble-de-prueba|test double]]).

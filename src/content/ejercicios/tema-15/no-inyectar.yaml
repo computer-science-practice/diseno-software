@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-de-dependencias
+enunciado:
+  es: ¿Qué objeto **no** hace falta inyectar?
+  en: Which object does **not** need to be injected?
+opciones:
+- texto:
+    es: Un `Precio` de 9 euros
+    en: A `Price` of 9 euros
+  correcta: true
+  porque:
+    es: Es un valor.
+    en: It is a value.
+- texto:
+    es: El que cobra con tarjeta
+    en: The one that charges by card
+  porque:
+    es: Es externo.
+    en: It is external.
+- texto:
+    es: El que guarda en disco
+    en: The one that saves to disk
+  porque:
+    es: Puede cambiar.
+    en: It may change.
+- texto:
+    es: El que manda correos
+    en: The one that sends emails
+  porque:
+    es: Estorba en las pruebas.
+    en: It gets in the way of tests.
+pistas:
+- es: ¿Cuál no hace ningún trabajo?
+  en: Which one does no job?
+explicacion:
+  es: Los valores se crean donde hacen falta ([[inyeccion-de-dependencias]]).
+  en: Values are created where they are needed ([[inyeccion-de-dependencias|dependency injection]]).
