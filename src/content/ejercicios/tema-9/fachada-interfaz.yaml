@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fachada
+enunciado:
+  es: Doce clases usan la fachada `Envios`. En las pruebas, la fachada llama a un transportista de verdad.
+    ¿Qué mejora el diseño?
+  en: Twelve classes use the facade `Shipping`. In the tests, the facade calls a real courier. What improves
+    the design?
+opciones:
+- texto:
+    es: Que cada una de las doce tenga su propia fachada
+    en: That each of the twelve has its own facade
+  porque:
+    es: Se repetiría el código doce veces.
+    en: The code would be repeated twelve times.
+- texto:
+    es: Que la fachada sea una instancia única con `static`
+    en: That the facade is a singleton with `static`
+  porque:
+    es: Sería más difícil de sustituir.
+    en: It would be harder to replace.
+- texto:
+    es: Que las doce llamen directamente al transportista
+    en: That the twelve call the courier directly
+  porque:
+    es: 'Empeora: todas dependerían de él.'
+    en: 'It gets worse: all would depend on it.'
+- texto:
+    es: Que `Envios` sea una interfaz con una versión para pruebas
+    en: That `Shipping` is an interface with a version for tests
+  correcta: true
+  porque:
+    es: Las doce no notan el cambio.
+    en: The twelve do not notice the change.
+pistas:
+- es: ¿Cómo se cambia la pieza externa sin tocar las doce?
+  en: How is the outside piece changed without touching the twelve?
+explicacion:
+  es: Una [[fachada]] también puede estar detrás de una interfaz ([[inversion-de-dependencias]]).
+  en: A [[fachada|facade]] may also be behind an interface ([[inversion-de-dependencias|dependency inversion]]).

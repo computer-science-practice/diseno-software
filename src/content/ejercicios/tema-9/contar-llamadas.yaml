@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Un representante con memoria está delante de un servicio que cobra 2 céntimos por consulta. Hay
+    500 peticiones de 40 códigos distintos, y ninguna copia caduca. ¿Cuántos céntimos se pagan?
+  en: A caching proxy is in front of a service that charges 2 cents per query. There are 500 requests
+    for 40 different codes, and no copy expires. How many cents are paid?
+respuestas:
+  es:
+  - '80'
+  en:
+  - '80'
+pistas:
+- es: Solo se consulta la primera vez de cada código.
+  en: Only the first time of each code is queried.
+explicacion:
+  es: 40 consultas × 2 céntimos = 80 ([[tipos-de-representante]]).
+  en: 40 queries × 2 cents = 80 ([[tipos-de-representante|types of proxy]]).

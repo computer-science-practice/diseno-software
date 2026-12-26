@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: ¿Cuántas veces se escribe `Consulta`?
+  en: How many times is `Query` printed?
+figura:
+  java:
+    es: "interface Precios {\n    int de(String codigo);\n}\n\nclass PreciosReales implements Precios\
+      \ {\n    public int de(String codigo) {\n        System.out.println(\"Consulta\");\n        return\
+      \ codigo.length() * 2;\n    }\n}\n\nclass PreciosConMemoria implements Precios {\n    private Precios\
+      \ real = new PreciosReales();\n    private Map<String, Integer> vistos = new HashMap<>();\n\n  \
+      \  public int de(String codigo) {\n        if (!vistos.containsKey(codigo)) {\n            vistos.put(codigo,\
+      \ real.de(codigo));\n        }\n        return vistos.get(codigo);\n    }\n}\n\nPrecios precios\
+      \ = new PreciosConMemoria();\nprecios.de(\"agua\");\nprecios.de(\"cola\");\nprecios.de(\"agua\"\
+      );\nprecios.de(\"agua\");\n"
+    en: "interface Prices {\n    int of(String code);\n}\n\nclass RealPrices implements Prices {\n   \
+      \ public int of(String code) {\n        System.out.println(\"Query\");\n        return code.length()\
+      \ * 2;\n    }\n}\n\nclass CachedPrices implements Prices {\n    private Prices real = new RealPrices();\n\
+      \    private Map<String, Integer> seen = new HashMap<>();\n\n    public int of(String code) {\n\
+      \        if (!seen.containsKey(code)) {\n            seen.put(code, real.of(code));\n        }\n\
+      \        return seen.get(code);\n    }\n}\n\nPrices prices = new CachedPrices();\nprices.of(\"agua\"\
+      );\nprices.of(\"cola\");\nprices.of(\"agua\");\nprices.of(\"agua\");"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Se consulta una vez por código distinto.
+  en: There is one query for each different code.
+explicacion:
+  es: '`agua` y `cola`: 2 consultas para 4 llamadas ([[tipos-de-representante]]).'
+  en: '`water` and `queue`: 2 queries for 4 calls ([[tipos-de-representante|types of proxy]]).'

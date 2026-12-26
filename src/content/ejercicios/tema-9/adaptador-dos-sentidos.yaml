@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Cuál de estos cambios se queda **dentro** del adaptador?
+  en: Which of these changes stays **inside** the adapter?
+opciones:
+- texto:
+    es: Se decide no avisar a los menores de edad
+    en: It is decided not to notify under-age people
+  porque:
+    es: Es una regla del dominio.
+    en: It is a rule of the domain.
+- texto:
+    es: El precio de la entrada sube un euro
+    en: The price of the ticket goes up by one euro
+  porque:
+    es: No tiene que ver con el envío.
+    en: It has nothing to do with sending.
+- texto:
+    es: El programa necesita ahora enviar también fotos
+    en: The program now also needs to send photos
+  porque:
+    es: Cambia la interfaz buscada, y todos con ella.
+    en: The wanted interface changes, and everybody with it.
+- texto:
+    es: El servicio ajeno renombra `send` como `sendMessage`
+    en: The outside service renames `send` as `sendMessage`
+  correcta: true
+  porque:
+    es: Solo el adaptador conoce ese nombre.
+    en: Only the adapter knows that name.
+pistas:
+- es: ¿Qué sabe solo el adaptador?
+  en: What does only the adapter know?
+explicacion:
+  es: Protege de los cambios de la clase ajena ([[adaptador]]).
+  en: It protects from changes in the other class ([[adaptador|adapter]]).

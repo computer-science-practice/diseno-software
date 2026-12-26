@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- representante
+enunciado:
+  es: Un compañero propone un representante virtual para `Precio`, que solo guarda un entero. ¿Qué le
+    dices?
+  en: A colleague suggests a virtual proxy for `Price`, which only holds an integer. What do you tell
+    them?
+opciones:
+- texto:
+    es: Que sería mejor un representante remoto
+    en: That a remote proxy would be better
+  porque:
+    es: No está en otro ordenador.
+    en: It is not on another computer.
+- texto:
+    es: 'Que es buena idea: siempre ahorra memoria'
+    en: 'That it is a good idea: it always saves memory'
+  porque:
+    es: El representante ocupa tanto como el precio.
+    en: The proxy takes as much room as the price.
+- texto:
+    es: Que hay que ponerlo en todas las clases
+    en: That it has to be put in every class
+  porque:
+    es: Sería llenar el programa de clases vacías.
+    en: It would fill the program with empty classes.
+- texto:
+    es: Que crear un `Precio` no cuesta nada
+    en: That creating a `Price` costs nothing
+  correcta: true
+  porque:
+    es: No hay nada que retrasar.
+    en: There is nothing to delay.
+pistas:
+- es: ¿Qué es lo caro?
+  en: What is expensive?
+explicacion:
+  es: Sin problema no hace falta el patrón ([[representante]], [[exceso-de-patrones]]).
+  en: Without a problem the pattern is not needed ([[representante|proxy]], [[exceso-de-patrones|overuse
+    of patterns]]).

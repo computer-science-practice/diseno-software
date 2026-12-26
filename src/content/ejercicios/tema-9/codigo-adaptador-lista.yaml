@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Cola {\n    String primero();\n\n    int cuantos();\n}\n\nclass ColaDeLista implements\
+      \ Cola {\n    private List<String> lista;\n\n    ColaDeLista(List<String> lista) {\n        this.lista\
+      \ = lista;\n    }\n\n    public String primero() {\n        return lista.get(0);\n    }\n\n    public\
+      \ int cuantos() {\n        return lista.size();\n    }\n}\n\nCola cola = new ColaDeLista(List.of(\"\
+      Leo\", \"Ana\", \"Eva\"));\nSystem.out.println(cola.primero() + cola.cuantos());\n"
+    en: "interface Queue {\n    String first();\n\n    int howMany();\n}\n\nclass ListQueue implements\
+      \ Queue {\n    private List<String> list;\n\n    ListQueue(List<String> list) {\n        this.list\
+      \ = list;\n    }\n\n    public String first() {\n        return list.get(0);\n    }\n\n    public\
+      \ int howMany() {\n        return list.size();\n    }\n}\n\nQueue queue = new ListQueue(List.of(\"\
+      Leo\", \"Ana\", \"Eva\"));\nSystem.out.println(queue.first() + queue.howMany());"
+opciones:
+- texto:
+    es: '`Ana3`'
+    en: '`Ana3`'
+  porque:
+    es: 'La lista no está ordenada: el 0 es Leo.'
+    en: 'The list is not sorted: 0 is Leo.'
+- texto:
+    es: '`Ana2`'
+    en: '`Ana2`'
+  porque:
+    es: Ni es la segunda ni se quita a nadie.
+    en: It is not the second one and nobody is removed.
+- texto:
+    es: '`Leo3`'
+    en: '`Leo3`'
+  correcta: true
+  porque:
+    es: El primero y el tamaño de la lista.
+    en: The first one and the size of the list.
+- texto:
+    es: '`Leo2`'
+    en: '`Leo2`'
+  porque:
+    es: Preguntar no quita a nadie.
+    en: Asking removes nobody.
+pistas:
+- es: El adaptador solo reenvía.
+  en: The adapter only forwards.
+explicacion:
+  es: '`List` es el adaptado y `Cola`, el objetivo ([[adaptador]]).'
+  en: '`List` is the adaptee and `Queue`, the target ([[adaptador|adapter]]).'

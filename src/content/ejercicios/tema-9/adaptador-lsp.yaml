@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adaptador
+enunciado:
+  es: La interfaz `Impresora` promete imprimir y devolver el número de páginas. La clase ajena no sabe
+    cuántas imprime. ¿Qué adaptador es peor?
+  en: The interface `Printer` promises to print and return the number of pages. The other class does not
+    know how many it prints. Which adapter is worst?
+opciones:
+- texto:
+    es: El que cuenta las páginas antes de imprimir
+    en: The one that counts the pages before printing
+  porque:
+    es: Cumple lo prometido.
+    en: It keeps the promise.
+- texto:
+    es: El que lo calcula a partir del texto
+    en: The one that works it out from the text
+  porque:
+    es: También cumple.
+    en: It also keeps it.
+- texto:
+    es: El que pide el dato a otra clase ajena
+    en: The one that asks another outside class for the data
+  porque:
+    es: Un adaptador puede tener dentro más de una.
+    en: An adapter may have more than one inside.
+- texto:
+    es: El que devuelve siempre 0 sin avisar
+    en: The one that always returns 0 without warning
+  correcta: true
+  porque:
+    es: Quien suma páginas tendrá un total falso.
+    en: Whoever adds pages will have a wrong total.
+pistas:
+- es: ¿Cuál engaña a quien lo usa?
+  en: Which one deceives whoever uses it?
+explicacion:
+  es: El adaptador tiene que cumplir el contrato entero ([[adaptador]], [[sustitucion-de-liskov]]).
+  en: The adapter has to keep the whole contract ([[adaptador|adapter]], [[sustitucion-de-liskov|Liskov
+    substitution]]).

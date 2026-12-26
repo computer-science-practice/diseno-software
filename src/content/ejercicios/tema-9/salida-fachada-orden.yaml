@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- fachada
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Alarma {\n    String poner() {\n        return \"A\";\n    }\n}\n\nclass Puerta {\n   \
+      \ String cerrar() {\n        return \"P\";\n    }\n}\n\nclass Tienda {\n    private Alarma alarma\
+      \ = new Alarma();\n    private Puerta puerta = new Puerta();\n\n    String cerrar() {\n        String\
+      \ pasos = puerta.cerrar();\n        return pasos + alarma.poner();\n    }\n\n    String abrir()\
+      \ {\n        return \"B\" + puerta.cerrar();\n    }\n}\n\nTienda tienda = new Tienda();\nSystem.out.println(tienda.cerrar()\
+      \ + tienda.abrir());\n"
+    en: "class Alarm {\n    String put() {\n        return \"A\";\n    }\n}\n\nclass Door {\n    String\
+      \ close() {\n        return \"P\";\n    }\n}\n\nclass Shop {\n    private Alarm alarm = new Alarm();\n\
+      \    private Door door = new Door();\n\n    String close() {\n        String steps = door.close();\n\
+      \        return steps + alarm.put();\n    }\n\n    String open() {\n        return \"B\" + door.close();\n\
+      \    }\n}\n\nShop shop = new Shop();\nSystem.out.println(shop.close() + shop.open());"
+opciones:
+- texto:
+    es: '`APBP`'
+    en: '`APBP`'
+  porque:
+    es: La puerta va antes que la alarma.
+    en: The door goes before the alarm.
+- texto:
+    es: '`PAPB`'
+    en: '`PAPB`'
+  porque:
+    es: En `abrir`, la B va delante.
+    en: In `open`, the B goes first.
+- texto:
+    es: '`PAB`'
+    en: '`PAB`'
+  porque:
+    es: '`abrir` también llama a la puerta.'
+    en: '`open` also calls the door.'
+- texto:
+    es: '`PABP`'
+    en: '`PABP`'
+  correcta: true
+  porque:
+    es: Puerta y alarma al cerrar; B y puerta al abrir.
+    en: Door and alarm when closing; B and door when opening.
+pistas:
+- es: Sigue el orden de las llamadas.
+  en: Follow the order of the calls.
+explicacion:
+  es: La [[fachada]] fija el orden por dentro.
+  en: The [[fachada|facade]] fixes the order inside.

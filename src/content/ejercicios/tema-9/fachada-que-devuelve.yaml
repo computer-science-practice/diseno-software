@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fachada
+enunciado:
+  es: Una fachada `Cocina` tiene un método `Horno horno()` que devuelve una de las clases de detrás. ¿Qué
+    problema trae?
+  en: A facade `Kitchen` has a method `Oven oven()` that returns one of the classes behind it. What problem
+    does it bring?
+opciones:
+- texto:
+    es: 'No compila: un método no devuelve clases propias'
+    en: 'It does not compile: a method cannot return one''s own classes'
+  porque:
+    es: Se puede sin problema.
+    en: It can, without any problem.
+- texto:
+    es: Quien la usa vuelve a depender de `Horno`
+    en: Whoever uses it depends on `Oven` again
+  correcta: true
+  porque:
+    es: Se pierde lo que se ganaba.
+    en: What was gained is lost.
+- texto:
+    es: La fachada ya no puede llamar al horno
+    en: The facade can no longer call the oven
+  porque:
+    es: Lo sigue teniendo.
+    en: It still has it.
+- texto:
+    es: El horno pasa a ser una instancia única
+    en: The oven becomes a singleton
+  porque:
+    es: No cambia cuántos hay.
+    en: It does not change how many there are.
+pistas:
+- es: '¿Qué escribirá el que llama: `cocina.horno().…`?'
+  en: 'What will the caller write: `kitchen.oven().…`?'
+explicacion:
+  es: Mejor `cocina.asar()` ([[fachada]], [[ley-de-demeter]]).
+  en: '`kitchen.roast()` is better ([[fachada|facade]], [[ley-de-demeter|law of Demeter]]).'

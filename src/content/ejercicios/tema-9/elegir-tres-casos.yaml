@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: 'Empareja en orden: **(1)** la biblioteca mide en pulgadas y el programa en centímetros; **(2)**
+    el objeto está en otro ordenador; **(3)** hay que llamar a siete clases para imprimir.'
+  en: 'Match in order: **(1)** the library measures in inches and the program in centimetres; **(2)**
+    the object is on another computer; **(3)** seven classes have to be called in order to print.'
+opciones:
+- texto:
+    es: Adaptador, representante, fachada
+    en: Adapter, proxy, facade
+  correcta: true
+  porque:
+    es: Traducir, controlar el acceso y simplificar.
+    en: Translating, controlling access and simplifying.
+- texto:
+    es: Fachada, representante, adaptador
+    en: Facade, proxy, adapter
+  porque:
+    es: Las unidades se traducen con un adaptador.
+    en: Units are translated with an adapter.
+- texto:
+    es: Representante, adaptador, fachada
+    en: Proxy, adapter, facade
+  porque:
+    es: El otro ordenador pide un representante remoto.
+    en: The other computer calls for a remote proxy.
+- texto:
+    es: Adaptador, fachada, representante
+    en: Adapter, facade, proxy
+  porque:
+    es: Siete clases se esconden con una fachada.
+    en: Seven classes are hidden with a facade.
+pistas:
+- es: Traducir, acceder, simplificar.
+  en: Translating, accessing, simplifying.
+explicacion:
+  es: Cada uno tiene su problema ([[distinguir-envoltorios]]).
+  en: Each one has its problem ([[distinguir-envoltorios|telling them apart]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- adaptador
+enunciado:
+  es: '`Reproductor` pide `tocar(String cancion)`. La biblioteca tiene `startSong(String name, int volume)`.
+    ¿Qué escribe el adaptador en `tocar`?'
+  en: '`Player` asks for `play(String song)`. The library has `startSong(String name, int volume)`. What
+    does the adapter write in `play`?'
+opciones:
+- texto:
+    es: '`ajeno.startSong(cancion, 5)`'
+    en: '`outside.startSong(song, 5)`'
+  correcta: true
+  porque:
+    es: Llama al método ajeno y pone el dato que falta.
+    en: It calls the other method and supplies the missing data.
+- texto:
+    es: '`this.tocar(cancion)`'
+    en: '`this.play(song)`'
+  porque:
+    es: Se llamaría a sí mismo sin parar.
+    en: It would call itself endlessly.
+- texto:
+    es: '`return cancion`'
+    en: '`return song`'
+  porque:
+    es: No suena nada.
+    en: Nothing plays.
+- texto:
+    es: '`ajeno.startSong(cancion)`'
+    en: '`outside.startSong(song)`'
+  porque:
+    es: 'Falta el volumen: no compila.'
+    en: 'The volume is missing: it does not compile.'
+pistas:
+- es: Hay que dar los dos datos que pide la biblioteca.
+  en: Both pieces of data the library asks for must be given.
+explicacion:
+  es: Adaptar incluye dar un valor a lo que el programa no sabe ([[adaptador]]).
+  en: Adapting includes giving a value to what the program does not know ([[adaptador|adapter]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Un objeto con la misma interfaz que `Caja` comprueba que quien la abre es responsable. ¿Qué tipo
+    de representante es?
+  en: An object with the same interface as `Till` checks that whoever opens it is a manager. Which type
+    of proxy is it?
+opciones:
+- texto:
+    es: Con memoria
+    en: Caching
+  porque:
+    es: No guarda la última respuesta.
+    en: It does not keep the last answer.
+- texto:
+    es: Remoto
+    en: Remote
+  porque:
+    es: La caja está en el mismo programa.
+    en: The till is in the same program.
+- texto:
+    es: De protección
+    en: Protection
+  correcta: true
+  porque:
+    es: Deja pasar o no.
+    en: It lets the call through or not.
+- texto:
+    es: Virtual
+    en: Virtual
+  porque:
+    es: No crea la caja más tarde.
+    en: It does not create the till later.
+pistas:
+- es: ¿Qué comprueba?
+  en: What does it check?
+explicacion:
+  es: Mira los permisos antes de llamar al real ([[tipos-de-representante]]).
+  en: It looks at permissions before calling the real one ([[tipos-de-representante|types of proxy]]).

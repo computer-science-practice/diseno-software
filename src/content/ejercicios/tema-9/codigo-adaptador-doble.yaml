@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Figura {\n    int area();\n}\n\nclass Rectangulo {\n    int ancho;\n    int alto;\n\
+      \n    Rectangulo(int ancho, int alto) {\n        this.ancho = ancho;\n        this.alto = alto;\n\
+      \    }\n}\n\nclass FiguraRectangulo implements Figura {\n    private Rectangulo r;\n\n    FiguraRectangulo(Rectangulo\
+      \ r) {\n        this.r = r;\n    }\n\n    public int area() {\n        return r.ancho * r.alto;\n\
+      \    }\n}\n\nRectangulo r = new Rectangulo(3, 4);\nFigura figura = new FiguraRectangulo(r);\nSystem.out.println(figura.area());\n\
+      r.alto = 10;\nSystem.out.println(figura.area());\n"
+    en: "interface Figure {\n    int area();\n}\n\nclass Rectangle {\n    int width;\n    int height;\n\
+      \n    Rectangle(int width, int height) {\n        this.width = width;\n        this.height = height;\n\
+      \    }\n}\n\nclass RectangleShape implements Figure {\n    private Rectangle r;\n\n    RectangleShape(Rectangle\
+      \ r) {\n        this.r = r;\n    }\n\n    public int area() {\n        return r.width * r.height;\n\
+      \    }\n}\n\nRectangle r = new Rectangle(3, 4);\nFigure figure = new RectangleShape(r);\nSystem.out.println(figure.area());\n\
+      r.height = 10;\nSystem.out.println(figure.area());"
+opciones:
+- texto:
+    es: '`30 / 30`'
+    en: '`30 / 30`'
+  porque:
+    es: La primera línea va antes del cambio.
+    en: The first line goes before the change.
+- texto:
+    es: '`12 / 12`'
+    en: '`12 / 12`'
+  porque:
+    es: No guarda el área.
+    en: It does not keep the area.
+- texto:
+    es: '`12 / 30`'
+    en: '`12 / 30`'
+  correcta: true
+  porque:
+    es: 'El adaptador no copia: mira el rectángulo cada vez.'
+    en: 'The adapter does not copy: it looks at the rectangle each time.'
+- texto:
+    es: '`12 / 40`'
+    en: '`12 / 40`'
+  porque:
+    es: 'Cambia el alto, no el ancho: 3 × 10.'
+    en: 'The height changes, not the width: 3 × 10.'
+pistas:
+- es: El adaptador guarda una referencia.
+  en: The adapter keeps a reference.
+explicacion:
+  es: Traduce la llamada en el momento ([[adaptador]]).
+  en: It translates the call at that moment ([[adaptador|adapter]]).

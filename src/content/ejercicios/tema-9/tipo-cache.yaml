@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Un objeto pide el tiempo a un servicio una vez por hora; entre medias, repite la última respuesta.
+    ¿Qué tipo de representante es?
+  en: An object asks a service for the weather once an hour; in between, it repeats the last answer. Which
+    type of proxy is it?
+opciones:
+- texto:
+    es: 'Ninguno: es una fachada'
+    en: 'None: it is a facade'
+  porque:
+    es: Hay un solo servicio detrás, con la misma interfaz.
+    en: There is a single service behind, with the same interface.
+- texto:
+    es: Virtual
+    en: Virtual
+  porque:
+    es: No retrasa una creación.
+    en: It does not delay a creation.
+- texto:
+    es: Con memoria
+    en: Caching
+  correcta: true
+  porque:
+    es: Guarda la respuesta.
+    en: It keeps the answer.
+- texto:
+    es: De protección
+    en: Protection
+  porque:
+    es: Deja preguntar a cualquiera.
+    en: It lets anybody ask.
+pistas:
+- es: ¿Qué guarda?
+  en: What does it keep?
+explicacion:
+  es: Se llama caché ([[tipos-de-representante]]).
+  en: It is called a cache ([[tipos-de-representante|types of proxy]]).

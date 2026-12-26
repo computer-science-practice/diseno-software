@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: '"La biblioteca de gráficos quiere puntos de su clase `Point2`, pero nosotros tenemos `Medida`.
+    Una clase nueva cumple lo que pide la biblioteca y por dentro lee la medida." ¿Qué patrón es?'
+  en: '"The chart library wants points of its class `Point2`, but we have `Measure`. A new class fulfils
+    what the library asks for and inside reads the measurement." Which pattern is it?'
+opciones:
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: No simplifica un conjunto.
+    en: It does not simplify a set.
+- texto:
+    es: Adaptador
+    en: Adapter
+  correcta: true
+  porque:
+    es: Hace encajar dos interfaces.
+    en: It makes two interfaces fit.
+- texto:
+    es: Método factoría
+    en: Factory method
+  porque:
+    es: No hay subclases que creen.
+    en: There are no subclasses that create.
+- texto:
+    es: Representante
+    en: Proxy
+  porque:
+    es: Las interfaces son distintas.
+    en: The interfaces are different.
+pistas:
+- es: Una pieza espera una cosa y tenemos otra.
+  en: One piece expects one thing and we have another.
+explicacion:
+  es: Traduce de `Medida` a lo que espera la biblioteca ([[adaptador]]).
+  en: It translates from `Measure` into what the library expects ([[adaptador|adapter]]).

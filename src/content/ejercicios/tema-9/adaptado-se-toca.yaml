@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Verdadero o falso? Para usar el patrón adaptador hay que poder modificar la clase ajena.
+  en: True or false? To use the adapter pattern it must be possible to modify the other class.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué clase es nueva?
+  en: Which class is new?
+explicacion:
+  es: 'La clase ajena no se toca: se escribe el [[adaptador]].'
+  en: 'The other class is not touched: the [[adaptador|adapter]] is written.'

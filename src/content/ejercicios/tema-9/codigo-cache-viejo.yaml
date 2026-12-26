@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Stock {\n    int unidades();\n}\n\nclass StockReal implements Stock {\n    private\
+      \ int unidades = 8;\n\n    void vender(int cantidad) {\n        unidades -= cantidad;\n    }\n\n\
+      \    public int unidades() {\n        return unidades;\n    }\n}\n\nclass StockConMemoria implements\
+      \ Stock {\n    private StockReal real;\n    private int copia = -1;\n\n    StockConMemoria(StockReal\
+      \ real) {\n        this.real = real;\n    }\n\n    public int unidades() {\n        if (copia <\
+      \ 0) {\n            copia = real.unidades();\n        }\n        return copia;\n    }\n}\n\nStockReal\
+      \ real = new StockReal();\nStock stock = new StockConMemoria(real);\nreal.vender(1);\nSystem.out.println(stock.unidades());\n\
+      real.vender(2);\nSystem.out.println(stock.unidades() + real.unidades());\n"
+    en: "interface Stock {\n    int units();\n}\n\nclass StockReal implements Stock {\n    private int\
+      \ units = 8;\n\n    void sell(int quantity) {\n        units -= quantity;\n    }\n\n    public int\
+      \ units() {\n        return units;\n    }\n}\n\nclass CachedStock implements Stock {\n    private\
+      \ StockReal real;\n    private int copy = -1;\n\n    CachedStock(StockReal real) {\n        this.real\
+      \ = real;\n    }\n\n    public int units() {\n        if (copy < 0) {\n            copy = real.units();\n\
+      \        }\n        return copy;\n    }\n}\n\nStockReal real = new StockReal();\nStock stock = new\
+      \ CachedStock(real);\nreal.sell(1);\nSystem.out.println(stock.units());\nreal.sell(2);\nSystem.out.println(stock.units()\
+      \ + real.units());"
+opciones:
+- texto:
+    es: '`7 / 12`'
+    en: '`7 / 12`'
+  correcta: true
+  porque:
+    es: La copia sigue en 7 y el real está en 5.
+    en: The copy is still 7 and the real one is at 5.
+- texto:
+    es: '`8 / 13`'
+    en: '`8 / 13`'
+  porque:
+    es: La primera lectura es después de vender 1.
+    en: The first reading is after selling 1.
+- texto:
+    es: '`7 / 10`'
+    en: '`7 / 10`'
+  porque:
+    es: La copia no se entera de la segunda venta.
+    en: The copy does not find out about the second sale.
+- texto:
+    es: '`7 / 14`'
+    en: '`7 / 14`'
+  porque:
+    es: El real sí ha bajado a 5.
+    en: The real one has gone down to 5.
+pistas:
+- es: La copia se hace en la primera lectura.
+  en: The copy is made at the first reading.
+explicacion:
+  es: '7 + 5 = 12: la copia se ha quedado vieja ([[tipos-de-representante]]).'
+  en: '7 + 5 = 12: the copy has gone out of date ([[tipos-de-representante|types of proxy]]).'

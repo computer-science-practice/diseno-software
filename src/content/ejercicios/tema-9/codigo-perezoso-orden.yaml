@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Mapa {\n    String nombre();\n\n    int calles();\n}\n\nclass MapaReal implements Mapa\
+      \ {\n    MapaReal() {\n        System.out.println(\"carga\");\n    }\n\n    public String nombre()\
+      \ {\n        return \"Lugo\";\n    }\n\n    public int calles() {\n        return 900;\n    }\n\
+      }\n\nclass MapaPerezoso implements Mapa {\n    private Mapa real;\n\n    public String nombre()\
+      \ {\n        return \"Lugo\";\n    }\n\n    public int calles() {\n        if (real == null) {\n\
+      \            real = new MapaReal();\n        }\n        return real.calles();\n    }\n}\n\nMapa\
+      \ mapa = new MapaPerezoso();\nSystem.out.println(mapa.nombre());\nSystem.out.println(mapa.calles()\
+      \ + mapa.calles());\n"
+    en: "interface StreetMap {\n    String name();\n\n    int streets();\n}\n\nclass RealMap implements\
+      \ StreetMap {\n    RealMap() {\n        System.out.println(\"load\");\n    }\n\n    public String\
+      \ name() {\n        return \"Lugo\";\n    }\n\n    public int streets() {\n        return 900;\n\
+      \    }\n}\n\nclass LazyMap implements StreetMap {\n    private StreetMap real;\n\n    public String\
+      \ name() {\n        return \"Lugo\";\n    }\n\n    public int streets() {\n        if (real == null)\
+      \ {\n            real = new RealMap();\n        }\n        return real.streets();\n    }\n}\n\n\
+      StreetMap streetMap = new LazyMap();\nSystem.out.println(streetMap.name());\nSystem.out.println(streetMap.streets()\
+      \ + streetMap.streets());"
+opciones:
+- texto:
+    es: '`carga / Lugo / 1800`'
+    en: '`load / Lugo / 1800`'
+  porque:
+    es: Crear el perezoso no carga el mapa.
+    en: Creating the lazy one does not load the map.
+- texto:
+    es: '`Lugo / carga / 1800`'
+    en: '`Lugo / load / 1800`'
+  correcta: true
+  porque:
+    es: El nombre no carga nada, y se carga una vez.
+    en: The name loads nothing, and it is loaded once.
+- texto:
+    es: '`Lugo / 1800 / carga`'
+    en: '`Lugo / 1800 / load`'
+  porque:
+    es: Primero hay que calcular la suma.
+    en: The sum has to be worked out first.
+- texto:
+    es: '`Lugo / carga / carga / 1800`'
+    en: '`Lugo / load / load / 1800`'
+  porque:
+    es: La segunda vez ya hay mapa.
+    en: The second time there is already a map.
+pistas:
+- es: ¿En qué línea se crea el `MapaReal`?
+  en: On which line is the `RealMap` created?
+explicacion:
+  es: La carga ocurre al calcular la suma, antes de escribirla ([[tipos-de-representante]]).
+  en: Loading happens when the sum is worked out, before printing it ([[tipos-de-representante|types of
+    proxy]]).

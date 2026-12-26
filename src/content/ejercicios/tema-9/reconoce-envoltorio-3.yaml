@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: '"`InformeSeguro` cumple `Informe`, igual que `InformeReal`. Si el usuario no es socio, no deja
+    leerlo; si lo es, se lo pide al real." ¿Qué patrón es?'
+  en: '"`SafeReport` fulfils `Report`, just like `RealReport`. If the user is not a member, it does not
+    let them read it; if they are, it asks the real one." Which pattern is it?'
+opciones:
+- texto:
+    es: Adaptador
+    en: Adapter
+  porque:
+    es: La interfaz no cambia.
+    en: The interface does not change.
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: No se limita el número.
+    en: The number is not limited.
+- texto:
+    es: Representante
+    en: Proxy
+  correcta: true
+  porque:
+    es: Misma interfaz y controla el acceso.
+    en: Same interface and it controls the access.
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: Hay un solo objeto detrás.
+    en: There is a single object behind.
+pistas:
+- es: Las dos clases cumplen `Informe`.
+  en: Both classes fulfil `Report`.
+explicacion:
+  es: Es un representante de protección ([[representante]]).
+  en: It is a protection proxy ([[representante|proxy]]).

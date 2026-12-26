@@ -1,0 +1,73 @@
+tipo: test
+dificultad: alta
+conceptos:
+- representante
+enunciado:
+  es: ¿Qué le falta a este diagrama para ser un representante?
+  en: What does this diagram need in order to be a proxy?
+figura:
+  diagrama:
+    entidades:
+      Foto:
+        nombre: Foto|Photo
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+dibujar(): void|+draw(): void'
+        estereotipo: interface
+      FotoReal:
+        nombre: FotoReal|RealPhoto
+        en:
+        - 0.0
+        - 1.0
+      FotoPerezosa:
+        nombre: FotoPerezosa|LazyPhoto
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+dibujar(): void|+draw(): void'
+    relaciones:
+    - de: FotoPerezosa
+      a: FotoReal
+      flecha: a
+    jerarquias:
+    - general: Foto
+      especificas:
+      - FotoReal
+      realizacion: true
+opciones:
+- texto:
+    es: Que `Foto` sea una clase concreta
+    en: That `Photo` is a concrete class
+  porque:
+    es: Una interfaz es lo adecuado.
+    en: An interface is the right thing.
+- texto:
+    es: Que `FotoPerezosa` herede de `FotoReal`
+    en: That `LazyPhoto` inherits from `RealPhoto`
+  porque:
+    es: Al crearla se cargaría la foto.
+    en: Creating it would load the photo.
+- texto:
+    es: Que `FotoPerezosa` también cumpla `Foto`
+    en: That `LazyPhoto` also fulfils `Photo`
+  correcta: true
+  porque:
+    es: Sin eso no puede ocupar el lugar de la real.
+    en: Without that it cannot take the place of the real one.
+- texto:
+    es: Que `FotoReal` conozca a `FotoPerezosa`
+    en: That `RealPhoto` knows `LazyPhoto`
+  porque:
+    es: El real no sabe que tiene representante.
+    en: The real one does not know it has a proxy.
+pistas:
+- es: Mira quién cumple la interfaz.
+  en: Look at who fulfils the interface.
+explicacion:
+  es: 'Tener el mismo método no basta: hay que cumplir la interfaz ([[representante]]).'
+  en: 'Having the same method is not enough: the interface has to be fulfilled ([[representante|proxy]]).'

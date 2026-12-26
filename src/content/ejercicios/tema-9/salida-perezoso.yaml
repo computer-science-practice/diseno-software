@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: ¿Cuántas veces se escribe `Carga`?
+  en: How many times is `Load` printed?
+figura:
+  java:
+    es: "class Foto {\n    Foto() {\n        System.out.println(\"Carga\");\n    }\n\n    int ancho()\
+      \ {\n        return 800;\n    }\n}\n\nclass FotoPerezosa {\n    private Foto real;\n\n    int ancho()\
+      \ {\n        if (real == null) {\n            real = new Foto();\n        }\n        return real.ancho();\n\
+      \    }\n}\n\nFotoPerezosa a = new FotoPerezosa();\nFotoPerezosa b = new FotoPerezosa();\na.ancho();\n\
+      a.ancho();\n"
+    en: "class Photo {\n    Photo() {\n        System.out.println(\"Load\");\n    }\n\n    int width()\
+      \ {\n        return 800;\n    }\n}\n\nclass LazyPhoto {\n    private Photo real;\n\n    int width()\
+      \ {\n        if (real == null) {\n            real = new Photo();\n        }\n        return real.width();\n\
+      \    }\n}\n\nLazyPhoto a = new LazyPhoto();\nLazyPhoto b = new LazyPhoto();\na.width();\na.width();"
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: '`b` no se usa nunca.'
+  en: '`b` is never used.'
+explicacion:
+  es: '`a` carga la primera vez y `b` no llega a cargar ([[tipos-de-representante]]).'
+  en: '`a` loads the first time and `b` never gets to load ([[tipos-de-representante|types of proxy]]).'

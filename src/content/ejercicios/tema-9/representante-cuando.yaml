@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representante
+enunciado:
+  es: ¿En qué caso ayuda un representante?
+  en: In which case does a proxy help?
+opciones:
+- texto:
+    es: Hay que elegir una clase con un dato
+    en: A class has to be chosen with a piece of data
+  porque:
+    es: Basta una factoría simple.
+    en: A simple factory is enough.
+- texto:
+    es: Hay que llamar a seis clases en orden
+    en: Six classes have to be called in order
+  porque:
+    es: Hace falta una fachada.
+    en: A facade is needed.
+- texto:
+    es: El objeto real tiene otra interfaz
+    en: The real object has another interface
+  porque:
+    es: Hace falta un adaptador.
+    en: An adapter is needed.
+- texto:
+    es: El objeto real tarda en crearse
+    en: The real object takes long to create
+  correcta: true
+  porque:
+    es: El virtual lo crea solo si hace falta.
+    en: The virtual one creates it only if needed.
+pistas:
+- es: Controla el acceso a un objeto.
+  en: It controls the access to an object.
+explicacion:
+  es: Se ahorra el trabajo que nadie pide ([[representante]]).
+  en: The work nobody asks for is saved ([[representante|proxy]]).

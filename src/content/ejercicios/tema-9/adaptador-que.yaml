@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué hace un adaptador?
+  en: What does an adapter do?
+opciones:
+- texto:
+    es: Retrasa la creación de un objeto caro
+    en: It delays the creation of an expensive object
+  porque:
+    es: Eso es un representante virtual.
+    en: That is a virtual proxy.
+- texto:
+    es: Junta varias clases en una más sencilla
+    en: It gathers several classes into a simpler one
+  porque:
+    es: Eso es una fachada.
+    en: That is a facade.
+- texto:
+    es: Traduce las llamadas de una interfaz a otra
+    en: It translates the calls from one interface to another
+  correcta: true
+  porque:
+    es: Así encajan dos piezas que no se entendían.
+    en: That way two pieces that did not understand each other fit.
+- texto:
+    es: Crea objetos de una familia
+    en: It creates objects of a family
+  porque:
+    es: Eso es una fábrica abstracta.
+    en: That is an abstract factory.
+pistas:
+- es: Piensa en el adaptador de un enchufe.
+  en: Think of a plug adapter.
+explicacion:
+  es: Un [[adaptador]] cambia la interfaz, no el trabajo.
+  en: An [[adaptador|adapter]] changes the interface, not the work.

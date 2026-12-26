@@ -27,3 +27,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 ## Patrones de diseño
 
 8. [Crear objetos: factorías e instancia única](tema-8/) · [examen](tema-8/examen/)
+9. [Conectar piezas: adaptador, fachada y representante](tema-9/) · [examen](tema-9/examen/)

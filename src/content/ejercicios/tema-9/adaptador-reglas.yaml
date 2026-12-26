@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué **no** debe ir dentro del adaptador de un datáfono?
+  en: What should **not** go inside the adapter of a card terminal?
+opciones:
+- texto:
+    es: La llamada a `sendPayment`
+    en: The call to `sendPayment`
+  porque:
+    es: Es traducir el nombre.
+    en: It is translating the name.
+- texto:
+    es: El paso de euros a céntimos
+    en: Turning euros into cents
+  porque:
+    es: Es traducir unidades.
+    en: It is translating units.
+- texto:
+    es: El descuento de los miércoles
+    en: The Wednesday discount
+  correcta: true
+  porque:
+    es: Es una regla del cine.
+    en: It is a rule of the cinema.
+- texto:
+    es: El paso de `0` a `true`
+    en: Turning `0` into `true`
+  porque:
+    es: Es traducir la respuesta.
+    en: It is translating the answer.
+pistas:
+- es: ¿Qué cambiaría si se cambia de datáfono?
+  en: What would change if the terminal were changed?
+explicacion:
+  es: El [[adaptador]] traduce; las reglas van en el dominio.
+  en: The [[adaptador|adapter]] translates; rules go in the domain.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: '"Para reservar un viaje hay que llamar al vuelo, al hotel y al seguro, en ese orden. Ahora hay
+    una clase con un método `reservarViaje`." ¿Qué patrón es?'
+  en: '"To book a trip, the flight, the hotel and the insurance have to be called, in that order. Now
+    there is a class with a method `bookTrip`." Which pattern is it?'
+opciones:
+- texto:
+    es: Representante
+    en: Proxy
+  porque:
+    es: No tiene la interfaz de ninguno de los tres.
+    en: It does not have the interface of any of the three.
+- texto:
+    es: Fachada
+    en: Facade
+  correcta: true
+  porque:
+    es: Un método sencillo para un conjunto.
+    en: A simple method for a set.
+- texto:
+    es: Factoría simple
+    en: Simple factory
+  porque:
+    es: No elige qué clase crear.
+    en: It does not choose which class to create.
+- texto:
+    es: Adaptador
+    en: Adapter
+  porque:
+    es: Nada dice que no encajen.
+    en: Nothing says that they do not fit.
+pistas:
+- es: ¿Cuántas clases esconde?
+  en: How many classes does it hide?
+explicacion:
+  es: El orden queda en un solo sitio ([[fachada]]).
+  en: The order stays in a single place ([[fachada|facade]]).

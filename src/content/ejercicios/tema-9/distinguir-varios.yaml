@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: ¿Cuál de los tres suele tener **varios** objetos distintos detrás?
+  en: Which of the three usually has **several** different objects behind it?
+opciones:
+- texto:
+    es: Ninguno
+    en: None of them
+  porque:
+    es: Uno de ellos sí.
+    en: One of them does.
+- texto:
+    es: La fachada
+    en: The facade
+  correcta: true
+  porque:
+    es: Simplifica un conjunto.
+    en: It simplifies a set.
+- texto:
+    es: El adaptador
+    en: The adapter
+  porque:
+    es: Tiene un objeto que no encaja.
+    en: It has one object that does not fit.
+- texto:
+    es: El representante
+    en: The proxy
+  porque:
+    es: Tiene el objeto real.
+    en: It has the real object.
+pistas:
+- es: ¿Cuál trata de un conjunto?
+  en: Which one is about a set?
+explicacion:
+  es: Por ejemplo, luces, sonido y proyector ([[distinguir-envoltorios]]).
+  en: For example, lights, sound and projector ([[distinguir-envoltorios|telling them apart]]).

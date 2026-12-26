@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fachada
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Almacen {\n    private int cajas = 5;\n\n    boolean sacar(int cantidad) {\n        if\
+      \ (cantidad > cajas) {\n            return false;\n        }\n        cajas -= cantidad;\n     \
+      \   return true;\n    }\n}\n\nclass Factura {\n    private int total = 0;\n\n    int cobrar(int\
+      \ cantidad) {\n        total += cantidad * 10;\n        return total;\n    }\n}\n\nclass Ventas\
+      \ {\n    private Almacen almacen = new Almacen();\n    private Factura factura = new Factura();\n\
+      \n    int vender(int cantidad) {\n        if (!almacen.sacar(cantidad)) {\n            return 0;\n\
+      \        }\n        return factura.cobrar(cantidad);\n    }\n}\n\nVentas ventas = new Ventas();\n\
+      System.out.println(ventas.vender(3));\nSystem.out.println(ventas.vender(3));\nSystem.out.println(ventas.vender(2));\n"
+    en: "class Warehouse {\n    private int tills = 5;\n\n    boolean takeOut(int quantity) {\n      \
+      \  if (quantity > tills) {\n            return false;\n        }\n        tills -= quantity;\n \
+      \       return true;\n    }\n}\n\nclass Invoice {\n    private int total = 0;\n\n    int charge(int\
+      \ quantity) {\n        total += quantity * 10;\n        return total;\n    }\n}\n\nclass Sales {\n\
+      \    private Warehouse warehouse = new Warehouse();\n    private Invoice invoice = new Invoice();\n\
+      \n    int sell(int quantity) {\n        if (!warehouse.takeOut(quantity)) {\n            return\
+      \ 0;\n        }\n        return invoice.charge(quantity);\n    }\n}\n\nSales sales = new Sales();\n\
+      System.out.println(sales.sell(3));\nSystem.out.println(sales.sell(3));\nSystem.out.println(sales.sell(2));"
+opciones:
+- texto:
+    es: '`30 / 0 / 0`'
+    en: '`30 / 0 / 0`'
+  porque:
+    es: Quedan justo 2 cajas.
+    en: There are exactly 2 boxes left.
+- texto:
+    es: '`30 / 0 / 20`'
+    en: '`30 / 0 / 20`'
+  porque:
+    es: '`Factura` acumula el total.'
+    en: '`Invoice` accumulates the total.'
+- texto:
+    es: '`30 / 0 / 50`'
+    en: '`30 / 0 / 50`'
+  correcta: true
+  porque:
+    es: La segunda no cabe, y el total acumula 3 + 2.
+    en: The second does not fit, and the total adds up 3 + 2.
+- texto:
+    es: '`30 / 60 / 80`'
+    en: '`30 / 60 / 80`'
+  porque:
+    es: Solo quedan 2 cajas en la segunda.
+    en: Only 2 boxes are left at the second one.
+pistas:
+- es: Lleva la cuenta de las cajas y del total.
+  en: Keep count of the boxes and of the total.
+explicacion:
+  es: La [[fachada]] coordina almacén y factura en orden.
+  en: The [[fachada|facade]] coordinates warehouse and invoice in order.

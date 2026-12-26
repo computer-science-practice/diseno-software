@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: Hay dos servicios de envío con interfaces distintas, y cada cliente usa el suyo según un dato. ¿Qué
+    combinación encaja?
+  en: There are two shipping services with different interfaces, and each customer uses their own depending
+    on a piece of data. Which combination fits?
+opciones:
+- texto:
+    es: Un adaptador por servicio y una factoría que elija
+    en: One adapter for each service and a factory that chooses
+  correcta: true
+  porque:
+    es: Unos igualan la interfaz y la otra decide cuál.
+    en: Some make the interface equal and the other decides which.
+- texto:
+    es: Un representante por servicio y nada más
+    en: A proxy for each service and nothing else
+  porque:
+    es: No cambiaría la interfaz, que es distinta.
+    en: It would not change the interface, which is different.
+- texto:
+    es: Una fachada para los dos y un adaptador vacío
+    en: A facade for both and an empty adapter
+  porque:
+    es: No se usan los dos a la vez.
+    en: Both are not used at once.
+- texto:
+    es: Dos instancias únicas con los mismos métodos
+    en: Two singletons with the same methods
+  porque:
+    es: 'Los servicios son ajenos: no se cambian.'
+    en: 'The services are not ours: they are not changed.'
+pistas:
+- es: 'Hay dos problemas: encajar y elegir.'
+  en: 'There are two problems: fitting and choosing.'
+explicacion:
+  es: El programa ve una interfaz `Envio` ([[adaptador]], [[factoria-simple]]).
+  en: The program sees one interface `Shipping` ([[adaptador|adapter]], [[factoria-simple|simple factory]]).

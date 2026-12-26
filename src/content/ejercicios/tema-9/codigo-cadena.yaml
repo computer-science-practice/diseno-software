@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Noticias {\n    String ultima();\n}\n\nclass CanalAjeno {\n    private int pedidas\
+      \ = 0;\n\n    String fetch() {\n        pedidas++;\n        return \"n\" + pedidas;\n    }\n}\n\n\
+      class AdaptadorCanal implements Noticias {\n    private CanalAjeno canal = new CanalAjeno();\n\n\
+      \    public String ultima() {\n        return canal.fetch().toUpperCase();\n    }\n}\n\nclass NoticiasConMemoria\
+      \ implements Noticias {\n    private Noticias real;\n    private String copia;\n    private int\
+      \ usos = 0;\n\n    NoticiasConMemoria(Noticias real) {\n        this.real = real;\n    }\n\n   \
+      \ public String ultima() {\n        if (copia == null || usos == 2) {\n            copia = real.ultima();\n\
+      \            usos = 0;\n        }\n        usos++;\n        return copia;\n    }\n}\n\nNoticias\
+      \ noticias = new NoticiasConMemoria(new AdaptadorCanal());\nfor (int i = 0; i < 5; i++) {\n    System.out.print(noticias.ultima()\
+      \ + \" \");\n}\n"
+    en: "interface News {\n    String last();\n}\n\nclass OutsideChannel {\n    private int requested\
+      \ = 0;\n\n    String fetch() {\n        requested++;\n        return \"n\" + requested;\n    }\n\
+      }\n\nclass ChannelAdapter implements News {\n    private OutsideChannel channel = new OutsideChannel();\n\
+      \n    public String last() {\n        return channel.fetch().toUpperCase();\n    }\n}\n\nclass CachedNews\
+      \ implements News {\n    private News real;\n    private String copy;\n    private int uses = 0;\n\
+      \n    CachedNews(News real) {\n        this.real = real;\n    }\n\n    public String last() {\n\
+      \        if (copy == null || uses == 2) {\n            copy = real.last();\n            uses = 0;\n\
+      \        }\n        uses++;\n        return copy;\n    }\n}\n\nNews news = new CachedNews(new ChannelAdapter());\n\
+      for (int i = 0; i < 5; i++) {\n    System.out.print(news.last() + \" \");\n}"
+opciones:
+- texto:
+    es: '`N1 N2 N3 N4 N5`'
+    en: '`N1 N2 N3 N4 N5`'
+  porque:
+    es: La memoria evita pedir cada vez.
+    en: The cache avoids asking each time.
+- texto:
+    es: '`N1 N1 N1 N2 N2`'
+    en: '`N1 N1 N1 N2 N2`'
+  porque:
+    es: Al tercer uso ya se pide otra.
+    en: At the third use another one is asked for.
+- texto:
+    es: '`N1 N1 N2 N3 N3`'
+    en: '`N1 N1 N2 N3 N3`'
+  porque:
+    es: También la segunda copia se usa dos veces.
+    en: The second copy is also used twice.
+- texto:
+    es: '`N1 N1 N2 N2 N3`'
+    en: '`N1 N1 N2 N2 N3`'
+  correcta: true
+  porque:
+    es: Cada copia se usa dos veces.
+    en: Each copy is used twice.
+pistas:
+- es: Sigue el valor de `usos`.
+  en: Follow the value of `uses`.
+explicacion:
+  es: Un representante con memoria delante de un adaptador ([[tipos-de-representante]], [[adaptador]]).
+  en: A caching proxy in front of an adapter ([[tipos-de-representante|types of proxy]], [[adaptador|adapter]]).

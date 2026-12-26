@@ -1,0 +1,84 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: En este diagrama, ¿cuál es el **adaptado**?
+  en: In this diagram, which one is the **adaptee**?
+figura:
+  diagrama:
+    entidades:
+      Mapa:
+        nombre: Mapa|StreetMap
+        en:
+        - 0.0
+        - 0.0
+      Posicion:
+        nombre: Posicion|Position
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+metros(): int|+metres(): int'
+        estereotipo: interface
+      PosicionGps:
+        nombre: PosicionGps|GpsPosition
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+metros(): int|+metres(): int'
+      Gps:
+        nombre: Gps|Gps
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+feet(): double|+feet(): double'
+    relaciones:
+    - de: Mapa
+      a: Posicion
+      tipo: dependencia
+    - de: PosicionGps
+      a: Gps
+      flecha: a
+    jerarquias:
+    - general: Posicion
+      especificas:
+      - PosicionGps
+      realizacion: true
+opciones:
+- texto:
+    es: '`Mapa`'
+    en: '`StreetMap`'
+  porque:
+    es: Es quien usa el objetivo.
+    en: It is the one using the target.
+- texto:
+    es: '`Posicion`'
+    en: '`Position`'
+  porque:
+    es: Es el objetivo.
+    en: It is the target.
+- texto:
+    es: '`PosicionGps`'
+    en: '`GpsPosition`'
+  porque:
+    es: Es el adaptador.
+    en: It is the adapter.
+- texto:
+    es: '`Gps`'
+    en: '`Gps`'
+  correcta: true
+  porque:
+    es: 'Es la clase que no encaja: trabaja en pies.'
+    en: 'It is the class that does not fit: it works in feet.'
+pistas:
+- es: No cumple la interfaz que usa el mapa.
+  en: It does not fulfil the interface the map uses.
+explicacion:
+  es: '`PosicionGps` cumple `Posicion` y tiene dentro un `Gps` ([[adaptador]]).'
+  en: '`GpsPosition` fulfils `Position` and has a `Gps` inside ([[adaptador|adapter]]).'

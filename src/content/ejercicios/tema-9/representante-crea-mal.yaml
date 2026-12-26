@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Este representante "virtual" no ahorra nada. ¿Por qué?
+  en: This "virtual" proxy saves nothing. Why?
+figura:
+  java:
+    es: "interface Video {\n    int minutos();\n}\n\nclass VideoReal implements Video {\n    VideoReal()\
+      \ {\n        System.out.println(\"Descarga\");\n    }\n\n    public int minutos() {\n        return\
+      \ 95;\n    }\n}\n\nclass VideoPerezoso implements Video {\n    private Video real = new VideoReal();\n\
+      \n    public int minutos() {\n        return real.minutos();\n    }\n}\n\nnew VideoPerezoso();\n\
+      System.out.println(\"Fin\");\n"
+    en: "interface Video {\n    int minutes();\n}\n\nclass VideoReal implements Video {\n    VideoReal()\
+      \ {\n        System.out.println(\"Download\");\n    }\n\n    public int minutes() {\n        return\
+      \ 95;\n    }\n}\n\nclass LazyVideo implements Video {\n    private Video real = new VideoReal();\n\
+      \n    public int minutes() {\n        return real.minutes();\n    }\n}\n\nnew LazyVideo();\nSystem.out.println(\"\
+      End\");"
+opciones:
+- texto:
+    es: No cumple la misma interfaz que el vídeo real
+    en: It does not fulfil the same interface as the real video
+  porque:
+    es: Los dos cumplen `Video`.
+    en: Both fulfil `Video`.
+- texto:
+    es: Crea un vídeo real cada vez que se piden los minutos
+    en: It creates a real video each time the minutes are asked for
+  porque:
+    es: Solo hay un `new`, en el atributo.
+    en: There is only one `new`, in the attribute.
+- texto:
+    es: Crea el vídeo real en cuanto se crea él
+    en: It creates the real video as soon as it is created
+  correcta: true
+  porque:
+    es: El `new` está en el atributo.
+    en: The `new` is in the attribute.
+- texto:
+    es: Nunca llega a llamar al vídeo real
+    en: It never gets to call the real video
+  porque:
+    es: Lo llama en `minutos`.
+    en: It calls it in `minutes`.
+pistas:
+- es: Mira qué se escribe sin haber pedido nada.
+  en: Look at what is printed without anything being asked for.
+explicacion:
+  es: El `new` tiene que ir en el método, con un `if` ([[tipos-de-representante]]).
+  en: The `new` has to go in the method, with an `if` ([[tipos-de-representante|types of proxy]]).

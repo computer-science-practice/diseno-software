@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adaptador
+enunciado:
+  es: El precio se cobra mal. ¿Dónde está el fallo?
+  en: The price is charged wrongly. Where is the mistake?
+figura:
+  java:
+    es: "interface Pago {\n    boolean pagar(int euros);\n}\n\nclass BancoSur {\n    int charge(int cents)\
+      \ {\n        System.out.println(cents);\n        return 0;\n    }\n}\n\nclass AdaptadorSur implements\
+      \ Pago {\n    private BancoSur banco = new BancoSur();\n\n    public boolean pagar(int euros) {\n\
+      \        return banco.charge(euros) == 0;\n    }\n}\n\nSystem.out.println(new AdaptadorSur().pagar(25));\n"
+    en: "interface Payment {\n    boolean pay(int euros);\n}\n\nclass SouthBank {\n    int charge(int\
+      \ cents) {\n        System.out.println(cents);\n        return 0;\n    }\n}\n\nclass SouthAdapter\
+      \ implements Payment {\n    private SouthBank bank = new SouthBank();\n\n    public boolean pay(int\
+      \ euros) {\n        return bank.charge(euros) == 0;\n    }\n}\n\nSystem.out.println(new SouthAdapter().pay(25));"
+opciones:
+- texto:
+    es: Falta comprobar si el banco contesta 0
+    en: Checking whether the bank answers 0 is missing
+  porque:
+    es: Sí que lo comprueba.
+    en: It does check it.
+- texto:
+    es: '`pagar` tendría que devolver un `int`'
+    en: '`pay` should return an `int`'
+  porque:
+    es: Rompería la interfaz buscada.
+    en: It would break the wanted interface.
+- texto:
+    es: Falta pasar los euros a céntimos
+    en: Turning euros into cents is missing
+  correcta: true
+  porque:
+    es: Se cobran 25 céntimos en lugar de 2500.
+    en: 25 cents are charged instead of 2500.
+- texto:
+    es: '`BancoSur` tendría que cumplir `Pago`'
+    en: '`SouthBank` should fulfil `Payment`'
+  porque:
+    es: Es ajena; para eso está el adaptador.
+    en: It is not ours; that is what the adapter is for.
+pistas:
+- es: Compara lo que se escribe con lo que hay que cobrar.
+  en: Compare what is printed with what has to be charged.
+explicacion:
+  es: 'Traducir es también cambiar de unidad: `euros * 100` ([[adaptador]]).'
+  en: 'Translating is also changing the unit: `euros * 100` ([[adaptador|adapter]]).'

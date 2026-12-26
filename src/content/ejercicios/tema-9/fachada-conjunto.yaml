@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- fachada
+enunciado:
+  es: Una fachada `Impresion` esconde `Papel`, `Tinta` y `Cola`. Un técnico necesita saber cuánta tinta
+    queda. ¿Qué es lo más sensato?
+  en: A facade `Printing` hides `Paper`, `Ink` and `Queue`. A technician needs to know how much ink is
+    left. What is most sensible?
+opciones:
+- texto:
+    es: Quitar la fachada, porque no sirve para todo
+    en: Removing the facade, because it is not good for everything
+  porque:
+    es: A los demás les ahorra trabajo.
+    en: It saves work for the rest.
+- texto:
+    es: Copiar la clase `Tinta` para el técnico
+    en: Copying the class `Ink` for the technician
+  porque:
+    es: Se repetiría código.
+    en: Code would be repeated.
+- texto:
+    es: Que su pantalla use `Tinta` directamente
+    en: That their screen uses `Ink` directly
+  correcta: true
+  porque:
+    es: Es una necesidad especial, y la clase sigue accesible.
+    en: It is a special need, and the class is still accessible.
+- texto:
+    es: Pasar todos los métodos de `Tinta` a la fachada
+    en: Moving all the methods of `Ink` to the facade
+  porque:
+    es: La fachada acabaría siendo enorme.
+    en: The facade would end up being huge.
+pistas:
+- es: La fachada no prohíbe nada.
+  en: The facade forbids nothing.
+explicacion:
+  es: La [[fachada]] es para lo habitual.
+  en: The [[fachada|facade]] is for the usual.

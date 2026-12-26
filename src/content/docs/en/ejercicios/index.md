@@ -27,3 +27,4 @@ slash (" / ") separates the lines.
 ## Design patterns
 
 8. [Creating objects: factories and singleton](tema-8/) · [exam](tema-8/examen/)
+9. [Connecting pieces: adapter, facade and proxy](tema-9/) · [exam](tema-9/examen/)

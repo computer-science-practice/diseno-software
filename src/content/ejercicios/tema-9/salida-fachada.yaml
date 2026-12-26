@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- fachada
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Horno {\n    int calentar() {\n        return 10;\n    }\n}\n\nclass Amasadora {\n    int\
+      \ amasar() {\n        return 15;\n    }\n}\n\nclass Panaderia {\n    private Horno horno = new Horno();\n\
+      \    private Amasadora amasadora = new Amasadora();\n\n    int minutosPan() {\n        return amasadora.amasar()\
+      \ + horno.calentar() + 30;\n    }\n}\n\nSystem.out.println(new Panaderia().minutosPan());\n"
+    en: "class Oven {\n    int heat() {\n        return 10;\n    }\n}\n\nclass Mixer {\n    int knead()\
+      \ {\n        return 15;\n    }\n}\n\nclass Bakery {\n    private Oven oven = new Oven();\n    private\
+      \ Mixer mixer = new Mixer();\n\n    int breadMinutes() {\n        return mixer.knead() + oven.heat()\
+      \ + 30;\n    }\n}\n\nSystem.out.println(new Bakery().breadMinutes());"
+respuestas:
+  es:
+  - '55'
+  en:
+  - '55'
+pistas:
+- es: Suma los tres tiempos.
+  en: Add the three times.
+explicacion:
+  es: '`Panaderia` es la [[fachada]]: 15 + 10 + 30 = 55.'
+  en: '`Bakery` is the [[fachada|facade]]: 15 + 10 + 30 = 55.'

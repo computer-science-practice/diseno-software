@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- representante
+enunciado:
+  es: ¿Qué inconveniente tiene un representante remoto?
+  en: What drawback does a remote proxy have?
+opciones:
+- texto:
+    es: Quien lo usa tiene que conocer la red y sus errores
+    en: Whoever uses it has to know the network and its errors
+  porque:
+    es: Se encarga el representante.
+    en: The proxy takes care of it.
+- texto:
+    es: Solo puede tener un método
+    en: It can only have one method
+  porque:
+    es: Tiene los del objeto real.
+    en: It has those of the real object.
+- texto:
+    es: Una llamada que parece sencilla puede tardar o fallar
+    en: A call that looks simple may take long or fail
+  correcta: true
+  porque:
+    es: La red no se ve en el código.
+    en: The network is not seen in the code.
+- texto:
+    es: Obliga a cambiar la interfaz del objeto real
+    en: It forces the real object's interface to change
+  porque:
+    es: Es la misma.
+    en: It is the same one.
+pistas:
+- es: ¿Qué se esconde a quien llama?
+  en: What is hidden from the caller?
+explicacion:
+  es: Lo que se esconde también se olvida ([[representante]]).
+  en: What is hidden is also forgotten ([[representante|proxy]]).

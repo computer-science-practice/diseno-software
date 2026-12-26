@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- representante
+enunciado:
+  es: Las comprobaciones de permiso están repetidas en veinte clases que usan `Archivo`. ¿Qué se gana
+    con un representante de protección?
+  en: The permission checks are repeated in twenty classes that use `File`. What is gained with a protection
+    proxy?
+opciones:
+- texto:
+    es: Las veinte clases pasan a ser una
+    en: The twenty classes become one
+  porque:
+    es: Siguen siendo veinte.
+    en: There are still twenty.
+- texto:
+    es: '`Archivo` deja de necesitar una interfaz'
+    en: '`File` no longer needs an interface'
+  porque:
+    es: La necesita, para que los dos la cumplan.
+    en: It does need one, so that both fulfil it.
+- texto:
+    es: La comprobación queda en un solo sitio
+    en: The check stays in a single place
+  correcta: true
+  porque:
+    es: Y nadie puede olvidarla.
+    en: And nobody can forget it.
+- texto:
+    es: Los archivos se abren más deprisa
+    en: Files are opened faster
+  porque:
+    es: Hay una llamada más.
+    en: There is one more call.
+pistas:
+- es: ¿Qué se repetía?
+  en: What was being repeated?
+explicacion:
+  es: Si cambia la regla, se toca una clase ([[representante]], [[no-repetirse]]).
+  en: If the rule changes, one class is touched ([[representante|proxy]], [[no-repetirse|don't repeat
+    yourself]]).

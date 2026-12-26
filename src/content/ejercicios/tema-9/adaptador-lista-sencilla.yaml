@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adaptador
+enunciado:
+  es: ¿En qué caso **no** compensa escribir un adaptador?
+  en: In which case is it **not** worth writing an adapter?
+opciones:
+- texto:
+    es: La clase es nuestra y la usa un solo sitio
+    en: The class is ours and is used in a single place
+  correcta: true
+  porque:
+    es: Es más sencillo cambiarla.
+    en: It is simpler to change it.
+- texto:
+    es: Hay tres proveedores con interfaces distintas
+    en: There are three suppliers with different interfaces
+  porque:
+    es: Tres adaptadores las igualan.
+    en: Three adapters make them equal.
+- texto:
+    es: La clase es de una biblioteca que no controlamos
+    en: The class is from a library we do not control
+  porque:
+    es: Es el caso típico.
+    en: It is the typical case.
+- texto:
+    es: Se prevé cambiar de proveedor el año que viene
+    en: We expect to change supplier next year
+  porque:
+    es: El adaptador limita el cambio.
+    en: The adapter limits the change.
+pistas:
+- es: ¿Cuándo se puede cambiar la clase que no encaja?
+  en: When can the class that does not fit be changed?
+explicacion:
+  es: El [[adaptador]] es para lo que no se puede o no conviene tocar ([[sencillez]]).
+  en: The [[adaptador|adapter]] is for what cannot or should not be touched ([[sencillez|simplicity]]).

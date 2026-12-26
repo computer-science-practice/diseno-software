@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: 'Un objeto A tiene dentro un objeto B. ¿Qué fila es correcta?
+
+
+    | Fila | A cumple la interfaz de B | Patrón |
+
+    |---|---|---|
+
+    | 1 | Sí | Representante |
+
+    | 2 | Sí | Adaptador |
+
+    | 3 | No | Representante |'
+  en: 'An object A has an object B inside. Which row is correct?
+
+
+    | Row | A fulfils B''s interface | Pattern |
+
+    |---|---|---|
+
+    | 1 | Yes | Proxy |
+
+    | 2 | Yes | Adapter |
+
+    | 3 | No | Proxy |'
+opciones:
+- texto:
+    es: Ninguna
+    en: None of them
+  porque:
+    es: Una sí lo es.
+    en: One of them is.
+- texto:
+    es: La 1
+    en: Row 1
+  correcta: true
+  porque:
+    es: El representante tiene la misma interfaz.
+    en: The proxy has the same interface.
+- texto:
+    es: La 3
+    en: Row 3
+  porque:
+    es: Sin la misma interfaz no puede ocupar su lugar.
+    en: Without the same interface it cannot take its place.
+- texto:
+    es: La 2
+    en: Row 2
+  porque:
+    es: El adaptador cumple otra interfaz.
+    en: The adapter fulfils another interface.
+pistas:
+- es: ¿Quién puede ponerse en el sitio de B?
+  en: Who can take the place of B?
+explicacion:
+  es: Misma interfaz, [[representante]]; distinta, [[adaptador]].
+  en: Same interface, [[representante|proxy]]; a different one, [[adaptador|adapter]].

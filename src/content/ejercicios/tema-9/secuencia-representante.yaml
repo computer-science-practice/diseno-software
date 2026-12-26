@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- representante
+enunciado:
+  es: Según el diagrama, ¿qué hace `p`?
+  en: According to the diagram, what does `p` do?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      v: :Visor|:Viewer
+      p: :FotoPerezosa|:LazyPhoto
+      r: :FotoReal|:RealPhoto
+    mensajes:
+    - de: v
+      a: p
+      texto: dibujar()|draw()
+    - marco: opt
+      partes:
+      - guarda: real == null|real == null
+        mensajes:
+        - de: p
+          a: r
+          texto: crear|create
+          tipo: crear
+    - de: p
+      a: r
+      texto: dibujar()|draw()
+opciones:
+- texto:
+    es: Decide si el visor tiene permiso
+    en: It decides whether the viewer has permission
+  porque:
+    es: La condición no habla de permisos.
+    en: The condition is not about permissions.
+- texto:
+    es: Crea la foto solo si falta y luego le pasa la llamada
+    en: It creates the photo only if missing and then passes on the call
+  correcta: true
+  porque:
+    es: El marco `opt` es la primera vez.
+    en: The `opt` frame is the first time.
+- texto:
+    es: Crea una foto nueva cada vez que se dibuja
+    en: It creates a new photo every time it is drawn
+  porque:
+    es: La creación está en un `opt`.
+    en: The creation is inside an `opt`.
+- texto:
+    es: Dibuja la primera vez y luego no hace nada
+    en: It draws the first time and then does nothing
+  porque:
+    es: La última llamada está fuera del marco.
+    en: The last call is outside the frame.
+pistas:
+- es: ¿Qué queda dentro del marco?
+  en: What is inside the frame?
+explicacion:
+  es: Es un representante virtual ([[representante]], [[tipos-de-representante]]).
+  en: It is a virtual proxy ([[representante|proxy]], [[tipos-de-representante|types of proxy]]).

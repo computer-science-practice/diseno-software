@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fachada
+enunciado:
+  es: ¿Para qué sirve una fachada?
+  en: What is a facade for?
+opciones:
+- texto:
+    es: Para guardar los datos de esas clases
+    en: For keeping the data of those classes
+  porque:
+    es: Cada una guarda los suyos.
+    en: Each one keeps its own.
+- texto:
+    es: Para probar esas clases una a una
+    en: For testing those classes one by one
+  porque:
+    es: Las pruebas van aparte.
+    en: Tests go separately.
+- texto:
+    es: Para que nadie pueda usar esas clases
+    en: For preventing anybody from using those classes
+  porque:
+    es: Siguen accesibles.
+    en: They are still accessible.
+- texto:
+    es: Para usar un conjunto de clases sin conocerlas
+    en: For using a set of classes without knowing them
+  correcta: true
+  porque:
+    es: Ofrece unos pocos métodos sencillos.
+    en: It offers a few simple methods.
+pistas:
+- es: Es la entrada del edificio.
+  en: It is the entrance to the building.
+explicacion:
+  es: Una [[fachada]] conoce el conjunto para que otros no tengan que conocerlo.
+  en: A [[fachada|facade]] knows the set so that others do not have to.

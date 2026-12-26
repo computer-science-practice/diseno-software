@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: El programa usa la interfaz `Mapa` y un adaptador para el servicio actual. Se contrata otro servicio.
+    ¿Qué hay que escribir?
+  en: The program uses the interface `StreetMap` and an adapter for the current service. Another service
+    is hired. What has to be written?
+opciones:
+- texto:
+    es: 'Nada: el adaptador vale para los dos'
+    en: 'Nothing: the adapter works for both'
+  porque:
+    es: Cada servicio tiene su interfaz.
+    en: Each service has its own interface.
+- texto:
+    es: Un `if` en cada clase que pide mapas
+    en: An `if` in each class that asks for maps
+  porque:
+    es: Es lo que se quería evitar.
+    en: It is what we wanted to avoid.
+- texto:
+    es: Otra interfaz `Mapa` con otros métodos
+    en: Another `StreetMap` interface with other methods
+  porque:
+    es: Cambiaría todo el que la usa.
+    en: Everyone who uses it would change.
+- texto:
+    es: Otro adaptador para el servicio nuevo
+    en: Another adapter for the new service
+  correcta: true
+  porque:
+    es: Lo demás no se entera.
+    en: The rest does not find out.
+pistas:
+- es: Un adaptador traduce de un idioma concreto.
+  en: An adapter translates from one particular language.
+explicacion:
+  es: Lo que varía queda detrás de la interfaz ([[adaptador]], [[proteger-lo-que-varia]]).
+  en: What varies stays behind the interface ([[adaptador|adapter]], [[proteger-lo-que-varia|protected
+    variations]]).

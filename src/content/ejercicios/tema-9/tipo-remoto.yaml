@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: El programa llama a `stock.unidades()`. El objeto `stock` manda la pregunta al ordenador del almacén
+    y devuelve la respuesta. ¿Qué tipo de representante es?
+  en: The program calls `stock.units()`. The object `stock` sends the question to the warehouse computer
+    and returns the answer. Which type of proxy is it?
+opciones:
+- texto:
+    es: Remoto
+    en: Remote
+  correcta: true
+  porque:
+    es: Se encarga de la comunicación.
+    en: It takes care of the communication.
+- texto:
+    es: Con memoria
+    en: Caching
+  porque:
+    es: Pregunta todas las veces.
+    en: It asks every time.
+- texto:
+    es: Virtual
+    en: Virtual
+  porque:
+    es: No está creando nada caro.
+    en: It is not creating anything expensive.
+- texto:
+    es: De protección
+    en: Protection
+  porque:
+    es: No mira permisos.
+    en: It does not look at permissions.
+pistas:
+- es: ¿Dónde está el objeto real?
+  en: Where is the real object?
+explicacion:
+  es: Quien llama no ve la red ([[tipos-de-representante]]).
+  en: The caller does not see the network ([[tipos-de-representante|types of proxy]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- fachada
+enunciado:
+  es: Cinco pantallas usan, cada una, las cuatro clases de un conjunto. Se pone una fachada delante y
+    todas pasan por ella. ¿Cuántas dependencias había y cuántas hay?
+  en: Five screens each use the four classes of a set. A facade is put in front and they all go through
+    it. How many dependencies were there and how many are there now?
+opciones:
+- texto:
+    es: 20 antes y 5 después
+    en: 20 before and 5 after
+  porque:
+    es: La fachada también depende de las cuatro.
+    en: The facade also depends on the four.
+- texto:
+    es: 9 antes y 5 después
+    en: 9 before and 5 after
+  porque:
+    es: Antes, cada pantalla dependía de las cuatro.
+    en: Before, each screen depended on the four.
+- texto:
+    es: 20 antes y 9 después
+    en: 20 before and 9 after
+  correcta: true
+  porque:
+    es: 5 × 4, y luego 5 + 4.
+    en: 5 × 4, and then 5 + 4.
+- texto:
+    es: 20 antes y 20 después
+    en: 20 before and 20 after
+  porque:
+    es: Las pantallas ya no conocen las cuatro.
+    en: The screens no longer know the four.
+pistas:
+- es: Cuenta las flechas que llegan a la fachada y las que salen.
+  en: Count the arrows arriving at the facade and those leaving it.
+explicacion:
+  es: De 5 × 4 = 20 a 5 + 4 = 9 ([[fachada]]).
+  en: From 5 × 4 = 20 to 5 + 4 = 9 ([[fachada|facade]]).

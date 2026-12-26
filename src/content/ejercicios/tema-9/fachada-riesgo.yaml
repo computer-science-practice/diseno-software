@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fachada
+enunciado:
+  es: ¿Cuál es el riesgo principal de una fachada?
+  en: What is the main risk of a facade?
+opciones:
+- texto:
+    es: Que las clases de detrás dejen de funcionar
+    en: That the classes behind stop working
+  porque:
+    es: No las cambia.
+    en: It does not change them.
+- texto:
+    es: Que haya que crear una por usuario
+    en: That one has to be created for each user
+  porque:
+    es: No depende de los usuarios.
+    en: It does not depend on users.
+- texto:
+    es: Que crezca hasta ser una clase dios
+    en: That it grows into a god class
+  correcta: true
+  porque:
+    es: Es fácil ir metiéndolo todo ahí.
+    en: It is easy to keep putting everything there.
+- texto:
+    es: Que no se pueda escribir en Java
+    en: That it cannot be written in Java
+  porque:
+    es: Es una clase normal.
+    en: It is a normal class.
+pistas:
+- es: ¿Qué pasa si cada mes se le añaden métodos?
+  en: What happens if methods are added to it every month?
+explicacion:
+  es: Mejor varias fachadas pequeñas ([[fachada]], [[clase-dios]]).
+  en: Several small facades are better ([[fachada|facade]], [[clase-dios|god class]]).

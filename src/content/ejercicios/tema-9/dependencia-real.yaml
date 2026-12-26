@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- representante
+enunciado:
+  es: En un representante virtual que crea él mismo el objeto real, ¿qué sabe el representante que no
+    sabe quien lo usa?
+  en: In a virtual proxy that creates the real object itself, what does the proxy know that whoever uses
+    it does not?
+opciones:
+- texto:
+    es: Quién va a llamarlo después
+    en: Who is going to call it next
+  porque:
+    es: No conoce a quien lo usa.
+    en: It does not know who uses it.
+- texto:
+    es: Los métodos de la interfaz
+    en: The methods of the interface
+  porque:
+    es: Los conocen los dos.
+    en: Both know them.
+- texto:
+    es: Cuántas interfaces hay en el programa
+    en: How many interfaces there are in the program
+  porque:
+    es: No le hace falta.
+    en: It does not need that.
+- texto:
+    es: El nombre de la clase real
+    en: The name of the real class
+  correcta: true
+  porque:
+    es: Tiene que hacer su `new`.
+    en: It has to do its `new`.
+pistas:
+- es: ¿Quién escribe `new`?
+  en: Who writes `new`?
+explicacion:
+  es: El que usa la interfaz sigue sin conocer clases concretas ([[representante]], [[new-y-acoplamiento]]).
+  en: Whoever uses the interface still knows no concrete classes ([[representante|proxy]], [[new-y-acoplamiento|new
+    and coupling]]).

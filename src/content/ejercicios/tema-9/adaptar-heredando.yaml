@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué inconveniente tiene escribir el adaptador con `extends` de la clase ajena?
+  en: What drawback does writing the adapter with `extends` from the other class have?
+opciones:
+- texto:
+    es: Hay que modificar la clase ajena
+    en: The other class has to be modified
+  porque:
+    es: Heredar no la cambia.
+    en: Inheriting does not change it.
+- texto:
+    es: Java no permite heredar de bibliotecas
+    en: Java does not allow inheriting from libraries
+  porque:
+    es: Sí, salvo que la clase sea `final`.
+    en: It does, unless the class is `final`.
+- texto:
+    es: Hereda también todos los métodos ajenos
+    en: It also inherits all the other class's methods
+  correcta: true
+  porque:
+    es: Y gasta la única superclase.
+    en: And it uses up the only superclass.
+- texto:
+    es: No puede cumplir ninguna interfaz
+    en: It cannot fulfil any interface
+  porque:
+    es: Se puede heredar y cumplir interfaces a la vez.
+    en: It is possible to inherit and fulfil interfaces at once.
+pistas:
+- es: ¿Qué verá quien use el adaptador?
+  en: What will whoever uses the adapter see?
+explicacion:
+  es: Con el objeto dentro, solo se ve la interfaz buscada ([[adaptador]], [[composicion-antes-que-herencia]]).
+  en: With the object inside, only the wanted interface is seen ([[adaptador|adapter]], [[composicion-antes-que-herencia|composition
+    over inheritance]]).

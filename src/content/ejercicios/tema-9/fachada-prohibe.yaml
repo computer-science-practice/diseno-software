@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fachada
+enunciado:
+  es: ¿Verdadero o falso? Si hay una fachada, el resto del programa ya no puede usar las clases de detrás.
+  en: True or false? If there is a facade, the rest of the program can no longer use the classes behind
+    it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Y si alguien necesita algo especial?
+  en: What if somebody needs something special?
+explicacion:
+  es: La [[fachada]] evita necesitarlas, pero no las prohíbe.
+  en: The [[fachada|facade]] avoids needing them, but does not forbid them.

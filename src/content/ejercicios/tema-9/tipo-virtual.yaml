@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Un objeto se hace pasar por una foto enorme y solo la carga cuando hay que dibujarla. ¿Qué tipo
+    de representante es?
+  en: An object pretends to be a huge photo and only loads it when it has to be drawn. Which type of proxy
+    is it?
+opciones:
+- texto:
+    es: Con memoria
+    en: Caching
+  porque:
+    es: No guarda respuestas a peticiones.
+    en: It does not keep answers to requests.
+- texto:
+    es: Remoto
+    en: Remote
+  porque:
+    es: No se dice que esté en otro ordenador.
+    en: Nothing says it is on another computer.
+- texto:
+    es: De protección
+    en: Protection
+  porque:
+    es: No comprueba permisos.
+    en: It does not check permissions.
+- texto:
+    es: Virtual
+    en: Virtual
+  correcta: true
+  porque:
+    es: Retrasa la creación.
+    en: It delays the creation.
+pistas:
+- es: ¿Cuándo se crea el objeto caro?
+  en: When is the expensive object created?
+explicacion:
+  es: Es la carga perezosa ([[tipos-de-representante]]).
+  en: It is lazy loading ([[tipos-de-representante|types of proxy]]).

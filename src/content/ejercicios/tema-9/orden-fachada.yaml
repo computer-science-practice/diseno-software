@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- fachada
+enunciado:
+  es: Se descubre que hay que encender el ventilador **antes** que la lámpara. Con una fachada `Escenario`,
+    usada desde ocho sitios, ¿cuántos sitios se cambian?
+  en: It turns out that the fan has to be turned on **before** the lamp. With a facade `Stage`, used from
+    eight places, how many places are changed?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: ¿Dónde está escrito el orden?
+  en: Where is the order written?
+explicacion:
+  es: Solo la fachada conoce el orden ([[fachada]]).
+  en: Only the facade knows the order ([[fachada|facade]]).

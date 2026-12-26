@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Peso {\n    int gramos();\n}\n\nclass BasculaKilos implements Peso {\n    private int\
+      \ kilos;\n\n    BasculaKilos(int kilos) {\n        this.kilos = kilos;\n    }\n\n    public int\
+      \ gramos() {\n        return kilos * 1000;\n    }\n}\n\nclass BasculaGramos implements Peso {\n\
+      \    private int lectura;\n\n    BasculaGramos(int lectura) {\n        this.lectura = lectura;\n\
+      \    }\n\n    public int gramos() {\n        return lectura;\n    }\n}\n\nint total = 0;\nfor (Peso\
+      \ p : List.of(new BasculaKilos(2), new BasculaGramos(250))) {\n    total += p.gramos();\n}\nSystem.out.println(total);\n"
+    en: "interface Weight {\n    int grams();\n}\n\nclass KiloScale implements Weight {\n    private int\
+      \ kilos;\n\n    KiloScale(int kilos) {\n        this.kilos = kilos;\n    }\n\n    public int grams()\
+      \ {\n        return kilos * 1000;\n    }\n}\n\nclass GramScale implements Weight {\n    private\
+      \ int reading;\n\n    GramScale(int reading) {\n        this.reading = reading;\n    }\n\n    public\
+      \ int grams() {\n        return reading;\n    }\n}\n\nint total = 0;\nfor (Weight p : List.of(new\
+      \ KiloScale(2), new GramScale(250))) {\n    total += p.grams();\n}\nSystem.out.println(total);"
+respuestas:
+  es:
+  - '2250'
+  en:
+  - '2250'
+pistas:
+- es: Pasa todo a gramos.
+  en: Turn everything into grams.
+explicacion:
+  es: '2000 + 250 = 2250: el bucle no sabe de unidades ([[adaptador]]).'
+  en: '2000 + 250 = 2250: the loop knows nothing about units ([[adaptador|adapter]]).'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fachada
+enunciado:
+  es: ¿En qué se diferencia una fachada de un controlador de fachada?
+  en: How does a facade differ from a facade controller?
+opciones:
+- texto:
+    es: 'En nada: son dos nombres de lo mismo'
+    en: 'In nothing: they are two names for the same thing'
+  porque:
+    es: Se parecen, pero el motivo es otro.
+    en: They are alike, but the reason is another.
+- texto:
+    es: El controlador recibe lo que pide el usuario
+    en: The controller receives what the user asks for
+  correcta: true
+  porque:
+    es: La fachada simplifica un conjunto para otro código.
+    en: The facade simplifies a set for other code.
+- texto:
+    es: El controlador tiene un solo método
+    en: The controller has a single method
+  porque:
+    es: Puede tener varios.
+    en: It may have several.
+- texto:
+    es: La fachada no puede llamar a otras clases
+    en: The facade cannot call other classes
+  porque:
+    es: Es justo lo que hace.
+    en: That is exactly what it does.
+pistas:
+- es: ¿Quién llama a cada uno?
+  en: Who calls each one?
+explicacion:
+  es: Se parecen en que dan una entrada única ([[fachada]], [[controlador]]).
+  en: They are alike in that they give a single entrance ([[fachada|facade]], [[controlador|controller]]).

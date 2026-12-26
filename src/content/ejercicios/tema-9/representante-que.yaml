@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representante
+enunciado:
+  es: ¿Qué interfaz tiene un representante?
+  en: Which interface does a proxy have?
+opciones:
+- texto:
+    es: La misma que el objeto real
+    en: The same as the real object
+  correcta: true
+  porque:
+    es: Por eso puede ocupar su lugar.
+    en: That is why it can take its place.
+- texto:
+    es: Otra distinta, que espera el programa
+    en: A different one, which the program expects
+  porque:
+    es: Eso es un adaptador.
+    en: That is an adapter.
+- texto:
+    es: Una más sencilla que la del objeto real
+    en: A simpler one than that of the real object
+  porque:
+    es: Eso es más propio de una fachada.
+    en: That is more typical of a facade.
+- texto:
+    es: 'Ninguna: es una clase sin métodos'
+    en: 'None: it is a class without methods'
+  porque:
+    es: Tiene que recibir las llamadas.
+    en: It has to receive the calls.
+pistas:
+- es: Quien lo usa no nota la diferencia.
+  en: Whoever uses it does not notice the difference.
+explicacion:
+  es: El [[representante]] se pone en el sitio del real.
+  en: The [[representante|proxy]] takes the place of the real one.

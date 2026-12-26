@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Caja {\n    int abrir(String quien);\n}\n\nclass CajaReal implements Caja {\n    public\
+      \ int abrir(String quien) {\n        return 340;\n    }\n}\n\nclass CajaProtegida implements Caja\
+      \ {\n    private Caja real = new CajaReal();\n    private int intentos = 0;\n\n    public int abrir(String\
+      \ quien) {\n        if (!quien.equals(\"Eva\")) {\n            intentos++;\n            return -intentos;\n\
+      \        }\n        return real.abrir(quien);\n    }\n}\n\nCaja caja = new CajaProtegida();\nSystem.out.println(caja.abrir(\"\
+      Leo\"));\nSystem.out.println(caja.abrir(\"Eva\"));\nSystem.out.println(caja.abrir(\"Leo\"));\n"
+    en: "interface Till {\n    int open(String who);\n}\n\nclass RealTill implements Till {\n    public\
+      \ int open(String who) {\n        return 340;\n    }\n}\n\nclass ProtectedTill implements Till {\n\
+      \    private Till real = new RealTill();\n    private int attempts = 0;\n\n    public int open(String\
+      \ who) {\n        if (!who.equals(\"Eve\")) {\n            attempts++;\n            return -attempts;\n\
+      \        }\n        return real.open(who);\n    }\n}\n\nTill till = new ProtectedTill();\nSystem.out.println(till.open(\"\
+      Leo\"));\nSystem.out.println(till.open(\"Eve\"));\nSystem.out.println(till.open(\"Leo\"));"
+opciones:
+- texto:
+    es: '`340 / 340 / 340`'
+    en: '`340 / 340 / 340`'
+  porque:
+    es: El representante para dos de las tres.
+    en: The proxy stops two of the three.
+- texto:
+    es: '`-1 / 340 / -2`'
+    en: '`-1 / 340 / -2`'
+  correcta: true
+  porque:
+    es: Solo los rechazos suman intentos.
+    en: Only rejections add attempts.
+- texto:
+    es: '`-1 / 340 / -3`'
+    en: '`-1 / 340 / -3`'
+  porque:
+    es: La llamada buena no suma.
+    en: The good call does not add.
+- texto:
+    es: '`-1 / 340 / -1`'
+    en: '`-1 / 340 / -1`'
+  porque:
+    es: El contador se conserva entre llamadas.
+    en: The counter is kept between calls.
+pistas:
+- es: El objeto `caja` recuerda los intentos.
+  en: The object `till` remembers the attempts.
+explicacion:
+  es: Es un representante de protección ([[tipos-de-representante]]).
+  en: It is a protection proxy ([[tipos-de-representante|types of proxy]]).

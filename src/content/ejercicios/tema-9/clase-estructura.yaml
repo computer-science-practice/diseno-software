@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adaptador
+- fachada
+- representante
+enunciado:
+  es: ¿De qué clase son el adaptador, la fachada y el representante?
+  en: Which kind are the adapter, the facade and the proxy?
+opciones:
+- texto:
+    es: De creación
+    en: Creational
+  porque:
+    es: No deciden quién hace los `new`.
+    en: They do not decide who does the `new` calls.
+- texto:
+    es: De análisis
+    en: Analysis
+  porque:
+    es: No salen del dominio.
+    en: They do not come from the domain.
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  porque:
+    es: No reparten un trabajo entre objetos.
+    en: They do not share out a job among objects.
+- texto:
+    es: De estructura
+    en: Structural
+  correcta: true
+  porque:
+    es: Tratan de cómo se unen las piezas.
+    en: They are about how pieces are joined.
+pistas:
+- es: ¿Crean, unen o reparten trabajo?
+  en: Do they create, join or share out work?
+explicacion:
+  es: Los tres unen piezas ([[clases-de-patrones-de-diseno]]).
+  en: All three join pieces ([[clases-de-patrones-de-diseno|kinds of patterns]]).

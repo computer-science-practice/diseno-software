@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-representante
+enunciado:
+  es: Un representante con memoria guarda para siempre las plazas libres de cada curso. ¿Qué pasa?
+  en: A caching proxy keeps the free places of each course for ever. What happens?
+opciones:
+- texto:
+    es: El curso admite más gente de la que cabe
+    en: The course accepts more people than fit
+  porque:
+    es: Depende de quien matricula, no de la copia.
+    en: It depends on whoever enrols, not on the copy.
+- texto:
+    es: 'Nada: la memoria siempre está al día'
+    en: 'Nothing: the cache is always up to date'
+  porque:
+    es: Guarda lo que hubo en su momento.
+    en: It keeps what there was at the time.
+- texto:
+    es: Enseña plazas que ya se han ocupado
+    en: It shows places that have already been taken
+  correcta: true
+  porque:
+    es: El dato cambia, y la copia no.
+    en: The data changes, and the copy does not.
+- texto:
+    es: Las plazas reales dejan de actualizarse
+    en: The real places stop being updated
+  porque:
+    es: El objeto real sigue bien.
+    en: The real object is still fine.
+pistas:
+- es: ¿Cambia el dato con el tiempo?
+  en: Does the data change over time?
+explicacion:
+  es: Hay que tirar la copia cuando el dato cambia o caduca ([[tipos-de-representante]]).
+  en: The copy has to be thrown away when the data changes or expires ([[tipos-de-representante|types
+    of proxy]]).

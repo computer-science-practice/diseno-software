@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: 'Una clase se llama `FachadaBanco`: cumple `Pago`, tiene dentro un `BancoSur` y traduce euros a
+    céntimos. ¿Qué es en realidad?'
+  en: 'A class is called `BankFacade`: it fulfils `Payment`, has a `SouthBank` inside and translates euros
+    into cents. What is it really?'
+opciones:
+- texto:
+    es: Una fábrica abstracta
+    en: An abstract factory
+  porque:
+    es: No crea familias.
+    en: It does not create families.
+- texto:
+    es: Un representante
+    en: A proxy
+  porque:
+    es: '`BancoSur` no cumple `Pago`.'
+    en: '`SouthBank` does not fulfil `Payment`.'
+- texto:
+    es: Un adaptador
+    en: An adapter
+  correcta: true
+  porque:
+    es: Hace encajar una clase en la interfaz que se espera.
+    en: It makes a class fit the expected interface.
+- texto:
+    es: Una fachada
+    en: A facade
+  porque:
+    es: No simplifica un conjunto.
+    en: It does not simplify a set.
+pistas:
+- es: Mira lo que hace, no cómo se llama.
+  en: Look at what it does, not at what it is called.
+explicacion:
+  es: Lo que manda es el problema que resuelve ([[distinguir-envoltorios]]).
+  en: What counts is the problem it solves ([[distinguir-envoltorios|telling them apart]]).

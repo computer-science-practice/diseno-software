@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- representante
+enunciado:
+  es: '`FotoPerezosa` no cumple la interfaz `Foto`: tiene un método `cargarYDibujar`. ¿Qué se pierde?'
+  en: '`LazyPhoto` does not fulfil the interface `Photo`: it has a method `loadAndDraw`. What is lost?'
+opciones:
+- texto:
+    es: Que se pueda crear con `new`
+    en: That it can be created with `new`
+  porque:
+    es: Es una clase normal.
+    en: It is a normal class.
+- texto:
+    es: Que pueda ocupar el lugar de la foto real
+    en: That it can take the place of the real photo
+  correcta: true
+  porque:
+    es: Quien la usa tendría que cambiar.
+    en: Whoever uses it would have to change.
+- texto:
+    es: Que la foto se cargue tarde
+    en: That the photo is loaded late
+  porque:
+    es: Eso aún puede hacerlo.
+    en: It can still do that.
+- texto:
+    es: Que la foto real siga funcionando
+    en: That the real photo keeps working
+  porque:
+    es: No la cambia.
+    en: It does not change it.
+pistas:
+- es: ¿Por qué es importante la misma interfaz?
+  en: Why does the same interface matter?
+explicacion:
+  es: Sin la misma interfaz no es un [[representante]].
+  en: Without the same interface it is not a [[representante|proxy]].

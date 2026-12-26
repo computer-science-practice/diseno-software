@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- adaptador
+enunciado:
+  es: '`Pedido` cobra con la interfaz `Pago`, y hay un adaptador para el banco. ¿Cómo se prueba `Pedido`
+    sin cobrar de verdad?'
+  en: '`Order` charges with the interface `Payment`, and there is an adapter for the bank. How is `Order`
+    tested without really charging?'
+opciones:
+- texto:
+    es: Cambiando el código de la clase del banco
+    en: By changing the code of the bank's class
+  porque:
+    es: Es ajena.
+    en: It is not ours.
+- texto:
+    es: Borrando el adaptador mientras se prueba
+    en: By deleting the adapter while testing
+  porque:
+    es: '`Pedido` necesita un `Pago`.'
+    en: '`Order` needs a `Payment`.'
+- texto:
+    es: 'No se puede: hay que cobrar y devolver'
+    en: 'It is not possible: charge and refund'
+  porque:
+    es: La interfaz lo evita.
+    en: The interface avoids it.
+- texto:
+    es: Con otra clase que cumpla `Pago` y no llame a nadie
+    en: With another class that fulfils `Payment` and calls nobody
+  correcta: true
+  porque:
+    es: A `Pedido` le da igual cuál recibe.
+    en: '`Order` does not mind which one it receives.'
+pistas:
+- es: ¿De qué depende `Pedido`?
+  en: What does `Order` depend on?
+explicacion:
+  es: Depende de la interfaz, no del banco ([[adaptador]], [[inversion-de-dependencias]]).
+  en: It depends on the interface, not on the bank ([[adaptador|adapter]], [[inversion-de-dependencias|dependency
+    inversion]]).

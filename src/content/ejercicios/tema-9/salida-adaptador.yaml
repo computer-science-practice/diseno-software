@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- adaptador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Termometro {\n    int grados();\n}\n\nclass SensorViejo {\n    int decimas() {\n  \
+      \      return 215;\n    }\n}\n\nclass SensorAdaptado implements Termometro {\n    private SensorViejo\
+      \ sensor = new SensorViejo();\n\n    public int grados() {\n        return sensor.decimas() / 10;\n\
+      \    }\n}\n\nTermometro t = new SensorAdaptado();\nSystem.out.println(t.grados());\n"
+    en: "interface Thermometer {\n    int degrees();\n}\n\nclass OldSensor {\n    int tenths() {\n   \
+      \     return 215;\n    }\n}\n\nclass AdaptedSensor implements Thermometer {\n    private OldSensor\
+      \ sensor = new OldSensor();\n\n    public int degrees() {\n        return sensor.tenths() / 10;\n\
+      \    }\n}\n\nThermometer t = new AdaptedSensor();\nSystem.out.println(t.degrees());"
+respuestas:
+  es:
+  - '21'
+  en:
+  - '21'
+pistas:
+- es: Es una división entre enteros.
+  en: It is a division between integers.
+explicacion:
+  es: 'El [[adaptador]] pasa décimas a grados: 215 / 10 = 21.'
+  en: 'The [[adaptador|adapter]] turns tenths into degrees: 215 / 10 = 21.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- distinguir-envoltorios
+enunciado:
+  es: ¿En qué se fija uno para distinguir adaptador, fachada y representante?
+  en: What do we look at to tell adapter, facade and proxy apart?
+opciones:
+- texto:
+    es: En lo que hacen con la interfaz
+    en: At what they do with the interface
+  correcta: true
+  porque:
+    es: La cambian, la simplifican o la conservan.
+    en: They change it, simplify it or keep it.
+- texto:
+    es: En cuántos atributos tienen
+    en: At how many attributes they have
+  porque:
+    es: No dice nada del motivo.
+    en: It says nothing about the reason.
+- texto:
+    es: En si usan `extends` o `new`
+    en: At whether they use `extends` or `new`
+  porque:
+    es: Son detalles del lenguaje.
+    en: They are details of the language.
+- texto:
+    es: En el nombre que les puso el autor
+    en: At the name the author gave them
+  porque:
+    es: Puede estar mal puesto.
+    en: It may be wrong.
+pistas:
+- es: Los dibujos se parecen mucho.
+  en: The drawings are very much alike.
+explicacion:
+  es: Otra, una nueva más sencilla o la misma ([[distinguir-envoltorios]]).
+  en: Another one, a new simpler one or the same one ([[distinguir-envoltorios|telling them apart]]).
