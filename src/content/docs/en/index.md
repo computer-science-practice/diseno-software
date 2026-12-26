@@ -29,6 +29,16 @@ Spanish. The content may also vary: compare it with the syllabus of your own cou
 - **Concepts**: one card per principle, pattern or idea. Linked terms in the text open a small window
   with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **[Exercises](ejercicios/)**: 60 per topic (40 in the last one), easy, intermediate and hard, with hints and instant
+  checking. Almost all of them start from a case, a diagram or a program. Each topic also has an exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
+  choose, without knowing which topic each one comes from.
+- **[Projects](proyectos/)**: two programs that work but are badly designed, to redesign with their tests at hand.
+- **[Resources](recursos/)**: open books, videos and free tools.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
 
 Each topic builds on the previous ones, so it is best to follow the order.
 
