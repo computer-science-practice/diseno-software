@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Turno {\n    int elegir(List<Integer> cola);\n}\n\nclass PorLlegada implements Turno\
+      \ {\n    public int elegir(List<Integer> cola) {\n        return cola.get(0);\n    }\n}\n\nclass\
+      \ PorTamano implements Turno {\n    public int elegir(List<Integer> cola) {\n        int menor =\
+      \ cola.get(0);\n        for (int trabajo : cola) {\n            menor = Math.min(menor, trabajo);\n\
+      \        }\n        return menor;\n    }\n}\n\nclass Impresora {\n    private List<Integer> cola\
+      \ = new ArrayList<>(List.of(7, 3, 9, 1));\n    private Turno turno = new PorLlegada();\n\n    void\
+      \ cambiar(Turno turno) {\n        this.turno = turno;\n    }\n\n    int imprimir() {\n        Integer\
+      \ trabajo = turno.elegir(cola);\n        cola.remove(trabajo);\n        return trabajo;\n    }\n\
+      }\n\nImpresora impresora = new Impresora();\nSystem.out.print(impresora.imprimir() + \" \");\nimpresora.cambiar(new\
+      \ PorTamano());\nSystem.out.print(impresora.imprimir() + \" \");\nSystem.out.print(impresora.imprimir()\
+      \ + \" \");\nimpresora.cambiar(new PorLlegada());\nSystem.out.print(impresora.imprimir());\n"
+    en: "interface Shift {\n    int choose(List<Integer> queue);\n}\n\nclass ByArrival implements Shift\
+      \ {\n    public int choose(List<Integer> queue) {\n        return queue.get(0);\n    }\n}\n\nclass\
+      \ BySize implements Shift {\n    public int choose(List<Integer> queue) {\n        int smallest\
+      \ = queue.get(0);\n        for (int job : queue) {\n            smallest = Math.min(smallest, job);\n\
+      \        }\n        return smallest;\n    }\n}\n\nclass Printer {\n    private List<Integer> queue\
+      \ = new ArrayList<>(List.of(7, 3, 9, 1));\n    private Shift shift = new ByArrival();\n\n    void\
+      \ change(Shift shift) {\n        this.shift = shift;\n    }\n\n    int print() {\n        Integer\
+      \ job = shift.choose(queue);\n        queue.remove(job);\n        return job;\n    }\n}\n\nPrinter\
+      \ printer = new Printer();\nSystem.out.print(printer.print() + \" \");\nprinter.change(new BySize());\n\
+      System.out.print(printer.print() + \" \");\nSystem.out.print(printer.print() + \" \");\nprinter.change(new\
+      \ ByArrival());\nSystem.out.print(printer.print());"
+opciones:
+- texto:
+    es: '`7 1 3 9`'
+    en: '`7 1 3 9`'
+  correcta: true
+  porque:
+    es: El primero, los dos menores y el que queda.
+    en: The first one, the two smallest and the one left.
+- texto:
+    es: '`7 1 9 3`'
+    en: '`7 1 9 3`'
+  porque:
+    es: El tercero todavía sale por tamaño.
+    en: The third one still goes out by size.
+- texto:
+    es: '`1 3 7 9`'
+    en: '`1 3 7 9`'
+  porque:
+    es: El primero sale por orden de llegada.
+    en: The first one goes out by order of arrival.
+- texto:
+    es: '`7 3 9 1`'
+    en: '`7 3 9 1`'
+  porque:
+    es: La estrategia cambia tras el primero.
+    en: The strategy changes after the first one.
+pistas:
+- es: Lleva la cola en un papel.
+  en: Keep the queue on paper.
+explicacion:
+  es: La cola es la misma; cambia cómo se elige ([[estrategia]]).
+  en: The queue is the same; the way of choosing changes ([[estrategia|strategy]]).

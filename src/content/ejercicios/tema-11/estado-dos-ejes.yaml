@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: Un reproductor puede estar parado, sonando o en pausa, y además con sonido o en silencio. ¿Cómo
+    se organizan los estados?
+  en: A player may be stopped, playing or paused, and also with sound or muted. How are the states organised?
+opciones:
+- texto:
+    es: 'Dos estados: con sonido y en silencio'
+    en: 'Two states: with sound and muted'
+  porque:
+    es: Lo que cambia los botones es el otro.
+    en: What changes the buttons is the other one.
+- texto:
+    es: Cinco estados, uno por palabra del enunciado
+    en: Five states, one for each word in the statement
+  porque:
+    es: Solo puede estar en uno a la vez.
+    en: It can only be in one at a time.
+- texto:
+    es: 'Seis estados: cada combinación con su clase'
+    en: 'Six states: each combination with its class'
+  porque:
+    es: Se repetiría casi todo.
+    en: Almost everything would be repeated.
+- texto:
+    es: Tres estados, y el silencio aparte con un `boolean`
+    en: Three states, and muting separately with a `boolean`
+  correcta: true
+  porque:
+    es: Son dos cosas independientes.
+    en: They are two independent things.
+pistas:
+- es: ¿Depende una cosa de la otra?
+  en: Does one thing depend on the other?
+explicacion:
+  es: Mezclar cosas independientes multiplica los estados ([[patron-estado]]).
+  en: Mixing independent things multiplies the states ([[patron-estado|state]]).

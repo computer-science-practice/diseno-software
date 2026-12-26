@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-estado
+enunciado:
+  es: Con el patrón estado, se añade "Bloqueada" a una cuenta. Solo se llega a él desde "Activa". ¿Qué
+    se toca?
+  en: With the state pattern, "Blocked" is added to an account. It is only reached from "Active". What
+    is touched?
+opciones:
+- texto:
+    es: Solo el contexto, con un `if` más
+    en: Only the context, with one more `if`
+  porque:
+    es: El contexto no pregunta.
+    en: The context does not ask.
+- texto:
+    es: Todas las clases de estado y el contexto
+    en: All the state classes and the context
+  porque:
+    es: Solo cambia desde donde se llega.
+    en: Only the one it is reached from changes.
+- texto:
+    es: 'Nada: basta con la clase nueva'
+    en: 'Nothing: the new class is enough'
+  porque:
+    es: Nadie llegaría nunca a ella.
+    en: Nobody would ever reach it.
+- texto:
+    es: Una clase nueva y la clase `Activa`
+    en: A new class and the class `Active`
+  correcta: true
+  porque:
+    es: '`Activa` tiene que saber que existe.'
+    en: '`Active` has to know that it exists.'
+pistas:
+- es: ¿Quién devuelve el estado nuevo?
+  en: Who returns the new state?
+explicacion:
+  es: Si los estados se conocen, cambia el que lleva al nuevo ([[patron-estado]], [[quien-cambia-de-estado]]).
+  en: If states know one another, the one leading to the new one changes ([[patron-estado|state]], [[quien-cambia-de-estado|who
+    changes the state]]).

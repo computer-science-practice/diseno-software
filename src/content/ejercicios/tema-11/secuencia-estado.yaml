@@ -1,0 +1,72 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: Según el diagrama, ¿qué contesta `p` a la segunda llamada?
+  en: According to the diagram, what does `p` answer to the second call?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      c: :Cajero|:Cashier
+      p: :Puerta|:Door
+      x: :Cerrada|:Closed
+      y: :Abierta|:Open
+    mensajes:
+    - de: c
+      a: p
+      texto: empujar()|push()
+    - de: p
+      a: x
+      texto: empujar()|push()
+    - de: x
+      a: y
+      texto: crear|create
+      tipo: crear
+    - de: x
+      a: p
+      texto: y|y
+      tipo: respuesta
+    - de: c
+      a: p
+      texto: empujar()|push()
+    - de: p
+      a: y
+      texto: empujar()|push()
+    - de: y
+      a: p
+      texto: y|y
+      tipo: respuesta
+opciones:
+- texto:
+    es: La pasa a `y`, que se queda como está
+    en: It passes it to `y`, which stays as it is
+  correcta: true
+  porque:
+    es: '`Abierta` se devuelve a sí misma.'
+    en: '`Open` returns itself.'
+- texto:
+    es: La pasa a `x`, que crea otra puerta abierta
+    en: It passes it to `x`, which creates another open door
+  porque:
+    es: Tras la primera, el estado ya es `y`.
+    en: After the first one, the state is already `y`.
+- texto:
+    es: No la pasa a nadie, porque ya está abierta
+    en: It passes it to nobody, because it is already open
+  porque:
+    es: 'El contexto no pregunta: siempre la pasa.'
+    en: 'The context does not ask: it always passes it.'
+- texto:
+    es: Vuelve al estado cerrado, porque se empuja
+    en: It goes back to the closed state, because it is pushed
+  porque:
+    es: Contesta `y`.
+    en: It answers `y`.
+pistas:
+- es: ¿Qué estado guarda `p` después de la primera?
+  en: Which state does `p` keep after the first one?
+explicacion:
+  es: El contexto llama a un objeto distinto con el mismo código ([[patron-estado]]).
+  en: The context calls a different object with the same code ([[patron-estado|state]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia
+enunciado:
+  es: Una estrategia necesita 7 datos del contexto. ¿Qué es más sensato?
+  en: A strategy needs 7 pieces of data from the context. What is most sensible?
+opciones:
+- texto:
+    es: Pasarle el contexto entero y hacer públicos sus atributos
+    en: Passing it the whole context and making its attributes public
+  porque:
+    es: Rompe la ocultación.
+    en: It breaks hiding.
+- texto:
+    es: Hacer que la estrategia herede de la clase del contexto
+    en: Making the strategy inherit from the context's class
+  porque:
+    es: Una tarifa no es una taquilla.
+    en: A rate is not a box office.
+- texto:
+    es: Pasarle un objeto con lo que necesita, no el contexto entero
+    en: Passing it an object with what it needs, not the whole context
+  correcta: true
+  porque:
+    es: Así vale para otros contextos.
+    en: That way it works for other contexts.
+- texto:
+    es: Guardar los 7 datos en atributos `static` del contexto
+    en: Keeping the 7 pieces of data in `static` attributes of the context
+  porque:
+    es: Serían variables globales.
+    en: They would be global variables.
+pistas:
+- es: ¿Qué tiene que conocer la estrategia para trabajar?
+  en: What does the strategy need to know in order to work?
+explicacion:
+  es: Cuanto menos sepa, más se puede reutilizar ([[estrategia]], [[acoplamiento]]).
+  en: The less it knows, the more it can be reused ([[estrategia|strategy]], [[acoplamiento|coupling]]).

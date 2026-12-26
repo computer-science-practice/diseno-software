@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: En `Juego.empezar()` se llama a `crearRival()`, que cada subclase escribe. ¿Qué patrones hay?
+  en: '`Game.start()` calls `createOpponent()`, which each subclass writes. Which patterns are there?'
+opciones:
+- texto:
+    es: '`empezar` es un método plantilla y `crearRival`, un método factoría'
+    en: '`start` is a template method and `createOpponent`, a factory method'
+  correcta: true
+  porque:
+    es: Uno de los pasos crea un objeto.
+    en: One of the steps creates an object.
+- texto:
+    es: 'Ninguno: solo hay herencia, y eso no es un patrón de diseño'
+    en: 'None: there is only inheritance, and that is not a design pattern'
+  porque:
+    es: Hay un problema típico resuelto.
+    en: There is a typical problem solved.
+- texto:
+    es: '`empezar` es una estrategia y `crearRival`, un estado de la partida'
+    en: '`start` is a strategy and `createOpponent`, a state of the game'
+  porque:
+    es: No hay objetos que se cambien.
+    en: There are no objects being swapped.
+- texto:
+    es: '`empezar` es una fachada y `crearRival`, un decorador del rival'
+    en: '`start` is a facade and `createOpponent`, a decorator of the opponent'
+  porque:
+    es: Nadie envuelve a nadie.
+    en: Nobody wraps anybody.
+pistas:
+- es: ¿Qué hace cada método?
+  en: What does each method do?
+explicacion:
+  es: El método factoría suele ser un paso de una plantilla ([[metodo-plantilla]], [[metodo-factoria]]).
+  en: The factory method is usually a step in a template ([[metodo-plantilla|template method]], [[metodo-factoria|factory
+    method]]).

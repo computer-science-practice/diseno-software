@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-con-lambda
+enunciado:
+  es: ¿Qué estrategia **no** conviene escribir como lambda?
+  en: Which strategy is **not** worth writing as a lambda?
+opciones:
+- texto:
+    es: Una de treinta líneas que se usa en cuatro sitios
+    en: One with thirty lines used in four places
+  correcta: true
+  porque:
+    es: Mejor una clase con nombre.
+    en: A class with a name is better.
+- texto:
+    es: Una que suma dos euros al precio que recibe
+    en: One that adds two euros to the price it receives
+  porque:
+    es: Es corta.
+    en: It is short.
+- texto:
+    es: Una que compara dos personas por su edad
+    en: One that compares two people by age
+  porque:
+    es: Es corta.
+    en: It is short.
+- texto:
+    es: Una que dice si un número es mayor que cero
+    en: One that says whether a number is greater than zero
+  porque:
+    es: Es corta.
+    en: It is short.
+pistas:
+- es: ¿Cuál se repetiría o costaría leer?
+  en: Which one would be repeated or hard to read?
+explicacion:
+  es: La lambda es para cuentas cortas y de un solo uso ([[estrategia-con-lambda]]).
+  en: The lambda is for short, single-use calculations ([[estrategia-con-lambda|strategy with a lambda]]).

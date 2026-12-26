@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia
+enunciado:
+  es: Dentro de una estrategia se lee `if (contexto instanceof TiendaOnline)`. ¿Qué indica?
+  en: Inside a strategy we read `if (context instanceof OnlineShop)`. What does it show?
+opciones:
+- texto:
+    es: Que la estrategia sabe demasiado de quien la usa
+    en: That the strategy knows too much about its user
+  correcta: true
+  porque:
+    es: Tendría que valer para cualquiera.
+    en: It should work for anybody.
+- texto:
+    es: Que falta un estado para la tienda
+    en: That a state for the shop is missing
+  porque:
+    es: La tienda no cambia de momento.
+    en: The shop does not change over time.
+- texto:
+    es: Que la estrategia tendría que ser una lambda
+    en: That the strategy should be a lambda
+  porque:
+    es: No arregla la pregunta.
+    en: That does not fix the question.
+- texto:
+    es: 'Que está bien: así se adapta a cada tienda'
+    en: 'That it is fine: that way it adapts to each shop'
+  porque:
+    es: Crecerá con cada tienda nueva.
+    en: It will grow with each new shop.
+pistas:
+- es: ¿Qué pasa si aparece otra tienda?
+  en: What happens if another shop appears?
+explicacion:
+  es: Mejor otra estrategia, o pasarle el dato que necesita ([[estrategia]]).
+  en: Another strategy is better, or passing it the data it needs ([[estrategia|strategy]]).

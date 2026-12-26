@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Luz {\n    Luz siguiente();\n\n    String color();\n}\n\nclass Verde implements Luz\
+      \ {\n    public Luz siguiente() {\n        return new Ambar();\n    }\n\n    public String color()\
+      \ {\n        return \"V\";\n    }\n}\n\nclass Ambar implements Luz {\n    public Luz siguiente()\
+      \ {\n        return new Roja();\n    }\n\n    public String color() {\n        return \"A\";\n \
+      \   }\n}\n\nclass Roja implements Luz {\n    public Luz siguiente() {\n        return new Verde();\n\
+      \    }\n\n    public String color() {\n        return \"R\";\n    }\n}\n\nLuz luz = new Roja();\n\
+      for (int i = 0; i < 5; i++) {\n    System.out.print(luz.color());\n    luz = luz.siguiente();\n\
+      }\n"
+    en: "interface Light {\n    Light next();\n\n    String colour();\n}\n\nclass Green implements Light\
+      \ {\n    public Light next() {\n        return new Amber();\n    }\n\n    public String colour()\
+      \ {\n        return \"G\";\n    }\n}\n\nclass Amber implements Light {\n    public Light next()\
+      \ {\n        return new Red();\n    }\n\n    public String colour() {\n        return \"A\";\n \
+      \   }\n}\n\nclass Red implements Light {\n    public Light next() {\n        return new Green();\n\
+      \    }\n\n    public String colour() {\n        return \"R\";\n    }\n}\n\nLight light = new Red();\n\
+      for (int i = 0; i < 5; i++) {\n    System.out.print(light.colour());\n    light = light.next();\n\
+      }"
+opciones:
+- texto:
+    es: '`VARVA`'
+    en: '`GARGA`'
+  porque:
+    es: Se empieza en roja.
+    en: It starts at red.
+- texto:
+    es: '`RVARV`'
+    en: '`RGARG`'
+  correcta: true
+  porque:
+    es: Roja, verde, ámbar y vuelta a empezar.
+    en: Red, green, amber and start again.
+- texto:
+    es: '`RRRRR`'
+    en: '`RRRRR`'
+  porque:
+    es: El estado nuevo se guarda en `luz`.
+    en: The new state is kept in `light`.
+- texto:
+    es: '`RAVRA`'
+    en: '`RAGRA`'
+  porque:
+    es: De roja se pasa a verde.
+    en: Red goes to green.
+pistas:
+- es: Se escribe antes de cambiar.
+  en: It is printed before changing.
+explicacion:
+  es: Cada estado sabe cuál es el siguiente ([[patron-estado]]).
+  en: Each state knows which comes next ([[patron-estado|state]]).

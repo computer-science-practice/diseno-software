@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia
+enunciado:
+  es: '`Taquilla` tiene un atributo `tarifa` sin valor inicial, y alguien cobra antes de elegir tarifa.
+    ¿Qué pasa y cómo se evita?'
+  en: '`BoxOffice` has an attribute `rate` without an initial value, and somebody charges before choosing
+    a rate. What happens and how is it avoided?'
+opciones:
+- texto:
+    es: Cobra con la última; se borra después de cada venta
+    en: It charges with the last one; it is deleted after each sale
+  porque:
+    es: Todavía no hay ninguna.
+    en: There is none yet.
+- texto:
+    es: Lanza `NullPointerException`; se pide en el constructor
+    en: It throws `NullPointerException`; it is asked for in the constructor
+  correcta: true
+  porque:
+    es: También vale una tarifa por defecto.
+    en: A default rate is also fine.
+- texto:
+    es: No compila; se quita la palabra `private` del atributo
+    en: It does not compile; the word `private` is removed from the attribute
+  porque:
+    es: 'Compila: el atributo vale `null`.'
+    en: 'It compiles: the attribute is `null`.'
+- texto:
+    es: Cobra cero; se pone un `if` en la interfaz `Tarifa`
+    en: It charges zero; an `if` is put in the interface `Rate`
+  porque:
+    es: No hay objeto al que llamar.
+    en: There is no object to call.
+pistas:
+- es: ¿Cuánto vale un atributo de tipo objeto si no se le da valor?
+  en: What is the value of an object attribute when none is given?
+explicacion:
+  es: El contexto siempre necesita una estrategia ([[estrategia]]).
+  en: The context always needs a strategy ([[estrategia|strategy]]).

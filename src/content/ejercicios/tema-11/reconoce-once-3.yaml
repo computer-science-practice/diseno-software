@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: '"Todos los trámites comprueban los datos, calculan la tasa y guardan el resultado, en ese orden.
+    Solo el cálculo es distinto en cada clase de trámite." ¿Qué patrón encaja mejor, si un trámite no
+    cambia nunca de clase?'
+  en: '"All procedures check the data, work out the fee and save the result, in that order. Only the calculation
+    differs in each kind of procedure." Which pattern fits best, if a procedure never changes its kind?'
+opciones:
+- texto:
+    es: Instancia única
+    en: Singleton
+  porque:
+    es: No se limita el número.
+    en: The number is not limited.
+- texto:
+    es: Estado
+    en: State
+  porque:
+    es: No cambia con el tiempo.
+    en: It does not change over time.
+- texto:
+    es: Método plantilla
+    en: Template method
+  correcta: true
+  porque:
+    es: Orden fijo y un paso que cambia.
+    en: Fixed order and one step that changes.
+- texto:
+    es: Adaptador
+    en: Adapter
+  porque:
+    es: No hay interfaces que no encajen.
+    en: There are no interfaces that do not fit.
+pistas:
+- es: ¿Qué es igual y qué cambia?
+  en: What is the same and what changes?
+explicacion:
+  es: El cálculo es el paso abstracto ([[metodo-plantilla]]).
+  en: The calculation is the abstract step ([[metodo-plantilla|template method]]).

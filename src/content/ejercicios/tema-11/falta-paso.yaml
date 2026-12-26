@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Qué pasa con este código?
+  en: What happens with this code?
+figura:
+  java:
+    es: "abstract class Pagina {\n    final String ver() {\n        return cabecera() + texto();\n   \
+      \ }\n\n    protected String cabecera() {\n        return \"* \";\n    }\n\n    protected abstract\
+      \ String texto();\n}\n\nclass Portada extends Pagina {\n    protected String cabecera() {\n    \
+      \    return \"# \";\n    }\n}\n\nSystem.out.println(new Portada().ver());\n"
+    en: "abstract class Page {\n    final String watch() {\n        return header() + text();\n    }\n\
+      \n    protected String header() {\n        return \"* \";\n    }\n\n    protected abstract String\
+      \ text();\n}\n\nclass Cover extends Page {\n    protected String header() {\n        return \"#\
+      \ \";\n    }\n}\n\nSystem.out.println(new Cover().watch());"
+opciones:
+- texto:
+    es: Lanza una excepción al llamar a `texto`
+    en: It throws an exception when calling `text`
+  porque:
+    es: El compilador avisa antes.
+    en: The compiler warns first.
+- texto:
+    es: 'No compila: `Portada` no escribe `texto`'
+    en: 'It does not compile: `Cover` does not write `text`'
+  correcta: true
+  porque:
+    es: Es un paso abstracto.
+    en: It is an abstract step.
+- texto:
+    es: Escribe solo la cabecera nueva
+    en: It prints only the new header
+  porque:
+    es: No llega a ejecutarse.
+    en: It never gets to run.
+- texto:
+    es: Falla porque `cabecera` no se puede cambiar
+    en: It fails because `header` cannot be changed
+  porque:
+    es: 'Es un gancho: sí se puede.'
+    en: 'It is a hook: it can.'
+pistas:
+- es: ¿Qué está obligada a escribir la subclase?
+  en: What does the subclass have to write?
+explicacion:
+  es: Los pasos abstractos no se pueden olvidar ([[metodo-plantilla]]).
+  en: Abstract steps cannot be forgotten ([[metodo-plantilla|template method]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: En el patrón estado, ¿por qué cambia el objeto que hay dentro?
+  en: In the state pattern, why does the object inside change?
+opciones:
+- texto:
+    es: Porque el usuario elige un algoritmo
+    en: Because the user chooses an algorithm
+  porque:
+    es: Eso es una estrategia.
+    en: That is a strategy.
+- texto:
+    es: Por lo que le va pasando al contexto
+    en: Because of what happens to the context
+  correcta: true
+  porque:
+    es: Pagar una reserva la deja pagada.
+    en: Paying a booking leaves it paid.
+- texto:
+    es: Porque se crea una subclase del contexto
+    en: Because a subclass of the context is created
+  porque:
+    es: El contexto no tiene subclases.
+    en: The context has no subclasses.
+- texto:
+    es: No cambia nunca una vez creado
+    en: It never changes once created
+  porque:
+    es: Es lo que cambia.
+    en: It is what changes.
+pistas:
+- es: ¿Cambia solo o lo elige alguien?
+  en: Does it change by itself or does somebody choose it?
+explicacion:
+  es: Es la diferencia con la estrategia ([[estrategia-plantilla-o-estado]]).
+  en: It is the difference from the strategy ([[estrategia-plantilla-o-estado|telling them apart]]).

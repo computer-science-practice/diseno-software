@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: Un objeto tiene 4 estados y 3 sucesos posibles. ¿Cuántos huecos hay que decidir en su tabla de estados?
+  en: An object has 4 states and 3 possible events. How many cells have to be decided in its state table?
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: Una fila por estado y una columna por suceso.
+  en: One row for each state and one column for each event.
+explicacion:
+  es: 4 × 3 = 12 ([[tabla-de-estados]]).
+  en: 4 × 3 = 12 ([[tabla-de-estados|state table]]).

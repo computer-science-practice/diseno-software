@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Por qué suele ser `final` el método plantilla?
+  en: Why is the template method usually `final`?
+opciones:
+- texto:
+    es: Para que se ejecute más deprisa
+    en: So that it runs faster
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+- texto:
+    es: Para que las subclases no puedan llamarlo
+    en: So that subclasses cannot call it
+  porque:
+    es: Se puede llamar igual.
+    en: It can be called all the same.
+- texto:
+    es: Para que la superclase no sea abstracta
+    en: So that the superclass is not abstract
+  porque:
+    es: Lo es, por los pasos.
+    en: It is, because of the steps.
+- texto:
+    es: Para que nadie cambie el orden de los pasos
+    en: So that nobody changes the order of the steps
+  correcta: true
+  porque:
+    es: Solo se cambian los pasos.
+    en: Only the steps are changed.
+pistas:
+- es: ¿Qué impide `final` en un método?
+  en: What does `final` prevent in a method?
+explicacion:
+  es: El orden es lo que comparten todas ([[metodo-plantilla]]).
+  en: The order is what they all share ([[metodo-plantilla|template method]]).

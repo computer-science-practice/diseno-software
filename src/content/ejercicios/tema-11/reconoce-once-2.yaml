@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: '"Una máquina de café no hace nada al pulsar el botón si no hay monedas; si las hay, sirve; si está
+    sirviendo, no acepta más." ¿Qué patrón encaja?'
+  en: '"A coffee machine does nothing when the button is pressed if there are no coins; if there are,
+    it serves; if it is serving, it accepts no more." Which pattern fits?'
+opciones:
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: No esconde un conjunto de clases.
+    en: It does not hide a set of classes.
+- texto:
+    es: Método plantilla
+    en: Template method
+  porque:
+    es: No son pasos en un orden fijo.
+    en: They are not steps in a fixed order.
+- texto:
+    es: Estrategia
+    en: Strategy
+  porque:
+    es: Nadie elige desde fuera cómo contestar.
+    en: Nobody chooses from outside how to answer.
+- texto:
+    es: Estado
+    en: State
+  correcta: true
+  porque:
+    es: La misma acción, distinta según el momento.
+    en: The same action, different according to the moment.
+pistas:
+- es: ¿De qué depende lo que hace el botón?
+  en: What does the button's action depend on?
+explicacion:
+  es: Sin monedas, con monedas y sirviendo ([[patron-estado]]).
+  en: Without coins, with coins and serving ([[patron-estado|state]]).

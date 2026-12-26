@@ -1,0 +1,76 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: ¿Qué patrón muestra este diagrama?
+  en: Which pattern does this diagram show?
+figura:
+  diagrama:
+    entidades:
+      Importador:
+        nombre: Importador|Importer
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+importar(): void|+importData(): void'
+        - texto: '#leer(): String|#read(): String'
+          abstracto: true
+        - '#avisar(): void|#notify(): void'
+        abstracta: true
+      ImportadorWeb:
+        nombre: ImportadorWeb|WebImporter
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '#leer(): String|#read(): String'
+      ImportadorDisco:
+        nombre: ImportadorDisco|DiskImporter
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '#leer(): String|#read(): String'
+        - '#avisar(): void|#notify(): void'
+    jerarquias:
+    - general: Importador
+      especificas:
+      - ImportadorWeb
+      - ImportadorDisco
+opciones:
+- texto:
+    es: Decorador, con dos envoltorios
+    en: Decorator, with two wrappers
+  porque:
+    es: No hay ninguna relación de envolver.
+    en: There is no wrapping relation.
+- texto:
+    es: Estrategia, con dos algoritmos
+    en: Strategy, with two algorithms
+  porque:
+    es: No hay un contexto con un objeto dentro.
+    en: There is no context with an object inside.
+- texto:
+    es: Estado, con dos estados
+    en: State, with two states
+  porque:
+    es: Nadie pasa de uno a otro.
+    en: Nobody goes from one to the other.
+- texto:
+    es: Método plantilla, con un gancho
+    en: Template method, with a hook
+  correcta: true
+  porque:
+    es: '`leer` es abstracto y `avisar` tiene una versión.'
+    en: '`read` is abstract and `notify` has a version.'
+pistas:
+- es: Busca pasos en cursiva y métodos protegidos.
+  en: Look for steps in italics and protected methods.
+explicacion:
+  es: '`importar` fija el orden ([[metodo-plantilla]]).'
+  en: '`importData` fixes the order ([[metodo-plantilla|template method]]).'

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- patron-estado
+enunciado:
+  es: Una clase tiene 6 métodos y cada uno empieza con un `switch` de 4 estados. Se pasa al patrón estado,
+    con los estados devolviendo el siguiente. ¿Cuántos de esos `switch` quedan?
+  en: A class has 6 methods and each one starts with a `switch` over 4 states. It is moved to the state
+    pattern, with the states returning the next one. How many of those `switch` statements are left?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: El contexto solo pasa la llamada.
+  en: The context only passes on the call.
+explicacion:
+  es: Quedan 4 clases con 6 métodos cada una ([[patron-estado]]).
+  en: 4 classes with 6 methods each are left ([[patron-estado|state]]).

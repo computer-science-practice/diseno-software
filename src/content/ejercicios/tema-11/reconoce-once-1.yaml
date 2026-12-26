@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: '"El usuario elige si las fotos se ordenan por fecha, por nombre o por tamaño." ¿Qué patrón encaja?'
+  en: '"The user chooses whether photos are sorted by date, by name or by size." Which pattern fits?'
+opciones:
+- texto:
+    es: Compuesto
+    en: Composite
+  porque:
+    es: No hay grupos dentro de grupos.
+    en: There are no groups inside groups.
+- texto:
+    es: Método plantilla
+    en: Template method
+  porque:
+    es: Se puede cambiar en marcha.
+    en: It can be changed on the go.
+- texto:
+    es: Estado
+    en: State
+  porque:
+    es: No cambia por lo que va pasando.
+    en: It does not change because of what is happening.
+- texto:
+    es: Estrategia
+    en: Strategy
+  correcta: true
+  porque:
+    es: Tres maneras de comparar, elegidas desde fuera.
+    en: Three ways of comparing, chosen from outside.
+pistas:
+- es: ¿Quién elige?
+  en: Who chooses?
+explicacion:
+  es: En Java, un `Comparator` por opción ([[estrategia-plantilla-o-estado]], [[estrategia]]).
+  en: In Java, one `Comparator` for each option ([[estrategia-plantilla-o-estado|telling them apart]],
+    [[estrategia|strategy]]).

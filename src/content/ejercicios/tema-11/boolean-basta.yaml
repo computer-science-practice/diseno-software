@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-cambia-de-estado
+enunciado:
+  es: Una luz solo puede estar encendida o apagada, y tiene un método. ¿Conviene el patrón estado?
+  en: A light can only be on or off, and has one method. Is the state pattern a good idea?
+opciones:
+- texto:
+    es: 'Sí: un `boolean` no puede cambiar'
+    en: 'Yes: a `boolean` cannot change'
+  porque:
+    es: Puede cambiar.
+    en: It can change.
+- texto:
+    es: 'No: basta un `boolean`'
+    en: 'No: a `boolean` is enough'
+  correcta: true
+  porque:
+    es: Dos estados y un método.
+    en: Two states and one method.
+- texto:
+    es: 'Sí: todo estado necesita una clase'
+    en: 'Yes: every state needs a class'
+  porque:
+    es: Solo si hay varios métodos que dependen.
+    en: Only if there are several methods that depend on it.
+- texto:
+    es: 'No: hace falta un método plantilla'
+    en: 'No: a template method is needed'
+  porque:
+    es: No hay pasos.
+    en: There are no steps.
+pistas:
+- es: ¿Qué se ganaría con tres clases más?
+  en: What would be gained with three more classes?
+explicacion:
+  es: Un patrón se paga en clases ([[quien-cambia-de-estado]], [[exceso-de-patrones]]).
+  en: A pattern is paid for in classes ([[quien-cambia-de-estado|who changes the state]], [[exceso-de-patrones|overuse
+    of patterns]]).

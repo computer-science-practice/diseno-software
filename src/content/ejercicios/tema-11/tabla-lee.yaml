@@ -1,0 +1,62 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: 'Un pedido sigue esta tabla. Empieza en Abierto y ocurre: enviar, cancelar, enviar. ¿Cómo queda?
+
+
+    | | enviar | cancelar |
+
+    |---|---|---|
+
+    | Abierto | Enviado | Cancelado |
+
+    | Enviado | Enviado | Enviado |
+
+    | Cancelado | Cancelado | Cancelado |'
+  en: 'An order follows this table. It starts as Open and these happen: send, cancel, send. How does it
+    end up?
+
+
+    | | send | cancel |
+
+    |---|---|---|
+
+    | Open | Sent | Cancelled |
+
+    | Sent | Sent | Sent |
+
+    | Cancelled | Cancelled | Cancelled |'
+opciones:
+- texto:
+    es: Cancelado
+    en: Cancelled
+  porque:
+    es: Un enviado no pasa a cancelado.
+    en: A sent one does not become cancelled.
+- texto:
+    es: Enviado
+    en: Sent
+  correcta: true
+  porque:
+    es: Una vez enviado ya no se cancela.
+    en: Once sent it can no longer be cancelled.
+- texto:
+    es: Abierto
+    en: Open
+  porque:
+    es: Nada vuelve a abierto.
+    en: Nothing goes back to open.
+- texto:
+    es: No se puede saber
+    en: It is impossible to know
+  porque:
+    es: La tabla no tiene huecos.
+    en: The table has no gaps.
+pistas:
+- es: Lee una fila en cada paso.
+  en: Read one row at each step.
+explicacion:
+  es: Abierto → Enviado → Enviado → Enviado ([[tabla-de-estados]]).
+  en: Open → Sent → Sent → Sent ([[tabla-de-estados|state table]]).

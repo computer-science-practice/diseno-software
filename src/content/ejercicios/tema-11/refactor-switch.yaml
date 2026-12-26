@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué cambio quita el `switch` de `precio` sin repetir código?
+  en: Which change removes the `switch` from `price` without repeating code?
+figura:
+  java:
+    es: "class Entrada {\n    private String tipo;\n\n    Entrada(String tipo) {\n        this.tipo =\
+      \ tipo;\n    }\n\n    int precio(int base) {\n        switch (tipo) {\n            case \"joven\"\
+      :\n                return base - 3;\n            case \"socio\":\n                return base /\
+      \ 2;\n            default:\n                return base;\n        }\n    }\n}\n\nSystem.out.println(new\
+      \ Entrada(\"socio\").precio(10));\n"
+    en: "class Ticket {\n    private String type;\n\n    Ticket(String type) {\n        this.type = type;\n\
+      \    }\n\n    int price(int base) {\n        switch (type) {\n            case \"youth\":\n    \
+      \            return base - 3;\n            case \"member\":\n                return base / 2;\n\
+      \            default:\n                return base;\n        }\n    }\n}\n\nSystem.out.println(new\
+      \ Ticket(\"member\").price(10));"
+opciones:
+- texto:
+    es: Guardar una `Tarifa` en lugar del tipo y pasarle la base
+    en: Keeping a `Rate` instead of the type and passing it the base
+  correcta: true
+  porque:
+    es: Cada caso pasa a ser una clase.
+    en: Each case becomes a class.
+- texto:
+    es: Cambiar el `switch` por tres `if` seguidos con los mismos textos
+    en: Replacing the `switch` with three `if` in a row with the same texts
+  porque:
+    es: Es lo mismo escrito de otra forma.
+    en: It is the same written another way.
+- texto:
+    es: Hacer `tipo` público para que cada clase calcule su precio
+    en: Making `type` public so that each class works out its price
+  porque:
+    es: El `switch` se repetiría fuera.
+    en: The `switch` would be repeated outside.
+- texto:
+    es: 'Poner tres métodos: `precioJoven`, `precioSocio` y `precioNormal`'
+    en: 'Having three methods: `youthPrice`, `memberPrice` and `regularPrice`'
+  porque:
+    es: Quien llama tendría que preguntar.
+    en: The caller would have to ask.
+pistas:
+- es: Cada `case` es una manera de cobrar.
+  en: Each `case` is a way of charging.
+explicacion:
+  es: El `switch` se va al sitio donde se crea la entrada ([[estrategia]], [[factoria-simple]]).
+  en: The `switch` moves to where the ticket is created ([[estrategia|strategy]], [[factoria-simple|simple
+    factory]]).

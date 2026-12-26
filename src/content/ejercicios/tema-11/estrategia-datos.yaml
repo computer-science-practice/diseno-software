@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Descuento {\n    int aplicar(int precio);\n}\n\nclass RestaFija implements Descuento\
+      \ {\n    private int euros;\n\n    RestaFija(int euros) {\n        this.euros = euros;\n    }\n\n\
+      \    public int aplicar(int precio) {\n        return Math.max(precio - euros, 0);\n    }\n}\n\n\
+      Descuento pequeno = new RestaFija(3);\nDescuento grande = new RestaFija(12);\nSystem.out.println(pequeno.aplicar(10)\
+      \ + grande.aplicar(10));\n"
+    en: "interface Discount {\n    int apply(int price);\n}\n\nclass FixedCut implements Discount {\n\
+      \    private int euros;\n\n    FixedCut(int euros) {\n        this.euros = euros;\n    }\n\n   \
+      \ public int apply(int price) {\n        return Math.max(price - euros, 0);\n    }\n}\n\nDiscount\
+      \ small = new FixedCut(3);\nDiscount large = new FixedCut(12);\nSystem.out.println(small.apply(10)\
+      \ + large.apply(10));"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: El precio no puede ser negativo.
+  en: The price cannot be negative.
+explicacion:
+  es: '7 + 0 = 7: una clase puede dar varias estrategias con distintos datos ([[estrategia]]).'
+  en: '7 + 0 = 7: one class can give several strategies with different data ([[estrategia|strategy]]).'

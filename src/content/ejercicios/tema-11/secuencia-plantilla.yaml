@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "abstract class Partida {\n    final void jugar() {\n        preparar();\n        turno();\n \
+      \       turno();\n        System.out.print(\"F\");\n    }\n\n    protected void preparar() {\n \
+      \       System.out.print(\"P\");\n    }\n\n    protected abstract void turno();\n}\n\nclass Ajedrez\
+      \ extends Partida {\n    protected void turno() {\n        System.out.print(\"a\");\n    }\n}\n\n\
+      class Dados extends Partida {\n    protected void preparar() {\n    }\n\n    protected void turno()\
+      \ {\n        System.out.print(\"d\");\n    }\n}\n\nnew Ajedrez().jugar();\nnew Dados().jugar();\n"
+    en: "abstract class Match {\n    final void play() {\n        prepare();\n        shift();\n     \
+      \   shift();\n        System.out.print(\"F\");\n    }\n\n    protected void prepare() {\n      \
+      \  System.out.print(\"P\");\n    }\n\n    protected abstract void shift();\n}\n\nclass Chess extends\
+      \ Match {\n    protected void shift() {\n        System.out.print(\"a\");\n    }\n}\n\nclass Dice\
+      \ extends Match {\n    protected void prepare() {\n    }\n\n    protected void shift() {\n     \
+      \   System.out.print(\"d\");\n    }\n}\n\nnew Chess().play();\nnew Dice().play();"
+opciones:
+- texto:
+    es: '`aaFddF`'
+    en: '`aaFddF`'
+  porque:
+    es: '`Ajedrez` usa la preparación por defecto.'
+    en: '`Chess` uses the default preparation.'
+- texto:
+    es: '`PaaFPddF`'
+    en: '`PaaFPddF`'
+  porque:
+    es: '`Dados` sobrescribe `preparar`.'
+    en: '`Dice` overrides `prepare`.'
+- texto:
+    es: '`PaaFddF`'
+    en: '`PaaFddF`'
+  correcta: true
+  porque:
+    es: '`Dados` deja vacío el gancho.'
+    en: '`Dice` leaves the hook empty.'
+- texto:
+    es: '`PaFdF`'
+    en: '`PaFdF`'
+  porque:
+    es: La plantilla llama dos veces a `turno`.
+    en: The template calls `shift` twice.
+pistas:
+- es: Sigue `jugar` con cada subclase.
+  en: Follow `play` with each subclass.
+explicacion:
+  es: Un gancho puede quedarse sin hacer nada ([[metodo-plantilla]]).
+  en: A hook may be left doing nothing ([[metodo-plantilla|template method]]).

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "abstract class EstadoJuego {\n    EstadoJuego saltar() {\n        return this;\n    }\n\n   \
+      \ EstadoJuego caer() {\n        return this;\n    }\n}\n\nclass EnSuelo extends EstadoJuego {\n\
+      \    EstadoJuego saltar() {\n        return new EnAire(1);\n    }\n}\n\nclass EnAire extends EstadoJuego\
+      \ {\n    private int saltos;\n\n    EnAire(int saltos) {\n        this.saltos = saltos;\n      \
+      \  System.out.print(saltos);\n    }\n\n    EstadoJuego saltar() {\n        return saltos < 2 ? new\
+      \ EnAire(saltos + 1) : this;\n    }\n\n    EstadoJuego caer() {\n        return new EnSuelo();\n\
+      \    }\n}\n\nEstadoJuego estado = new EnSuelo();\nestado = estado.caer().saltar().saltar().saltar();\n\
+      estado = estado.caer().saltar();\n"
+    en: "abstract class GameState {\n    GameState jump() {\n        return this;\n    }\n\n    GameState\
+      \ fall() {\n        return this;\n    }\n}\n\nclass OnGround extends GameState {\n    GameState\
+      \ jump() {\n        return new InAir(1);\n    }\n}\n\nclass InAir extends GameState {\n    private\
+      \ int jumps;\n\n    InAir(int jumps) {\n        this.jumps = jumps;\n        System.out.print(jumps);\n\
+      \    }\n\n    GameState jump() {\n        return jumps < 2 ? new InAir(jumps + 1) : this;\n    }\n\
+      \n    GameState fall() {\n        return new OnGround();\n    }\n}\n\nGameState state = new OnGround();\n\
+      state = state.fall().jump().jump().jump();\nstate = state.fall().jump();"
+opciones:
+- texto:
+    es: '`12`'
+    en: '`12`'
+  porque:
+    es: Tras caer vuelve a saltar.
+    en: After falling it jumps again.
+- texto:
+    es: '`1231`'
+    en: '`1231`'
+  porque:
+    es: Con dos saltos ya no salta más.
+    en: After two jumps it jumps no more.
+- texto:
+    es: '`1212`'
+    en: '`1212`'
+  porque:
+    es: Tras caer solo hay un salto.
+    en: After falling there is only one jump.
+- texto:
+    es: '`121`'
+    en: '`121`'
+  correcta: true
+  porque:
+    es: El tercer salto en el aire no hace nada.
+    en: The third jump in the air does nothing.
+pistas:
+- es: 'Caer en el suelo no hace nada: vale la versión por defecto.'
+  en: 'Falling on the ground does nothing: the default version is used.'
+explicacion:
+  es: La clase abstracta contesta "me quedo igual" por defecto ([[patron-estado]]).
+  en: The abstract class answers "I stay the same" by default ([[patron-estado|state]]).

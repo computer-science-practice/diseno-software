@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia
+- patron-estado
+enunciado:
+  es: ¿Qué señal del código piden arreglar la estrategia y el estado?
+  en: Which sign in the code do strategy and state fix?
+opciones:
+- texto:
+    es: Un bucle dentro de otro bucle
+    en: A loop inside another loop
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Un método con un nombre demasiado largo
+    en: A method with too long a name
+  porque:
+    es: Se cambia el nombre.
+    en: The name is changed.
+- texto:
+    es: Un `switch` que crece con cada caso nuevo
+    en: A `switch` that grows with each new case
+  correcta: true
+  porque:
+    es: Cada caso pasa a ser una clase.
+    en: Each case becomes a class.
+- texto:
+    es: Una clase sin ningún atributo
+    en: A class without any attributes
+  porque:
+    es: No es un problema en sí.
+    en: It is not a problem in itself.
+pistas:
+- es: ¿Qué hay que tocar para añadir un caso?
+  en: What has to be touched to add a case?
+explicacion:
+  es: En lugar de preguntar, se llama a un objeto ([[estrategia]], [[patron-estado]]).
+  en: Instead of asking, an object is called ([[estrategia|strategy]], [[patron-estado|state]]).

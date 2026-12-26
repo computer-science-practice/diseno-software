@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Qué inconveniente tiene el patrón estado?
+  en: What drawback does the state pattern have?
+opciones:
+- texto:
+    es: El contexto necesita un `switch` por método
+    en: The context needs a `switch` for each method
+  porque:
+    es: Es lo que quita.
+    en: That is what it removes.
+- texto:
+    es: La lista de cambios queda repartida en varias clases
+    en: The list of changes is spread over several classes
+  correcta: true
+  porque:
+    es: Cuesta verla entera.
+    en: It is hard to see it whole.
+- texto:
+    es: No se pueden añadir más estados después
+    en: No more states can be added later
+  porque:
+    es: Es añadir una clase.
+    en: It means adding a class.
+- texto:
+    es: Los estados no pueden tener métodos
+    en: States cannot have methods
+  porque:
+    es: Tienen uno por suceso.
+    en: They have one for each event.
+pistas:
+- es: ¿Dónde está escrito a qué estado se pasa?
+  en: Where is it written which state comes next?
+explicacion:
+  es: La tabla de estados ayuda a verla ([[patron-estado]], [[tabla-de-estados]]).
+  en: The state table helps to see it ([[patron-estado|state]], [[tabla-de-estados|state table]]).

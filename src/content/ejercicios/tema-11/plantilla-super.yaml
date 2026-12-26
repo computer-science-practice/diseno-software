@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: 'Una superclase dice: "si sobrescribes `cerrar()`, llama antes a `super.cerrar()`". ¿Cómo se evita
+    que alguien lo olvide?'
+  en: 'A superclass says: "if you override `close()`, call `super.close()` first". How do we prevent anybody
+    from forgetting it?'
+opciones:
+- texto:
+    es: Con un comentario más grande encima del método `cerrar()`
+    en: With a bigger comment above the method `close()`
+  porque:
+    es: Se puede olvidar igual.
+    en: It can be forgotten all the same.
+- texto:
+    es: Con una copia de `super.cerrar()` pegada en cada subclase
+    en: With a copy of `super.close()` pasted into each subclass
+  porque:
+    es: Se repetiría código.
+    en: Code would be repeated.
+- texto:
+    es: Con `cerrar()` como `private`, para que nadie lo vea desde fuera
+    en: With `close()` as `private`, so that nobody sees it from outside
+  porque:
+    es: Ya no se podría cambiar nada.
+    en: Nothing could be changed any more.
+- texto:
+    es: Con `cerrar()` como `final`, que haga lo suyo y llame a un gancho
+    en: With `close()` as `final`, doing its own part and calling a hook
+  correcta: true
+  porque:
+    es: El orden ya no depende de la subclase.
+    en: The order no longer depends on the subclass.
+pistas:
+- es: ¿Quién debería fijar el orden?
+  en: Who should fix the order?
+explicacion:
+  es: Es un método plantilla ([[metodo-plantilla]]).
+  en: It is a template method ([[metodo-plantilla|template method]]).

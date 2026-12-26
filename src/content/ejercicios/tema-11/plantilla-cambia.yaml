@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Verdadero o falso? Con un método plantilla se puede cambiar la manera de hacer un paso en un objeto
+    ya creado.
+  en: True or false? With a template method, the way of doing a step can be changed in an object already
+    created.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Puede un objeto cambiar de clase?
+  en: Can an object change its class?
+explicacion:
+  es: La subclase se elige al crear el objeto ([[metodo-plantilla]]); para cambiar en marcha, [[estrategia]].
+  en: The subclass is chosen when creating the object ([[metodo-plantilla|template method]]); to change
+    on the go, [[estrategia|strategy]].

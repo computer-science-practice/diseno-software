@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia-con-lambda
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Ordenador {\n    String ordenar(List<String> nombres, Comparator<String> orden) {\n   \
+      \     List<String> copia = new ArrayList<>(nombres);\n        copia.sort(orden);\n        return\
+      \ copia.get(0) + copia.get(copia.size() - 1);\n    }\n}\n\nList<String> nombres = List.of(\"Marta\"\
+      , \"Leo\", \"Ivana\", \"Bo\");\nOrdenador o = new Ordenador();\nSystem.out.println(o.ordenar(nombres,\
+      \ (x, y) -> x.length() - y.length()));\nSystem.out.println(o.ordenar(nombres, (x, y) -> y.compareTo(x)));\n"
+    en: "class Sorter {\n    String sort(List<String> names, Comparator<String> command) {\n        List<String>\
+      \ copy = new ArrayList<>(names);\n        copy.sort(command);\n        return copy.get(0) + copy.get(copy.size()\
+      \ - 1);\n    }\n}\n\nList<String> names = List.of(\"Marta\", \"Leo\", \"Ivana\", \"Bo\");\nSorter\
+      \ o = new Sorter();\nSystem.out.println(o.sort(names, (x, y) -> x.length() - y.length()));\nSystem.out.println(o.sort(names,\
+      \ (x, y) -> y.compareTo(x)));"
+opciones:
+- texto:
+    es: '`BoIvana / BoMarta`'
+    en: '`BoIvana / BoMarta`'
+  porque:
+    es: El segundo compara al revés.
+    en: The second one compares backwards.
+- texto:
+    es: '`IvanaBo / MartaBo`'
+    en: '`IvanaBo / MartaBo`'
+  porque:
+    es: El primero va de corto a largo.
+    en: The first one goes from short to long.
+- texto:
+    es: '`BoIvana / MartaBo`'
+    en: '`BoIvana / MartaBo`'
+  correcta: true
+  porque:
+    es: Por longitud conserva Marta, Ivana; luego, de la Z a la A.
+    en: By length it keeps Marta, Ivana; then, from Z to A.
+- texto:
+    es: '`BoMarta / MartaBo`'
+    en: '`BoMarta / MartaBo`'
+  porque:
+    es: Con la misma longitud se queda el orden original.
+    en: With equal length the original order stays.
+pistas:
+- es: '`sort` no cambia de sitio los que empatan.'
+  en: '`sort` does not move the ones that tie.'
+explicacion:
+  es: Dos estrategias para un mismo `sort` ([[estrategia-con-lambda]]).
+  en: Two strategies for the same `sort` ([[estrategia-con-lambda|strategy with a lambda]]).

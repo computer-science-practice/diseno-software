@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Modo {\n    Modo pulsar();\n\n    Modo esperar();\n\n    String nombre();\n}\n\nclass\
+      \ Apagado implements Modo {\n    public Modo pulsar() {\n        return new Suave();\n    }\n\n\
+      \    public Modo esperar() {\n        return this;\n    }\n\n    public String nombre() {\n    \
+      \    return \"0\";\n    }\n}\n\nclass Suave implements Modo {\n    public Modo pulsar() {\n    \
+      \    return new Fuerte();\n    }\n\n    public Modo esperar() {\n        return new Apagado();\n\
+      \    }\n\n    public String nombre() {\n        return \"1\";\n    }\n}\n\nclass Fuerte implements\
+      \ Modo {\n    public Modo pulsar() {\n        return new Apagado();\n    }\n\n    public Modo esperar()\
+      \ {\n        return new Suave();\n    }\n\n    public String nombre() {\n        return \"2\";\n\
+      \    }\n}\n\nModo modo = new Apagado();\nmodo = modo.pulsar().pulsar();\nSystem.out.print(modo.nombre());\n\
+      modo = modo.esperar();\nSystem.out.print(modo.nombre());\nmodo = modo.pulsar().pulsar().esperar();\n\
+      System.out.println(modo.nombre());\n"
+    en: "interface Mode {\n    Mode press();\n\n    Mode pause();\n\n    String name();\n}\n\nclass Off\
+      \ implements Mode {\n    public Mode press() {\n        return new Soft();\n    }\n\n    public\
+      \ Mode pause() {\n        return this;\n    }\n\n    public String name() {\n        return \"0\"\
+      ;\n    }\n}\n\nclass Soft implements Mode {\n    public Mode press() {\n        return new Strong();\n\
+      \    }\n\n    public Mode pause() {\n        return new Off();\n    }\n\n    public String name()\
+      \ {\n        return \"1\";\n    }\n}\n\nclass Strong implements Mode {\n    public Mode press()\
+      \ {\n        return new Off();\n    }\n\n    public Mode pause() {\n        return new Soft();\n\
+      \    }\n\n    public String name() {\n        return \"2\";\n    }\n}\n\nMode mode = new Off();\n\
+      mode = mode.press().press();\nSystem.out.print(mode.name());\nmode = mode.pause();\nSystem.out.print(mode.name());\n\
+      mode = mode.press().press().pause();\nSystem.out.println(mode.name());"
+opciones:
+- texto:
+    es: '`200`'
+    en: '`200`'
+  porque:
+    es: Fuerte, al esperar, pasa a suave.
+    en: Strong, when waiting, becomes soft.
+- texto:
+    es: '`211`'
+    en: '`211`'
+  porque:
+    es: Apagado, al esperar, sigue apagado.
+    en: Off, when waiting, stays off.
+- texto:
+    es: '`210`'
+    en: '`210`'
+  correcta: true
+  porque:
+    es: Fuerte; suave; fuerte, apagado y sigue apagado.
+    en: Strong; soft; strong, off and still off.
+- texto:
+    es: '`120`'
+    en: '`120`'
+  porque:
+    es: Dos pulsaciones desde apagado llevan a fuerte.
+    en: Two presses from off lead to strong.
+pistas:
+- es: Haz primero la tabla de estados.
+  en: Make the state table first.
+explicacion:
+  es: 'Seis huecos: tres estados y dos sucesos ([[patron-estado]], [[tabla-de-estados]]).'
+  en: 'Six cells: three states and two events ([[patron-estado|state]], [[tabla-de-estados|state table]]).'

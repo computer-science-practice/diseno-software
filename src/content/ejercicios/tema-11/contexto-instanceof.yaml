@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: En `Reserva` se lee `if (estado instanceof Pagada) { mandarRecibo(); }` en cuatro métodos. ¿Qué
+    conviene?
+  en: In `Booking` we read `if (state instanceof Paid) { sendReceipt(); }` in four methods. What is best?
+opciones:
+- texto:
+    es: Que cada estado diga qué se hace en ese momento
+    en: That each state says what is done at that moment
+  correcta: true
+  porque:
+    es: Pagada manda el recibo; las demás, nada.
+    en: Paid sends the receipt; the others, nothing.
+- texto:
+    es: Que se compare el nombre del estado con un texto
+    en: That the state's name is compared with a text
+  porque:
+    es: Es la misma pregunta, más frágil.
+    en: It is the same question, more fragile.
+- texto:
+    es: Que `Pagada` guarde una lista con las cuatro llamadas
+    en: That `Paid` keeps a list with the four calls
+  porque:
+    es: No quita la pregunta.
+    en: It does not remove the question.
+- texto:
+    es: Que los cuatro métodos se junten en uno muy largo
+    en: That the four methods are joined into a very long one
+  porque:
+    es: Hacen cosas distintas.
+    en: They do different things.
+pistas:
+- es: ¿Para qué se hicieron las clases de estado?
+  en: What were the state classes made for?
+explicacion:
+  es: Preguntar por el estado es volver al `switch` ([[patron-estado]], [[pedir-no-preguntar]]).
+  en: Asking for the state is going back to the `switch` ([[patron-estado|state]], [[pedir-no-preguntar|tell,
+    don't ask]]).

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Paso {\n    int dar(int valor);\n}\n\nclass Todos implements Paso {\n    private List<Paso>\
+      \ pasos;\n\n    Todos(List<Paso> pasos) {\n        this.pasos = pasos;\n    }\n\n    public int\
+      \ dar(int valor) {\n        for (Paso paso : pasos) {\n            valor = paso.dar(valor);\n  \
+      \      }\n        return valor;\n    }\n}\n\nPaso dobla = n -> n * 2;\nPaso menos = n -> n - 3;\n\
+      Paso a = new Todos(List.of(dobla, menos));\nPaso b = new Todos(List.of(menos, a));\nSystem.out.println(a.dar(10));\n\
+      System.out.println(b.dar(10));\n"
+    en: "interface Step {\n    int give(int value);\n}\n\nclass All implements Step {\n    private List<Step>\
+      \ steps;\n\n    All(List<Step> steps) {\n        this.steps = steps;\n    }\n\n    public int give(int\
+      \ value) {\n        for (Step step : steps) {\n            value = step.give(value);\n        }\n\
+      \        return value;\n    }\n}\n\nStep twice = n -> n * 2;\nStep less = n -> n - 3;\nStep a =\
+      \ new All(List.of(twice, less));\nStep b = new All(List.of(less, a));\nSystem.out.println(a.give(10));\n\
+      System.out.println(b.give(10));"
+opciones:
+- texto:
+    es: '`17 / 14`'
+    en: '`17 / 14`'
+  porque:
+    es: En `b` se vuelve a restar dentro de `a`.
+    en: In `b` it is subtracted again inside `a`.
+- texto:
+    es: '`17 / 17`'
+    en: '`17 / 17`'
+  porque:
+    es: '`b` resta antes de pasar por `a`.'
+    en: '`b` subtracts before going through `a`.'
+- texto:
+    es: '`17 / 11`'
+    en: '`17 / 11`'
+  correcta: true
+  porque:
+    es: 20 − 3; y (10 − 3) × 2 − 3.
+    en: 20 − 3; and (10 − 3) × 2 − 3.
+- texto:
+    es: '`14 / 11`'
+    en: '`14 / 11`'
+  porque:
+    es: En `a` primero se dobla.
+    en: In `a` it is doubled first.
+pistas:
+- es: '`b` hace `menos` y después todo lo de `a`.'
+  en: '`b` does `less` and then everything in `a`.'
+explicacion:
+  es: Un compuesto de estrategias hechas con lambdas ([[estrategia]], [[estrategia-con-lambda]]).
+  en: A composite of strategies made with lambdas ([[estrategia|strategy]], [[estrategia-con-lambda|strategy
+    with a lambda]]).

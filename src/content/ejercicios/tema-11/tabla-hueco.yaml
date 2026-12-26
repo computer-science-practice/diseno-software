@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: 'Al hacer la tabla de estados de un préstamo aparece un hueco: "renovar" cuando ya está devuelto.
+    ¿Qué se hace?'
+  en: 'When making the state table of a loan a gap appears: "renew" when it has already been returned.
+    What do we do?'
+opciones:
+- texto:
+    es: Quitar el suceso de la tabla entera
+    en: Remove the event from the whole table
+  porque:
+    es: En otros estados sí hace falta.
+    en: In other states it is needed.
+- texto:
+    es: Decidir qué pasa, aunque sea rechazarlo
+    en: Decide what happens, even if it is rejecting it
+  correcta: true
+  porque:
+    es: Alguien lo intentará.
+    en: Somebody will try it.
+- texto:
+    es: Dejarlo vacío, porque no ocurrirá
+    en: Leave it empty, because it will not happen
+  porque:
+    es: El programa hará algo sin haberlo pensado.
+    en: The program will do something unplanned.
+- texto:
+    es: Añadir un estado nuevo para ese caso
+    en: Add a new state for that case
+  porque:
+    es: No es un estado más.
+    en: It is not one more state.
+pistas:
+- es: ¿Para qué sirve hacer la tabla?
+  en: What is making the table for?
+explicacion:
+  es: La tabla obliga a pensar todos los casos ([[tabla-de-estados]]).
+  en: The table forces us to think about all the cases ([[tabla-de-estados|state table]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Qué es un **gancho** en un método plantilla?
+  en: What is a **hook** in a template method?
+opciones:
+- texto:
+    es: Un paso sin escribir en la superclase
+    en: A step left unwritten in the superclass
+  porque:
+    es: Ese es un paso abstracto.
+    en: That is an abstract step.
+- texto:
+    es: Una llamada a otra biblioteca
+    en: A call to another library
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Un paso que nadie puede sobrescribir
+    en: A step nobody can override
+  porque:
+    es: Ese sería `final`.
+    en: That one would be `final`.
+- texto:
+    es: Un paso con una versión por defecto
+    en: A step with a default version
+  correcta: true
+  porque:
+    es: Se puede sobrescribir o no.
+    en: It may be overridden or not.
+pistas:
+- es: Es opcional para la subclase.
+  en: It is optional for the subclass.
+explicacion:
+  es: Como un pie de informe que casi nunca cambia ([[metodo-plantilla]]).
+  en: Like a report footer that hardly ever changes ([[metodo-plantilla|template method]]).

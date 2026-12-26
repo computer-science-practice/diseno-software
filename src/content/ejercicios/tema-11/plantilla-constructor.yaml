@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "abstract class Ficha {\n    Ficha() {\n        System.out.println(titulo());\n    }\n\n    protected\
+      \ abstract String titulo();\n}\n\nclass FichaLibro extends Ficha {\n    private String autor = \"\
+      Ana\";\n\n    protected String titulo() {\n        return \"de \" + autor;\n    }\n}\n\nFicha ficha\
+      \ = new FichaLibro();\nSystem.out.println(ficha.titulo());\n"
+    en: "abstract class Card {\n    Card() {\n        System.out.println(title());\n    }\n\n    protected\
+      \ abstract String title();\n}\n\nclass BookCard extends Card {\n    private String author = \"Ana\"\
+      ;\n\n    protected String title() {\n        return \"by \" + author;\n    }\n}\n\nCard card = new\
+      \ BookCard();\nSystem.out.println(card.title());"
+opciones:
+- texto:
+    es: '`de Ana / de Ana`'
+    en: '`by Ana / by Ana`'
+  porque:
+    es: La primera vez `autor` aún no tiene valor.
+    en: The first time `author` has no value yet.
+- texto:
+    es: '`de null / de Ana`'
+    en: '`by null / by Ana`'
+  correcta: true
+  porque:
+    es: El constructor de arriba va antes que el atributo.
+    en: The upper constructor goes before the attribute.
+- texto:
+    es: '`de null / de null`'
+    en: '`by null / by null`'
+  porque:
+    es: Después ya vale "Ana".
+    en: Afterwards it is already "Ana".
+- texto:
+    es: '`de Ana / de null`'
+    en: '`by Ana / by null`'
+  porque:
+    es: El valor no se pierde después.
+    en: The value is not lost afterwards.
+pistas:
+- es: '¿Qué se ejecuta antes: el constructor de la superclase o el atributo de la subclase?'
+  en: 'What runs first: the superclass constructor or the subclass attribute?'
+explicacion:
+  es: No llames a pasos sobrescribibles desde un constructor ([[metodo-plantilla]], [[clase-base-fragil]]).
+  en: Do not call overridable steps from a constructor ([[metodo-plantilla|template method]], [[clase-base-fragil|fragile
+    base class]]).

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: Un pedido tiene 5 clases de estado. Aparece un suceso nuevo, "reclamar", que solo importa en uno.
+    ¿Qué cuesta añadirlo?
+  en: An order has 5 state classes. A new event appears, "claim", which only matters in one of them. What
+    does adding it cost?
+opciones:
+- texto:
+    es: Un método nuevo en la interfaz y en las cinco clases
+    en: A new method in the interface and in the five classes
+  correcta: true
+  porque:
+    es: Es una columna entera de la tabla.
+    en: It is a whole column of the table.
+- texto:
+    es: Una clase nueva, como cuando se añade un estado
+    en: A new class, as when a state is added
+  porque:
+    es: Una clase es una fila.
+    en: A class is a row.
+- texto:
+    es: Un método solo en la clase a la que le importa
+    en: A method only in the class it matters to
+  porque:
+    es: El contexto no podría llamarlo sin preguntar.
+    en: The context could not call it without asking.
+- texto:
+    es: 'Nada: el contexto lo resuelve con un `instanceof`'
+    en: 'Nothing: the context solves it with an `instanceof`'
+  porque:
+    es: Vuelve la pregunta por el estado.
+    en: The question about the state is back.
+pistas:
+- es: ¿Es una fila o una columna?
+  en: Is it a row or a column?
+explicacion:
+  es: Añadir estados es barato; añadir sucesos, menos. Una versión por defecto en una clase abstracta
+    lo alivia ([[tabla-de-estados]]).
+  en: Adding states is cheap; adding events, less so. A default version in an abstract class eases it
+    ([[tabla-de-estados|state table]]).

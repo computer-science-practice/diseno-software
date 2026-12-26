@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Por qué la puerta sigue cerrada?
+  en: Why is the door still closed?
+figura:
+  java:
+    es: "interface EstadoPuerta {\n    EstadoPuerta empujar();\n}\n\nclass Cerrada implements EstadoPuerta\
+      \ {\n    public EstadoPuerta empujar() {\n        return new Abierta();\n    }\n}\n\nclass Abierta\
+      \ implements EstadoPuerta {\n    public EstadoPuerta empujar() {\n        return this;\n    }\n\
+      }\n\nclass Puerta {\n    private EstadoPuerta estado = new Cerrada();\n\n    void empujar() {\n\
+      \        estado.empujar();\n    }\n\n    boolean abierta() {\n        return estado instanceof Abierta;\n\
+      \    }\n}\n\nPuerta puerta = new Puerta();\npuerta.empujar();\nSystem.out.println(puerta.abierta());\n"
+    en: "interface DoorState {\n    DoorState push();\n}\n\nclass Closed implements DoorState {\n    public\
+      \ DoorState push() {\n        return new Open();\n    }\n}\n\nclass Open implements DoorState {\n\
+      \    public DoorState push() {\n        return this;\n    }\n}\n\nclass Door {\n    private DoorState\
+      \ state = new Closed();\n\n    void push() {\n        state.push();\n    }\n\n    boolean open()\
+      \ {\n        return state instanceof Open;\n    }\n}\n\nDoor door = new Door();\ndoor.push();\n\
+      System.out.println(door.open());"
+opciones:
+- texto:
+    es: El contexto no guarda el estado que recibe
+    en: The context does not keep the state it receives
+  correcta: true
+  porque:
+    es: Falta `estado = estado.empujar()`.
+    en: '`state = state.push()` is missing.'
+- texto:
+    es: Un estado no se puede crear con `new`
+    en: A state cannot be created with `new`
+  porque:
+    es: Es una clase normal.
+    en: It is a normal class.
+- texto:
+    es: '`Cerrada` devuelve el estado equivocado'
+    en: '`Closed` returns the wrong state'
+  porque:
+    es: Devuelve `Abierta`, como debe.
+    en: It returns `Open`, as it should.
+- texto:
+    es: Hay que empujar dos veces la puerta
+    en: The door has to be pushed twice
+  porque:
+    es: Tampoco cambiaría.
+    en: It would not change either.
+pistas:
+- es: ¿Qué se hace con lo que devuelve el método?
+  en: What is done with what the method returns?
+explicacion:
+  es: Es el olvido más típico del patrón ([[patron-estado]]).
+  en: It is the most typical oversight in the pattern ([[patron-estado|state]]).

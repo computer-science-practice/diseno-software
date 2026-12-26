@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-cambia-de-estado
+enunciado:
+  es: 'Los estados de un ascensor no se conocen: el contexto mira una tabla para saber a cuál se pasa.
+    ¿Qué se gana y qué se pierde?'
+  en: 'The states of a lift do not know one another: the context looks at a table to know which comes
+    next. What is gained and what is lost?'
+opciones:
+- texto:
+    es: Se gana velocidad, pero ya no se pueden añadir estados
+    en: Speed is gained, but states can no longer be added
+  porque:
+    es: Se añaden a la tabla.
+    en: They are added to the table.
+- texto:
+    es: Hay menos estados, pero cada uno tiene más métodos
+    en: There are fewer states, but each one has more methods
+  porque:
+    es: El número de estados no cambia.
+    en: The number of states does not change.
+- texto:
+    es: Los estados se conocen más, pero el contexto queda vacío
+    en: The states know one another more, but the context is left empty
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Se ven todos los cambios juntos, pero el contexto sabe más
+    en: All the changes are seen together, but the context knows more
+  correcta: true
+  porque:
+    es: Es la otra forma de repartirlo.
+    en: It is the other way of sharing it out.
+pistas:
+- es: ¿Dónde están escritos los cambios?
+  en: Where are the changes written?
+explicacion:
+  es: Los dos repartos valen ([[quien-cambia-de-estado]]).
+  en: Both ways are valid ([[quien-cambia-de-estado|who changes the state]]).

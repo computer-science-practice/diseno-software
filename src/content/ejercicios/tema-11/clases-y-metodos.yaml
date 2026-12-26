@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: Una tabla de estados tiene 5 filas (estados) y 2 columnas (sucesos). Con el patrón estado, ¿cuántas
+    **clases de estado concretas** hay?
+  en: A state table has 5 rows (states) and 2 columns (events). With the state pattern, how many **concrete
+    state classes** are there?
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Cada fila es una clase.
+  en: Each row is a class.
+explicacion:
+  es: 5 clases, con 2 métodos cada una ([[tabla-de-estados]]).
+  en: 5 classes, with 2 methods each ([[tabla-de-estados|state table]]).

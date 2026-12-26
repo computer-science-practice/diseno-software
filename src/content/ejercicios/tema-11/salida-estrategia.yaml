@@ -1,0 +1,55 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Envio {\n    int precio(int kilos);\n}\n\nclass EnvioNormal implements Envio {\n  \
+      \  public int precio(int kilos) {\n        return kilos * 2;\n    }\n}\n\nclass EnvioRapido implements\
+      \ Envio {\n    public int precio(int kilos) {\n        return 5 + kilos * 3;\n    }\n}\n\nclass\
+      \ Pedido {\n    private int kilos;\n\n    Pedido(int kilos) {\n        this.kilos = kilos;\n   \
+      \ }\n\n    int gastos(Envio envio) {\n        return envio.precio(kilos);\n    }\n}\n\nPedido pedido\
+      \ = new Pedido(4);\nSystem.out.println(pedido.gastos(new EnvioNormal()));\nSystem.out.println(pedido.gastos(new\
+      \ EnvioRapido()));\n"
+    en: "interface Shipping {\n    int price(int kilos);\n}\n\nclass StandardShipping implements Shipping\
+      \ {\n    public int price(int kilos) {\n        return kilos * 2;\n    }\n}\n\nclass FastShipping\
+      \ implements Shipping {\n    public int price(int kilos) {\n        return 5 + kilos * 3;\n    }\n\
+      }\n\nclass Order {\n    private int kilos;\n\n    Order(int kilos) {\n        this.kilos = kilos;\n\
+      \    }\n\n    int costs(Shipping shipping) {\n        return shipping.price(kilos);\n    }\n}\n\n\
+      Order order = new Order(4);\nSystem.out.println(order.costs(new StandardShipping()));\nSystem.out.println(order.costs(new\
+      \ FastShipping()));"
+opciones:
+- texto:
+    es: '`17 / 8`'
+    en: '`17 / 8`'
+  porque:
+    es: Primero se usa el normal.
+    en: The normal one is used first.
+- texto:
+    es: '`8 / 8`'
+    en: '`8 / 8`'
+  porque:
+    es: Cada estrategia hace su cuenta.
+    en: Each strategy does its own calculation.
+- texto:
+    es: '`8 / 27`'
+    en: '`8 / 27`'
+  porque:
+    es: La multiplicación va antes que la suma.
+    en: Multiplication goes before addition.
+- texto:
+    es: '`8 / 17`'
+    en: '`8 / 17`'
+  correcta: true
+  porque:
+    es: 4 × 2 y 5 + 4 × 3.
+    en: 4 × 2 and 5 + 4 × 3.
+pistas:
+- es: Haz las dos cuentas con 4 kilos.
+  en: Do both calculations with 4 kilos.
+explicacion:
+  es: La estrategia también puede llegar como parámetro ([[estrategia]]).
+  en: The strategy may also arrive as a parameter ([[estrategia|strategy]]).

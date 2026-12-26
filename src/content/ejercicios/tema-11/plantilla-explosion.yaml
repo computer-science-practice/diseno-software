@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: 'Un informe cambia en dos pasos: 3 maneras de leer los datos y 4 de escribirlos, y se combinan todas.
+    ¿Cuántas clases concretas **menos** hacen falta con dos estrategias que con un método plantilla y
+    una subclase por combinación?'
+  en: 'A report changes in two steps: 3 ways of reading the data and 4 of writing them, and all are combined.
+    How many **fewer** concrete classes are needed with two strategies than with a template method and
+    one subclass for each combination?'
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: 3 × 4 frente a 3 + 4.
+  en: 3 × 4 versus 3 + 4.
+explicacion:
+  es: '12 − 7 = 5: si cambian varias cosas a la vez, mejor composición ([[estrategia-plantilla-o-estado]]).'
+  en: '12 − 7 = 5: if several things change at once, composition is better ([[estrategia-plantilla-o-estado|telling
+    them apart]]).'

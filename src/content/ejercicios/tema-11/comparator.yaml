@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia-con-lambda
+enunciado:
+  es: '`lista.sort(comparador)` recibe un `Comparator`. ¿Qué patrón es?'
+  en: '`list.sort(comparator)` receives a `Comparator`. Which pattern is it?'
+opciones:
+- texto:
+    es: Decorador
+    en: Decorator
+  porque:
+    es: No envuelve a nadie.
+    en: It wraps nobody.
+- texto:
+    es: Estrategia
+    en: Strategy
+  correcta: true
+  porque:
+    es: El `Comparator` dice cómo comparar.
+    en: The `Comparator` says how to compare.
+- texto:
+    es: Método plantilla
+    en: Template method
+  porque:
+    es: No hay subclases de la lista.
+    en: There are no subclasses of the list.
+- texto:
+    es: Estado
+    en: State
+  porque:
+    es: La lista no cambia de comportamiento sola.
+    en: The list does not change behaviour by itself.
+pistas:
+- es: 'El que ordena no sabe comparar: se lo dicen.'
+  en: 'The one sorting does not know how to compare: it is told.'
+explicacion:
+  es: Se puede escribir con una lambda ([[estrategia-con-lambda]]).
+  en: It can be written with a lambda ([[estrategia-con-lambda|strategy with a lambda]]).

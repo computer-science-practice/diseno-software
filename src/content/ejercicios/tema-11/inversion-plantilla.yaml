@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Por qué se dice que el método plantilla invierte el control?
+  en: Why is the template method said to invert control?
+opciones:
+- texto:
+    es: Porque la subclase puede cambiar el orden de los pasos
+    en: Because the subclass can change the order of the steps
+  porque:
+    es: El orden es fijo.
+    en: The order is fixed.
+- texto:
+    es: Porque la superclase llama a métodos de la subclase
+    en: Because the superclass calls methods of the subclass
+  correcta: true
+  porque:
+    es: Lo normal es que la subclase use lo heredado.
+    en: Normally the subclass uses what it inherits.
+- texto:
+    es: Porque los pasos se ejecutan del último al primero
+    en: Because the steps are run from last to first
+  porque:
+    es: Van en su orden.
+    en: They go in their order.
+- texto:
+    es: Porque el programa principal deja de crear objetos
+    en: Because the main program stops creating objects
+  porque:
+    es: Los sigue creando.
+    en: It still creates them.
+pistas:
+- es: ¿Quién decide cuándo se llama a cada paso?
+  en: Who decides when each step is called?
+explicacion:
+  es: Como en un [[framework]] ([[metodo-plantilla]], [[inversion-de-control]]).
+  en: Like in a [[framework]] ([[metodo-plantilla|template method]], [[inversion-de-control|inversion
+    of control]]).

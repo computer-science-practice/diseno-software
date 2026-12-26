@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-estado
+enunciado:
+  es: En el patrón estado, ¿qué es una clase?
+  en: In the state pattern, what is a class?
+opciones:
+- texto:
+    es: Cada objeto que se crea
+    en: Each object that is created
+  porque:
+    es: Todos usan las mismas clases.
+    en: They all use the same classes.
+- texto:
+    es: Cada cambio de un estado a otro
+    en: Each change from one state to another
+  porque:
+    es: Se decide dentro de un método.
+    en: It is decided inside a method.
+- texto:
+    es: Cada suceso que ocurre
+    en: Each event that happens
+  porque:
+    es: Los sucesos son métodos.
+    en: Events are methods.
+- texto:
+    es: Cada estado del objeto
+    en: Each state of the object
+  correcta: true
+  porque:
+    es: Dice qué se hace ante cada suceso.
+    en: It says what is done at each event.
+pistas:
+- es: Pendiente, pagada, anulada.
+  en: Pending, paid, cancelled.
+explicacion:
+  es: Un método por suceso y una clase por estado ([[patron-estado]]).
+  en: One method for each event and one class for each state ([[patron-estado|state]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia-con-lambda
+enunciado:
+  es: ¿Cuándo se puede escribir una estrategia como una lambda?
+  en: When can a strategy be written as a lambda?
+opciones:
+- texto:
+    es: Si solo hay una estrategia en el programa
+    en: If there is only one strategy in the program
+  porque:
+    es: No depende de cuántas haya.
+    en: It does not depend on how many there are.
+- texto:
+    es: Si su interfaz no tiene ningún método
+    en: If its interface has no methods
+  porque:
+    es: No habría nada que escribir.
+    en: There would be nothing to write.
+- texto:
+    es: Si su interfaz tiene un solo método
+    en: If its interface has a single method
+  correcta: true
+  porque:
+    es: Es una interfaz funcional.
+    en: It is a functional interface.
+- texto:
+    es: Siempre, sea como sea la interfaz
+    en: Always, whatever the interface is like
+  porque:
+    es: Con dos métodos no se puede.
+    en: With two methods it is not possible.
+pistas:
+- es: Una lambda es un solo método.
+  en: A lambda is a single method.
+explicacion:
+  es: Compensa si la cuenta es corta ([[estrategia-con-lambda]]).
+  en: It is worth it if the calculation is short ([[estrategia-con-lambda|strategy with a lambda]]).

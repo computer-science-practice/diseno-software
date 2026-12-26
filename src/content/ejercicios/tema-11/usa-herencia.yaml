@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: ¿Cuál de los tres usa la herencia para cambiar lo que varía?
+  en: Which of the three uses inheritance to change what varies?
+opciones:
+- texto:
+    es: El estado
+    en: The state
+  porque:
+    es: Usa un objeto dentro.
+    en: It uses an object inside.
+- texto:
+    es: Los tres
+    en: All three
+  porque:
+    es: Dos usan composición.
+    en: Two use composition.
+- texto:
+    es: La estrategia
+    en: The strategy
+  porque:
+    es: Usa un objeto dentro.
+    en: It uses an object inside.
+- texto:
+    es: El método plantilla
+    en: The template method
+  correcta: true
+  porque:
+    es: Los pasos van en subclases.
+    en: The steps go in subclasses.
+pistas:
+- es: ¿Cuál tiene pasos abstractos?
+  en: Which one has abstract steps?
+explicacion:
+  es: Por eso no se puede cambiar una vez creado el objeto ([[estrategia-plantilla-o-estado]]).
+  en: That is why it cannot be changed once the object is created ([[estrategia-plantilla-o-estado|telling
+    them apart]]).

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: 'Dos clases tienen el mismo dibujo: un atributo de tipo interfaz al que pasan el trabajo. En `Radio`,
+    el atributo cambia desde un menú de opciones. En `Alarma`, cambia al detectar humo o al pulsar "parar".
+    ¿Qué patrón hay en cada una?'
+  en: 'Two classes have the same drawing: an attribute of an interface type to which they hand the job.
+    In `Radius`, the attribute changes from an options menu. In `Alarm`, it changes when smoke is detected
+    or "stop" is pressed. Which pattern is in each one?'
+opciones:
+- texto:
+    es: Estrategia en `Radio` y estado en `Alarma`
+    en: Strategy in `Radius` and state in `Alarm`
+  correcta: true
+  porque:
+    es: Una la elige el usuario; la otra cambia por lo que pasa.
+    en: One is chosen by the user; the other changes because of what happens.
+- texto:
+    es: Método plantilla en las dos, porque hay interfaz
+    en: Template method in both, because there is an interface
+  porque:
+    es: No hay pasos heredados.
+    en: There are no inherited steps.
+- texto:
+    es: Estrategia en las dos, porque el dibujo es igual
+    en: Strategy in both, because the drawing is the same
+  porque:
+    es: El dibujo no decide.
+    en: The drawing does not decide.
+- texto:
+    es: Estado en `Radio` y estrategia en `Alarma`
+    en: State in `Radius` and strategy in `Alarm`
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+pistas:
+- es: ¿Quién hace que cambie?
+  en: Who makes it change?
+explicacion:
+  es: El motivo separa los dos patrones ([[estrategia-plantilla-o-estado]]).
+  en: The reason separates the two patterns ([[estrategia-plantilla-o-estado|telling them apart]]).

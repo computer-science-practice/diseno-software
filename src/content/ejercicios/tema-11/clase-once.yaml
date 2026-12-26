@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia
+- metodo-plantilla
+- patron-estado
+enunciado:
+  es: ¿De qué clase son la estrategia, el método plantilla y el estado?
+  en: Which kind are the strategy, the template method and the state?
+opciones:
+- texto:
+    es: De creación
+    en: Creational
+  porque:
+    es: No tratan de los `new`.
+    en: They are not about `new`.
+- texto:
+    es: De análisis
+    en: Analysis
+  porque:
+    es: No salen del dominio.
+    en: They do not come from the domain.
+- texto:
+    es: De estructura
+    en: Structural
+  porque:
+    es: No tratan de unir piezas.
+    en: They are not about joining pieces.
+- texto:
+    es: De comportamiento
+    en: Behavioural
+  correcta: true
+  porque:
+    es: Tratan de cómo se reparte y cambia un trabajo.
+    en: They are about how a job is shared out and changes.
+pistas:
+- es: ¿Crean, unen o hacen?
+  en: Do they create, join or do?
+explicacion:
+  es: Los tres dicen quién hace qué ([[clases-de-patrones-de-diseno]]).
+  en: All three say who does what ([[clases-de-patrones-de-diseno|kinds of patterns]]).

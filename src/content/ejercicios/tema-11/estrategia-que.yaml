@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia
+enunciado:
+  es: ¿Qué resuelve el patrón estrategia?
+  en: What does the strategy pattern solve?
+opciones:
+- texto:
+    es: Tratar igual una pieza y un grupo de piezas
+    en: Treating a piece and a group of pieces alike
+  porque:
+    es: Eso es el compuesto.
+    en: That is the composite.
+- texto:
+    es: Repetir los mismos pasos cambiando solo alguno
+    en: Repeating the same steps changing only some
+  porque:
+    es: Eso es el método plantilla.
+    en: That is the template method.
+- texto:
+    es: Cambiar de comportamiento según lo que va pasando
+    en: Changing behaviour according to what is happening
+  porque:
+    es: Eso es el patrón estado.
+    en: That is the state pattern.
+- texto:
+    es: Elegir entre varias maneras de hacer un mismo trabajo
+    en: Choosing among several ways of doing the same job
+  correcta: true
+  porque:
+    es: Cada manera es una clase.
+    en: Each way is a class.
+pistas:
+- es: Ir al trabajo en bici, en bus o andando.
+  en: Going to work by bike, by bus or on foot.
+explicacion:
+  es: Las estrategias son intercambiables ([[estrategia]]).
+  en: Strategies are interchangeable ([[estrategia|strategy]]).

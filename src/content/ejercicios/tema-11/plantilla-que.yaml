@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-plantilla
+enunciado:
+  es: ¿Qué fija un método plantilla?
+  en: What does a template method fix?
+opciones:
+- texto:
+    es: El nombre de las subclases que habrá
+    en: The names of the subclasses there will be
+  porque:
+    es: No las conoce.
+    en: It does not know them.
+- texto:
+    es: Los pasos de un trabajo y su orden
+    en: The steps of a job and their order
+  correcta: true
+  porque:
+    es: Las subclases escriben los que cambian.
+    en: The subclasses write the ones that change.
+- texto:
+    es: El estado al que pasa el objeto
+    en: The state the object moves to
+  porque:
+    es: Eso es el patrón estado.
+    en: That is the state pattern.
+- texto:
+    es: El número de objetos que se crean
+    en: The number of objects created
+  porque:
+    es: No trata de eso.
+    en: It is not about that.
+pistas:
+- es: Una receta con huecos.
+  en: A recipe with gaps.
+explicacion:
+  es: La superclase llama a los pasos ([[metodo-plantilla]]).
+  en: The superclass calls the steps ([[metodo-plantilla|template method]]).

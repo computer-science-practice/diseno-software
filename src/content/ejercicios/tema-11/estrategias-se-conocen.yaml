@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: ¿Verdadero o falso? Las estrategias de un mismo contexto necesitan conocerse entre sí.
+  en: True or false? The strategies of a context need to know one another.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Sabe la tarifa normal que existe la del miércoles?
+  en: Does the regular rate know that the Wednesday one exists?
+explicacion:
+  es: En cambio, un estado sí puede conocer al siguiente ([[estrategia-plantilla-o-estado]]).
+  en: A state, however, may know the next one ([[estrategia-plantilla-o-estado|telling them apart]]).

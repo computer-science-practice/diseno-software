@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface EstadoCuenta {\n    EstadoCuenta fallar();\n\n    boolean deja();\n}\n\nclass Activa\
+      \ implements EstadoCuenta {\n    private int fallos;\n\n    Activa(int fallos) {\n        this.fallos\
+      \ = fallos;\n    }\n\n    public EstadoCuenta fallar() {\n        return fallos == 2 ? new Bloqueada()\
+      \ : new Activa(fallos + 1);\n    }\n\n    public boolean deja() {\n        return true;\n    }\n\
+      }\n\nclass Bloqueada implements EstadoCuenta {\n    public EstadoCuenta fallar() {\n        return\
+      \ this;\n    }\n\n    public boolean deja() {\n        return false;\n    }\n}\n\nEstadoCuenta estado\
+      \ = new Activa(0);\nint intentos = 0;\nwhile (estado.deja()) {\n    estado = estado.fallar();\n\
+      \    intentos++;\n}\nSystem.out.println(intentos);\n"
+    en: "interface AccountState {\n    AccountState fail();\n\n    boolean allows();\n}\n\nclass Active\
+      \ implements AccountState {\n    private int failures;\n\n    Active(int failures) {\n        this.failures\
+      \ = failures;\n    }\n\n    public AccountState fail() {\n        return failures == 2 ? new Blocked()\
+      \ : new Active(failures + 1);\n    }\n\n    public boolean allows() {\n        return true;\n  \
+      \  }\n}\n\nclass Blocked implements AccountState {\n    public AccountState fail() {\n        return\
+      \ this;\n    }\n\n    public boolean allows() {\n        return false;\n    }\n}\n\nAccountState\
+      \ state = new Active(0);\nint attempts = 0;\nwhile (state.allows()) {\n    state = state.fail();\n\
+      \    attempts++;\n}\nSystem.out.println(attempts);"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: 'Sigue los fallos: 0, 1, 2.'
+  en: 'Follow the failures: 0, 1, 2.'
+explicacion:
+  es: 'Al tercer fallo pasa a `Bloqueada`: un estado puede llevar datos ([[patron-estado]]).'
+  en: 'At the third failure it becomes `Blocked`: a state may carry data ([[patron-estado|state]]).'

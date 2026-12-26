@@ -1,0 +1,79 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estrategia
+enunciado:
+  es: En este diagrama, ¿cuál es el **contexto**?
+  en: In this diagram, which one is the **context**?
+figura:
+  diagrama:
+    entidades:
+      Mapa:
+        nombre: Mapa|StreetMap
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+buscar(destino: String): int|+find(post: String): int'
+      Ruta:
+        nombre: Ruta|Route
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+minutos(km: int): int|+minutes(km: int): int'
+        estereotipo: interface
+      EnBici:
+        nombre: EnBici|ByBike
+        en:
+        - 0.0
+        - 1.0
+      EnBus:
+        nombre: EnBus|ByBus
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Mapa
+      a: Ruta
+      flecha: a
+    jerarquias:
+    - general: Ruta
+      especificas:
+      - EnBici
+      - EnBus
+      realizacion: true
+opciones:
+- texto:
+    es: '`Mapa`'
+    en: '`StreetMap`'
+  correcta: true
+  porque:
+    es: Es quien necesita el cálculo.
+    en: It is the one needing the calculation.
+- texto:
+    es: '`EnBus`'
+    en: '`ByBus`'
+  porque:
+    es: Es una estrategia concreta.
+    en: It is a concrete strategy.
+- texto:
+    es: '`Ruta`'
+    en: '`Route`'
+  porque:
+    es: Es la interfaz de las estrategias.
+    en: It is the interface of the strategies.
+- texto:
+    es: '`EnBici`'
+    en: '`ByBike`'
+  porque:
+    es: Es una estrategia concreta.
+    en: It is a concrete strategy.
+pistas:
+- es: ¿Quién tiene dentro una estrategia?
+  en: Who has a strategy inside?
+explicacion:
+  es: El contexto encarga el trabajo ([[estrategia]]).
+  en: The context hands over the job ([[estrategia|strategy]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estrategia
+enunciado:
+  es: Un descuento se elige entre cinco, y además se pueden **sumar** varios a la vez. ¿Qué cambia respecto
+    a una estrategia sola?
+  en: A discount is chosen among five, and several can also be **added up** at once. What changes compared
+    with a single strategy?
+opciones:
+- texto:
+    es: El contexto tiene que preguntar de qué tipo es cada uno
+    en: The context has to ask which type each one is
+  porque:
+    es: Todos cumplen la misma interfaz.
+    en: All fulfil the same interface.
+- texto:
+    es: Hace falta una clase por cada combinación de descuentos
+    en: A class for each combination of discounts is needed
+  porque:
+    es: Serían 32 con cinco.
+    en: That would be 32 with five.
+- texto:
+    es: Ya no se puede usar la interfaz común de los descuentos
+    en: The discounts' common interface can no longer be used
+  porque:
+    es: Es lo que permite juntarlos.
+    en: It is what allows putting them together.
+- texto:
+    es: Una estrategia que contiene otras y las aplica en orden
+    en: A strategy that contains others and applies them in order
+  correcta: true
+  porque:
+    es: Es un compuesto de estrategias.
+    en: It is a composite of strategies.
+pistas:
+- es: Una estrategia con varias dentro.
+  en: A strategy with several inside.
+explicacion:
+  es: La taquilla sigue viendo una sola ([[estrategia]], [[patron-compuesto]]).
+  en: The box office still sees just one ([[estrategia|strategy]], [[patron-compuesto|composite]]).

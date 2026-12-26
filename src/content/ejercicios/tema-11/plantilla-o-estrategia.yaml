@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-plantilla-o-estado
+enunciado:
+  es: Una clase `Exportador` tiene el orden de los pasos fijo, pero el formato debe poder cambiar en un
+    objeto ya creado. ¿Qué se hace?
+  en: A class `Exporter` has a fixed order of steps, but the format must be changeable in an object already
+    created. What do we do?
+opciones:
+- texto:
+    es: Un `switch` en cada paso con el nombre del formato
+    en: A `switch` in each step with the format's name
+  porque:
+    es: Crece con cada formato.
+    en: It grows with each format.
+- texto:
+    es: Un método plantilla con una subclase por formato
+    en: A template method with one subclass for each format
+  porque:
+    es: La subclase ya no cambia.
+    en: The subclass no longer changes.
+- texto:
+    es: Dejar el orden y pedir el formato a una estrategia
+    en: Keep the order and ask a strategy for the format
+  correcta: true
+  porque:
+    es: La estrategia se puede sustituir.
+    en: The strategy can be replaced.
+- texto:
+    es: Un patrón estado con un estado por cada paso
+    en: A state pattern with one state for each step
+  porque:
+    es: El formato no cambia por lo que pasa.
+    en: The format does not change because of what happens.
+pistas:
+- es: ¿Puede un objeto cambiar de subclase?
+  en: Can an object change its subclass?
+explicacion:
+  es: Composición antes que herencia ([[estrategia-plantilla-o-estado]], [[composicion-antes-que-herencia]]).
+  en: Composition over inheritance ([[estrategia-plantilla-o-estado|telling them apart]], [[composicion-antes-que-herencia|composition
+    over inheritance]]).

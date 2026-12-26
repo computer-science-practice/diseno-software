@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-estado
+enunciado:
+  es: Los estados `Pendiente` y `Pagada` no tienen atributos, y cada cambio crea un objeto nuevo. ¿Qué
+    se podría hacer sin peligro?
+  en: The states `Pending` and `Paid` have no attributes, and each change creates a new object. What could
+    be done safely?
+opciones:
+- texto:
+    es: Usar un solo objeto de cada estado para todas las reservas
+    en: Using a single object of each state for all the bookings
+  correcta: true
+  porque:
+    es: Sin datos propios, da igual compartirlo.
+    en: With no data of its own, sharing it does no harm.
+- texto:
+    es: Hacer que cada estado herede de la clase `Reserva`
+    en: Making each state inherit from the class `Booking`
+  porque:
+    es: Un estado no es una reserva.
+    en: A state is not a booking.
+- texto:
+    es: Juntar los dos estados en una sola clase con un `boolean`
+    en: Joining the two states into a single class with a `boolean`
+  porque:
+    es: Vuelve el `if`.
+    en: The `if` is back.
+- texto:
+    es: Guardar el número de la reserva dentro del estado compartido
+    en: Keeping the booking number inside the shared state
+  porque:
+    es: Se mezclarían las reservas.
+    en: The bookings would get mixed up.
+pistas:
+- es: ¿Qué distingue a dos objetos `Pagada`?
+  en: What distinguishes two `Paid` objects?
+explicacion:
+  es: Con datos propios ya no se podría ([[patron-estado]]).
+  en: With data of its own it would no longer be possible ([[patron-estado|state]]).

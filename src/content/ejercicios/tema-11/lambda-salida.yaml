@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- estrategia-con-lambda
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Regla {\n    boolean vale(int numero);\n}\n\nclass Filtro {\n    int contar(List<Integer>\
+      \ numeros, Regla regla) {\n        int cuenta = 0;\n        for (int numero : numeros) {\n     \
+      \       if (regla.vale(numero)) {\n                cuenta++;\n            }\n        }\n       \
+      \ return cuenta;\n    }\n}\n\nList<Integer> numeros = List.of(3, 8, 10, 15, 20);\nFiltro filtro\
+      \ = new Filtro();\nSystem.out.println(filtro.contar(numeros, n -> n % 2 == 0));\nSystem.out.println(filtro.contar(numeros,\
+      \ n -> n > 9));\n"
+    en: "interface Rule {\n    boolean valid(int number);\n}\n\nclass Filter {\n    int count(List<Integer>\
+      \ numbers, Rule rule) {\n        int account = 0;\n        for (int number : numbers) {\n      \
+      \      if (rule.valid(number)) {\n                account++;\n            }\n        }\n       \
+      \ return account;\n    }\n}\n\nList<Integer> numbers = List.of(3, 8, 10, 15, 20);\nFilter filter\
+      \ = new Filter();\nSystem.out.println(filter.count(numbers, n -> n % 2 == 0));\nSystem.out.println(filter.count(numbers,\
+      \ n -> n > 9));"
+opciones:
+- texto:
+    es: '`5 / 5`'
+    en: '`5 / 5`'
+  porque:
+    es: Cada regla deja fuera algunos.
+    en: Each rule leaves some out.
+- texto:
+    es: '`3 / 3`'
+    en: '`3 / 3`'
+  correcta: true
+  porque:
+    es: 'Pares: 8, 10 y 20. Mayores que 9: 10, 15 y 20.'
+    en: 'Even: 8, 10 and 20. Greater than 9: 10, 15 and 20.'
+- texto:
+    es: '`2 / 3`'
+    en: '`2 / 3`'
+  porque:
+    es: 8, 10 y 20 son pares.
+    en: 8, 10 and 20 are even.
+- texto:
+    es: '`3 / 2`'
+    en: '`3 / 2`'
+  porque:
+    es: 10 también es mayor que 9.
+    en: 10 is also greater than 9.
+pistas:
+- es: Aplica cada regla a la lista.
+  en: Apply each rule to the list.
+explicacion:
+  es: La regla es la estrategia ([[estrategia-con-lambda]]).
+  en: The rule is the strategy ([[estrategia-con-lambda|strategy with a lambda]]).
