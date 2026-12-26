@@ -1,0 +1,39 @@
+entidades:
+  Informe:
+    nombre: Informe|Report
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+generar(): String|+generate(): String'
+    - texto: '#titulo(): String|#title(): String'
+      abstracto: true
+    - texto: '#cuerpo(): String|#body(): String'
+      abstracto: true
+    - '#pie(): String|#footer(): String'
+    abstracta: true
+  InformeTaquilla:
+    nombre: InformeTaquilla|BoxOfficeReport
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '#titulo(): String|#title(): String'
+    - '#cuerpo(): String|#body(): String'
+  InformeBar:
+    nombre: InformeBar|BarReport
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '#titulo(): String|#title(): String'
+    - '#cuerpo(): String|#body(): String'
+    - '#pie(): String|#footer(): String'
+jerarquias:
+- general: Informe
+  especificas:
+  - InformeTaquilla
+  - InformeBar

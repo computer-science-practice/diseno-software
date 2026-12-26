@@ -1,0 +1,305 @@
+---
+title: 'Topic 11. Changing behaviour: strategy, template method and state'
+description: 'Three patterns for what changes in behaviour: the strategy, to change a whole algorithm; the template method, to change only some steps, and the state, for an object to act according to the moment.'
+sidebar:
+  label: '11. Changing behaviour: strategy, template method and state'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The three patterns in this topic get the same nuisance out of the way: an `if` or a `switch` that decides **how something is done** and grows with each new case.
+
+## Strategy
+
+<Explica concepto="estrategia">
+
+**Problem:** the same job can be done in **several ways**, and it must be possible to choose which, even while the program is running.
+
+**Solution:** each way is a class, and all of them fulfil the same interface. Whoever needs the job has one of them inside and hands it over.
+
+| Role | What it is |
+|---|---|
+| Context | Whoever needs the job |
+| Strategy | The common interface |
+| Concrete strategy | One way of doing it |
+
+**Consequences:** adding a way means adding a class, and each one is tested on its own. In exchange, somebody has to know them in order to choose.
+
+</Explica>
+
+Bambalina Cinemas charges according to a rate, and the rate changes from one day to another:
+
+```java
+interface Rate {
+    int apply(int price);
+}
+
+class RegularRate implements Rate {
+    public int apply(int price) {
+        return price;
+    }
+}
+
+class WednesdayRate implements Rate {
+    public int apply(int price) {
+        return price / 2;
+    }
+}
+
+class BoxOffice {
+    private Rate rate = new RegularRate();
+
+    void setRate(Rate rate) {
+        this.rate = rate;
+    }
+
+    int charge(int tickets) {
+        return tickets * rate.apply(8);
+    }
+}
+
+BoxOffice boxOffice = new BoxOffice();
+System.out.println(boxOffice.charge(3));
+boxOffice.setRate(new WednesdayRate());
+System.out.println(boxOffice.charge(3));
+```
+
+```text
+24
+12
+```
+
+<Diagrama nombre="tema-11/estrategia" />
+
+<Explica concepto="estrategia-con-lambda">
+
+If the interface has **a single method**, the strategy can be a [[programacion-orientada-objetos/lambda|lambda expression]], without a class of its own:
+
+```java
+BoxOffice discounted = new BoxOffice();
+discounted.setRate(price -> price - 1);
+System.out.println(discounted.charge(3));
+```
+
+```text
+21
+```
+
+It is worth it when the calculation is short. If the strategy has data or several steps, or is used in more than one place, a class with a name is better. In Java, `Comparator` is a strategy: it tells a ready-made sorting method how to compare.
+
+</Explica>
+
+## Template method
+
+<Explica concepto="metodo-plantilla">
+
+**Problem:** several classes do a job with the **same steps in the same order**, but some step is different in each one.
+
+**Solution:** the superclass writes the whole job in a method, which calls the steps. The steps that change are abstract methods, and each subclass writes its own.
+
+| Role | What it is |
+|---|---|
+| Template method | The one that fixes the steps and their order; it is usually `final` |
+| Abstract step | What each subclass has to write |
+| Hook | A step with a default version, which may be changed or not |
+
+**Consequences:** the order is in a single place and nobody can skip it. In exchange, it uses inheritance: the way is chosen when the object is created and no longer changes.
+
+</Explica>
+
+```java
+abstract class Report {
+    final String generate() {
+        return title() + ": " + body() + footer();
+    }
+
+    protected abstract String title();
+
+    protected abstract String body();
+
+    protected String footer() {
+        return ".";
+    }
+}
+
+class BoxOfficeReport extends Report {
+    protected String title() {
+        return "Box office";
+    }
+
+    protected String body() {
+        return "120 tickets";
+    }
+}
+
+class BarReport extends Report {
+    protected String title() {
+        return "Bar";
+    }
+
+    protected String body() {
+        return "45 bundles";
+    }
+
+    protected String footer() {
+        return " (provisional).";
+    }
+}
+
+System.out.println(new BoxOfficeReport().generate());
+System.out.println(new BarReport().generate());
+```
+
+```text
+Box office: 120 tickets.
+Bar: 45 bundles (provisional).
+```
+
+<Diagrama nombre="tema-11/plantilla" />
+
+It is inversion of control on a small scale: the superclass calls the subclass, and not the other way round. If one of the steps is creating an object, that step is a **factory method**.
+
+## State
+
+<Explica concepto="patron-estado">
+
+**Problem:** an object answers **differently depending on the moment** it is in. All its methods start with the same `switch` on the state.
+
+**Solution:** each state is a class, and all of them fulfil the same interface, with one method for each event. The object has the current state inside and passes on to it everything it is asked.
+
+| Role | What it is |
+|---|---|
+| Context | The object whose behaviour changes |
+| State | The interface, with one method for each event |
+| Concrete state | What is done in that state and which one comes next |
+
+**Consequences:** everything about a state is together, and adding another one means adding a class. In exchange, there are more classes, and the list of changes is spread among them.
+
+</Explica>
+
+A booking is pending, paid or cancelled. It is only paid if it is pending:
+
+```java
+interface BookingState {
+    BookingState pay();
+
+    BookingState cancel();
+
+    String name();
+}
+
+class Pending implements BookingState {
+    public BookingState pay() {
+        return new Paid();
+    }
+
+    public BookingState cancel() {
+        return new Cancelled();
+    }
+
+    public String name() {
+        return "pending";
+    }
+}
+
+class Paid implements BookingState {
+    public BookingState pay() {
+        return this;
+    }
+
+    public BookingState cancel() {
+        System.out.println("The money is refunded");
+        return new Cancelled();
+    }
+
+    public String name() {
+        return "paid";
+    }
+}
+
+class Cancelled implements BookingState {
+    public BookingState pay() {
+        return this;
+    }
+
+    public BookingState cancel() {
+        return this;
+    }
+
+    public String name() {
+        return "cancelled";
+    }
+}
+
+class Booking {
+    private BookingState state = new Pending();
+
+    void pay() {
+        state = state.pay();
+    }
+
+    void cancel() {
+        state = state.cancel();
+    }
+
+    String stateName() {
+        return state.name();
+    }
+}
+
+Booking booking = new Booking();
+booking.pay();
+System.out.println(booking.stateName());
+booking.cancel();
+booking.pay();
+System.out.println(booking.stateName());
+```
+
+```text
+paid
+The money is refunded
+cancelled
+```
+
+<Diagrama nombre="tema-11/estado" />
+
+<Explica concepto="tabla-de-estados">
+
+Before writing the classes it is worth making the **state table**: one row for each state and one column for each event. In each cell, the state that comes next. It forces us to think about **all** the cases, including those that should not happen.
+
+| | pay | cancel |
+|---|---|---|
+| Pending | Paid | Cancelled |
+| Paid | Paid | Cancelled, and the money is refunded |
+| Cancelled | Cancelled | Cancelled |
+
+Each row is a class, and each column, a method. It is the same information as in a [[ingenieria-software/diagrama-de-estados|state diagram]].
+
+</Explica>
+
+<Explica concepto="quien-cambia-de-estado">
+
+Who decides the next state?
+
+- **The states themselves**, as here: each one knows which comes next. It is convenient, but they know one another.
+- **The context:** it has the whole table in sight, but the `switch` appears again.
+
+With two states and one method, a `boolean` is enough. The pattern is worth it when there are several states **and** several methods that depend on them.
+
+</Explica>
+
+## Which is which
+
+<Explica concepto="estrategia-plantilla-o-estado">
+
+| | What changes | How | Who chooses |
+|---|---|---|---|
+| Strategy | The **whole** algorithm | Composition | Somebody outside; the strategies do not know one another |
+| Template method | **Some steps** | Inheritance | The subclass, and it no longer changes |
+| State | The behaviour **according to the moment** | Composition | The object itself, when something happens |
+
+Strategy and state have the same drawing. The question that separates them: **does it change by itself, because of what is happening?** Then it is a state.
+
+</Explica>

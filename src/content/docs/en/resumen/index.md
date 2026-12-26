@@ -26,7 +26,7 @@ A condensed version of each topic, for revision.
 8. [Creating objects: factories and singleton](tema-8/)
 9. [Connecting pieces: adapter, facade and proxy](tema-9/)
 10. [Composing objects: composite and decorator](tema-10/)
-11. Changing behaviour: strategy, template method and state
+11. [Changing behaviour: strategy, template method and state](tema-11/)
 12. Communicating objects: observer, iterator, command and null object
 
 ## Architecture

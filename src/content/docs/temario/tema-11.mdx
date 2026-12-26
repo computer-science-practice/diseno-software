@@ -1,0 +1,305 @@
+---
+title: 'Tema 11. Cambiar el comportamiento: estrategia, método plantilla y estado'
+description: 'Tres patrones para lo que cambia en el comportamiento: la estrategia, para cambiar un algoritmo entero; el método plantilla, para cambiar solo algunos pasos, y el estado, para que un objeto actúe según el momento.'
+sidebar:
+  label: '11. Cambiar el comportamiento: estrategia, método plantilla y estado'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los tres patrones de este tema quitan de en medio el mismo estorbo: un `if` o un `switch` que decide **cómo se hace** algo y que crece con cada caso nuevo.
+
+## Estrategia
+
+<Explica concepto="estrategia">
+
+**Problema:** un mismo trabajo se puede hacer de **varias maneras**, y hay que poder elegir cuál, incluso con el programa en marcha.
+
+**Solución:** cada manera es una clase, y todas cumplen la misma interfaz. Quien necesita el trabajo tiene dentro una de ellas y se lo encarga.
+
+| Papel | Qué es |
+|---|---|
+| Contexto | Quien necesita el trabajo |
+| Estrategia | La interfaz común |
+| Estrategia concreta | Una manera de hacerlo |
+
+**Consecuencias:** añadir una manera es añadir una clase, y cada una se prueba sola. A cambio, alguien tiene que conocerlas para elegir.
+
+</Explica>
+
+Cines Bambalina cobra según una tarifa, y la tarifa cambia de un día a otro:
+
+```java
+interface Tarifa {
+    int aplicar(int precio);
+}
+
+class TarifaNormal implements Tarifa {
+    public int aplicar(int precio) {
+        return precio;
+    }
+}
+
+class TarifaMiercoles implements Tarifa {
+    public int aplicar(int precio) {
+        return precio / 2;
+    }
+}
+
+class Taquilla {
+    private Tarifa tarifa = new TarifaNormal();
+
+    void ponerTarifa(Tarifa tarifa) {
+        this.tarifa = tarifa;
+    }
+
+    int cobrar(int entradas) {
+        return entradas * tarifa.aplicar(8);
+    }
+}
+
+Taquilla taquilla = new Taquilla();
+System.out.println(taquilla.cobrar(3));
+taquilla.ponerTarifa(new TarifaMiercoles());
+System.out.println(taquilla.cobrar(3));
+```
+
+```text
+24
+12
+```
+
+<Diagrama nombre="tema-11/estrategia" />
+
+<Explica concepto="estrategia-con-lambda">
+
+Si la interfaz tiene **un solo método**, la estrategia puede ser una [[programacion-orientada-objetos/lambda|expresión lambda]], sin clase propia:
+
+```java
+Taquilla rebajada = new Taquilla();
+rebajada.ponerTarifa(precio -> precio - 1);
+System.out.println(rebajada.cobrar(3));
+```
+
+```text
+21
+```
+
+Compensa cuando la cuenta es corta. Si la estrategia tiene datos o varios pasos, o se usa en más de un sitio, mejor una clase con nombre. En Java, `Comparator` es una estrategia: dice cómo comparar a un método de ordenar que ya está hecho.
+
+</Explica>
+
+## Método plantilla
+
+<Explica concepto="metodo-plantilla">
+
+**Problema:** varias clases hacen un trabajo con los **mismos pasos y en el mismo orden**, pero algún paso es distinto en cada una.
+
+**Solución:** la superclase escribe el trabajo entero en un método, que llama a los pasos. Los pasos que cambian son métodos abstractos, y cada subclase escribe los suyos.
+
+| Papel | Qué es |
+|---|---|
+| Método plantilla | El que fija los pasos y su orden; suele ser `final` |
+| Paso abstracto | Lo que cada subclase tiene que escribir |
+| Gancho | Un paso con una versión por defecto, que se puede cambiar o no |
+
+**Consecuencias:** el orden está en un solo sitio y nadie puede saltárselo. A cambio, usa la herencia: la manera se elige al crear el objeto y ya no cambia.
+
+</Explica>
+
+```java
+abstract class Informe {
+    final String generar() {
+        return titulo() + ": " + cuerpo() + pie();
+    }
+
+    protected abstract String titulo();
+
+    protected abstract String cuerpo();
+
+    protected String pie() {
+        return ".";
+    }
+}
+
+class InformeTaquilla extends Informe {
+    protected String titulo() {
+        return "Taquilla";
+    }
+
+    protected String cuerpo() {
+        return "120 entradas";
+    }
+}
+
+class InformeBar extends Informe {
+    protected String titulo() {
+        return "Bar";
+    }
+
+    protected String cuerpo() {
+        return "45 lotes";
+    }
+
+    protected String pie() {
+        return " (provisional).";
+    }
+}
+
+System.out.println(new InformeTaquilla().generar());
+System.out.println(new InformeBar().generar());
+```
+
+```text
+Taquilla: 120 entradas.
+Bar: 45 lotes (provisional).
+```
+
+<Diagrama nombre="tema-11/plantilla" />
+
+Es inversión de control en pequeño: la superclase llama a la subclase, y no al revés. Si uno de los pasos es crear un objeto, ese paso es un **método factoría**.
+
+## Estado
+
+<Explica concepto="patron-estado">
+
+**Problema:** un objeto contesta de forma **distinta según el momento** en que está. Todos sus métodos empiezan con el mismo `switch` sobre el estado.
+
+**Solución:** cada estado es una clase, y todas cumplen la misma interfaz, con un método por suceso. El objeto tiene dentro el estado actual y le pasa todo lo que le piden.
+
+| Papel | Qué es |
+|---|---|
+| Contexto | El objeto que cambia de comportamiento |
+| Estado | La interfaz, con un método por suceso |
+| Estado concreto | Qué se hace en ese estado y a cuál se pasa |
+
+**Consecuencias:** todo lo de un estado está junto, y añadir otro es añadir una clase. A cambio, hay más clases, y la lista de los cambios queda repartida entre ellas.
+
+</Explica>
+
+Una reserva está pendiente, pagada o anulada. Solo se paga si está pendiente:
+
+```java
+interface EstadoReserva {
+    EstadoReserva pagar();
+
+    EstadoReserva anular();
+
+    String nombre();
+}
+
+class Pendiente implements EstadoReserva {
+    public EstadoReserva pagar() {
+        return new Pagada();
+    }
+
+    public EstadoReserva anular() {
+        return new Anulada();
+    }
+
+    public String nombre() {
+        return "pendiente";
+    }
+}
+
+class Pagada implements EstadoReserva {
+    public EstadoReserva pagar() {
+        return this;
+    }
+
+    public EstadoReserva anular() {
+        System.out.println("Se devuelve el dinero");
+        return new Anulada();
+    }
+
+    public String nombre() {
+        return "pagada";
+    }
+}
+
+class Anulada implements EstadoReserva {
+    public EstadoReserva pagar() {
+        return this;
+    }
+
+    public EstadoReserva anular() {
+        return this;
+    }
+
+    public String nombre() {
+        return "anulada";
+    }
+}
+
+class Reserva {
+    private EstadoReserva estado = new Pendiente();
+
+    void pagar() {
+        estado = estado.pagar();
+    }
+
+    void anular() {
+        estado = estado.anular();
+    }
+
+    String nombreEstado() {
+        return estado.nombre();
+    }
+}
+
+Reserva reserva = new Reserva();
+reserva.pagar();
+System.out.println(reserva.nombreEstado());
+reserva.anular();
+reserva.pagar();
+System.out.println(reserva.nombreEstado());
+```
+
+```text
+pagada
+Se devuelve el dinero
+anulada
+```
+
+<Diagrama nombre="tema-11/estado" />
+
+<Explica concepto="tabla-de-estados">
+
+Antes de escribir las clases conviene hacer la **tabla de estados**: una fila por estado y una columna por suceso. En cada hueco, el estado al que se pasa. Obliga a pensar **todos** los casos, también los que no deberían ocurrir.
+
+| | pagar | anular |
+|---|---|---|
+| Pendiente | Pagada | Anulada |
+| Pagada | Pagada | Anulada, y se devuelve el dinero |
+| Anulada | Anulada | Anulada |
+
+Cada fila es una clase, y cada columna, un método. Es la misma información que un [[ingenieria-software/diagrama-de-estados|diagrama de estados]].
+
+</Explica>
+
+<Explica concepto="quien-cambia-de-estado">
+
+¿Quién decide el estado siguiente?
+
+- **Los propios estados**, como aquí: cada uno sabe a cuál se pasa. Es cómodo, pero se conocen entre ellos.
+- **El contexto:** tiene la tabla entera a la vista, pero vuelve a aparecer el `switch`.
+
+Con dos estados y un método, un `boolean` basta. El patrón compensa cuando hay varios estados **y** varios métodos que dependen de ellos.
+
+</Explica>
+
+## Cuál es cuál
+
+<Explica concepto="estrategia-plantilla-o-estado">
+
+| | Qué cambia | Cómo | Quién elige |
+|---|---|---|---|
+| Estrategia | El algoritmo **entero** | Composición | Alguien de fuera; las estrategias no se conocen |
+| Método plantilla | **Algunos pasos** | Herencia | La subclase, y ya no cambia |
+| Estado | El comportamiento **según el momento** | Composición | El propio objeto, al ocurrir algo |
+
+Estrategia y estado tienen el mismo dibujo. La pregunta que los separa: **¿cambia solo, por lo que va pasando?** Entonces es un estado.
+
+</Explica>

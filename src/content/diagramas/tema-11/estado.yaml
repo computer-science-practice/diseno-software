@@ -1,0 +1,50 @@
+entidades:
+  Reserva:
+    nombre: Reserva|Booking
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+pagar(): void|+pay(): void'
+    - '+anular(): void|+cancel(): void'
+  EstadoReserva:
+    nombre: EstadoReserva|BookingState
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+pagar(): EstadoReserva|+pay(): BookingState'
+    - '+anular(): EstadoReserva|+cancel(): BookingState'
+    estereotipo: interface
+  Pendiente:
+    nombre: Pendiente|Pending
+    en:
+    - 0.0
+    - 1.0
+  Pagada:
+    nombre: Pagada|Paid
+    en:
+    - 1.0
+    - 1.0
+  Anulada:
+    nombre: Anulada|Cancelled
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Reserva
+  a: EstadoReserva
+  flecha: a
+  m:
+  - '1'
+  - '1'
+  nombre: estado|state
+jerarquias:
+- general: EstadoReserva
+  especificas:
+  - Pendiente
+  - Pagada
+  - Anulada
+  realizacion: true

@@ -1,0 +1,9 @@
+nombre: { es: "Distinguir estrategia, método plantilla y estado", en: "Telling strategy, template method and state apart" }
+tipo: metodo
+definicion:
+  es: "Estrategia: cambia todo el algoritmo y se elige desde fuera. Método plantilla: cambian unos pasos, con herencia. Estado: cambia solo, por lo que va pasando."
+  en: "Strategy: the whole algorithm changes and it is chosen from outside. Template method: some steps change, with inheritance. State: it changes by itself, because of what is happening."
+ejemplo:
+  es: "El usuario elige cómo ordenar: estrategia. El semáforo pasa de verde a ámbar: estado."
+  en: "The user chooses how to sort: strategy. The traffic light goes from green to amber: state."
+relacionados: [estrategia, metodo-plantilla, patron-estado, elegir-un-patron]

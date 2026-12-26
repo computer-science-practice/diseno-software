@@ -1,0 +1,13 @@
+nombre: { es: "Método plantilla", en: "Template method" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: la superclase fija los pasos y su orden, y cada subclase escribe los que cambian."
+  en: "Behavioural pattern: the superclass fixes the steps and their order, and each subclass writes the ones that change."
+ejemplo:
+  es: "Informe.generar() llama a titulo(), cuerpo() y pie()."
+  en: "Report.generate() calls title(), body() and footer()."
+alias: { es: ["Template Method", "gancho"], en: ["Hook"] }
+relacionados: [estrategia-plantilla-o-estado, metodo-factoria, inversion-de-control]
+errores:
+  - es: "Permitir que una subclase cambie el método que fija el orden: se declara final."
+    en: "Letting a subclass change the method that fixes the order: it is declared final."

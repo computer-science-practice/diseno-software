@@ -1,0 +1,13 @@
+nombre: { es: "Estrategia", en: "Strategy" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: cada manera de hacer un trabajo es una clase con la misma interfaz, y quien lo necesita tiene una dentro."
+  en: "Behavioural pattern: each way of doing a job is a class with the same interface, and whoever needs it has one inside."
+ejemplo:
+  es: "La taquilla cobra con TarifaNormal o TarifaMiercoles."
+  en: "The box office charges with RegularRate or WednesdayRate."
+alias: { es: ["Strategy", "política"], en: ["Policy"] }
+relacionados: [estrategia-con-lambda, estrategia-plantilla-o-estado, composicion-antes-que-herencia, abierto-cerrado]
+errores:
+  - es: "Preguntar dentro de la estrategia qué contexto la usa."
+    en: "Asking inside the strategy which context is using it."

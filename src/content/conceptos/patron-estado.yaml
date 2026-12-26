@@ -1,0 +1,10 @@
+nombre: { es: "Estado", en: "State" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: cada estado de un objeto es una clase que sabe qué hacer ante cada suceso y a qué estado se pasa."
+  en: "Behavioural pattern: each state of an object is a class that knows what to do at each event and which state comes next."
+ejemplo:
+  es: "Una reserva pagada, al anularla, devuelve el dinero; una pendiente, no."
+  en: "A paid booking, when cancelled, refunds the money; a pending one does not."
+alias: { es: ["Patrón estado", "máquina de estados"], en: ["State pattern", "state machine"] }
+relacionados: [tabla-de-estados, quien-cambia-de-estado, estrategia-plantilla-o-estado, { id: ingenieria-software/diagrama-de-estados, nombre: { es: "Diagrama de estados", en: "State diagram" } }]

@@ -1,0 +1,9 @@
+nombre: { es: "Estrategia con una lambda", en: "Strategy with a lambda" }
+tipo: metodo
+definicion:
+  es: "Si la interfaz tiene un solo método, la estrategia puede escribirse como una expresión lambda, sin clase."
+  en: "If the interface has a single method, the strategy can be written as a lambda expression, without a class."
+ejemplo:
+  es: "precio -> precio - 1"
+  en: "price -> price - 1"
+relacionados: [estrategia, { id: programacion-orientada-objetos/lambda, nombre: { es: "Expresión lambda", en: "Lambda expression" } }]

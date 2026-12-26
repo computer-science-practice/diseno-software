@@ -26,7 +26,7 @@ Explicación completa de cada tema de la asignatura.
 8. [Crear objetos: factorías e instancia única](tema-8/)
 9. [Conectar piezas: adaptador, fachada y representante](tema-9/)
 10. [Componer objetos: objeto compuesto y decorador](tema-10/)
-11. Cambiar el comportamiento: estrategia, método plantilla y estado
+11. [Cambiar el comportamiento: estrategia, método plantilla y estado](tema-11/)
 12. Comunicar objetos: observador, iterador, orden y objeto nulo
 
 ## Arquitectura

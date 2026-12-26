@@ -1,0 +1,9 @@
+nombre: { es: "Quién cambia de estado", en: "Who changes the state" }
+tipo: regla
+definicion:
+  es: "Los propios estados devuelven el siguiente (se conocen entre ellos) o lo decide el contexto (vuelve el switch)."
+  en: "The states themselves return the next one (they know one another) or the context decides it (the switch is back)."
+ejemplo:
+  es: "Pendiente.pagar() devuelve un Pagada."
+  en: "Pending.pay() returns a Paid."
+relacionados: [patron-estado, tabla-de-estados]

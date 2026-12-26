@@ -1,0 +1,42 @@
+entidades:
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+cobrar(entradas: int): int|+charge(tickets: int): int'
+  Tarifa:
+    nombre: Tarifa|Rate
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+aplicar(precio: int): int|+apply(price: int): int'
+    estereotipo: interface
+  TarifaNormal:
+    nombre: TarifaNormal|RegularRate
+    en:
+    - 1.0
+    - 1.0
+  TarifaMiercoles:
+    nombre: TarifaMiercoles|WednesdayRate
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Taquilla
+  a: Tarifa
+  flecha: a
+  m:
+  - '*'
+  - '1'
+  nombre: tarifa|rate
+jerarquias:
+- general: Tarifa
+  especificas:
+  - TarifaNormal
+  - TarifaMiercoles
+  realizacion: true

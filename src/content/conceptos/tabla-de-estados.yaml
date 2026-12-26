@@ -1,0 +1,9 @@
+nombre: { es: "Tabla de estados", en: "State table" }
+tipo: metodo
+definicion:
+  es: "Una fila por estado, una columna por suceso y, en cada hueco, el estado siguiente. Sirve para no olvidar ningún caso."
+  en: "One row for each state, one column for each event and, in each cell, the next state. It is used so that no case is forgotten."
+ejemplo:
+  es: "Con 3 estados y 2 sucesos hay 6 huecos que decidir."
+  en: "With 3 states and 2 events there are 6 cells to decide."
+relacionados: [patron-estado, quien-cambia-de-estado]
