@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- factoria-simple
+enunciado:
+  es: La factoría simple `FabricaAvisos` elige entre `Correo` y `Movil`, que cumplen `Aviso`. ¿Qué se
+    toca para añadir `Pantalla`?
+  en: The simple factory `NoticeFactory` chooses between `Email` and `Mobile`, which fulfil `Notice`.
+    What is touched to add `Screen`?
+opciones:
+- texto:
+    es: Una clase nueva y una línea de la factoría
+    en: A new class and one line of the factory
+  correcta: true
+  porque:
+    es: Quien pide avisos no cambia.
+    en: Whoever asks for notices does not change.
+- texto:
+    es: La interfaz `Aviso` y todas las clases que la usan
+    en: The interface `Notice` and all the classes that use it
+  porque:
+    es: La interfaz sigue igual.
+    en: The interface stays the same.
+- texto:
+    es: Solo la factoría, sin ninguna clase nueva
+    en: Only the factory, without any new class
+  porque:
+    es: Alguien tiene que avisar por la pantalla.
+    en: Somebody has to notify through the screen.
+- texto:
+    es: 'Nada: la factoría encuentra sola las clases nuevas'
+    en: 'Nothing: the factory finds new classes by itself'
+  porque:
+    es: Hay que decirle cuál crear.
+    en: It has to be told which one to create.
+pistas:
+- es: ¿Dónde está el único `if`?
+  en: Where is the only `if`?
+explicacion:
+  es: 'Está casi cerrada a cambios: queda una línea ([[factoria-simple]]).'
+  en: 'It is almost closed to changes: one line remains ([[factoria-simple|simple factory]]).'
