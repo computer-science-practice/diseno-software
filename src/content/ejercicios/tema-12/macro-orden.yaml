@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-orden
+enunciado:
+  es: Una orden `Varias` cumple `Orden` y contiene una lista de órdenes que ejecuta una tras otra. ¿Qué
+    patrones se combinan?
+  en: A command `Several` fulfils `Command` and contains a list of commands that it executes one after
+    another. Which patterns are combined?
+opciones:
+- texto:
+    es: Orden y objeto nulo
+    en: Command and null object
+  porque:
+    es: Sí hace algo.
+    en: It does do something.
+- texto:
+    es: Iterador y decorador
+    en: Iterator and decorator
+  porque:
+    es: Tiene varias dentro, no una.
+    en: It has several inside, not one.
+- texto:
+    es: Orden y observador
+    en: Command and observer
+  porque:
+    es: No avisa de ningún cambio.
+    en: It announces no change.
+- texto:
+    es: Orden y compuesto
+    en: Command and composite
+  correcta: true
+  porque:
+    es: Un grupo de órdenes se usa como una sola.
+    en: A group of commands is used as a single one.
+pistas:
+- es: Contiene objetos de su misma interfaz.
+  en: It contains objects of its own interface.
+explicacion:
+  es: Para deshacerla hay que ir de la última a la primera ([[patron-orden]], [[patron-compuesto]]).
+  en: To undo it we have to go from the last to the first ([[patron-orden|command]], [[patron-compuesto|composite]]).

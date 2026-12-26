@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- observador
+enunciado:
+  es: Antes, `Pedido.enviar()` llamaba a `Almacen`, `Correo` y `Estadistica`. Ahora avisa a una lista
+    de `Oyente`. ¿De cuántas clases o interfaces de esas cuatro depende ahora `Pedido`?
+  en: Before, `Order.send()` called `Warehouse`, `Email` and `Statistics`. Now it notifies a list of `Observer`.
+    On how many of those four classes or interfaces does `Order` depend now?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: ¿Qué nombre aparece escrito en `Pedido`?
+  en: Which name is written in `Order`?
+explicacion:
+  es: Solo de `Oyente`; las otras tres la cumplen ([[observador]]).
+  en: Only on `Observer`; the other three fulfil it ([[observador|observer]]).

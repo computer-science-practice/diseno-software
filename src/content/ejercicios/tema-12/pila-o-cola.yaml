@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: ¿Dónde se guardan las órdenes hechas para poder deshacerlas?
+  en: Where are the commands done kept so that they can be undone?
+opciones:
+- texto:
+    es: En una pila
+    en: In a stack
+  correcta: true
+  porque:
+    es: Se deshace primero la última.
+    en: The last one is undone first.
+- texto:
+    es: En una cola
+    en: In a queue
+  porque:
+    es: Se desharía la primera.
+    en: The first one would be undone.
+- texto:
+    es: En un conjunto
+    en: In a set
+  porque:
+    es: No guarda el orden.
+    en: It does not keep the order.
+- texto:
+    es: En una variable
+    en: In a variable
+  porque:
+    es: Solo cabría una.
+    en: Only one would fit.
+pistas:
+- es: ¿Cuál se deshace primero?
+  en: Which one is undone first?
+explicacion:
+  es: La última en entrar es la primera en salir ([[deshacer-con-ordenes]]).
+  en: The last one in is the first one out ([[deshacer-con-ordenes|undoing with commands]]).

@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: ¿Verdadero o falso? Un observador puede confiar en que otro ya ha recibido el aviso antes que él.
+  en: True or false? An observer can rely on another one having received the notification before it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa si mañana se apuntan en otro orden?
+  en: What happens if tomorrow they sign up in another order?
+explicacion:
+  es: Cada observador tiene que valerse solo ([[cuidados-del-observador]]).
+  en: Each observer has to manage on its own ([[cuidados-del-observador|precautions with the observer]]).

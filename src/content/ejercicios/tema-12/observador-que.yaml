@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué resuelve el patrón observador?
+  en: What does the observer pattern solve?
+opciones:
+- texto:
+    es: Guardar peticiones para deshacerlas más tarde
+    en: Keeping requests to undo them later
+  porque:
+    es: Eso es una orden.
+    en: That is a command.
+- texto:
+    es: Recorrer una colección sin enseñar cómo está hecha
+    en: Going through a collection without showing how it is made
+  porque:
+    es: Eso es un iterador.
+    en: That is an iterator.
+- texto:
+    es: Cambiar un algoritmo por otro en marcha
+    en: Swapping one algorithm for another on the go
+  porque:
+    es: Eso es una estrategia.
+    en: That is a strategy.
+- texto:
+    es: Avisar de un cambio sin conocer a los interesados
+    en: Announcing a change without knowing who is interested
+  correcta: true
+  porque:
+    es: Se apuntan ellos.
+    en: They sign up themselves.
+pistas:
+- es: Como suscribirse a un canal.
+  en: Like subscribing to a channel.
+explicacion:
+  es: El sujeto recorre su lista y avisa ([[observador]]).
+  en: The subject goes through its list and notifies ([[observador|observer]]).

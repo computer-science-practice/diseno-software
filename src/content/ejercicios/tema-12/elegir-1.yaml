@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-como-comunicar
+enunciado:
+  es: Al cambiar la temperatura, la pantalla, el registro y la alarma tienen que enterarse. ¿Qué patrón
+    encaja?
+  en: When the temperature changes, the screen, the log and the alarm have to find out. Which pattern
+    fits?
+opciones:
+- texto:
+    es: Orden
+    en: Command
+  porque:
+    es: No se guardan peticiones.
+    en: No requests are kept.
+- texto:
+    es: Observador
+    en: Observer
+  correcta: true
+  porque:
+    es: Varios interesados en un cambio.
+    en: Several interested in a change.
+- texto:
+    es: Iterador
+    en: Iterator
+  porque:
+    es: No se recorre una colección.
+    en: No collection is gone through.
+- texto:
+    es: Objeto nulo
+    en: Null object
+  porque:
+    es: No falta ningún objeto.
+    en: No object is missing.
+pistas:
+- es: Un cambio y varios interesados.
+  en: One change and several interested.
+explicacion:
+  es: Los tres se apuntan al termómetro ([[elegir-como-comunicar]]).
+  en: All three sign up to the thermometer ([[elegir-como-comunicar|choosing how to communicate]]).

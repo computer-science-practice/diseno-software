@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iterador
+enunciado:
+  es: Mientras una persona recorre una lista de mensajes, llegan otros nuevos. ¿Qué dos comportamientos
+    son razonables para el iterador?
+  en: While a person goes through a list of messages, new ones arrive. Which two behaviours are reasonable
+    for the iterator?
+opciones:
+- texto:
+    es: Volver al principio con cada mensaje, o no recorrer nada
+    en: Going back to the start with each message, or going through nothing
+  porque:
+    es: Podría no acabar.
+    en: It might never end.
+- texto:
+    es: Recorrer una copia de cuando empezó, o avisar del cambio
+    en: Going through a copy from when it started, or reporting the change
+  correcta: true
+  porque:
+    es: En los dos casos se sabe qué esperar.
+    en: In both cases one knows what to expect.
+- texto:
+    es: Saltarse un mensaje al azar, o repetir el último
+    en: Skipping a message at random, or repeating the last one
+  porque:
+    es: Nadie podría fiarse.
+    en: Nobody could trust it.
+- texto:
+    es: Borrar los nuevos, o parar el programa entero
+    en: Deleting the new ones, or stopping the whole program
+  porque:
+    es: Se pierden mensajes.
+    en: Messages are lost.
+pistas:
+- es: ¿Cuáles se pueden explicar en una frase a quien lo usa?
+  en: Which ones can be explained in one sentence to whoever uses it?
+explicacion:
+  es: Las listas normales de Java avisan con una excepción ([[iterador]]).
+  en: Normal Java lists report it with an exception ([[iterador|iterator]]).

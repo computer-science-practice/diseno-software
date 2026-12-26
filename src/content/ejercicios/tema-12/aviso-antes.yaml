@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void cambio(Cuenta cuenta);\n}\n\nclass Recibo implements Oyente {\n\
+      \    public void cambio(Cuenta cuenta) {\n        System.out.println(cuenta.saldo());\n    }\n}\n\
+      \nclass Cuenta {\n    private int saldo = 100;\n    private Oyente oyente = new Recibo();\n\n  \
+      \  int saldo() {\n        return saldo;\n    }\n\n    void ingresar(int cantidad) {\n        oyente.cambio(this);\n\
+      \        saldo += cantidad;\n    }\n}\n\nCuenta cuenta = new Cuenta();\ncuenta.ingresar(50);\n"
+    en: "interface Observer {\n    void change(Account account);\n}\n\nclass Receipt implements Observer\
+      \ {\n    public void change(Account account) {\n        System.out.println(account.balance());\n\
+      \    }\n}\n\nclass Account {\n    private int balance = 100;\n    private Observer observer = new\
+      \ Receipt();\n\n    int balance() {\n        return balance;\n    }\n\n    void deposit(int quantity)\
+      \ {\n        observer.change(this);\n        balance += quantity;\n    }\n}\n\nAccount account =\
+      \ new Account();\naccount.deposit(50);"
+opciones:
+- texto:
+    es: '`50`: el recibo lee lo ingresado'
+    en: '`50`: the receipt reads the amount paid in'
+  porque:
+    es: Pregunta por el saldo.
+    en: It asks for the balance.
+- texto:
+    es: '`150`: el recibo lee el saldo nuevo'
+    en: '`150`: the receipt reads the new balance'
+  porque:
+    es: La suma va después del aviso.
+    en: The addition goes after the notification.
+- texto:
+    es: '`100`: avisa antes de terminar el cambio'
+    en: '`100`: it notifies before the change is finished'
+  correcta: true
+  porque:
+    es: El recibo lee el saldo viejo.
+    en: The receipt reads the old balance.
+- texto:
+    es: '`0`: el saldo aún no existe'
+    en: '`0`: the balance does not exist yet'
+  porque:
+    es: Empieza en 100.
+    en: It starts at 100.
+pistas:
+- es: Mira el orden de las dos líneas de `ingresar`.
+  en: Look at the order of the two lines in `deposit`.
+explicacion:
+  es: Primero se cambia y luego se avisa ([[cuidados-del-observador]]).
+  en: First change and then notify ([[cuidados-del-observador|precautions with the observer]]).

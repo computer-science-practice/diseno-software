@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué recuerda un iterador?
+  en: What does an iterator remember?
+opciones:
+- texto:
+    es: Quién ha creado la colección
+    en: Who created the collection
+  porque:
+    es: No le hace falta.
+    en: It does not need it.
+- texto:
+    es: Todos los cambios hechos en la colección
+    en: All the changes made to the collection
+  porque:
+    es: No es un historial.
+    en: It is not a history.
+- texto:
+    es: Por dónde va el recorrido
+    en: Where the traversal is up to
+  correcta: true
+  porque:
+    es: Por eso puede haber varios a la vez.
+    en: That is why there can be several at once.
+- texto:
+    es: Cuántas clases hay en el programa
+    en: How many classes there are in the program
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: Es como un marcapáginas.
+  en: It is like a bookmark.
+explicacion:
+  es: La posición está en el [[iterador]], no en la colección.
+  en: The position is in the [[iterador|iterator]], not in the collection.

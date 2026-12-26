@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: Se hacen A, B y C. Se deshacen dos y se hace D. Si ahora se pide **rehacer**, ¿qué pasa?
+  en: A, B and C are done. Two are undone and D is done. If **redo** is now requested, what happens?
+opciones:
+- texto:
+    es: Se vuelve a hacer B, la última deshecha
+    en: B, the last one undone, is done again
+  porque:
+    es: Ya no está en la pila de deshechas.
+    en: It is no longer in the stack of undone ones.
+- texto:
+    es: 'Nada: al hacer D se vacían las deshechas'
+    en: 'Nothing: doing D empties the undone ones'
+  correcta: true
+  porque:
+    es: B y C ya no encajan con lo nuevo.
+    en: B and C no longer fit with the new thing.
+- texto:
+    es: Se vuelve a hacer D, la última hecha
+    en: D, the last one done, is done again
+  porque:
+    es: Rehacer solo repite lo deshecho.
+    en: Redo only repeats what was undone.
+- texto:
+    es: Se vuelve a hacer C, la primera deshecha
+    en: C, the first one undone, is done again
+  porque:
+    es: También se ha borrado.
+    en: It has also been deleted.
+pistas:
+- es: ¿Qué le pasa a la pila de deshechas al hacer algo nuevo?
+  en: What happens to the stack of undone ones when something new is done?
+explicacion:
+  es: Es lo que hacen los editores de texto ([[deshacer-con-ordenes]]).
+  en: It is what text editors do ([[deshacer-con-ordenes|undoing with commands]]).

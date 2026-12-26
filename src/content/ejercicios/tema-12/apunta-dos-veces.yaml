@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void aviso();\n}\n\nclass Timbre implements Oyente {\n    int veces =\
+      \ 0;\n\n    public void aviso() {\n        veces++;\n    }\n}\n\nclass Boton {\n    private List<Oyente>\
+      \ oyentes = new ArrayList<>();\n\n    void suscribir(Oyente oyente) {\n        oyentes.add(oyente);\n\
+      \    }\n\n    void quitar(Oyente oyente) {\n        oyentes.remove(oyente);\n    }\n\n    void pulsar()\
+      \ {\n        for (Oyente oyente : oyentes) {\n            oyente.aviso();\n        }\n    }\n}\n\
+      \nBoton boton = new Boton();\nTimbre timbre = new Timbre();\nboton.suscribir(timbre);\nboton.suscribir(timbre);\n\
+      boton.pulsar();\nboton.quitar(timbre);\nboton.pulsar();\nSystem.out.println(timbre.veces);\n"
+    en: "interface Observer {\n    void notice();\n}\n\nclass Bell implements Observer {\n    int times\
+      \ = 0;\n\n    public void notice() {\n        times++;\n    }\n}\n\nclass Button {\n    private\
+      \ List<Observer> observers = new ArrayList<>();\n\n    void subscribe(Observer observer) {\n   \
+      \     observers.add(observer);\n    }\n\n    void remove(Observer observer) {\n        observers.remove(observer);\n\
+      \    }\n\n    void press() {\n        for (Observer observer : observers) {\n            observer.notice();\n\
+      \        }\n    }\n}\n\nButton button = new Button();\nBell bell = new Bell();\nbutton.subscribe(bell);\n\
+      button.subscribe(bell);\nbutton.press();\nbutton.remove(bell);\nbutton.press();\nSystem.out.println(bell.times);"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: '`remove` quita solo una de las dos.'
+  en: '`remove` takes out only one of the two.'
+explicacion:
+  es: '2 + 1 = 3: se había apuntado dos veces ([[observador]]).'
+  en: '2 + 1 = 3: it had signed up twice ([[observador|observer]]).'

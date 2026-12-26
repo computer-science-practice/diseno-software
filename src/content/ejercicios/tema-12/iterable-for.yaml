@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iterador
+enunciado:
+  es: '¿Qué tiene que cumplir una clase propia para usarse en `for (X x : objeto)`?'
+  en: 'What does a class of our own have to fulfil in order to be used in `for (X x : object)`?'
+opciones:
+- texto:
+    es: '`Cloneable`'
+    en: '`Cloneable`'
+  porque:
+    es: Sirve para copiar.
+    en: It is for copying.
+- texto:
+    es: '`Runnable`'
+    en: '`Runnable`'
+  porque:
+    es: No recorre nada.
+    en: It goes through nothing.
+- texto:
+    es: '`Iterable`'
+    en: '`Iterable`'
+  correcta: true
+  porque:
+    es: Da un iterador con `iterator()`.
+    en: It gives an iterator with `iterator()`.
+- texto:
+    es: '`Comparable`'
+    en: '`Comparable`'
+  porque:
+    es: Sirve para comparar.
+    en: It is for comparing.
+pistas:
+- es: Se puede "iterar".
+  en: It can be "iterated".
+explicacion:
+  es: '`Iterable` da un [[iterador]] nuevo cada vez.'
+  en: '`Iterable` gives a new [[iterador|iterator]] each time.'

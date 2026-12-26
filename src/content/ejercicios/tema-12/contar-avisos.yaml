@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- observador
+enunciado:
+  es: Un sujeto tiene 4 observadores. En un proceso cambia 25 veces, pero solo importa el resultado final.
+    ¿Cuántas llamadas **menos** hay si se avisa una sola vez al terminar?
+  en: A subject has 4 observers. In a process it changes 25 times, but only the final result matters.
+    How many **fewer** calls are there if it notifies just once at the end?
+respuestas:
+  es:
+  - '96'
+  en:
+  - '96'
+pistas:
+- es: 25 × 4 frente a 1 × 4.
+  en: 25 × 4 versus 1 × 4.
+explicacion:
+  es: '100 − 4 = 96: además, nadie ve datos a medias ([[observador]], [[cuidados-del-observador]]).'
+  en: '100 − 4 = 96: besides, nobody sees half-done data ([[observador|observer]], [[cuidados-del-observador|precautions
+    with the observer]]).'

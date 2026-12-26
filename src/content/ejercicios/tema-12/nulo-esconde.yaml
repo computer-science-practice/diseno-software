@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-nulo
+enunciado:
+  es: '`buscarCliente(dni)` devuelve un `ClienteNulo` cuando el cliente no existe, y se le envía una factura
+    de 300 €. ¿Qué pasa?'
+  en: '`findCustomer(idNumber)` returns a `NullCustomer` when the customer does not exist, and a €300
+    invoice is sent to them. What happens?'
+opciones:
+- texto:
+    es: El compilador avisa de que el cliente es nulo
+    en: The compiler warns that the customer is null
+  porque:
+    es: Para él es un cliente más.
+    en: To the compiler it is just another customer.
+- texto:
+    es: El programa se cae con `NullPointerException`
+    en: The program crashes with `NullPointerException`
+  porque:
+    es: 'Es un objeto: no falla.'
+    en: 'It is an object: it does not fail.'
+- texto:
+    es: La factura se envía al cliente anterior
+    en: The invoice is sent to the previous customer
+  porque:
+    es: No guarda a nadie.
+    en: It keeps nobody.
+- texto:
+    es: La factura se pierde sin que nadie se entere
+    en: The invoice is lost without anybody finding out
+  correcta: true
+  porque:
+    es: El objeto nulo ha escondido el error.
+    en: The null object has hidden the mistake.
+pistas:
+- es: ¿Es correcto no hacer nada en este caso?
+  en: Is doing nothing correct in this case?
+explicacion:
+  es: Aquí hace falta un error, no un [[objeto-nulo|objeto nulo]].
+  en: Here an error is needed, not a [[objeto-nulo|null object]].

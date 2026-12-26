@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-nulo
+enunciado:
+  es: ¿Cuál de estos patrones **no** está entre los 23 de GoF?
+  en: Which of these patterns is **not** among the 23 of GoF?
+opciones:
+- texto:
+    es: La orden
+    en: Command
+  porque:
+    es: Es de comportamiento.
+    en: It is behavioural.
+- texto:
+    es: El observador
+    en: Observer
+  porque:
+    es: Es de comportamiento.
+    en: It is behavioural.
+- texto:
+    es: El iterador
+    en: Iterator
+  porque:
+    es: Es de comportamiento.
+    en: It is behavioural.
+- texto:
+    es: El objeto nulo
+    en: Null object
+  correcta: true
+  porque:
+    es: Se describió después.
+    en: It was described later.
+pistas:
+- es: Los otros tres sí están en el libro.
+  en: The other three are in the book.
+explicacion:
+  es: Que no esté no lo hace peor ([[objeto-nulo]]).
+  en: Not being there does not make it worse ([[objeto-nulo|null object]]).

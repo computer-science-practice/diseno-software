@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-orden
+enunciado:
+  es: En el patrón orden, ¿qué es el **receptor**?
+  en: In the command pattern, what is the **receiver**?
+opciones:
+- texto:
+    es: La persona que pulsa el botón
+    en: The person who presses the button
+  porque:
+    es: Está fuera del programa.
+    en: They are outside the program.
+- texto:
+    es: La interfaz con `ejecutar` y `deshacer`
+    en: The interface with `execute` and `undo`
+  porque:
+    es: Es la orden.
+    en: That is the command.
+- texto:
+    es: El que guarda las órdenes en una pila
+    en: The one that keeps the commands in a stack
+  porque:
+    es: Es el invocador.
+    en: That is the invoker.
+- texto:
+    es: El objeto que hace el trabajo de verdad
+    en: The object that does the real work
+  correcta: true
+  porque:
+    es: La orden lo llama.
+    en: The command calls it.
+pistas:
+- es: En `Vender(sala, 4)`, ¿quién cambia?
+  en: In `Sell(room, 4)`, who changes?
+explicacion:
+  es: Por ejemplo, la sala ([[patron-orden]]).
+  en: For example, the room ([[patron-orden|command]]).

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- objeto-nulo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Extra {\n    int coste();\n}\n\nclass Seguro implements Extra {\n    public int coste()\
+      \ {\n        return 6;\n    }\n}\n\nclass SinExtra implements Extra {\n    public int coste() {\n\
+      \        return 0;\n    }\n}\n\nint total = 0;\nfor (Extra extra : List.of(new Seguro(), new SinExtra(),\
+      \ new Seguro())) {\n    total += extra.coste();\n}\nSystem.out.println(total);\n"
+    en: "interface Extra {\n    int cost();\n}\n\nclass Insurance implements Extra {\n    public int cost()\
+      \ {\n        return 6;\n    }\n}\n\nclass WithoutExtra implements Extra {\n    public int cost()\
+      \ {\n        return 0;\n    }\n}\n\nint total = 0;\nfor (Extra extra : List.of(new Insurance(),\
+      \ new WithoutExtra(), new Insurance())) {\n    total += extra.cost();\n}\nSystem.out.println(total);"
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: El objeto nulo contesta 0.
+  en: The null object answers 0.
+explicacion:
+  es: 6 + 0 + 6 = 12, sin ningún `if` ([[objeto-nulo]]).
+  en: 6 + 0 + 6 = 12, without any `if` ([[objeto-nulo|null object]]).

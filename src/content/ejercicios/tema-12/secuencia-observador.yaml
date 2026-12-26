@@ -1,0 +1,62 @@
+tipo: test
+dificultad: media
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué patrón muestra este diagrama?
+  en: Which pattern does this diagram show?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      v: :Ventana|:Window
+      b: :Bateria|:Battery
+      r: :Registro|:Log
+    mensajes:
+    - de: v
+      a: b
+      texto: suscribir(v)|subscribe(v)
+    - de: v
+      a: b
+      texto: suscribir(r)|subscribe(r)
+    - de: b
+      a: b
+      texto: gastar()|spend()
+    - de: b
+      a: v
+      texto: nivel(80)|level(80)
+    - de: b
+      a: r
+      texto: nivel(80)|level(80)
+opciones:
+- texto:
+    es: 'Observador: `b` es el sujeto'
+    en: 'Observer: `b` is the subject'
+  correcta: true
+  porque:
+    es: Avisa a los dos que se han apuntado.
+    en: It notifies the two that signed up.
+- texto:
+    es: 'Iterador: `r` recorre las baterías'
+    en: 'Iterator: `r` goes through the batteries'
+  porque:
+    es: Nadie recorre una colección.
+    en: Nobody goes through a collection.
+- texto:
+    es: 'Orden: `b` es el receptor'
+    en: 'Command: `b` is the receiver'
+  porque:
+    es: No hay objetos petición.
+    en: There are no request objects.
+- texto:
+    es: 'Observador: `v` es el sujeto'
+    en: 'Observer: `v` is the subject'
+  porque:
+    es: '`v` se apunta y recibe el aviso.'
+    en: '`v` signs up and receives the notification.'
+pistas:
+- es: ¿Quién llama a los demás cuando algo cambia?
+  en: Who calls the rest when something changes?
+explicacion:
+  es: Los avisos salen del sujeto ([[observador]]).
+  en: The notifications come from the subject ([[observador|observer]]).

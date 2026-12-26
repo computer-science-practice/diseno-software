@@ -30,3 +30,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 9. [Conectar piezas: adaptador, fachada y representante](tema-9/) · [examen](tema-9/examen/)
 10. [Componer objetos: objeto compuesto y decorador](tema-10/) · [examen](tema-10/examen/)
 11. [Cambiar el comportamiento: estrategia, método plantilla y estado](tema-11/) · [examen](tema-11/examen/)
+12. [Comunicar objetos: observador, iterador, orden y objeto nulo](tema-12/) · [examen](tema-12/examen/)

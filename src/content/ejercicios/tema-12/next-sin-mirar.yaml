@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "Iterator<String> it = List.of(\"a\", \"b\", \"c\").iterator();\nwhile (it.hasNext()) {\n    System.out.println(it.next()\
+      \ + it.next());\n}\n"
+    en: "Iterator<String> it = List.of(\"a\", \"b\", \"c\").iterator();\nwhile (it.hasNext()) {\n    System.out.println(it.next()\
+      \ + it.next());\n}"
+opciones:
+- texto:
+    es: Escribe `aa`, `bb` y `cc`
+    en: It prints `aa`, `bb` and `cc`
+  porque:
+    es: Cada `next` avanza.
+    en: Each `next` moves on.
+- texto:
+    es: Escribe `ab` y `c`
+    en: It prints `ab` and `c`
+  porque:
+    es: Pide dos en cada vuelta.
+    en: It asks for two on each round.
+- texto:
+    es: Escribe `ab` y `cnull`
+    en: It prints `ab` and `cnull`
+  porque:
+    es: '`next` no devuelve `null` al acabarse.'
+    en: '`next` does not return `null` at the end.'
+- texto:
+    es: Escribe `ab` y luego falla
+    en: It prints `ab` and then fails
+  correcta: true
+  porque:
+    es: En la segunda vuelta solo queda uno.
+    en: On the second round only one is left.
+pistas:
+- es: Cuenta los `next` por cada `hasNext`.
+  en: Count the `next` calls for each `hasNext`.
+explicacion:
+  es: Un `next` por cada `hasNext` ([[iterador]]).
+  en: One `next` for each `hasNext` ([[iterador|iterator]]).

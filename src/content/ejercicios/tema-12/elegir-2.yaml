@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-como-comunicar
+enunciado:
+  es: Un editor de dibujo tiene que poder deshacer los últimos cincuenta cambios. ¿Qué patrón encaja?
+  en: A drawing editor has to be able to undo the last fifty changes. Which pattern fits?
+opciones:
+- texto:
+    es: Orden
+    en: Command
+  correcta: true
+  porque:
+    es: Cada cambio es un objeto que sabe deshacerse.
+    en: Each change is an object that knows how to undo itself.
+- texto:
+    es: Observador
+    en: Observer
+  porque:
+    es: Avisar de un cambio no lo deshace.
+    en: Announcing a change does not undo it.
+- texto:
+    es: Iterador
+    en: Iterator
+  porque:
+    es: Recorrer no deshace.
+    en: Going through does not undo.
+- texto:
+    es: Fachada
+    en: Facade
+  porque:
+    es: No guarda peticiones.
+    en: It keeps no requests.
+pistas:
+- es: ¿Qué hay que guardar?
+  en: What has to be kept?
+explicacion:
+  es: Una pila con las últimas cincuenta ([[elegir-como-comunicar]], [[patron-orden]]).
+  en: A stack with the last fifty ([[elegir-como-comunicar|choosing how to communicate]], [[patron-orden|command]]).

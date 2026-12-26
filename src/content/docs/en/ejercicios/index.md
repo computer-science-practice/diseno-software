@@ -30,3 +30,4 @@ slash (" / ") separates the lines.
 9. [Connecting pieces: adapter, facade and proxy](tema-9/) · [exam](tema-9/examen/)
 10. [Composing objects: composite and decorator](tema-10/) · [exam](tema-10/examen/)
 11. [Changing behaviour: strategy, template method and state](tema-11/) · [exam](tema-11/examen/)
+12. [Communicating objects: observer, iterator, command and null object](tema-12/) · [exam](tema-12/examen/)

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: Cada vez que se abre una ventana, se apunta a un `Reloj` que dura todo el programa. Las ventanas
+    se cierran, pero el programa ocupa cada vez más memoria. ¿Por qué?
+  en: Each time a window is opened, it signs up to a `Clock` that lasts the whole program. The windows
+    are closed, but the program takes up more and more memory. Why?
+opciones:
+- texto:
+    es: La lista del reloj sigue guardando las cerradas
+    en: The clock's list still keeps the closed ones
+  correcta: true
+  porque:
+    es: Mientras alguien las guarde, no se borran.
+    en: As long as somebody keeps them, they are not deleted.
+- texto:
+    es: El reloj crea una ventana nueva en cada aviso
+    en: The clock creates a new window at each notification
+  porque:
+    es: Solo avisa.
+    en: It only notifies.
+- texto:
+    es: Las ventanas cerradas guardan una copia del reloj
+    en: The closed windows keep a copy of the clock
+  porque:
+    es: No se copia nada.
+    en: Nothing is copied.
+- texto:
+    es: Java no borra nunca los objetos con interfaz
+    en: Java never deletes objects with an interface
+  porque:
+    es: Los borra si nadie los usa.
+    en: It deletes them if nobody uses them.
+pistas:
+- es: ¿Quién conserva la referencia a la ventana?
+  en: Who keeps the reference to the window?
+explicacion:
+  es: Al cerrar, hay que desapuntarse ([[cuidados-del-observador]]).
+  en: On closing, one has to sign off ([[cuidados-del-observador|precautions with the observer]]).

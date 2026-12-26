@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué principio se cumple mejor cuando el sujeto solo conoce la interfaz de los observadores?
+  en: Which principle is better fulfilled when the subject only knows the observers' interface?
+opciones:
+- texto:
+    es: Sencillez
+    en: Simplicity
+  porque:
+    es: Hay más piezas que antes.
+    en: There are more pieces than before.
+- texto:
+    es: No repetirse
+    en: Don't repeat yourself
+  porque:
+    es: No había código repetido.
+    en: There was no repeated code.
+- texto:
+    es: Pedir, no preguntar
+    en: Tell, don't ask
+  porque:
+    es: No es lo que más cambia.
+    en: It is not what changes most.
+- texto:
+    es: Abierto/cerrado
+    en: Open/closed
+  correcta: true
+  porque:
+    es: Se añaden interesados sin tocar el sujeto.
+    en: Those interested are added without touching the subject.
+pistas:
+- es: ¿Qué se toca al añadir un observador?
+  en: What is touched when adding an observer?
+explicacion:
+  es: Nuevo observador, mismo sujeto ([[observador]], [[abierto-cerrado]]).
+  en: New observer, same subject ([[observador|observer]], [[abierto-cerrado|open/closed]]).

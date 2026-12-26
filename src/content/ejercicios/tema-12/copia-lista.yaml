@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void aviso(Canal canal);\n}\n\nclass Canal {\n    private List<Oyente>\
+      \ oyentes = new ArrayList<>();\n\n    void suscribir(Oyente oyente) {\n        oyentes.add(oyente);\n\
+      \    }\n\n    void publicar() {\n        for (Oyente oyente : new ArrayList<>(oyentes)) {\n    \
+      \        oyente.aviso(this);\n        }\n    }\n\n    int cuantos() {\n        return oyentes.size();\n\
+      \    }\n}\n\nclass Copion implements Oyente {\n    public void aviso(Canal canal) {\n        canal.suscribir(new\
+      \ Copion());\n    }\n}\n\nCanal canal = new Canal();\ncanal.suscribir(new Copion());\ncanal.publicar();\n\
+      canal.publicar();\ncanal.publicar();\nSystem.out.println(canal.cuantos());\n"
+    en: "interface Observer {\n    void notice(Channel channel);\n}\n\nclass Channel {\n    private List<Observer>\
+      \ observers = new ArrayList<>();\n\n    void subscribe(Observer observer) {\n        observers.add(observer);\n\
+      \    }\n\n    void publish() {\n        for (Observer observer : new ArrayList<>(observers)) {\n\
+      \            observer.notice(this);\n        }\n    }\n\n    int howMany() {\n        return observers.size();\n\
+      \    }\n}\n\nclass Copycat implements Observer {\n    public void notice(Channel channel) {\n  \
+      \      channel.subscribe(new Copycat());\n    }\n}\n\nChannel channel = new Channel();\nchannel.subscribe(new\
+      \ Copycat());\nchannel.publish();\nchannel.publish();\nchannel.publish();\nSystem.out.println(channel.howMany());"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: Los nuevos no reciben el aviso en curso.
+  en: The new ones do not receive the current notification.
+explicacion:
+  es: 'Se doblan en cada aviso: 1, 2, 4, 8 ([[cuidados-del-observador]]).'
+  en: 'They double at each notification: 1, 2, 4, 8 ([[cuidados-del-observador|precautions with the observer]]).'

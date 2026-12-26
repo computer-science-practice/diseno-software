@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Pares implements Iterator<Integer> {\n    private int actual;\n    private int fin;\n\n\
+      \    Pares(int inicio, int fin) {\n        this.actual = inicio % 2 == 0 ? inicio : inicio + 1;\n\
+      \        this.fin = fin;\n    }\n\n    public boolean hasNext() {\n        return actual <= fin;\n\
+      \    }\n\n    public Integer next() {\n        int valor = actual;\n        actual += 2;\n     \
+      \   return valor;\n    }\n}\n\nIterator<Integer> pares = new Pares(3, 10);\nint total = 0;\nwhile\
+      \ (pares.hasNext()) {\n    total += pares.next();\n}\nSystem.out.println(total);\n"
+    en: "class Evens implements Iterator<Integer> {\n    private int current;\n    private int end;\n\n\
+      \    Evens(int start, int end) {\n        this.current = start % 2 == 0 ? start : start + 1;\n \
+      \       this.end = end;\n    }\n\n    public boolean hasNext() {\n        return current <= end;\n\
+      \    }\n\n    public Integer next() {\n        int value = current;\n        current += 2;\n   \
+      \     return value;\n    }\n}\n\nIterator<Integer> evens = new Evens(3, 10);\nint total = 0;\nwhile\
+      \ (evens.hasNext()) {\n    total += evens.next();\n}\nSystem.out.println(total);"
+respuestas:
+  es:
+  - '28'
+  en:
+  - '28'
+pistas:
+- es: Empieza en 4 y acaba en 10.
+  en: It starts at 4 and ends at 10.
+explicacion:
+  es: '4 + 6 + 8 + 10 = 28: un iterador puede calcular los elementos en lugar de guardarlos ([[iterador]]).'
+  en: '4 + 6 + 8 + 10 = 28: an iterator can work out the elements instead of keeping them ([[iterador|iterator]]).'

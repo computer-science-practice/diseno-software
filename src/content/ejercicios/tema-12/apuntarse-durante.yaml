@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "interface Oyente {\n    void aviso(Reloj reloj);\n}\n\nclass Reloj {\n    private List<Oyente>\
+      \ oyentes = new ArrayList<>();\n\n    void suscribir(Oyente oyente) {\n        oyentes.add(oyente);\n\
+      \    }\n\n    void quitar(Oyente oyente) {\n        oyentes.remove(oyente);\n    }\n\n    void marcar()\
+      \ {\n        for (Oyente oyente : oyentes) {\n            oyente.aviso(this);\n        }\n    }\n\
+      }\n\nclass UnaVez implements Oyente {\n    public void aviso(Reloj reloj) {\n        System.out.println(\"\
+      1\");\n        reloj.quitar(this);\n    }\n}\n\nReloj reloj = new Reloj();\nreloj.suscribir(new\
+      \ UnaVez());\nreloj.suscribir(new UnaVez());\nreloj.suscribir(new UnaVez());\nreloj.marcar();\n"
+    en: "interface Observer {\n    void notice(Clock clock);\n}\n\nclass Clock {\n    private List<Observer>\
+      \ observers = new ArrayList<>();\n\n    void subscribe(Observer observer) {\n        observers.add(observer);\n\
+      \    }\n\n    void remove(Observer observer) {\n        observers.remove(observer);\n    }\n\n \
+      \   void tick() {\n        for (Observer observer : observers) {\n            observer.notice(this);\n\
+      \        }\n    }\n}\n\nclass OnlyOnce implements Observer {\n    public void notice(Clock clock)\
+      \ {\n        System.out.println(\"1\");\n        clock.remove(this);\n    }\n}\n\nClock clock =\
+      \ new Clock();\nclock.subscribe(new OnlyOnce());\nclock.subscribe(new OnlyOnce());\nclock.subscribe(new\
+      \ OnlyOnce());\nclock.tick();"
+opciones:
+- texto:
+    es: No compila, porque usa `this` en `quitar`
+    en: It does not compile, because it uses `this` in `remove`
+  porque:
+    es: Es correcto.
+    en: It is correct.
+- texto:
+    es: Escribe tres veces `1` y vacía la lista
+    en: It prints `1` three times and empties the list
+  porque:
+    es: Falla antes.
+    en: It fails before that.
+- texto:
+    es: 'Falla: la lista cambia mientras se recorre'
+    en: 'It fails: the list changes while it is being gone through'
+  correcta: true
+  porque:
+    es: '`quitar` se llama dentro del `for`.'
+    en: '`remove` is called inside the `for`.'
+- texto:
+    es: No acaba nunca, por los avisos en cadena
+    en: It never ends, because of the chain notifications
+  porque:
+    es: '`quitar` no avisa a nadie.'
+    en: '`remove` notifies nobody.'
+pistas:
+- es: ¿Quién toca la lista durante el aviso?
+  en: Who touches the list during the notification?
+explicacion:
+  es: Se arregla recorriendo una copia ([[cuidados-del-observador]]).
+  en: It is fixed by going through a copy ([[cuidados-del-observador|precautions with the observer]]).

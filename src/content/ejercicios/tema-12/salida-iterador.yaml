@@ -1,0 +1,65 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: 'List<String> letras = List.of("a", "b", "c");
+
+      Iterator<String> uno = letras.iterator();
+
+      Iterator<String> dos = letras.iterator();
+
+      uno.next();
+
+      uno.next();
+
+      System.out.println(uno.next() + dos.next());
+
+      '
+    en: 'List<String> letters = List.of("a", "b", "c");
+
+      Iterator<String> one = letters.iterator();
+
+      Iterator<String> two = letters.iterator();
+
+      one.next();
+
+      one.next();
+
+      System.out.println(one.next() + two.next());'
+opciones:
+- texto:
+    es: '`ca`'
+    en: '`ca`'
+  correcta: true
+  porque:
+    es: Cada iterador lleva su posición.
+    en: Each iterator has its own position.
+- texto:
+    es: '`ab`'
+    en: '`ab`'
+  porque:
+    es: '`uno` ya va por el tercero.'
+    en: '`one` is already at the third.'
+- texto:
+    es: '`cc`'
+    en: '`cc`'
+  porque:
+    es: '`dos` aún no ha avanzado.'
+    en: '`two` has not moved yet.'
+- texto:
+    es: '`cd`'
+    en: '`cd`'
+  porque:
+    es: No hay ninguna d.
+    en: There is no d.
+pistas:
+- es: ¿Cuántas veces ha avanzado cada uno?
+  en: How many times has each one moved?
+explicacion:
+  es: La posición no está en la lista ([[iterador]]).
+  en: The position is not in the list ([[iterador|iterator]]).

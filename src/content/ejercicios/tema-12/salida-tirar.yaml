@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- empujar-o-tirar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void cambio(Tanque tanque);\n}\n\nclass Tanque {\n    private int litros\
+      \ = 50;\n    private List<Oyente> oyentes = new ArrayList<>();\n\n    int litros() {\n        return\
+      \ litros;\n    }\n\n    void suscribir(Oyente oyente) {\n        oyentes.add(oyente);\n    }\n\n\
+      \    void gastar(int cantidad) {\n        litros -= cantidad;\n        for (Oyente oyente : oyentes)\
+      \ {\n            oyente.cambio(this);\n        }\n    }\n}\n\nTanque tanque = new Tanque();\nList<Integer>\
+      \ vistos = new ArrayList<>();\ntanque.suscribir(t -> vistos.add(t.litros()));\ntanque.suscribir(t\
+      \ -> {\n    if (t.litros() < 25) {\n        vistos.add(-1);\n    }\n});\ntanque.gastar(10);\ntanque.gastar(20);\n\
+      System.out.println(vistos);\n"
+    en: "interface Observer {\n    void change(Tank tank);\n}\n\nclass Tank {\n    private int litres\
+      \ = 50;\n    private List<Observer> observers = new ArrayList<>();\n\n    int litres() {\n     \
+      \   return litres;\n    }\n\n    void subscribe(Observer observer) {\n        observers.add(observer);\n\
+      \    }\n\n    void spend(int quantity) {\n        litres -= quantity;\n        for (Observer observer\
+      \ : observers) {\n            observer.change(this);\n        }\n    }\n}\n\nTank tank = new Tank();\n\
+      List<Integer> seen = new ArrayList<>();\ntank.subscribe(t -> seen.add(t.litres()));\ntank.subscribe(t\
+      \ -> {\n    if (t.litres() < 25) {\n        seen.add(-1);\n    }\n});\ntank.spend(10);\ntank.spend(20);\n\
+      System.out.println(seen);"
+opciones:
+- texto:
+    es: '`[40, 20]`'
+    en: '`[40, 20]`'
+  porque:
+    es: Con 20 litros también apunta el segundo.
+    en: With 20 litres the second one also writes.
+- texto:
+    es: '`[40, -1, 20, -1]`'
+    en: '`[40, -1, 20, -1]`'
+  porque:
+    es: 40 no es menor que 25.
+    en: 40 is not less than 25.
+- texto:
+    es: '`[40, 20, -1]`'
+    en: '`[40, 20, -1]`'
+  correcta: true
+  porque:
+    es: El segundo solo apunta por debajo de 25.
+    en: The second one only writes below 25.
+- texto:
+    es: '`[50, 40, -1]`'
+    en: '`[50, 40, -1]`'
+  porque:
+    es: Se avisa con el cambio hecho.
+    en: It notifies once the change is done.
+pistas:
+- es: El aviso lleva el sujeto, y cada uno pregunta.
+  en: The notification carries the subject, and each one asks.
+explicacion:
+  es: 'Aviso sin datos: el observador tira de ellos ([[empujar-o-tirar]]).'
+  en: 'Notification without data: the observer pulls them ([[empujar-o-tirar|with or without data]]).'

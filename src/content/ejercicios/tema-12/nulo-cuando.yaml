@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-nulo
+enunciado:
+  es: ¿Dónde encaja un objeto nulo?
+  en: Where does a null object fit?
+opciones:
+- texto:
+    es: Una receta médica sin medicamento
+    en: A medical prescription without a medicine
+  porque:
+    es: Esconderlo sería peligroso.
+    en: Hiding it would be dangerous.
+- texto:
+    es: Un juego con el sonido apagado
+    en: A game with the sound off
+  correcta: true
+  porque:
+    es: No sonar es una respuesta correcta.
+    en: Not sounding is a correct answer.
+- texto:
+    es: Una matrícula sin alumno
+    en: An enrolment without a student
+  porque:
+    es: Falta un dato obligatorio.
+    en: A compulsory piece of data is missing.
+- texto:
+    es: Un pago sin número de tarjeta
+    en: A payment without a card number
+  porque:
+    es: Tiene que dar un error.
+    en: It has to give an error.
+pistas:
+- es: ¿Dónde está bien no hacer nada?
+  en: Where is it fine to do nothing?
+explicacion:
+  es: Si tenía que estar, mejor avisar ([[objeto-nulo]]).
+  en: If it should have been there, it is better to say so ([[objeto-nulo|null object]]).

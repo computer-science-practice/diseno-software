@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: La orden `PonerColor(foto, rojo)` cambia el color de una foto. ¿Qué tiene que guardar para poder
+    deshacerse?
+  en: The command `PutColour(photo, red)` changes the colour of a photo. What does it have to keep in
+    order to be undone?
+opciones:
+- texto:
+    es: 'Nada: basta con ejecutarla otra vez'
+    en: 'Nothing: executing it again is enough'
+  porque:
+    es: Volvería a ponerla roja.
+    en: It would make it red again.
+- texto:
+    es: El número de fotos que hay
+    en: The number of photos there are
+  porque:
+    es: No sirve para volver atrás.
+    en: It is no use for going back.
+- texto:
+    es: El color rojo dos veces
+    en: The red colour twice
+  porque:
+    es: Rojo es el nuevo.
+    en: Red is the new one.
+- texto:
+    es: El color que tenía antes
+    en: The colour it had before
+  correcta: true
+  porque:
+    es: Ejecutar lo pisa y se perdería.
+    en: Executing overwrites it and it would be lost.
+pistas:
+- es: ¿Qué dato desaparece al ejecutar?
+  en: Which piece of data disappears on executing?
+explicacion:
+  es: Se guarda justo antes de cambiarlo ([[deshacer-con-ordenes]]).
+  en: It is kept just before changing it ([[deshacer-con-ordenes|undoing with commands]]).

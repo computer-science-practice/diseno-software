@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: ¿Verdadero o falso? Un objeto que ya no se usa deja solo de recibir avisos, aunque siga en la lista
+    del sujeto.
+  en: True or false? An object no longer in use stops receiving notifications by itself, even if it is
+    still on the subject's list.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿A quién recorre el sujeto?
+  en: Whom does the subject go through?
+explicacion:
+  es: Hay que quitarlo de la lista ([[cuidados-del-observador]]).
+  en: It has to be removed from the list ([[cuidados-del-observador|precautions with the observer]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-orden
+enunciado:
+  es: En Java, ¿cuándo puede bastar un `Runnable` escrito como lambda en lugar de una clase `Orden` propia?
+  en: In Java, when can a `Runnable` written as a lambda be enough instead of a class `Command` of our
+    own?
+opciones:
+- texto:
+    es: Cuando hay que enseñar su nombre en un menú
+    en: When its name has to be shown in a menu
+  porque:
+    es: '`Runnable` no tiene nombre.'
+    en: '`Runnable` has no name.'
+- texto:
+    es: Cuando hay que guardar el valor anterior
+    en: When the previous value has to be kept
+  porque:
+    es: Para deshacer hace falta más.
+    en: Undoing needs more.
+- texto:
+    es: Cuando solo hay que ejecutarla, sin deshacer
+    en: When it only has to be executed, without undoing
+  correcta: true
+  porque:
+    es: '`Runnable` tiene un método.'
+    en: '`Runnable` has one method.'
+- texto:
+    es: Cuando hay que ejecutarla y deshacerla
+    en: When it has to be executed and undone
+  porque:
+    es: Harían falta dos métodos.
+    en: Two methods would be needed.
+pistas:
+- es: ¿Cuántos métodos tiene una lambda?
+  en: How many methods does a lambda have?
+explicacion:
+  es: Lo más sencillo que sirva ([[patron-orden]], [[sencillez]]).
+  en: The simplest thing that works ([[patron-orden|command]], [[sencillez|simplicity]]).

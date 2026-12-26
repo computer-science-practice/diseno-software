@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-comunicar
+enunciado:
+  es: Una clase da los días de un calendario uno a uno, sin que se sepa si los guarda o los calcula. ¿Qué
+    patrón es?
+  en: A class gives the days of a calendar one by one, without it being known whether it keeps them or
+    works them out. Which pattern is it?
+opciones:
+- texto:
+    es: Observador
+    en: Observer
+  porque:
+    es: No avisa de cambios.
+    en: It announces no changes.
+- texto:
+    es: Orden
+    en: Command
+  porque:
+    es: No son peticiones.
+    en: They are not requests.
+- texto:
+    es: Representante
+    en: Proxy
+  porque:
+    es: No ocupa el lugar de otro objeto.
+    en: It does not take the place of another object.
+- texto:
+    es: Iterador
+    en: Iterator
+  correcta: true
+  porque:
+    es: Esconde de dónde salen.
+    en: It hides where they come from.
+pistas:
+- es: '"Uno a uno".'
+  en: '"One by one".'
+explicacion:
+  es: Con `hasNext` y `next` basta ([[elegir-como-comunicar]], [[iterador]]).
+  en: '`hasNext` and `next` are enough ([[elegir-como-comunicar|choosing how to communicate]], [[iterador|iterator]]).'

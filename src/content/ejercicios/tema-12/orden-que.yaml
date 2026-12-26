@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-orden
+enunciado:
+  es: ¿En qué convierte una petición el patrón orden?
+  en: What does the command pattern turn a request into?
+opciones:
+- texto:
+    es: En un número
+    en: Into a number
+  porque:
+    es: No bastaría para hacerla.
+    en: It would not be enough to do it.
+- texto:
+    es: En una interfaz
+    en: Into an interface
+  porque:
+    es: La interfaz es común a todas.
+    en: The interface is common to them all.
+- texto:
+    es: En un archivo
+    en: Into a file
+  porque:
+    es: No es necesario.
+    en: It is not necessary.
+- texto:
+    es: En un objeto
+    en: Into an object
+  correcta: true
+  porque:
+    es: Se puede guardar, repetir o deshacer.
+    en: It can be kept, repeated or undone.
+pistas:
+- es: ¿Qué se puede meter en una lista?
+  en: What can be put in a list?
+explicacion:
+  es: Lleva dentro lo necesario para hacerse ([[patron-orden]]).
+  en: It carries inside whatever is needed to be done ([[patron-orden|command]]).

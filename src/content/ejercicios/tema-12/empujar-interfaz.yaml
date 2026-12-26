@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- empujar-o-tirar
+enunciado:
+  es: El aviso `vendida(int libres)` lleva el dato. Un observador nuevo necesita además el título de la
+    película. ¿Qué cuesta?
+  en: The notification `sold(int free)` carries the data. A new observer also needs the title of the film.
+    What does it cost?
+opciones:
+- texto:
+    es: Quitar a los demás de la lista
+    en: Removing the rest from the list
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+- texto:
+    es: Cambiar solo el observador nuevo
+    en: Changing only the new observer
+  porque:
+    es: Recibe lo que manda la interfaz.
+    en: It receives what the interface sends.
+- texto:
+    es: Cambiar la interfaz y todos los observadores
+    en: Changing the interface and all the observers
+  correcta: true
+  porque:
+    es: Es el precio de mandar los datos.
+    en: It is the price of sending the data.
+- texto:
+    es: 'Nada: el título llega con el número'
+    en: 'Nothing: the title arrives with the number'
+  porque:
+    es: Solo llega un `int`.
+    en: Only an `int` arrives.
+pistas:
+- es: ¿Quién escribe el método con esos parámetros?
+  en: Who writes the method with those parameters?
+explicacion:
+  es: Se suaviza mandando un objeto con los datos ([[empujar-o-tirar]]).
+  en: It is eased by sending an object with the data ([[empujar-o-tirar|with or without data]]).

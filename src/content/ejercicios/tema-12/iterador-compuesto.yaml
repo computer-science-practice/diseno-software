@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Alterno implements Iterator<Integer> {\n    private Iterator<Integer> uno;\n    private\
+      \ Iterator<Integer> dos;\n    private boolean primero = true;\n\n    Alterno(List<Integer> a, List<Integer>\
+      \ b) {\n        uno = a.iterator();\n        dos = b.iterator();\n    }\n\n    public boolean hasNext()\
+      \ {\n        return uno.hasNext() || dos.hasNext();\n    }\n\n    public Integer next() {\n    \
+      \    boolean usaUno = primero ? uno.hasNext() : !dos.hasNext();\n        primero = !primero;\n \
+      \       return usaUno ? uno.next() : dos.next();\n    }\n}\n\nIterator<Integer> mezcla = new Alterno(List.of(1,\
+      \ 2, 3, 4), List.of(8, 9));\nwhile (mezcla.hasNext()) {\n    System.out.print(mezcla.next());\n\
+      }\n"
+    en: "class Alternating implements Iterator<Integer> {\n    private Iterator<Integer> one;\n    private\
+      \ Iterator<Integer> two;\n    private boolean first = true;\n\n    Alternating(List<Integer> a,\
+      \ List<Integer> b) {\n        one = a.iterator();\n        two = b.iterator();\n    }\n\n    public\
+      \ boolean hasNext() {\n        return one.hasNext() || two.hasNext();\n    }\n\n    public Integer\
+      \ next() {\n        boolean usesOne = first ? one.hasNext() : !two.hasNext();\n        first = !first;\n\
+      \        return usesOne ? one.next() : two.next();\n    }\n}\n\nIterator<Integer> mix = new Alternating(List.of(1,\
+      \ 2, 3, 4), List.of(8, 9));\nwhile (mix.hasNext()) {\n    System.out.print(mix.next());\n}"
+opciones:
+- texto:
+    es: '`819234`'
+    en: '`819234`'
+  porque:
+    es: Empieza por la primera lista.
+    en: It starts with the first list.
+- texto:
+    es: '`1829`'
+    en: '`1829`'
+  porque:
+    es: No para al acabarse una.
+    en: It does not stop when one runs out.
+- texto:
+    es: '`123489`'
+    en: '`123489`'
+  porque:
+    es: No van una detrás de otra.
+    en: They do not go one after the other.
+- texto:
+    es: '`182934`'
+    en: '`182934`'
+  correcta: true
+  porque:
+    es: Se turnan y, al acabarse la segunda, sigue la primera.
+    en: They take turns and, when the second runs out, the first goes on.
+pistas:
+- es: Cuando le toca a la vacía, ¿quién contesta?
+  en: When it is the empty one's turn, who answers?
+explicacion:
+  es: Quien lo usa ve un solo recorrido ([[iterador]]).
+  en: Whoever uses it sees a single traversal ([[iterador|iterator]]).

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: En una orden `Poner`, el valor anterior se guarda **en el constructor** y no al ejecutar. Se crean
+    dos órdenes seguidas, `Poner(5)` y `Poner(9)`, con el contador a 0; se ejecutan las dos y se deshace
+    la segunda. ¿Qué valor queda?
+  en: In a command `Put`, the previous value is kept **in the constructor** and not on executing. Two
+    commands are created in a row, `Put(5)` and `Put(9)`, with the counter at 0; both are executed and
+    the second one is undone. Which value is left?
+opciones:
+- texto:
+    es: 4, la diferencia entre los dos
+    en: 4, the difference between the two
+  porque:
+    es: No se resta nada.
+    en: Nothing is subtracted.
+- texto:
+    es: 5, que es lo correcto
+    en: 5, which is correct
+  porque:
+    es: Para eso hay que guardarlo al ejecutar.
+    en: For that it has to be kept on executing.
+- texto:
+    es: 0, cuando tendría que ser 5
+    en: 0, when it should be 5
+  correcta: true
+  porque:
+    es: Al crearla, el contador aún valía 0.
+    en: When it was created, the counter was still 0.
+- texto:
+    es: 9, porque no se deshace nada
+    en: 9, because nothing is undone
+  porque:
+    es: Se vuelve a un valor, pero al que no toca.
+    en: It goes back to a value, but the wrong one.
+pistas:
+- es: ¿Cuánto valía el contador al crear la segunda orden?
+  en: What was the counter's value when the second command was created?
+explicacion:
+  es: La orden puede ejecutarse mucho después de crearse ([[deshacer-con-ordenes]]).
+  en: The command may be executed long after being created ([[deshacer-con-ordenes|undoing with commands]]).

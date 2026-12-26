@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-comunicar
+enunciado:
+  es: 'En un editor: **(1)** cada acción se puede deshacer; **(2)** al cambiar el texto se actualiza el
+    contador de palabras; **(3)** si no hay corrector instalado, todo sigue igual sin preguntar. ¿Qué
+    patrones son?'
+  en: 'In an editor: **(1)** each action can be undone; **(2)** when the text changes the word counter
+    is updated; **(3)** if no spell checker is installed, everything goes on without asking. Which patterns
+    are they?'
+opciones:
+- texto:
+    es: Orden, observador y objeto nulo
+    en: Command, observer and null object
+  correcta: true
+  porque:
+    es: Deshacer, enterarse y no preguntar.
+    en: Undoing, finding out and not asking.
+- texto:
+    es: Orden, objeto nulo y observador
+    en: Command, null object and observer
+  porque:
+    es: El contador reacciona a un cambio.
+    en: The counter reacts to a change.
+- texto:
+    es: Iterador, observador y estrategia
+    en: Iterator, observer and strategy
+  porque:
+    es: 'Las acciones no se recorren: se deshacen.'
+    en: 'Actions are not gone through: they are undone.'
+- texto:
+    es: Observador, orden y objeto nulo
+    en: Observer, command and null object
+  porque:
+    es: Deshacer pide guardar la petición.
+    en: Undoing requires keeping the request.
+pistas:
+- es: Deshacer, enterarse, no preguntar.
+  en: Undoing, finding out, not asking.
+explicacion:
+  es: Cada problema tiene su patrón ([[elegir-como-comunicar]]).
+  en: Each problem has its pattern ([[elegir-como-comunicar|choosing how to communicate]]).

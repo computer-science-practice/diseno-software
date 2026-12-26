@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-orden
+enunciado:
+  es: Este código crea las órdenes de un mando. ¿Qué escribe?
+  en: This code creates the commands of a remote control. What does it print?
+figura:
+  java:
+    es: "class Lampara {\n    private String sitio;\n\n    Lampara(String sitio) {\n        this.sitio\
+      \ = sitio;\n    }\n\n    void encender() {\n        System.out.print(sitio + \"+ \");\n    }\n\n\
+      \    void apagar() {\n        System.out.print(sitio + \"- \");\n    }\n}\n\nclass Mando {\n   \
+      \ private Map<Integer, Runnable> botones = new HashMap<>();\n\n    void poner(int boton, Runnable\
+      \ orden) {\n        botones.put(boton, orden);\n    }\n\n    void pulsar(int boton) {\n        botones.getOrDefault(boton,\
+      \ () -> { }).run();\n    }\n}\n\nLampara a = new Lampara(\"A\");\nLampara c = new Lampara(\"C\"\
+      );\nMando mando = new Mando();\nmando.poner(1, () -> a.encender());\nmando.poner(2, () -> c.encender());\n\
+      mando.poner(1, () -> a.apagar());\nmando.pulsar(2);\nmando.pulsar(3);\nmando.pulsar(1);\n"
+    en: "class Lamp {\n    private String place;\n\n    Lamp(String place) {\n        this.place = place;\n\
+      \    }\n\n    void turnOn() {\n        System.out.print(place + \"+ \");\n    }\n\n    void turnOff()\
+      \ {\n        System.out.print(place + \"- \");\n    }\n}\n\nclass Remote {\n    private Map<Integer,\
+      \ Runnable> buttons = new HashMap<>();\n\n    void put(int button, Runnable command) {\n       \
+      \ buttons.put(button, command);\n    }\n\n    void press(int button) {\n        buttons.getOrDefault(button,\
+      \ () -> { }).run();\n    }\n}\n\nLamp a = new Lamp(\"A\");\nLamp c = new Lamp(\"C\");\nRemote remote\
+      \ = new Remote();\nremote.put(1, () -> a.turnOn());\nremote.put(2, () -> c.turnOn());\nremote.put(1,\
+      \ () -> a.turnOff());\nremote.press(2);\nremote.press(3);\nremote.press(1);"
+opciones:
+- texto:
+    es: '`A+ C+ A-`'
+    en: '`A+ C+ A-`'
+  porque:
+    es: Poner una orden no la ejecuta.
+    en: Putting a command does not execute it.
+- texto:
+    es: '`C+ A-`'
+    en: '`C+ A-`'
+  correcta: true
+  porque:
+    es: El botón 1 se cambió, y el 3 no hace nada.
+    en: Button 1 was changed, and 3 does nothing.
+- texto:
+    es: '`C+ A+ A-`'
+    en: '`C+ A+ A-`'
+  porque:
+    es: '`put` sustituye, no añade.'
+    en: '`put` replaces, it does not add.'
+- texto:
+    es: '`C+ A+`'
+    en: '`C+ A+`'
+  porque:
+    es: La última orden puesta en el 1 es apagar.
+    en: The last command put on 1 is turning off.
+pistas:
+- es: ¿Qué orden queda en cada botón?
+  en: Which command is left on each button?
+explicacion:
+  es: El botón vacío usa una orden que no hace nada ([[patron-orden]], [[objeto-nulo]]).
+  en: The empty button uses a command that does nothing ([[patron-orden|command]], [[objeto-nulo|null
+    object]]).

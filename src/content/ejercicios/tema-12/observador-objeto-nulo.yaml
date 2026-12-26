@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-nulo
+enunciado:
+  es: Un sujeto admite un solo observador, que puede no haber. ¿Qué evita el `if` en cada aviso?
+  en: A subject admits a single observer, which may be missing. What avoids the `if` at each notification?
+opciones:
+- texto:
+    es: Crear el sujeto solo cuando haya observador
+    en: Creating the subject only when there is an observer
+  porque:
+    es: El sujeto hace falta igual.
+    en: The subject is needed all the same.
+- texto:
+    es: Empezar con el atributo a `null` y capturar la excepción
+    en: Starting with the attribute at `null` and catching the exception
+  porque:
+    es: Es un `if` peor escrito.
+    en: It is a worse-written `if`.
+- texto:
+    es: Lanzar un error si nadie se ha apuntado
+    en: Throwing an error if nobody has signed up
+  porque:
+    es: Que no haya nadie es normal.
+    en: It is normal for there to be nobody.
+- texto:
+    es: Empezar con un observador que no hace nada
+    en: Starting with an observer that does nothing
+  correcta: true
+  porque:
+    es: Siempre hay alguien a quien avisar.
+    en: There is always somebody to notify.
+pistas:
+- es: No avisar a nadie es una respuesta correcta.
+  en: Notifying nobody is a correct answer.
+explicacion:
+  es: Es un [[objeto-nulo|objeto nulo]] en el papel de [[observador]].
+  en: It is a [[objeto-nulo|null object]] in the role of [[observador|observer]].

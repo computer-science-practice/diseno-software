@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Contador {\n    int valor = 0;\n}\n\ninterface Orden {\n    void ejecutar();\n\n    void\
+      \ deshacer();\n}\n\nclass Poner implements Orden {\n    private Contador contador;\n    private\
+      \ int nuevoValor;\n    private int anterior;\n\n    Poner(Contador contador, int nuevoValor) {\n\
+      \        this.contador = contador;\n        this.nuevoValor = nuevoValor;\n    }\n\n    public void\
+      \ ejecutar() {\n        anterior = contador.valor;\n        contador.valor = nuevoValor;\n    }\n\
+      \n    public void deshacer() {\n        contador.valor = anterior;\n    }\n}\n\nContador contador\
+      \ = new Contador();\nDeque<Orden> hechas = new ArrayDeque<>();\nfor (int n : List.of(5, 9, 2)) {\n\
+      \    Orden orden = new Poner(contador, n);\n    orden.ejecutar();\n    hechas.push(orden);\n}\n\
+      hechas.pop().deshacer();\nSystem.out.print(contador.valor + \" \");\nhechas.pop().deshacer();\n\
+      System.out.print(contador.valor + \" \");\nhechas.pop().deshacer();\nSystem.out.println(contador.valor);\n"
+    en: "class Counter {\n    int value = 0;\n}\n\ninterface Command {\n    void execute();\n\n    void\
+      \ undo();\n}\n\nclass Put implements Command {\n    private Counter counter;\n    private int newValue;\n\
+      \    private int previous;\n\n    Put(Counter counter, int newValue) {\n        this.counter = counter;\n\
+      \        this.newValue = newValue;\n    }\n\n    public void execute() {\n        previous = counter.value;\n\
+      \        counter.value = newValue;\n    }\n\n    public void undo() {\n        counter.value = previous;\n\
+      \    }\n}\n\nCounter counter = new Counter();\nDeque<Command> done = new ArrayDeque<>();\nfor (int\
+      \ n : List.of(5, 9, 2)) {\n    Command command = new Put(counter, n);\n    command.execute();\n\
+      \    done.push(command);\n}\ndone.pop().undo();\nSystem.out.print(counter.value + \" \");\ndone.pop().undo();\n\
+      System.out.print(counter.value + \" \");\ndone.pop().undo();\nSystem.out.println(counter.value);"
+opciones:
+- texto:
+    es: '`5 9 2`'
+    en: '`5 9 2`'
+  porque:
+    es: Se deshace desde la última.
+    en: Undoing starts from the last one.
+- texto:
+    es: '`9 5 0`'
+    en: '`9 5 0`'
+  correcta: true
+  porque:
+    es: Cada orden vuelve al valor que encontró.
+    en: Each command goes back to the value it found.
+- texto:
+    es: '`0 0 0`'
+    en: '`0 0 0`'
+  porque:
+    es: Cada orden guardó un valor distinto.
+    en: Each command kept a different value.
+- texto:
+    es: '`2 9 5`'
+    en: '`2 9 5`'
+  porque:
+    es: Deshacer el 2 deja el 9.
+    en: Undoing the 2 leaves the 9.
+pistas:
+- es: ¿Qué valor había antes de cada orden?
+  en: What was the value before each command?
+explicacion:
+  es: Los anteriores son 0, 5 y 9 ([[deshacer-con-ordenes]]).
+  en: The previous ones are 0, 5 and 9 ([[deshacer-con-ordenes|undoing with commands]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- empujar-o-tirar
+enunciado:
+  es: El aviso es `haCambiado()`, sin datos. ¿Qué tiene que hacer el observador que necesita la temperatura?
+  en: The notification is `hasChanged()`, without data. What does an observer that needs the temperature
+    have to do?
+opciones:
+- texto:
+    es: Esperar a otro aviso con el dato
+    en: Wait for another notification with the data
+  porque:
+    es: Todos los avisos son iguales.
+    en: All notifications are the same.
+- texto:
+    es: Preguntársela al sujeto
+    en: Ask the subject for it
+  correcta: true
+  porque:
+    es: Por eso tiene que conocerlo.
+    en: That is why it has to know it.
+- texto:
+    es: Preguntársela a otro observador
+    en: Ask another observer for it
+  porque:
+    es: No deben conocerse.
+    en: They should not know one another.
+- texto:
+    es: Calcularla él mismo
+    en: Work it out itself
+  porque:
+    es: El dato lo tiene el sujeto.
+    en: The subject has the data.
+pistas:
+- es: ¿Quién tiene el dato?
+  en: Who has the data?
+explicacion:
+  es: El aviso sin datos obliga a volver al sujeto ([[empujar-o-tirar]]).
+  en: A notification without data makes one go back to the subject ([[empujar-o-tirar|with or without
+    data]]).

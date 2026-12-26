@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void precio(int nuevoPrecio);\n}\n\nclass Minimo implements Oyente {\n\
+      \    private int menor = 100;\n\n    public void precio(int nuevoPrecio) {\n        if (nuevoPrecio\
+      \ < menor) {\n            menor = nuevoPrecio;\n            System.out.print(\"m\" + menor + \"\
+      \ \");\n        }\n    }\n}\n\nclass Cuenta implements Oyente {\n    private int veces = 0;\n\n\
+      \    public void precio(int nuevoPrecio) {\n        veces++;\n        System.out.print(\"c\" + veces\
+      \ + \" \");\n    }\n}\n\nclass Articulo {\n    private List<Oyente> oyentes = new ArrayList<>();\n\
+      \n    void suscribir(Oyente oyente) {\n        oyentes.add(oyente);\n    }\n\n    void cambiar(int\
+      \ precio) {\n        for (Oyente oyente : oyentes) {\n            oyente.precio(precio);\n     \
+      \   }\n    }\n}\n\nArticulo articulo = new Articulo();\narticulo.suscribir(new Minimo());\narticulo.suscribir(new\
+      \ Cuenta());\narticulo.cambiar(30);\narticulo.cambiar(35);\narticulo.cambiar(20);\n"
+    en: "interface Observer {\n    void price(int newPrice);\n}\n\nclass Minimum implements Observer {\n\
+      \    private int smallest = 100;\n\n    public void price(int newPrice) {\n        if (newPrice\
+      \ < smallest) {\n            smallest = newPrice;\n            System.out.print(\"m\" + smallest\
+      \ + \" \");\n        }\n    }\n}\n\nclass Account implements Observer {\n    private int times =\
+      \ 0;\n\n    public void price(int newPrice) {\n        times++;\n        System.out.print(\"c\"\
+      \ + times + \" \");\n    }\n}\n\nclass Item {\n    private List<Observer> observers = new ArrayList<>();\n\
+      \n    void subscribe(Observer observer) {\n        observers.add(observer);\n    }\n\n    void change(int\
+      \ price) {\n        for (Observer observer : observers) {\n            observer.price(price);\n\
+      \        }\n    }\n}\n\nItem item = new Item();\nitem.subscribe(new Minimum());\nitem.subscribe(new\
+      \ Account());\nitem.change(30);\nitem.change(35);\nitem.change(20);"
+opciones:
+- texto:
+    es: '`m30 c1 m20 c2`'
+    en: '`m30 c1 m20 c2`'
+  porque:
+    es: La cuenta se entera de los tres.
+    en: The counter finds out about all three.
+- texto:
+    es: '`m30 c1 m35 c2 m20 c3`'
+    en: '`m30 c1 m35 c2 m20 c3`'
+  porque:
+    es: 35 no es menor que 30.
+    en: 35 is not less than 30.
+- texto:
+    es: '`m30 c1 c2 m20 c3`'
+    en: '`m30 c1 c2 m20 c3`'
+  correcta: true
+  porque:
+    es: El 35 no baja el mínimo, pero cuenta.
+    en: 35 does not lower the minimum, but it counts.
+- texto:
+    es: '`c1 m30 c2 c3 m20`'
+    en: '`c1 m30 c2 c3 m20`'
+  porque:
+    es: El mínimo se apuntó antes.
+    en: The minimum signed up first.
+pistas:
+- es: Hay tres avisos, y cada uno llega a los dos.
+  en: There are three notifications, and each one reaches both.
+explicacion:
+  es: Cada observador hace lo suyo con el mismo aviso ([[observador]]).
+  en: Each observer does its own thing with the same notification ([[observador|observer]]).

@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Orden {\n    int hacer(int n);\n\n    int deshacer(int n);\n}\n\nclass Sumar implements\
+      \ Orden {\n    public int hacer(int n) {\n        return n + 4;\n    }\n\n    public int deshacer(int\
+      \ n) {\n        return n - 4;\n    }\n}\n\nclass Doblar implements Orden {\n    public int hacer(int\
+      \ n) {\n        return n * 2;\n    }\n\n    public int deshacer(int n) {\n        return n / 2;\n\
+      \    }\n}\n\nclass Varias implements Orden {\n    private List<Orden> ordenes;\n\n    Varias(List<Orden>\
+      \ ordenes) {\n        this.ordenes = ordenes;\n    }\n\n    public int hacer(int n) {\n        for\
+      \ (Orden orden : ordenes) {\n            n = orden.hacer(n);\n        }\n        return n;\n   \
+      \ }\n\n    public int deshacer(int n) {\n        for (Orden orden : ordenes) {\n            n =\
+      \ orden.deshacer(n);\n        }\n        return n;\n    }\n}\n\nOrden varias = new Varias(List.of(new\
+      \ Sumar(), new Doblar()));\nint n = varias.hacer(6);\nSystem.out.println(n);\nSystem.out.println(varias.deshacer(n));\n"
+    en: "interface Command {\n    int perform(int n);\n\n    int undo(int n);\n}\n\nclass Add implements\
+      \ Command {\n    public int perform(int n) {\n        return n + 4;\n    }\n\n    public int undo(int\
+      \ n) {\n        return n - 4;\n    }\n}\n\nclass Twice implements Command {\n    public int perform(int\
+      \ n) {\n        return n * 2;\n    }\n\n    public int undo(int n) {\n        return n / 2;\n  \
+      \  }\n}\n\nclass Several implements Command {\n    private List<Command> commands;\n\n    Several(List<Command>\
+      \ commands) {\n        this.commands = commands;\n    }\n\n    public int perform(int n) {\n   \
+      \     for (Command command : commands) {\n            n = command.perform(n);\n        }\n     \
+      \   return n;\n    }\n\n    public int undo(int n) {\n        for (Command command : commands) {\n\
+      \            n = command.undo(n);\n        }\n        return n;\n    }\n}\n\nCommand several = new\
+      \ Several(List.of(new Add(), new Twice()));\nint n = several.perform(6);\nSystem.out.println(n);\n\
+      System.out.println(several.undo(n));"
+opciones:
+- texto:
+    es: '`16 / 8`: deshace en el orden equivocado'
+    en: '`16 / 8`: it undoes in the wrong order'
+  porque:
+    es: 'Hacer va bien: 20.'
+    en: 'Doing is right: 20.'
+- texto:
+    es: '`16 / 6`: vuelve al valor del principio'
+    en: '`16 / 6`: it goes back to the initial value'
+  porque:
+    es: (6 + 4) × 2 = 20.
+    en: (6 + 4) × 2 = 20.
+- texto:
+    es: '`20 / 8`: deshace en el orden equivocado'
+    en: '`20 / 8`: it undoes in the wrong order'
+  correcta: true
+  porque:
+    es: Tendría que ir de la última a la primera.
+    en: It should go from the last to the first.
+- texto:
+    es: '`20 / 6`: vuelve al valor del principio'
+    en: '`20 / 6`: it goes back to the initial value'
+  porque:
+    es: Resta antes de partir por dos.
+    en: It subtracts before halving.
+pistas:
+- es: (20 − 4) / 2 frente a 20 / 2 − 4.
+  en: (20 − 4) / 2 versus 20 / 2 − 4.
+explicacion:
+  es: Un grupo de órdenes se deshace al revés ([[deshacer-con-ordenes]]).
+  en: A group of commands is undone backwards ([[deshacer-con-ordenes|undoing with commands]]).

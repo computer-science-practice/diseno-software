@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-orden
+enunciado:
+  es: Los trabajos de impresión se guardan y se hacen por la noche. ¿Qué ventaja da que cada trabajo sea
+    una orden?
+  en: Print jobs are kept and done at night. What advantage does it give for each job to be a command?
+opciones:
+- texto:
+    es: La cola puede cambiar lo que hace cada trabajo
+    en: The queue can change what each job does
+  porque:
+    es: Cada orden lleva lo suyo.
+    en: Each command carries its own.
+- texto:
+    es: La cola los ejecuta sin saber qué hace cada uno
+    en: The queue executes them without knowing what each one does
+  correcta: true
+  porque:
+    es: Solo llama a `ejecutar`.
+    en: It only calls `execute`.
+- texto:
+    es: Los trabajos se hacen todos a la vez, sin esperar
+    en: The jobs are all done at once, without waiting
+  porque:
+    es: No tiene que ver con el patrón.
+    en: It has nothing to do with the pattern.
+- texto:
+    es: Ya no hace falta guardar los datos de cada trabajo
+    en: The data of each job no longer has to be kept
+  porque:
+    es: Van dentro de la orden.
+    en: They go inside the command.
+pistas:
+- es: ¿Qué tiene que conocer la cola?
+  en: What does the queue need to know?
+explicacion:
+  es: Un tipo de trabajo nuevo no cambia la cola ([[patron-orden]]).
+  en: A new type of job does not change the queue ([[patron-orden|command]]).

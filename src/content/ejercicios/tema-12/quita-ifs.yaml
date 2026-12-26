@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- objeto-nulo
+enunciado:
+  es: En 9 sitios se lee `if (sonido != null) { sonido.tocar(); }`. Se pone un `SinSonido` cuando no hay
+    sonido. ¿Cuántos de esos `if` hacen falta?
+  en: In 9 places we read `if (sound != null) { sound.play(); }`. A `WithoutSound` is used when there
+    is no sound. How many of those `if` statements are needed?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: ¿Puede valer `null`?
+  en: Can it be `null`?
+explicacion:
+  es: Siempre hay un objeto al que llamar ([[objeto-nulo]]).
+  en: There is always an object to call ([[objeto-nulo|null object]]).

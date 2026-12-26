@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Oyente {\n    void nota(int valor);\n}\n\nclass Suma implements Oyente {\n    int total\
+      \ = 0;\n\n    public void nota(int valor) {\n        total += valor;\n    }\n}\n\nclass Profesor\
+      \ {\n    private List<Oyente> oyentes = new ArrayList<>();\n\n    void suscribir(Oyente oyente)\
+      \ {\n        oyentes.add(oyente);\n    }\n\n    void poner(int valor) {\n        for (Oyente oyente\
+      \ : oyentes) {\n            oyente.nota(valor);\n        }\n    }\n}\n\nProfesor profesor = new\
+      \ Profesor();\nSuma suma = new Suma();\nprofesor.poner(5);\nprofesor.suscribir(suma);\nprofesor.poner(7);\n\
+      profesor.poner(8);\nSystem.out.println(suma.total);\n"
+    en: "interface Observer {\n    void rating(int value);\n}\n\nclass Sum implements Observer {\n   \
+      \ int total = 0;\n\n    public void rating(int value) {\n        total += value;\n    }\n}\n\nclass\
+      \ Teacher {\n    private List<Observer> observers = new ArrayList<>();\n\n    void subscribe(Observer\
+      \ observer) {\n        observers.add(observer);\n    }\n\n    void put(int value) {\n        for\
+      \ (Observer observer : observers) {\n            observer.rating(value);\n        }\n    }\n}\n\n\
+      Teacher teacher = new Teacher();\nSum sum = new Sum();\nteacher.put(5);\nteacher.subscribe(sum);\n\
+      teacher.put(7);\nteacher.put(8);\nSystem.out.println(sum.total);"
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: ¿Cuándo se apunta `suma`?
+  en: When does `sum` sign up?
+explicacion:
+  es: 'El 5 se avisa antes de que se apunte: 7 + 8 = 15 ([[observador]]).'
+  en: 'The 5 is announced before it signs up: 7 + 8 = 15 ([[observador|observer]]).'

@@ -1,0 +1,78 @@
+tipo: test
+dificultad: alta
+conceptos:
+- observador
+enunciado:
+  es: ¿Qué está mal en este diagrama para ser un observador?
+  en: What is wrong in this diagram for it to be an observer?
+figura:
+  diagrama:
+    entidades:
+      Bolsa:
+        nombre: Bolsa|Bag
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-precio: int|-price: int'
+        operaciones:
+        - '+cambiar(p: int): void|+change(p: int): void'
+      Oyente:
+        nombre: Oyente|Observer
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+precio(p: int): void|+price(p: int): void'
+        estereotipo: interface
+      Grafico:
+        nombre: Grafico|Chart
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Bolsa
+      a: Grafico
+      flecha: a
+      m:
+      - '1'
+      - '1'
+      nombre: avisa a|notifies
+    jerarquias:
+    - general: Oyente
+      especificas:
+      - Grafico
+      realizacion: true
+opciones:
+- texto:
+    es: '`Bolsa` conoce a `Grafico`, no a la interfaz'
+    en: '`Bag` knows `Chart`, not the interface'
+  correcta: true
+  porque:
+    es: Otro interesado obliga a cambiarla.
+    en: Another interested one forces it to change.
+- texto:
+    es: '`Grafico` tendría que conocer a `Bolsa`'
+    en: '`Chart` should know `Bag`'
+  porque:
+    es: No es obligatorio si el aviso lleva el dato.
+    en: It is not compulsory if the notification carries the data.
+- texto:
+    es: El precio tendría que estar en `Grafico`
+    en: The price should be in `Chart`
+  porque:
+    es: Es del sujeto.
+    en: It belongs to the subject.
+- texto:
+    es: '`Oyente` tendría que ser una clase'
+    en: '`Observer` should be a class'
+  porque:
+    es: Una interfaz es lo adecuado.
+    en: An interface is the right thing.
+pistas:
+- es: Mira a qué caja llega la flecha.
+  en: Look at which box the arrow reaches.
+explicacion:
+  es: La flecha debe ir a `Oyente`, con `*` ([[observador]]).
+  en: The arrow must go to `Observer`, with `*` ([[observador|observer]]).

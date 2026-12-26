@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué dos métodos tiene que escribir quien cumple `Iterator` en Java?
+  en: Which two methods does whoever fulfils `Iterator` in Java have to write?
+opciones:
+- texto:
+    es: '`hasNext()` y `next()`'
+    en: '`hasNext()` and `next()`'
+  correcta: true
+  porque:
+    es: Si queda alguno y dame el siguiente.
+    en: Is there any left, and give me the next one.
+- texto:
+    es: '`get()` y `size()`'
+    en: '`get()` and `size()`'
+  porque:
+    es: Son de `List`.
+    en: They belong to `List`.
+- texto:
+    es: '`start()` y `stop()`'
+    en: '`start()` and `stop()`'
+  porque:
+    es: No existen en `Iterator`.
+    en: They do not exist in `Iterator`.
+- texto:
+    es: '`first()` y `last()`'
+    en: '`first()` and `last()`'
+  porque:
+    es: No son de `Iterator`.
+    en: They are not from `Iterator`.
+pistas:
+- es: Una pregunta y una petición.
+  en: A question and a request.
+explicacion:
+  es: Es lo que usa el `for` por dentro ([[iterador]]).
+  en: It is what `for` uses inside ([[iterador|iterator]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-comunicar
+enunciado:
+  es: 'Un botón tiene dentro un objeto con un método `ejecutar()`, distinto en cada botón: guardar, imprimir,
+    cerrar. ¿Orden o estrategia?'
+  en: 'A button has inside an object with a method `execute()`, different for each button: save, print,
+    close. Command or strategy?'
+opciones:
+- texto:
+    es: 'Orden: el objeto dice **qué** hay que hacer'
+    en: 'Command: the object says **what** has to be done'
+  correcta: true
+  porque:
+    es: Son peticiones distintas.
+    en: They are different requests.
+- texto:
+    es: 'Ninguna: un botón no puede tener un objeto'
+    en: 'Neither: a button cannot have an object'
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: 'Estrategia: son maneras de hacer lo mismo'
+    en: 'Strategy: they are ways of doing the same thing'
+  porque:
+    es: Guardar e imprimir no son lo mismo.
+    en: Saving and printing are not the same thing.
+- texto:
+    es: 'Las dos: con un solo método no hay diferencia'
+    en: 'Both: with a single method there is no difference'
+  porque:
+    es: El motivo es distinto.
+    en: The reason is different.
+pistas:
+- es: ¿Hacen el mismo trabajo de varias maneras?
+  en: Do they do the same job in several ways?
+explicacion:
+  es: La estrategia dice cómo; la orden, qué ([[elegir-como-comunicar]]).
+  en: The strategy says how; the command, what ([[elegir-como-comunicar|choosing how to communicate]]).

@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- objeto-nulo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Jugador {\n    int mover(int casilla);\n}\n\nclass Normal implements Jugador {\n  \
+      \  public int mover(int casilla) {\n        return casilla + 3;\n    }\n}\n\nclass Ausente implements\
+      \ Jugador {\n    public int mover(int casilla) {\n        return casilla;\n    }\n}\n\nMap<String,\
+      \ Jugador> mesa = new HashMap<>();\nmesa.put(\"Ana\", new Normal());\nint casilla = 0;\nfor (String\
+      \ nombre : List.of(\"Ana\", \"Leo\", \"Ana\")) {\n    casilla = mesa.getOrDefault(nombre, new Ausente()).mover(casilla);\n\
+      }\nSystem.out.println(casilla);\n"
+    en: "interface Player {\n    int move(int square);\n}\n\nclass Regular implements Player {\n    public\
+      \ int move(int square) {\n        return square + 3;\n    }\n}\n\nclass Absent implements Player\
+      \ {\n    public int move(int square) {\n        return square;\n    }\n}\n\nMap<String, Player>\
+      \ table = new HashMap<>();\ntable.put(\"Ana\", new Regular());\nint square = 0;\nfor (String name\
+      \ : List.of(\"Ana\", \"Leo\", \"Ana\")) {\n    square = table.getOrDefault(name, new Absent()).move(square);\n\
+      }\nSystem.out.println(square);"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: Leo no está en la mesa.
+  en: Leo is not at the table.
+explicacion:
+  es: '3, 3 y 6: el ausente no mueve ([[objeto-nulo]]).'
+  en: '3, 3 and 6: the absent one does not move ([[objeto-nulo|null object]]).'

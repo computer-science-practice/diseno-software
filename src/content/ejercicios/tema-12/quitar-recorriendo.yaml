@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "List<Integer> notas = new ArrayList<>(List.of(4, 9, 3, 7));\nfor (int nota : notas) {\n    if\
+      \ (nota < 5) {\n        notas.remove(Integer.valueOf(nota));\n    }\n}\nSystem.out.println(notas);\n"
+    en: "List<Integer> ratings = new ArrayList<>(List.of(4, 9, 3, 7));\nfor (int rating : ratings) {\n\
+      \    if (rating < 5) {\n        ratings.remove(Integer.valueOf(rating));\n    }\n}\nSystem.out.println(ratings);"
+opciones:
+- texto:
+    es: Escribe `[9, 7]`, los aprobados
+    en: It prints `[9, 7]`, the passes
+  porque:
+    es: No llega a escribir.
+    en: It never gets to print.
+- texto:
+    es: El compilador rechaza el bucle
+    en: The compiler rejects the loop
+  porque:
+    es: El compilador no lo ve.
+    en: The compiler does not see it.
+- texto:
+    es: Escribe `[4, 9, 3, 7]`, la lista entera
+    en: It prints `[4, 9, 3, 7]`, the whole list
+  porque:
+    es: Borra el 4 antes de fallar.
+    en: It deletes the 4 before failing.
+- texto:
+    es: Lanza `ConcurrentModificationException`
+    en: It throws `ConcurrentModificationException`
+  correcta: true
+  porque:
+    es: La lista cambia mientras un iterador la recorre.
+    en: The list changes while an iterator is going through it.
+pistas:
+- es: El `for` usa un iterador por debajo.
+  en: The `for` uses an iterator underneath.
+explicacion:
+  es: El [[iterador]] detecta que la lista ha cambiado; se arregla con `removeIf`.
+  en: The [[iterador|iterator]] detects that the list has changed; it is fixed with `removeIf`.

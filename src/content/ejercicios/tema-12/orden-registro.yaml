@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-orden
+enunciado:
+  es: Un programa apunta en un archivo cada orden que ejecuta. Se estropea y se pierden los datos, pero
+    queda el archivo y una copia de ayer. ¿Qué se puede hacer?
+  en: A program writes down in a file each command it executes. It breaks and the data is lost, but the
+    file and yesterday's copy remain. What can be done?
+opciones:
+- texto:
+    es: Ejecutar todas las órdenes en cualquier orden
+    en: Executing all the commands in any order
+  porque:
+    es: El orden importa.
+    en: The order matters.
+- texto:
+    es: Volver a ejecutar sobre la copia las órdenes de hoy
+    en: Executing today's commands again on the copy
+  correcta: true
+  porque:
+    es: Una petición guardada se puede repetir.
+    en: A kept request can be repeated.
+- texto:
+    es: Deshacer sobre la copia todas las órdenes de hoy
+    en: Undoing all of today's commands on the copy
+  porque:
+    es: La copia no las tiene hechas.
+    en: The copy does not have them done.
+- texto:
+    es: 'Nada: una orden solo se puede ejecutar una vez'
+    en: 'Nothing: a command can only be executed once'
+  porque:
+    es: Se puede repetir si lleva sus datos.
+    en: It can be repeated if it carries its data.
+pistas:
+- es: ¿Qué falta en la copia de ayer?
+  en: What is missing from yesterday's copy?
+explicacion:
+  es: Las bases de datos se recuperan así ([[patron-orden]]).
+  en: Databases recover that way ([[patron-orden|command]]).

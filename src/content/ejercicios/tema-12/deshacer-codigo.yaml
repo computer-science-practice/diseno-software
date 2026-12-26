@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- deshacer-con-ordenes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Orden {\n    String hacer(String texto);\n\n    String deshacer(String texto);\n}\n\
+      \nclass Anadir implements Orden {\n    private String trozo;\n\n    Anadir(String trozo) {\n   \
+      \     this.trozo = trozo;\n    }\n\n    public String hacer(String texto) {\n        return texto\
+      \ + trozo;\n    }\n\n    public String deshacer(String texto) {\n        return texto.substring(0,\
+      \ texto.length() - trozo.length());\n    }\n}\n\nDeque<Orden> hechas = new ArrayDeque<>();\nString\
+      \ texto = \"\";\nfor (String trozo : List.of(\"ab\", \"c\", \"de\")) {\n    Orden orden = new Anadir(trozo);\n\
+      \    texto = orden.hacer(texto);\n    hechas.push(orden);\n}\ntexto = hechas.pop().deshacer(texto);\n\
+      texto = hechas.pop().deshacer(texto);\nSystem.out.println(texto + hechas.size());\n"
+    en: "interface Command {\n    String perform(String text);\n\n    String undo(String text);\n}\n\n\
+      class Add implements Command {\n    private String piece;\n\n    Add(String piece) {\n        this.piece\
+      \ = piece;\n    }\n\n    public String perform(String text) {\n        return text + piece;\n  \
+      \  }\n\n    public String undo(String text) {\n        return text.substring(0, text.length() -\
+      \ piece.length());\n    }\n}\n\nDeque<Command> done = new ArrayDeque<>();\nString text = \"\";\n\
+      for (String piece : List.of(\"ab\", \"c\", \"de\")) {\n    Command command = new Add(piece);\n \
+      \   text = command.perform(text);\n    done.push(command);\n}\ntext = done.pop().undo(text);\ntext\
+      \ = done.pop().undo(text);\nSystem.out.println(text + done.size());"
+opciones:
+- texto:
+    es: '`abc2`'
+    en: '`abc2`'
+  porque:
+    es: Se deshacen dos.
+    en: Two are undone.
+- texto:
+    es: '`ab3`'
+    en: '`ab3`'
+  porque:
+    es: '`pop` saca la orden de la pila.'
+    en: '`pop` takes the command out of the stack.'
+- texto:
+    es: '`ab1`'
+    en: '`ab1`'
+  correcta: true
+  porque:
+    es: Se quitan "de" y "c", y queda una orden.
+    en: '"de" and "c" are removed, and one command is left.'
+- texto:
+    es: '`de1`'
+    en: '`de1`'
+  porque:
+    es: Se deshace desde la última.
+    en: Undoing starts from the last one.
+pistas:
+- es: Deshacer va del final al principio.
+  en: Undoing goes from the end to the beginning.
+explicacion:
+  es: abcde → abc → ab ([[deshacer-con-ordenes]]).
+  en: abcde → abc → ab ([[deshacer-con-ordenes|undoing with commands]]).

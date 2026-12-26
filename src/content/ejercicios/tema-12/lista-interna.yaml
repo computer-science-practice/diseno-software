@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: '`Agenda` tiene un método `List<Cita> citas()` que devuelve su lista de verdad. ¿Qué problema tiene
+    para recorrerla?'
+  en: '`Diary` has a method `List<Appointment> appointments()` that returns its real list. What problem
+    does it have for going through it?'
+opciones:
+- texto:
+    es: Cualquiera puede borrar citas desde fuera
+    en: Anybody can delete appointments from outside
+  correcta: true
+  porque:
+    es: La lista queda abierta a todos.
+    en: The list is left open to everybody.
+- texto:
+    es: Solo se puede recorrer una vez
+    en: It can only be gone through once
+  porque:
+    es: Las veces que se quiera.
+    en: As many times as wanted.
+- texto:
+    es: El compilador obliga a copiarla
+    en: The compiler forces it to be copied
+  porque:
+    es: No obliga.
+    en: It does not.
+- texto:
+    es: No se puede recorrer con un `for`
+    en: It cannot be gone through with a `for`
+  porque:
+    es: Se puede.
+    en: It can.
+pistas:
+- es: ¿Qué más se puede hacer con una lista, además de leerla?
+  en: What else can be done with a list, besides reading it?
+explicacion:
+  es: Mejor un [[iterador]] o una copia que no se pueda cambiar ([[ocultacion-de-informacion]]).
+  en: An [[iterador|iterator]] or a copy that cannot be changed is better ([[ocultacion-de-informacion|information
+    hiding]]).

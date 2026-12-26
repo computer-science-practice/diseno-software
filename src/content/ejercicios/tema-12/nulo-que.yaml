@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-nulo
+enunciado:
+  es: ¿Qué hace un objeto nulo cuando se le llama?
+  en: What does a null object do when it is called?
+opciones:
+- texto:
+    es: Crea el objeto que falta
+    en: It creates the missing object
+  porque:
+    es: Eso es un representante virtual.
+    en: That is a virtual proxy.
+- texto:
+    es: Devuelve siempre `null`
+    en: It always returns `null`
+  porque:
+    es: Volvería el problema.
+    en: The problem would be back.
+- texto:
+    es: Nada, o contesta algo neutro
+    en: Nothing, or it answers something neutral
+  correcta: true
+  porque:
+    es: Sin fallar.
+    en: Without failing.
+- texto:
+    es: Lanza `NullPointerException`
+    en: It throws `NullPointerException`
+  porque:
+    es: Es lo que evita.
+    en: That is what it avoids.
+pistas:
+- es: Es un objeto de verdad, pero que no molesta.
+  en: It is a real object, but one that does not bother.
+explicacion:
+  es: Así sobra el `if (x != null)` ([[objeto-nulo]]).
+  en: That makes `if (x != null)` unnecessary ([[objeto-nulo|null object]]).

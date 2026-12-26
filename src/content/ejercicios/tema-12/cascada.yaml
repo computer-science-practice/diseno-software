@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: Al cambiar los euros se avisa a los dólares, que se recalculan y avisan a los euros, que se recalculan
+    y avisan… ¿Cómo se corta?
+  en: When euros change they notify dollars, which are recalculated and notify euros, which are recalculated
+    and notify… How is it stopped?
+opciones:
+- texto:
+    es: Apuntando otro observador que cuente los avisos
+    en: Signing up another observer to count the notifications
+  porque:
+    es: No los para.
+    en: It does not stop them.
+- texto:
+    es: Poniendo los euros primero en la lista
+    en: Putting euros first on the list
+  porque:
+    es: El orden no corta el ciclo.
+    en: The order does not break the cycle.
+- texto:
+    es: Avisando dos veces seguidas en cada cambio
+    en: Notifying twice in a row at each change
+  porque:
+    es: Hay el doble de avisos.
+    en: There are twice as many notifications.
+- texto:
+    es: Avisando solo si el valor ha cambiado de verdad
+    en: Notifying only if the value has really changed
+  correcta: true
+  porque:
+    es: A la segunda vuelta el valor es el mismo.
+    en: On the second round the value is the same.
+pistas:
+- es: ¿Cuándo no hace falta avisar?
+  en: When is there no need to notify?
+explicacion:
+  es: Los avisos en cadena son un peligro típico ([[cuidados-del-observador]]).
+  en: Chain notifications are a typical danger ([[cuidados-del-observador|precautions with the observer]]).

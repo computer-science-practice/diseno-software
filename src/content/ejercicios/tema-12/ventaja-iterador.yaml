@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iterador
+enunciado:
+  es: Una clase cambia su lista interna por un árbol. Los demás la recorren con su iterador. ¿Qué tienen
+    que cambiar los demás?
+  en: A class changes its internal list for a tree. The rest go through it with its iterator. What do
+    the rest have to change?
+opciones:
+- texto:
+    es: Nada
+    en: Nothing
+  correcta: true
+  porque:
+    es: No sabían que había una lista.
+    en: They did not know there was a list.
+- texto:
+    es: Todo lo que la crea
+    en: Everything that creates it
+  porque:
+    es: El constructor es el mismo.
+    en: The constructor is the same.
+- texto:
+    es: Los bucles que la recorren
+    en: The loops that go through it
+  porque:
+    es: Usan el iterador, que sigue igual.
+    en: They use the iterator, which stays the same.
+- texto:
+    es: El tipo de sus variables
+    en: The type of their variables
+  porque:
+    es: No nombran la lista.
+    en: They do not name the list.
+pistas:
+- es: ¿Qué esconde el iterador?
+  en: What does the iterator hide?
+explicacion:
+  es: Solo cambia el iterador por dentro ([[iterador]], [[ocultacion-de-informacion]]).
+  en: Only the inside of the iterator changes ([[iterador|iterator]], [[ocultacion-de-informacion|information
+    hiding]]).

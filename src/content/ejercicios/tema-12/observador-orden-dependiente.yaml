@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: '`Total` y `Pantalla` observan `Cesta`. `Pantalla` lee el total de `Total`. Unas veces enseña el
+    valor viejo. ¿Qué arreglo es mejor?'
+  en: '`Total` and `Screen` observe `Basket`. `Screen` reads the total from `Total`. Sometimes it shows
+    the old value. Which fix is better?'
+opciones:
+- texto:
+    es: Que `Cesta` avise dos veces a todos en cada cambio
+    en: That `Basket` notifies everybody twice at each change
+  porque:
+    es: El primer aviso sigue siendo malo.
+    en: The first notification is still wrong.
+- texto:
+    es: Que `Pantalla` observe a `Total`, y no a `Cesta`
+    en: That `Screen` observes `Total`, and not `Basket`
+  correcta: true
+  porque:
+    es: Así se la avisa con el total ya calculado.
+    en: That way it is notified with the total already worked out.
+- texto:
+    es: Que `Pantalla` se apunte siempre después de `Total`
+    en: That `Screen` always signs up after `Total`
+  porque:
+    es: Depende del orden, y se olvidará.
+    en: It depends on the order, and it will be forgotten.
+- texto:
+    es: Que `Pantalla` espere un segundo antes de leer
+    en: That `Screen` waits one second before reading
+  porque:
+    es: No garantiza nada.
+    en: It guarantees nothing.
+pistas:
+- es: ¿De quién depende de verdad la pantalla?
+  en: Whom does the screen really depend on?
+explicacion:
+  es: No hay que contar con el orden de los avisos ([[cuidados-del-observador]]).
+  en: Do not rely on the order of notifications ([[cuidados-del-observador|precautions with the observer]]).

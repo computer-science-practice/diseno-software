@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuidados-del-observador
+enunciado:
+  es: Hay cinco observadores y el segundo lanza una excepción al recibir el aviso. El sujeto los avisa
+    en un `for` normal. ¿Qué pasa?
+  en: There are five observers and the second one throws an exception on receiving the notification. The
+    subject notifies them in a normal `for`. What happens?
+opciones:
+- texto:
+    es: Los otros cuatro se enteran igual
+    en: The other four find out all the same
+  porque:
+    es: El `for` no sigue.
+    en: The `for` does not go on.
+- texto:
+    es: El sujeto quita solo al que ha fallado
+    en: The subject removes the failed one by itself
+  porque:
+    es: No lo hace si no se escribe.
+    en: It does not unless it is written.
+- texto:
+    es: No se entera ninguno de los cinco
+    en: None of the five finds out
+  porque:
+    es: El primero ya se ha enterado.
+    en: The first one has already found out.
+- texto:
+    es: Los tres últimos no se enteran del cambio
+    en: The last three do not find out about the change
+  correcta: true
+  porque:
+    es: La excepción corta el bucle.
+    en: The exception ends the loop.
+pistas:
+- es: ¿Qué hace una excepción en mitad de un bucle?
+  en: What does an exception do in the middle of a loop?
+explicacion:
+  es: El sujeto puede proteger cada aviso con un `try` ([[cuidados-del-observador]]).
+  en: The subject can protect each notification with a `try` ([[cuidados-del-observador|precautions with
+    the observer]]).
