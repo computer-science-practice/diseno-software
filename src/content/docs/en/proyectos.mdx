@@ -1,0 +1,78 @@
+---
+title: 'Projects'
+description: Two Java programs that work but are badly designed, to be redesigned, with their tests and a solution.
+tableOfContents: false
+---
+
+The exercises check whether you have understood each idea; the projects, whether you can use them together. Here you do not start from scratch, as almost never happens at work: you are given a program that **works but is badly designed**, and you have to improve it without breaking it.
+
+They are not graded or handed in. To install Java and an IDE, see [Resources](../recursos/).
+
+## How to work
+
+The `code` folder has the program. Next to it there are two more programs:
+
+- `Tests` checks what it does. It passes from the start and has to **go on passing** after each step.
+- `Review` looks at how it is written and points out some design problems. It is only a guide: finding nothing does not mean the design is good.
+
+From the `code` folder, type:
+
+```sh
+javac *.java
+java Tests
+java Review
+```
+
+The `solution` folder has one redesign, to compare with yours at the end: there are others just as good.
+
+## Project 1. The bicycle workshop
+
+*Topics 1–12*
+
+The program of a bicycle workshop. A repair is opened for a customer, jobs are added to it and it goes from "open"
+to "in progress", "finished" and "delivered". When it is finished, it shows on the workshop's board and an email is
+sent with the total.
+
+It works, but **everything is in one class**, `Workshop`, and each new thing costs more than the one before: prices
+are written several times, states are numbers and discounts are repeated conditions.
+
+**Your job:** redesigning it without changing what it does. The public methods of `Workshop` have to stay the same,
+because the tests use them. An order that works, testing after each step:
+
+1. Take a repair's data out of `Workshop` into its own class.
+2. Write each price in a single place. A package holds jobs or other packages: which pattern is it?
+3. Separate the discounts: each type of customer calculates in its own way.
+4. Replace the state numbers with something that can be understood, and put in one place which changes are allowed.
+5. Make the board and the emails find out without the repair knowing they exist.
+
+**To finish**, try your design with two changes: a "courier" customer, who pays €1 less for each job, and one more
+notice, to a screen in the street. How many classes have you touched?
+
+**[Download the project](project-1.zip)** (ZIP, 27 tests)
+
+## Project 2. The rehearsal rooms
+
+*Topics 1–17*
+
+The program of a place with two rooms for rehearsing, A and B. It understands written commands, such as
+`book A Ana 2027-03-05 17 19`, `cancel 1`, `view A 2027-03-05` or `total Ana`, and saves the bookings in a file. It
+charges by the hour, a bit more from 18 on, and bookings can only be cancelled until the day before.
+
+It works, but a single class, `Program`, does everything: it understands the command, checks the rules, reads and
+writes the file and prepares the answer. And the rules look at the computer's clock, so "the day before" cannot be
+tested.
+
+**Your job:** remaking it in layers without changing what it does. The constructor of `Program`, which receives the
+file, and its method `execute` have to stay the same, because the tests use them. An order that works:
+
+1. The domain classes: the booking, the room and the hours in a row on one day, which are a range.
+2. A repository: the interface, in the domain, and one class that is the only one that knows the file.
+3. The use cases, in the application layer. Today's date reaches them from outside.
+4. A controller that understands the commands and writes the answers.
+5. `Program` remains as the composition root.
+6. Write tests for the rules without a file: now you can choose what day it is.
+
+**To finish**, try your design with two changes: saving in a database, and a room C. How many classes would have to be
+touched?
+
+**[Download the project](project-2.zip)** (ZIP, 21 tests)

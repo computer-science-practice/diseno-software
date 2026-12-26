@@ -1,0 +1,77 @@
+---
+title: 'Proyectos'
+description: Dos programas de Java que funcionan pero están mal diseñados, para rediseñarlos, con sus pruebas y una solución.
+tableOfContents: false
+---
+
+Los ejercicios comprueban si has entendido cada idea; los proyectos, si sabes usarlas juntas. Aquí no se empieza de cero, como casi nunca en un trabajo: se recibe un programa que **funciona pero está mal diseñado**, y hay que mejorarlo sin romperlo.
+
+No llevan nota ni se entregan. Para instalar Java y un entorno de programación, mira [Recursos](../recursos/).
+
+## Cómo se trabaja
+
+La carpeta `codigo` tiene el programa. Junto a él hay dos programas más:
+
+- `Pruebas` comprueba lo que hace. Pasa desde el principio y tiene que **seguir pasando** después de cada paso.
+- `Revision` mira cómo está escrito y señala algunos problemas de diseño. Es solo orientativa: que no encuentre nada no quiere decir que el diseño sea bueno.
+
+Desde la carpeta `codigo`, escribe:
+
+```sh
+javac *.java
+java Pruebas
+java Revision
+```
+
+La carpeta `solucion` tiene un rediseño, para compararlo con el tuyo al final: hay otros igual de buenos.
+
+## Proyecto 1. El taller de bicicletas
+
+*Temas 1–12*
+
+El programa de un taller de bicicletas. Se abre una reparación para un cliente, se le añaden trabajos y se va
+pasando de "abierta" a "en marcha", "terminada" y "entregada". Al terminar, sale en la pizarra del taller y se
+envía un correo con el total.
+
+Funciona, pero **todo está en una clase**, `Taller`, y cada cosa nueva cuesta más que la anterior: los precios
+están escritos varias veces, los estados son números y los descuentos son condiciones repetidas.
+
+**Tu trabajo:** rediseñarlo sin cambiar lo que hace. Los métodos públicos de `Taller` tienen que seguir igual, porque
+los usan las pruebas. Un orden que funciona, probando después de cada paso:
+
+1. Saca de `Taller` los datos de una reparación a su propia clase.
+2. Escribe cada precio en un solo sitio. Un paquete lleva trabajos u otros paquetes dentro: ¿qué patrón es?
+3. Separa los descuentos: cada tipo de cliente calcula de una forma.
+4. Cambia los números de los estados por algo que se entienda, y pon en un sitio qué cambios se permiten.
+5. Haz que la pizarra y los correos se enteren sin que la reparación sepa que existen.
+
+**Para terminar**, prueba tu diseño con dos cambios: un cliente "mensajero", que paga 1 € menos por cada trabajo, y un
+aviso más, a una pantalla de la calle. ¿Cuántas clases has tocado?
+
+**[Descargar el proyecto](proyecto-1.zip)** (ZIP, 27 pruebas)
+
+## Proyecto 2. El local de ensayo
+
+*Temas 1–17*
+
+El programa de un local con dos salas para ensayar, A y B. Entiende órdenes escritas, como
+`reservar A Ana 2027-03-05 17 19`, `cancelar 1`, `ver A 2027-03-05` o `total Ana`, y guarda las reservas en un
+archivo. Se cobra por horas, algo más desde las 18, y solo se cancela hasta el día anterior.
+
+Funciona, pero una sola clase, `Programa`, lo hace todo: entiende la orden, comprueba las reglas, lee y escribe el
+archivo y prepara la respuesta. Y las reglas miran el reloj del ordenador, así que no se puede probar "la víspera".
+
+**Tu trabajo:** rehacerlo en capas sin cambiar lo que hace. Tienen que seguir igual el constructor de `Programa`, que
+recibe el archivo, y su método `ejecutar`, porque los usan las pruebas. Un orden que funciona:
+
+1. Las clases del dominio: la reserva, la sala y las horas seguidas de un día, que son un rango.
+2. Un repositorio: la interfaz, en el dominio, y una clase que es la única que conoce el archivo.
+3. Los casos de uso, en la capa de aplicación. El día de hoy les llega desde fuera.
+4. Un controlador que entiende las órdenes y escribe las respuestas.
+5. `Programa` se queda como raíz de composición.
+6. Escribe pruebas de las reglas sin archivo: ahora puedes elegir qué día es.
+
+**Para terminar**, prueba tu diseño con dos cambios: guardar en una base de datos, y una sala C. ¿Cuántas clases habría
+que tocar?
+
+**[Descargar el proyecto](proyecto-2.zip)** (ZIP, 21 pruebas)
