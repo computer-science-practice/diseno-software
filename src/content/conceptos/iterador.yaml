@@ -1,0 +1,13 @@
+nombre: { es: "Iterador", en: "Iterator" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: un objeto aparte recorre una colección elemento a elemento, sin enseñar cómo está guardada."
+  en: "Behavioural pattern: a separate object goes through a collection element by element, without showing how it is kept."
+ejemplo:
+  es: "Iterator de Java: hasNext() y next()."
+  en: "Java's Iterator: hasNext() and next()."
+alias: { es: ["Iterator"], en: ["Cursor"] }
+relacionados: [elegir-como-comunicar, ocultacion-de-informacion]
+errores:
+  - es: "Llamar a next() sin mirar antes si queda alguno."
+    en: "Calling next() without first checking whether any is left."

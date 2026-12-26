@@ -1,0 +1,44 @@
+entidades:
+  Sesion:
+    nombre: Sesion|Screening
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-libres: int|-free: int'
+    operaciones:
+    - '+suscribir(i: Interesado): void|+subscribe(i: Listener): void'
+    - '+vender(): void|+sell(): void'
+  Interesado:
+    nombre: Interesado|Listener
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+vendida(libres: int): void|+sold(free: int): void'
+    estereotipo: interface
+  Pantalla:
+    nombre: Pantalla|Screen
+    en:
+    - 1.0
+    - 1.0
+  Bar:
+    nombre: Bar|Bar
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Sesion
+  a: Interesado
+  flecha: a
+  m:
+  - '*'
+  - '*'
+  nombre: avisa a|notifies
+jerarquias:
+- general: Interesado
+  especificas:
+  - Pantalla
+  - Bar
+  realizacion: true

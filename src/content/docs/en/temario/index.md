@@ -27,7 +27,7 @@ A full explanation of each topic in the subject.
 9. [Connecting pieces: adapter, facade and proxy](tema-9/)
 10. [Composing objects: composite and decorator](tema-10/)
 11. [Changing behaviour: strategy, template method and state](tema-11/)
-12. Communicating objects: observer, iterator, command and null object
+12. [Communicating objects: observer, iterator, command and null object](tema-12/)
 
 ## Architecture
 

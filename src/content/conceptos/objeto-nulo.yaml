@@ -1,0 +1,13 @@
+nombre: { es: "Objeto nulo", en: "Null object" }
+tipo: definicion
+definicion:
+  es: "Un objeto que cumple la interfaz y no hace nada, o contesta lo neutro. Se usa en lugar de null para no tener que preguntar."
+  en: "An object that fulfils the interface and does nothing, or answers the neutral thing. It is used instead of null so that there is no need to ask."
+ejemplo:
+  es: "SinDescuento.rebajar(9) devuelve 9."
+  en: "NoDiscount.reduce(9) returns 9."
+alias: { es: ["Null Object"], en: ["Null Object pattern"] }
+relacionados: [estrategia, elegir-como-comunicar]
+errores:
+  - es: "Usarlo para tapar algo que tenía que estar."
+    en: "Using it to cover up something that should have been there."

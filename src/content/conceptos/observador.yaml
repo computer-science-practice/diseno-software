@@ -1,0 +1,10 @@
+nombre: { es: "Observador", en: "Observer" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: los interesados en un objeto se apuntan a su lista y él los avisa cuando cambia, sin saber quiénes son."
+  en: "Behavioural pattern: those interested in an object sign up to its list and it notifies them when it changes, without knowing who they are."
+ejemplo:
+  es: "Al vender una entrada se enteran la pantalla y el bar."
+  en: "When a ticket is sold, the screen and the bar find out."
+alias: { es: ["Observer", "sujeto", "suscripción"], en: ["Subject", "subscription"] }
+relacionados: [empujar-o-tirar, cuidados-del-observador, elegir-como-comunicar, acoplamiento]

@@ -1,0 +1,10 @@
+nombre: { es: "Aviso con datos o sin datos", en: "Notification with or without data" }
+tipo: regla
+definicion:
+  es: "El sujeto puede mandar los datos del cambio en el aviso, o solo avisar y que cada observador pregunte lo que necesita."
+  en: "The subject can send the data of the change in the notification, or just notify and let each observer ask for what it needs."
+ejemplo:
+  es: "vendida(libres) frente a haCambiado()."
+  en: "sold(free) versus hasChanged()."
+alias: { es: ["Push y pull"], en: ["Push and pull"] }
+relacionados: [observador]

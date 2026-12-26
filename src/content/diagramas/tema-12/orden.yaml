@@ -1,0 +1,53 @@
+entidades:
+  Historial:
+    nombre: Historial|History
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+ejecutar(o: Orden): void|+execute(o: Command): void'
+    - '+deshacer(): void|+undo(): void'
+  Orden:
+    nombre: Orden|Command
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+ejecutar(): void|+execute(): void'
+    - '+deshacer(): void|+undo(): void'
+    estereotipo: interface
+  Sala:
+    nombre: Sala|Room
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-ocupadas: int|-taken: int'
+    operaciones:
+    - '+cambiar(cantidad: int): void|+change(quantity: int): void'
+  Vender:
+    nombre: Vender|Sell
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '-cantidad: int|-quantity: int'
+    operaciones: []
+relaciones:
+- de: Historial
+  a: Orden
+  tipo: agregacion
+  m:
+  - '1'
+  - '*'
+  nombre: hechas|done
+- de: Vender
+  a: Sala
+  flecha: a
+jerarquias:
+- general: Orden
+  especificas:
+  - Vender
+  realizacion: true

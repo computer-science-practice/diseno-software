@@ -1,0 +1,9 @@
+nombre: { es: "Elegir entre observador, iterador, orden y objeto nulo", en: "Choosing among observer, iterator, command and null object" }
+tipo: metodo
+definicion:
+  es: "Enterarse de un cambio: observador. Recorrer: iterador. Guardar o deshacer peticiones: orden. No preguntar por null: objeto nulo."
+  en: "Finding out about a change: observer. Going through: iterator. Keeping or undoing requests: command. Not asking about null: null object."
+ejemplo:
+  es: "La estrategia dice cómo hacer algo; la orden, qué hacer."
+  en: "The strategy says how to do something; the command, what to do."
+relacionados: [observador, iterador, patron-orden, objeto-nulo, elegir-un-patron]

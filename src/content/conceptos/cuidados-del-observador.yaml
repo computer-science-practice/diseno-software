@@ -1,0 +1,9 @@
+nombre: { es: "Cuidados con el observador", en: "Precautions with the observer" }
+tipo: regla
+definicion:
+  es: "Desapuntar a quien ya no se usa, no depender del orden de los avisos, no provocar avisos en cadena y avisar con el cambio terminado."
+  en: "Sign off whoever is no longer used, do not depend on the order of notifications, do not cause chain notifications and notify once the change is finished."
+ejemplo:
+  es: "Una pantalla cerrada que sigue en la lista sigue recibiendo avisos."
+  en: "A closed screen that is still on the list keeps receiving notifications."
+relacionados: [observador]

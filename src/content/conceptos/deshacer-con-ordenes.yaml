@@ -1,0 +1,12 @@
+nombre: { es: "Deshacer con órdenes", en: "Undoing with commands" }
+tipo: metodo
+definicion:
+  es: "Las órdenes hechas van a una pila; deshacer saca la última y la invierte. Para rehacer, otra pila, que se vacía al hacer una orden nueva."
+  en: "The commands done go to a stack; undoing takes out the last one and reverses it. To redo, another stack, which is emptied when a new command is done."
+ejemplo:
+  es: "Hacer A y B, y deshacer: se quita B."
+  en: "Do A and B, and undo: B is removed."
+relacionados: [patron-orden]
+errores:
+  - es: "No guardar el valor anterior cuando la orden lo pisa."
+    en: "Not keeping the previous value when the command overwrites it."

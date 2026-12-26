@@ -1,0 +1,315 @@
+---
+title: 'Topic 12. Communicating objects: observer, iterator, command and null object'
+description: 'Four patterns for objects to communicate without tying themselves down: the observer announces changes, the iterator goes through without showing, the command turns a request into an object and the null object avoids asking about null.'
+sidebar:
+  label: '12. Communicating objects: observer, iterator, command and null object'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Objects have to talk to one another in order to work. The four patterns in this topic aim for them to do so **knowing as little as possible** about one another.
+
+## Observer
+
+<Explica concepto="observador">
+
+**Problem:** when an object changes, things have to be done in **others**. If it calls them one by one, it knows them all, and it has to be touched each time another one appears.
+
+**Solution:** those interested **sign up** (subscribe) to a list. When there is a change, the object goes through the list and notifies them, without knowing who they are.
+
+| Role | What it is |
+|---|---|
+| Subject | The one that changes: it keeps the list and notifies |
+| Observer | The interface with the notification method |
+| Concrete observer | The one that does something on receiving it |
+
+**Consequences:** those interested are added without touching the subject, even while running. In exchange, reading the subject does not show what happens after a change.
+
+</Explica>
+
+When a ticket is sold, the screen in the foyer changes and the bar makes more popcorn:
+
+```java
+interface Listener {
+    void sold(int free);
+}
+
+class Screen implements Listener {
+    public void sold(int free) {
+        System.out.println("Left: " + free);
+    }
+}
+
+class Bar implements Listener {
+    private int sold = 0;
+
+    public void sold(int free) {
+        sold++;
+        System.out.println("Popcorn: " + sold);
+    }
+}
+
+class Screening {
+    private int free;
+    private List<Listener> listeners = new ArrayList<>();
+
+    Screening(int free) {
+        this.free = free;
+    }
+
+    void subscribe(Listener listener) {
+        listeners.add(listener);
+    }
+
+    void sell() {
+        free--;
+        for (Listener listener : listeners) {
+            listener.sold(free);
+        }
+    }
+}
+
+Screening screening = new Screening(40);
+screening.subscribe(new Screen());
+screening.sell();
+screening.subscribe(new Bar());
+screening.sell();
+```
+
+```text
+Left: 39
+Left: 38
+Popcorn: 1
+```
+
+<Diagrama nombre="tema-12/observador" />
+
+<Explica concepto="empujar-o-tirar">
+
+What does the notification carry?
+
+- **The data** of the change, as here (`free`). It is direct, but if somebody needs another piece of data, the interface changes.
+- **Only "I have changed"**, and each observer asks for what it needs. It works for everybody, but then they know the subject.
+
+</Explica>
+
+<Explica concepto="cuidados-del-observador">
+
+- **Signing off.** As long as an object is on the list, it keeps receiving notifications and taking up memory, even if it is no longer used.
+- **Not relying on the order.** An observer cannot depend on another one having gone first.
+- **Chain notifications.** If an observer changes the subject while it is being notified, it may never end.
+- **Notifying once the change is finished**, so that nobody sees half-done data.
+
+</Explica>
+
+It is the pattern of buttons: `button.addActionListener(…)` signs up an observer.
+
+## Iterator
+
+<Explica concepto="iterador">
+
+**Problem:** whoever uses a collection wants to **go through it**, but for that they should not need to know whether there is a list, a tree or a file inside.
+
+**Solution:** the collection gives an object that remembers **where it is up to** and has two methods: is there any left, and give me the next one.
+
+**Consequences:** the inside can be changed without anybody finding out, and there can be several traversals at once, each one with its own iterator.
+
+</Explica>
+
+In Java it is already there: `Iterator` has `hasNext()` and `next()`, and a class that fulfils `Iterable` can be put in a `for`. These seats are gone through skipping the taken ones, without showing how they are kept:
+
+```java
+class Row implements Iterable<Integer> {
+    private boolean[] taken;
+
+    Row(boolean[] taken) {
+        this.taken = taken;
+    }
+
+    public Iterator<Integer> iterator() {
+        return new FreeSeats(taken);
+    }
+}
+
+class FreeSeats implements Iterator<Integer> {
+    private boolean[] taken;
+    private int position = 0;
+
+    FreeSeats(boolean[] taken) {
+        this.taken = taken;
+    }
+
+    public boolean hasNext() {
+        while (position < taken.length && taken[position]) {
+            position++;
+        }
+        return position < taken.length;
+    }
+
+    public Integer next() {
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
+        position++;
+        return position;
+    }
+}
+
+Row row = new Row(new boolean[] {false, true, true, false, false});
+for (int seat : row) {
+    System.out.println("Seat " + seat);
+}
+```
+
+```text
+Seat 1
+Seat 4
+Seat 5
+```
+
+Seats are numbered from 1: that is why `next` adds before returning.
+
+## Command
+
+<Explica concepto="patron-orden">
+
+**Problem:** a request has to be **kept** to be done later, put in a queue, written down or **undone**. But a method call happens and disappears.
+
+**Solution:** the request is an object, with a method to do it and, if needed, another one to undo it. It carries everything necessary inside.
+
+| Role | What it is |
+|---|---|
+| Command | The interface: execute and, sometimes, undo |
+| Concrete command | A request with its data |
+| Receiver | The object that does the real work |
+| Invoker | Whoever keeps the commands and sets them in motion |
+
+**Consequences:** whoever launches the command does not know what it does. In exchange, there is one class for each type of request.
+
+</Explica>
+
+```java
+class Room {
+    private int taken = 0;
+
+    void change(int quantity) {
+        taken += quantity;
+    }
+
+    int taken() {
+        return taken;
+    }
+}
+
+interface Command {
+    void execute();
+
+    void undo();
+}
+
+class Sell implements Command {
+    private Room room;
+    private int quantity;
+
+    Sell(Room room, int quantity) {
+        this.room = room;
+        this.quantity = quantity;
+    }
+
+    public void execute() {
+        room.change(quantity);
+    }
+
+    public void undo() {
+        room.change(-quantity);
+    }
+}
+
+class History {
+    private Deque<Command> done = new ArrayDeque<>();
+
+    void execute(Command command) {
+        command.execute();
+        done.push(command);
+    }
+
+    void undo() {
+        if (!done.isEmpty()) {
+            done.pop().undo();
+        }
+    }
+}
+
+Room room = new Room();
+History history = new History();
+history.execute(new Sell(room, 4));
+history.execute(new Sell(room, 2));
+System.out.println(room.taken());
+history.undo();
+System.out.println(room.taken());
+```
+
+```text
+6
+4
+```
+
+<Diagrama nombre="tema-12/orden" />
+
+<Explica concepto="deshacer-con-ordenes">
+
+The commands done are kept in a **stack**: the last one is undone first. To be able to **redo**, another stack is needed with the undone ones, which is emptied as soon as a new command is done.
+
+The command has to keep whatever is needed to go back. Undoing "add 4" is subtracting 4, but to undo "set to 0" the previous value must have been kept.
+
+</Explica>
+
+## Null object
+
+<Explica concepto="objeto-nulo">
+
+**Problem:** an object **may be missing**, and everyone who uses it has to write `if (x != null)`. One oversight is enough for the program to crash.
+
+**Solution:** instead of `null`, an object that fulfils the interface and **does nothing**, or answers the neutral thing: 0, an empty text.
+
+**Consequences:** the `if` statements disappear. In exchange, it may **hide a mistake**: if what is missing should have been there, it is better for the program to say so.
+
+</Explica>
+
+```java
+interface Discount {
+    int reduce(int price);
+}
+
+class WithoutDiscount implements Discount {
+    public int reduce(int price) {
+        return price;
+    }
+}
+
+Discount discount = new WithoutDiscount();
+System.out.println(discount.reduce(9));
+```
+
+```text
+9
+```
+
+It is not one of the 23 GoF patterns, but it is used a lot. It works well when **doing nothing is a correct answer**: no discount, no sound, no notifications.
+
+## Which is which
+
+<Explica concepto="elegir-como-comunicar">
+
+| If what is needed is… | Pattern |
+|---|---|
+| For several to find out about a change | Observer |
+| Going through without knowing how it is kept | Iterator |
+| Keeping, repeating or undoing requests | Command |
+| Not asking whether something is there | Null object |
+
+The **command** and the **strategy** are alike: an object with a method. The strategy says **how** to do something the context was going to do anyway; the command says **what** to do, and it can wait.
+
+</Explica>

@@ -1,0 +1,315 @@
+---
+title: 'Tema 12. Comunicar objetos: observador, iterador, orden y objeto nulo'
+description: 'Cuatro patrones para que los objetos se comuniquen sin atarse: el observador avisa de los cambios, el iterador recorre sin enseñar, la orden convierte una petición en un objeto y el objeto nulo evita preguntar por null.'
+sidebar:
+  label: '12. Comunicar objetos: observador, iterador, orden y objeto nulo'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los objetos tienen que hablarse para trabajar. Los cuatro patrones de este tema buscan que lo hagan **sabiendo lo menos posible** unos de otros.
+
+## Observador
+
+<Explica concepto="observador">
+
+**Problema:** cuando un objeto cambia, hay que hacer cosas en **otros**. Si él los llama uno por uno, los conoce a todos, y hay que tocarlo cada vez que aparece otro.
+
+**Solución:** los interesados se **apuntan** (se suscriben) a una lista. Cuando hay un cambio, el objeto recorre la lista y avisa, sin saber quiénes son.
+
+| Papel | Qué es |
+|---|---|
+| Sujeto | El que cambia: guarda la lista y avisa |
+| Observador | La interfaz con el método del aviso |
+| Observador concreto | El que hace algo al recibirlo |
+
+**Consecuencias:** se añaden interesados sin tocar el sujeto, incluso en marcha. A cambio, leyendo el sujeto no se ve qué ocurre después de un cambio.
+
+</Explica>
+
+Cuando se vende una entrada, la pantalla del vestíbulo cambia y el bar prepara más palomitas:
+
+```java
+interface Interesado {
+    void vendida(int libres);
+}
+
+class Pantalla implements Interesado {
+    public void vendida(int libres) {
+        System.out.println("Quedan: " + libres);
+    }
+}
+
+class Bar implements Interesado {
+    private int vendidas = 0;
+
+    public void vendida(int libres) {
+        vendidas++;
+        System.out.println("Palomitas: " + vendidas);
+    }
+}
+
+class Sesion {
+    private int libres;
+    private List<Interesado> interesados = new ArrayList<>();
+
+    Sesion(int libres) {
+        this.libres = libres;
+    }
+
+    void suscribir(Interesado interesado) {
+        interesados.add(interesado);
+    }
+
+    void vender() {
+        libres--;
+        for (Interesado interesado : interesados) {
+            interesado.vendida(libres);
+        }
+    }
+}
+
+Sesion sesion = new Sesion(40);
+sesion.suscribir(new Pantalla());
+sesion.vender();
+sesion.suscribir(new Bar());
+sesion.vender();
+```
+
+```text
+Quedan: 39
+Quedan: 38
+Palomitas: 1
+```
+
+<Diagrama nombre="tema-12/observador" />
+
+<Explica concepto="empujar-o-tirar">
+
+¿Qué lleva el aviso?
+
+- **Los datos** del cambio, como aquí (`libres`). Es directo, pero si alguien necesita otro dato, cambia la interfaz.
+- **Solo "he cambiado"**, y cada observador pregunta lo que necesita. Vale para todos, pero entonces conocen al sujeto.
+
+</Explica>
+
+<Explica concepto="cuidados-del-observador">
+
+- **Desapuntarse.** Mientras un objeto esté en la lista, sigue recibiendo avisos y ocupando memoria, aunque ya no se use.
+- **No contar con el orden.** Un observador no puede depender de que otro haya ido antes.
+- **Avisos en cadena.** Si un observador cambia al sujeto mientras lo avisa, puede no acabar nunca.
+- **Avisar con el cambio ya terminado**, para que nadie vea datos a medias.
+
+</Explica>
+
+Es el patrón de los botones: `boton.addActionListener(…)` apunta un observador.
+
+## Iterador
+
+<Explica concepto="iterador">
+
+**Problema:** quien usa una colección quiere **recorrerla**, pero para eso no debería saber si dentro hay una lista, un árbol o un archivo.
+
+**Solución:** la colección da un objeto que recuerda **por dónde va** y tiene dos métodos: si queda alguno y dame el siguiente.
+
+**Consecuencias:** se puede cambiar por dentro sin que nadie se entere, y puede haber varios recorridos a la vez, cada uno con su iterador.
+
+</Explica>
+
+En Java ya está hecho: `Iterator` tiene `hasNext()` y `next()`, y una clase que cumple `Iterable` se puede poner en un `for`. Estas butacas se recorren saltando las ocupadas, sin enseñar cómo se guardan:
+
+```java
+class Fila implements Iterable<Integer> {
+    private boolean[] ocupadas;
+
+    Fila(boolean[] ocupadas) {
+        this.ocupadas = ocupadas;
+    }
+
+    public Iterator<Integer> iterator() {
+        return new ButacasLibres(ocupadas);
+    }
+}
+
+class ButacasLibres implements Iterator<Integer> {
+    private boolean[] ocupadas;
+    private int posicion = 0;
+
+    ButacasLibres(boolean[] ocupadas) {
+        this.ocupadas = ocupadas;
+    }
+
+    public boolean hasNext() {
+        while (posicion < ocupadas.length && ocupadas[posicion]) {
+            posicion++;
+        }
+        return posicion < ocupadas.length;
+    }
+
+    public Integer next() {
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
+        posicion++;
+        return posicion;
+    }
+}
+
+Fila fila = new Fila(new boolean[] {false, true, true, false, false});
+for (int butaca : fila) {
+    System.out.println("Butaca " + butaca);
+}
+```
+
+```text
+Butaca 1
+Butaca 4
+Butaca 5
+```
+
+Las butacas se numeran desde 1: por eso `next` suma antes de devolver.
+
+## Orden
+
+<Explica concepto="patron-orden">
+
+**Problema:** hay que **guardar** una petición para hacerla más tarde, ponerla en una cola, apuntarla o **deshacerla**. Pero una llamada a un método ocurre y desaparece.
+
+**Solución** (en inglés, *command*): la petición es un objeto, con un método para hacerla y, si hace falta, otro para deshacerla. Dentro lleva todo lo necesario.
+
+| Papel | Qué es |
+|---|---|
+| Orden | La interfaz: ejecutar y, a veces, deshacer |
+| Orden concreta | Una petición con sus datos |
+| Receptor | El objeto que hace el trabajo de verdad |
+| Invocador | Quien guarda las órdenes y las pone en marcha |
+
+**Consecuencias:** quien lanza la orden no sabe qué hace. A cambio, hay una clase por cada tipo de petición.
+
+</Explica>
+
+```java
+class Sala {
+    private int ocupadas = 0;
+
+    void cambiar(int cantidad) {
+        ocupadas += cantidad;
+    }
+
+    int ocupadas() {
+        return ocupadas;
+    }
+}
+
+interface Orden {
+    void ejecutar();
+
+    void deshacer();
+}
+
+class Vender implements Orden {
+    private Sala sala;
+    private int cantidad;
+
+    Vender(Sala sala, int cantidad) {
+        this.sala = sala;
+        this.cantidad = cantidad;
+    }
+
+    public void ejecutar() {
+        sala.cambiar(cantidad);
+    }
+
+    public void deshacer() {
+        sala.cambiar(-cantidad);
+    }
+}
+
+class Historial {
+    private Deque<Orden> hechas = new ArrayDeque<>();
+
+    void ejecutar(Orden orden) {
+        orden.ejecutar();
+        hechas.push(orden);
+    }
+
+    void deshacer() {
+        if (!hechas.isEmpty()) {
+            hechas.pop().deshacer();
+        }
+    }
+}
+
+Sala sala = new Sala();
+Historial historial = new Historial();
+historial.ejecutar(new Vender(sala, 4));
+historial.ejecutar(new Vender(sala, 2));
+System.out.println(sala.ocupadas());
+historial.deshacer();
+System.out.println(sala.ocupadas());
+```
+
+```text
+6
+4
+```
+
+<Diagrama nombre="tema-12/orden" />
+
+<Explica concepto="deshacer-con-ordenes">
+
+Las órdenes hechas se guardan en una **pila**: se deshace primero la última. Para poder **rehacer** hace falta otra pila con las deshechas, que se vacía en cuanto se hace una orden nueva.
+
+La orden tiene que guardar lo necesario para volver atrás. Deshacer "sumar 4" es restar 4, pero para deshacer "poner a 0" hay que haber guardado el valor de antes.
+
+</Explica>
+
+## Objeto nulo
+
+<Explica concepto="objeto-nulo">
+
+**Problema:** un objeto **puede no estar**, y todo el que lo usa tiene que escribir `if (x != null)`. Basta un olvido para que el programa se caiga.
+
+**Solución:** en lugar de `null`, un objeto que cumple la interfaz y **no hace nada**, o contesta lo neutro: 0, un texto vacío.
+
+**Consecuencias:** desaparecen los `if`. A cambio, puede **esconder un error**: si lo que falta tenía que estar, es mejor que el programa avise.
+
+</Explica>
+
+```java
+interface Descuento {
+    int rebajar(int precio);
+}
+
+class SinDescuento implements Descuento {
+    public int rebajar(int precio) {
+        return precio;
+    }
+}
+
+Descuento descuento = new SinDescuento();
+System.out.println(descuento.rebajar(9));
+```
+
+```text
+9
+```
+
+No es uno de los 23 patrones de GoF, pero se usa mucho. Va bien cuando **no hacer nada es una respuesta correcta**: sin descuento, sin sonido, sin avisos.
+
+## Cuál es cuál
+
+<Explica concepto="elegir-como-comunicar">
+
+| Si lo que hace falta es… | Patrón |
+|---|---|
+| Que varios se enteren de un cambio | Observador |
+| Recorrer sin saber cómo está guardado | Iterador |
+| Guardar, repetir o deshacer peticiones | Orden |
+| No preguntar si algo está | Objeto nulo |
+
+La **orden** y la **estrategia** se parecen: un objeto con un método. La estrategia dice **cómo** hacer algo que el contexto ya iba a hacer; la orden dice **qué** hacer, y puede esperar.
+
+</Explica>

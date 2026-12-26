@@ -1,0 +1,10 @@
+nombre: { es: "Orden", en: "Command" }
+tipo: definicion
+definicion:
+  es: "Patrón de comportamiento: una petición se convierte en un objeto, que se puede guardar, poner en cola, repetir o deshacer."
+  en: "Behavioural pattern: a request becomes an object, which can be kept, queued, repeated or undone."
+ejemplo:
+  es: "Vender(sala, 4) con ejecutar() y deshacer()."
+  en: "Sell(room, 4) with execute() and undo()."
+alias: { es: ["Command", "comando"], en: ["Action"] }
+relacionados: [deshacer-con-ordenes, elegir-como-comunicar, estrategia]
