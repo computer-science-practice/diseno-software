@@ -44,7 +44,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Analysis and responsibilities
 
-6. Analysis patterns
+6. [Analysis patterns](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Who does what: GRASP
 
 ### Design patterns

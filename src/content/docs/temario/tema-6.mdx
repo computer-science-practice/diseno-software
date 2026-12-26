@@ -1,0 +1,318 @@
+---
+title: 'Tema 6. Patrones de análisis'
+description: 'Ideas que se repiten al modelar el mundo real: objetos valor, cantidades con su unidad, dinero, rangos y solapes, el tipo y sus ejemplares, partes y todos, y cómo guardar lo que cambia con el tiempo.'
+sidebar:
+  label: '6. Patrones de análisis'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un precio que cambia cada año, una sala reservada de cuatro a seis, un lote que contiene otros lotes. Son problemas del **mundo real**, no
+del programa, y salen en un cine, en un hospital y en un taller.
+
+<Explica concepto="patron-de-analisis">
+
+Un **patrón de análisis** es una forma conocida de representar una situación del mundo real que se repite en negocios muy distintos. Se aplica al
+hacer el [[ingenieria-software/modelo-del-dominio|modelo del dominio]], antes de decidir cómo será el programa.
+
+Los reunió Martin Fowler en los años noventa. Se diferencian de los de diseño en lo que resuelven: los de análisis dicen **qué hay** (conceptos y
+relaciones); los de diseño, **cómo se reparte el trabajo** entre las clases.
+
+</Explica>
+
+## Objetos que son un valor
+
+<Explica concepto="objeto-valor">
+
+Dos billetes de 10 euros valen lo mismo: da igual cuál tengas. Un **objeto valor** se define solo por sus datos. Tiene tres rasgos:
+
+- **Igualdad por valor:** dos objetos con los mismos datos son iguales (`equals` y `hashCode`).
+- **Inmutable:** no cambia; para tener otro valor se crea otro objeto.
+- **Con sus reglas dentro:** no se puede crear uno incorrecto.
+
+Lo contrario es una **entidad**: algo con identidad propia aunque cambien todos sus datos. Un socio que cambia de nombre y de teléfono sigue siendo el
+mismo socio, y dos socios que se llaman igual son dos.
+
+</Explica>
+
+Es el arreglo de la obsesión por los primitivos del tema 4. Los tres patrones que siguen son objetos valor.
+
+<Explica concepto="cantidad">
+
+Un número suelto no dice nada: ¿120 qué? El patrón **cantidad** junta un **valor** y su **unidad** en un objeto: 120 minutos, 35 milímetros, 2
+litros.
+
+El objeto sabe operar: suma si las unidades son iguales, y si no lo son convierte o avisa. Así nadie suma minutos con horas sin
+darse cuenta.
+
+</Explica>
+
+```java
+enum Unidad {
+    MINUTO, HORA
+}
+
+class Cantidad {
+    private final int valor;
+    private final Unidad unidad;
+
+    Cantidad(int valor, Unidad unidad) {
+        this.valor = valor;
+        this.unidad = unidad;
+    }
+
+    Cantidad mas(Cantidad otra) {
+        if (unidad != otra.unidad) {
+            throw new IllegalArgumentException();
+        }
+        return new Cantidad(valor + otra.valor, unidad);
+    }
+
+    Cantidad enMinutos() {
+        return unidad == Unidad.HORA ? new Cantidad(valor * 60, Unidad.MINUTO) : this;
+    }
+
+    String texto() {
+        return valor + " " + unidad;
+    }
+}
+
+Cantidad pelicula = new Cantidad(2, Unidad.HORA);
+Cantidad anuncios = new Cantidad(15, Unidad.MINUTO);
+System.out.println(pelicula.enMinutos().mas(anuncios).texto());
+```
+
+```text
+135 MINUTO
+```
+
+Sin `enMinutos()`, sumar 2 horas y 15 minutos lanza una excepción en lugar de dar 17.
+
+<Explica concepto="conversion-de-unidades">
+
+Si hay muchas unidades, la conversión se guarda como dato: de qué unidad, a qué unidad y por cuánto se multiplica. Añadir una unidad es
+entonces añadir una fila, no tocar el código.
+
+Hay conversiones que **cambian con el tiempo**, como el cambio entre monedas. Esas necesitan además la fecha.
+
+</Explica>
+
+<Explica concepto="dinero">
+
+El **dinero** es una cantidad cuya unidad es la moneda, con dos cuidados más:
+
+- **Nada de `double`.** `0.1 + 0.2` no da exactamente 0,3. Se guardan céntimos enteros o se usa `BigDecimal`.
+- **Los repartos tienen que cuadrar.** 10 euros entre 3 son 3,34, 3,33 y 3,33: el céntimo que sobra se da a alguien, no se pierde.
+
+</Explica>
+
+```java
+class Dinero {
+    private final int centimos;
+
+    Dinero(int centimos) {
+        this.centimos = centimos;
+    }
+
+    List<Integer> repartir(int partes) {
+        List<Integer> trozos = new ArrayList<>();
+        for (int i = 0; i < partes; i++) {
+            trozos.add(centimos / partes + (i < centimos % partes ? 1 : 0));
+        }
+        return trozos;
+    }
+}
+
+System.out.println(0.1 + 0.2);
+System.out.println(new Dinero(1000).repartir(3));
+```
+
+```text
+0.30000000000000004
+[334, 333, 333]
+```
+
+## Desde y hasta
+
+<Explica concepto="rango">
+
+Fechas de un festival, horas de una sesión, edades de una tarifa: casi siempre que hay un "desde" y un "hasta" falta un objeto. El patrón **rango** guarda los dos
+extremos y contesta a las preguntas habituales: si **contiene** un valor, si se **solapa** con otro, cuánto mide.
+
+Hay que decidir y escribir si los extremos entran. Lo más cómodo es que el principio **entre** y el final **no**: una sesión de 16 a 18 y otra de 18 a 20 no
+se tocan, y la duración es una resta.
+
+Un extremo puede faltar: "desde marzo, sin final". Se llama rango **abierto** por ese lado.
+
+</Explica>
+
+<Explica concepto="solape-de-rangos">
+
+Dos rangos se solapan cuando cada uno **empieza antes de que acabe el otro**:
+
+`desde < otro.hasta && otro.desde < hasta`
+
+Con esa condición no hace falta estudiar los casos uno a uno. Con los extremos finales fuera, dos rangos que se tocan no se solapan.
+
+</Explica>
+
+```java
+class Rango {
+    private final int desde;
+    private final int hasta;
+
+    Rango(int desde, int hasta) {
+        if (hasta < desde) {
+            throw new IllegalArgumentException();
+        }
+        this.desde = desde;
+        this.hasta = hasta;
+    }
+
+    boolean contiene(int valor) {
+        return desde <= valor && valor < hasta;
+    }
+
+    boolean solapa(Rango otro) {
+        return desde < otro.hasta && otro.desde < hasta;
+    }
+}
+
+Rango tarde = new Rango(16, 18);
+System.out.println(tarde.contiene(18));
+System.out.println(tarde.solapa(new Rango(18, 20)));
+System.out.println(tarde.solapa(new Rango(17, 20)));
+```
+
+```text
+false
+false
+true
+```
+
+## El tipo y sus ejemplares
+
+<Explica concepto="tipo-y-ejemplar">
+
+En "tenemos el proyector Luma X2" y en "el proyector de la sala 3 está roto" la palabra es la misma y la cosa no. Hay dos clases:
+
+- El **tipo**: lo que es común a todos (modelo, marca, brillo).
+- El **ejemplar**: cada uno de verdad (número de serie, horas de uso, dónde está).
+
+Con una sola clase, los datos del modelo se repiten en cada proyector y, si no hay ninguno comprado, el modelo no se puede apuntar.
+
+</Explica>
+
+<Diagrama nombre="tema-6/ejemplar" />
+
+Pasa lo mismo con una película y sus sesiones, o con un libro y sus copias en una biblioteca.
+
+## Partes y todos
+
+<Explica concepto="objeto-compuesto-en-el-dominio">
+
+Un lote del bar lleva palomitas y un refresco. El lote familiar lleva dos de esos lotes y unas chuches. Cuando un todo está hecho de partes que **también pueden ser
+todos**, se modela con tres clases:
+
+- Lo **común**: un producto que se vende, con su precio.
+- Lo **simple**: un producto suelto.
+- Lo **compuesto**: un lote, que contiene productos de cualquiera de las dos clases.
+
+Hace falta una restricción que el diagrama no dice: un lote no puede contenerse a sí mismo, ni directamente ni a través de otros.
+
+</Explica>
+
+<Diagrama nombre="tema-6/lote" />
+
+Se reconoce porque la relación vuelve al concepto **general**: el lote contiene productos, no productos sueltos. Si solo hubiera un nivel, bastaría con una composición normal. El tema 10 lo
+convierte en código.
+
+## Lo que cambia con el tiempo
+
+<Explica concepto="asociacion-historica">
+
+Un atributo guarda el valor **de ahora**. Si hay que saber el de **antes** (el precio en marzo, quién era responsable de la sala el año pasado), cada valor se guarda junto con el
+rango de fechas en que valía: su **vigencia**. Es la **asociación histórica**.
+
+- Cambiar un valor es **cerrar** el rango actual y **añadir** otro. No se borra nada.
+- La pregunta deja de ser "¿cuánto vale?" y pasa a ser "¿cuánto valía **este día**?".
+- Los rangos de un mismo dato no se pueden solapar.
+
+</Explica>
+
+<Diagrama nombre="tema-6/historica" />
+
+En Java una fecha sin hora es un `LocalDate`: se crea con `LocalDate.of(2026, 3, 1)` y se compara con `isBefore` e `isAfter`. El último precio no tiene final, y su `hasta` es
+`null`:
+
+```java
+class PrecioVigente {
+    private final int importe;
+    private final LocalDate desde;
+    private LocalDate hasta;
+
+    PrecioVigente(int importe, LocalDate desde) {
+        this.importe = importe;
+        this.desde = desde;
+    }
+
+    void cerrar(LocalDate dia) {
+        hasta = dia;
+    }
+
+    boolean contiene(LocalDate dia) {
+        return !dia.isBefore(desde) && (hasta == null || dia.isBefore(hasta));
+    }
+
+    int getImporte() {
+        return importe;
+    }
+}
+
+class Tarifa {
+    private List<PrecioVigente> historial = new ArrayList<>();
+
+    void cambiar(int importe, LocalDate desde) {
+        if (!historial.isEmpty()) {
+            historial.getLast().cerrar(desde);
+        }
+        historial.add(new PrecioVigente(importe, desde));
+    }
+
+    int precioEn(LocalDate dia) {
+        for (PrecioVigente precio : historial) {
+            if (precio.contiene(dia)) {
+                return precio.getImporte();
+            }
+        }
+        throw new IllegalArgumentException();
+    }
+}
+
+Tarifa normal = new Tarifa();
+normal.cambiar(8, LocalDate.of(2025, 1, 1));
+normal.cambiar(9, LocalDate.of(2026, 3, 1));
+System.out.println(normal.precioEn(LocalDate.of(2026, 2, 28)));
+System.out.println(normal.precioEn(LocalDate.of(2026, 3, 1)));
+```
+
+```text
+8
+9
+```
+
+Aquí los cambios se dan en orden de fecha. Si pudieran llegar desordenados, habría que buscar el sitio de cada uno.
+
+<Explica concepto="copia-del-momento">
+
+A veces no hace falta la historia entera, sino **lo que valía cuando pasó algo**. Una entrada vendida guarda el precio que se **pagó**, y no una
+referencia a la tarifa. Es una copia del momento.
+
+- **Historia:** se va a preguntar por cualquier fecha.
+- **Copia:** solo importa el valor de ese hecho, que ya no puede cambiar.
+
+El error típico es no hacer ninguna de las dos: sube la tarifa y cambian los recibos del año pasado.
+
+</Explica>

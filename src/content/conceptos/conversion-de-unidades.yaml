@@ -1,0 +1,9 @@
+nombre: { es: "Conversión de unidades", en: "Unit conversion" }
+tipo: definicion
+definicion:
+  es: "Dato con la unidad de partida, la de llegada y el número por el que se multiplica. Si cambia con el tiempo, lleva además la fecha."
+  en: "Data with the starting unit, the final unit and the number to multiply by. If it changes over time, it also has the date."
+ejemplo:
+  es: "De hora a minuto se multiplica por 60."
+  en: "From hour to minute we multiply by 60."
+relacionados: [cantidad, dinero, asociacion-historica]

@@ -1,0 +1,13 @@
+nombre: { es: "Objeto valor", en: "Value object" }
+tipo: definicion
+definicion:
+  es: "Objeto que se define solo por sus datos: dos con los mismos datos son iguales. Es inmutable y comprueba sus reglas al crearse."
+  en: "Object defined only by its data: two with the same data are equal. It is immutable and checks its rules when created."
+ejemplo:
+  es: "Dos importes de 10 euros son iguales; dos socios que se llaman igual, no."
+  en: "Two amounts of 10 euros are equal; two members with the same name are not."
+alias: { es: ["Value object", "entidad"], en: ["Value object", "entity"] }
+relacionados: [cantidad, dinero, rango, obsesion-por-los-primitivos, { id: programacion-orientada-objetos/objeto-inmutable, nombre: { es: "Objeto inmutable", en: "Immutable object" } }]
+errores:
+  - es: "Poner un método set en un objeto valor: se crea otro."
+    en: "Putting a set method in a value object: another one is created."

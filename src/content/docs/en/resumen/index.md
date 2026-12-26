@@ -18,7 +18,7 @@ A condensed version of each topic, for revision.
 
 ## Analysis and responsibilities
 
-6. Analysis patterns
+6. [Analysis patterns](tema-6/)
 7. Who does what: GRASP
 
 ## Design patterns

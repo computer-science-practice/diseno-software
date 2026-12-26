@@ -1,0 +1,28 @@
+entidades:
+  Tarifa:
+    nombre: Tarifa|Rate
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-nombre: String|-name: String'
+    operaciones:
+    - '+precioEn(dia: LocalDate): int|+priceOn(day: LocalDate): int'
+  PrecioVigente:
+    nombre: PrecioVigente|ValidPrice
+    en:
+    - 1.0
+    - 0.0
+    atributos:
+    - '-importe: int|-amount: int'
+    - '-desde: LocalDate|-from: LocalDate'
+    - '-hasta: LocalDate|-to: LocalDate'
+    operaciones: []
+relaciones:
+- de: Tarifa
+  a: PrecioVigente
+  tipo: composicion
+  m:
+  - '1'
+  - '*'
+  nombre: historial|history

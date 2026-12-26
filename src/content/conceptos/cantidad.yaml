@@ -1,0 +1,10 @@
+nombre: { es: "Cantidad", en: "Quantity" }
+tipo: definicion
+definicion:
+  es: "Objeto valor que junta un número y su unidad, y sabe operar sin mezclar unidades distintas."
+  en: "Value object that puts a number and its unit together, and knows how to operate without mixing different units."
+ejemplo:
+  es: "2 horas más 15 minutos: primero se convierte y salen 135 minutos."
+  en: "2 hours plus 15 minutes: first we convert, and the result is 135 minutes."
+alias: { es: ["Valor con unidad", "magnitud"], en: ["Value with a unit", "measure"] }
+relacionados: [objeto-valor, dinero, conversion-de-unidades]

@@ -1,0 +1,26 @@
+entidades:
+  ModeloProyector:
+    nombre: ModeloProyector|ProjectorModel
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-nombre: String|-name: String'
+    - '-marca: String|-brand: String'
+    - '-brillo: int|-brightness: int'
+    operaciones: []
+  Proyector:
+    nombre: Proyector|Projector
+    en:
+    - 1.0
+    - 0.0
+    atributos:
+    - '-numeroSerie: String|-serialNumber: String'
+    - '-horasDeUso: int|-hoursOfUse: int'
+    operaciones: []
+relaciones:
+- de: ModeloProyector
+  a: Proyector
+  m:
+  - '1'
+  - '*'

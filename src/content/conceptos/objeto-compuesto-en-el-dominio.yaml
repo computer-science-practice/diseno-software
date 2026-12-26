@@ -1,0 +1,13 @@
+nombre: { es: "Objeto compuesto en el dominio", en: "Composite object in the domain" }
+tipo: definicion
+definicion:
+  es: "Un todo cuyas partes pueden ser también todos. Lleva un concepto común, uno simple y uno compuesto, que contiene elementos del común."
+  en: "A whole whose parts may also be wholes. It has a common concept, a simple one and a composite one, which contains elements of the common one."
+ejemplo:
+  es: "El lote familiar lleva dos lotes pequeños y unas chuches."
+  en: "The family bundle has two small bundles and some sweets."
+alias: { es: ["Parte y todo"], en: ["Part and whole"] }
+relacionados: [patron-de-analisis, { id: ingenieria-software/composicion-en-el-dominio, nombre: { es: "Composición en el dominio", en: "Composition in the domain" } }]
+errores:
+  - es: "Olvidar que un compuesto no puede contenerse a sí mismo."
+    en: "Forgetting that a composite cannot contain itself."

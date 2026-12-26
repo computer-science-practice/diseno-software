@@ -44,7 +44,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Análisis y responsabilidades
 
-6. Patrones de análisis
+6. [Patrones de análisis](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. Quién hace qué: GRASP
 
 ### Patrones de diseño

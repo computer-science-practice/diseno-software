@@ -1,0 +1,13 @@
+nombre: { es: "Rango", en: "Range" }
+tipo: definicion
+definicion:
+  es: "Objeto valor con dos extremos, desde y hasta. Sabe si contiene un valor y si se solapa con otro rango. Un extremo puede faltar."
+  en: "Value object with two ends, from and to. It knows whether it contains a value and whether it overlaps another range. One end may be missing."
+ejemplo:
+  es: "La sala está reservada de 16 a 18; a las 18 ya está libre."
+  en: "The room is booked from 16 to 18; at 18 it is free."
+alias: { es: ["Intervalo", "rango abierto"], en: ["Interval", "open range"] }
+relacionados: [solape-de-rangos, asociacion-historica, objeto-valor]
+errores:
+  - es: "No decir si el final entra: a las 18 habría dos sesiones en la sala."
+    en: "Not saying whether the end is included: at 18 there would be two screenings in the room."

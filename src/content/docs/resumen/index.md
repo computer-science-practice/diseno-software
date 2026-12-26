@@ -18,7 +18,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Análisis y responsabilidades
 
-6. Patrones de análisis
+6. [Patrones de análisis](tema-6/)
 7. Quién hace qué: GRASP
 
 ## Patrones de diseño

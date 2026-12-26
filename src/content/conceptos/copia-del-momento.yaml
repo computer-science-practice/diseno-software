@@ -1,0 +1,9 @@
+nombre: { es: "Copia del momento", en: "Copy of the moment" }
+tipo: definicion
+definicion:
+  es: "Guardar en un hecho el valor que había cuando ocurrió, en lugar de una referencia a algo que puede cambiar."
+  en: "Keeping in an event the value there was when it happened, instead of a reference to something that may change."
+ejemplo:
+  es: "La entrada vendida guarda lo que se pagó, no la tarifa."
+  en: "The sold ticket keeps what was paid, not the rate."
+relacionados: [asociacion-historica]

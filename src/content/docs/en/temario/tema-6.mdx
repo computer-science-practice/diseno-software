@@ -1,0 +1,318 @@
+---
+title: 'Topic 6. Analysis patterns'
+description: 'Ideas that come up again and again when modelling the real world: value objects, quantities with their unit, money, ranges and overlaps, the type and its instances, parts and wholes, and how to keep what changes over time.'
+sidebar:
+  label: '6. Analysis patterns'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A price that changes every year, a room booked from four to six, a bundle containing other bundles. They are problems from the **real world**, not
+from the program, and they turn up in a cinema, in a hospital and in a garage.
+
+<Explica concepto="patron-de-analisis">
+
+An **analysis pattern** is a well-known way of representing a real-world situation that comes up again and again in very different businesses. It is applied when
+making the [[ingenieria-software/modelo-del-dominio|domain model]], before deciding what the program will be like.
+
+Martin Fowler gathered them in the nineties. They differ from design patterns in what they solve: analysis patterns say **what there is** (concepts and
+relationships); design patterns, **how the work is shared out** among the classes.
+
+</Explica>
+
+## Objects that are a value
+
+<Explica concepto="objeto-valor">
+
+Two 10 euro notes are worth the same: it does not matter which one you have. A **value object** is defined only by its data. It has three features:
+
+- **Equality by value:** two objects with the same data are equal (`equals` and `hashCode`).
+- **Immutable:** it does not change; to have another value, another object is created.
+- **With its rules inside:** an incorrect one cannot be created.
+
+The opposite is an **entity**: something with its own identity even if all its data changes. A member who changes name and phone number is still the
+same member, and two members with the same name are two.
+
+</Explica>
+
+It is the fix for the primitive obsession of topic 4. The next three patterns are value objects.
+
+<Explica concepto="cantidad">
+
+A number on its own says nothing: 120 what? The **quantity** pattern puts a **value** and its **unit** together in one object: 120 minutes, 35 millimetres, 2
+litres.
+
+The object knows how to operate: it adds if the units are the same, and if they are not it converts or warns. That way nobody adds minutes to hours without
+noticing.
+
+</Explica>
+
+```java
+enum Unit {
+    MINUTE, HOUR
+}
+
+class Quantity {
+    private final int value;
+    private final Unit unit;
+
+    Quantity(int value, Unit unit) {
+        this.value = value;
+        this.unit = unit;
+    }
+
+    Quantity plus(Quantity other) {
+        if (unit != other.unit) {
+            throw new IllegalArgumentException();
+        }
+        return new Quantity(value + other.value, unit);
+    }
+
+    Quantity inMinutes() {
+        return unit == Unit.HOUR ? new Quantity(value * 60, Unit.MINUTE) : this;
+    }
+
+    String text() {
+        return value + " " + unit;
+    }
+}
+
+Quantity film = new Quantity(2, Unit.HOUR);
+Quantity adverts = new Quantity(15, Unit.MINUTE);
+System.out.println(film.inMinutes().plus(adverts).text());
+```
+
+```text
+135 MINUTE
+```
+
+Without `inMinutes()`, adding 2 hours and 15 minutes throws an exception instead of giving 17.
+
+<Explica concepto="conversion-de-unidades">
+
+If there are many units, the conversion is kept as data: from which unit, to which unit and by how much to multiply. Adding a unit is
+then adding a row, not touching the code.
+
+Some conversions **change over time**, such as currency exchange rates. Those also need the date.
+
+</Explica>
+
+<Explica concepto="dinero">
+
+**Money** is a quantity whose unit is the currency, with two further precautions:
+
+- **No `double`.** `0.1 + 0.2` does not give exactly 0,3. Whole cents are kept or `BigDecimal` is used.
+- **Splits have to add up.** 10 euros among 3 are 3,34, 3,33 and 3,33: the cent left over is given to somebody, not lost.
+
+</Explica>
+
+```java
+class Money {
+    private final int cents;
+
+    Money(int cents) {
+        this.cents = cents;
+    }
+
+    List<Integer> split(int parts) {
+        List<Integer> pieces = new ArrayList<>();
+        for (int i = 0; i < parts; i++) {
+            pieces.add(cents / parts + (i < cents % parts ? 1 : 0));
+        }
+        return pieces;
+    }
+}
+
+System.out.println(0.1 + 0.2);
+System.out.println(new Money(1000).split(3));
+```
+
+```text
+0.30000000000000004
+[334, 333, 333]
+```
+
+## From and to
+
+<Explica concepto="rango">
+
+Dates of a festival, times of a screening, ages for a rate: almost whenever there is a "from" and a "to" an object is missing. The **range** pattern keeps both
+ends and answers the usual questions: whether it **contains** a value, whether it **overlaps** another, how long it is.
+
+We have to decide and write down whether the ends are included. The handiest choice is for the start to be **included** and the end **not**: a screening from 16 to 18 and another from 18 to 20 do not
+touch, and the length is a subtraction.
+
+One end may be missing: "from March, with no end". The range is then said to be **open** on that side.
+
+</Explica>
+
+<Explica concepto="solape-de-rangos">
+
+Two ranges overlap when each one **starts before the other ends**:
+
+`from < other.to && other.from < to`
+
+With that condition there is no need to study the cases one by one. With the final ends left out, two ranges that touch do not overlap.
+
+</Explica>
+
+```java
+class Range {
+    private final int from;
+    private final int to;
+
+    Range(int from, int to) {
+        if (to < from) {
+            throw new IllegalArgumentException();
+        }
+        this.from = from;
+        this.to = to;
+    }
+
+    boolean contains(int value) {
+        return from <= value && value < to;
+    }
+
+    boolean overlaps(Range other) {
+        return from < other.to && other.from < to;
+    }
+}
+
+Range afternoon = new Range(16, 18);
+System.out.println(afternoon.contains(18));
+System.out.println(afternoon.overlaps(new Range(18, 20)));
+System.out.println(afternoon.overlaps(new Range(17, 20)));
+```
+
+```text
+false
+false
+true
+```
+
+## The type and its instances
+
+<Explica concepto="tipo-y-ejemplar">
+
+In "we have the Luma X2 projector" and in "the projector in room 3 is broken" the word is the same and the thing is not. There are two classes:
+
+- The **type**: what is common to all of them (model, brand, brightness).
+- The **instance**: each real one (serial number, hours of use, where it is).
+
+With a single class, the data of the model is repeated in each projector and, if none has been bought, the model cannot be written down.
+
+</Explica>
+
+<Diagrama nombre="tema-6/ejemplar" />
+
+The same happens with a film and its screenings, or with a book and its copies in a library.
+
+## Parts and wholes
+
+<Explica concepto="objeto-compuesto-en-el-dominio">
+
+A bundle at the bar has popcorn and a soda. The family bundle has two of those bundles and some sweets. When a whole is made of parts that **can also be
+wholes**, it is modelled with three classes:
+
+- What is **common**: a product that is sold, with its price.
+- What is **simple**: a single product.
+- What is **composite**: a bundle, which contains products of either kind.
+
+A constraint the diagram does not show is needed: a bundle cannot contain itself, neither directly nor through others.
+
+</Explica>
+
+<Diagrama nombre="tema-6/lote" />
+
+It is recognised because the relationship goes back to the **general** concept: the bundle contains products, not single products. If there were only one level, an ordinary composition would be enough. Topic 10
+turns it into code.
+
+## What changes over time
+
+<Explica concepto="asociacion-historica">
+
+An attribute keeps the value **right now**. If we have to know the one from **before** (the price in March, who was in charge of the room last year), each value is kept together with the
+range of dates when it held: its **validity**. It is the **historical association**.
+
+- Changing a value means **closing** the current range and **adding** another. Nothing is deleted.
+- The question is no longer "how much is it?" but "how much was it **on this day**?".
+- The ranges for the same piece of data cannot overlap.
+
+</Explica>
+
+<Diagrama nombre="tema-6/historica" />
+
+In Java a date without a time is a `LocalDate`: it is created with `LocalDate.of(2026, 3, 1)` and compared with `isBefore` and `isAfter`. The last price has no end, and its `to` is
+`null`:
+
+```java
+class ValidPrice {
+    private final int amount;
+    private final LocalDate from;
+    private LocalDate to;
+
+    ValidPrice(int amount, LocalDate from) {
+        this.amount = amount;
+        this.from = from;
+    }
+
+    void close(LocalDate day) {
+        to = day;
+    }
+
+    boolean contains(LocalDate day) {
+        return !day.isBefore(from) && (to == null || day.isBefore(to));
+    }
+
+    int getAmount() {
+        return amount;
+    }
+}
+
+class Rate {
+    private List<ValidPrice> history = new ArrayList<>();
+
+    void change(int amount, LocalDate from) {
+        if (!history.isEmpty()) {
+            history.getLast().close(from);
+        }
+        history.add(new ValidPrice(amount, from));
+    }
+
+    int priceOn(LocalDate day) {
+        for (ValidPrice price : history) {
+            if (price.contains(day)) {
+                return price.getAmount();
+            }
+        }
+        throw new IllegalArgumentException();
+    }
+}
+
+Rate regular = new Rate();
+regular.change(8, LocalDate.of(2025, 1, 1));
+regular.change(9, LocalDate.of(2026, 3, 1));
+System.out.println(regular.priceOn(LocalDate.of(2026, 2, 28)));
+System.out.println(regular.priceOn(LocalDate.of(2026, 3, 1)));
+```
+
+```text
+8
+9
+```
+
+Here the changes are given in order of date. If they could arrive out of order, we would have to find the place for each one.
+
+<Explica concepto="copia-del-momento">
+
+Sometimes the whole history is not needed, but **what the value was when something happened**. A sold ticket keeps the price that was **paid**, and not a
+reference to the rate. It is a copy of the moment.
+
+- **History:** any date is going to be asked about.
+- **Copy:** only the value of that event matters, and it can no longer change.
+
+The typical mistake is doing neither: the rate goes up and last year's receipts change.
+
+</Explica>

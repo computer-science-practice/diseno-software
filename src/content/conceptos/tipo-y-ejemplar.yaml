@@ -1,0 +1,10 @@
+nombre: { es: "Tipo y ejemplar", en: "Type and instance" }
+tipo: definicion
+definicion:
+  es: "Dos clases para una misma palabra: el tipo tiene lo común a todos y el ejemplar, lo propio de cada uno."
+  en: "Two classes for the same word: the type has what is common to all and the instance, what belongs to each one."
+ejemplo:
+  es: "El modelo de proyector Luma X2 y el proyector de la sala 3."
+  en: "The Luma X2 projector model and the projector in room 3."
+alias: { es: ["Modelo y unidad", "abstracción y ocurrencia"], en: ["Model and unit", "abstraction and occurrence"] }
+relacionados: [patron-de-analisis, no-repetirse]

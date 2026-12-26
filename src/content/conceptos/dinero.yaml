@@ -1,0 +1,13 @@
+nombre: { es: "Dinero", en: "Money" }
+tipo: definicion
+definicion:
+  es: "Cantidad cuya unidad es la moneda. Se guarda en céntimos enteros o en BigDecimal, nunca en double, y los repartos no pierden céntimos."
+  en: "Quantity whose unit is the currency. It is kept in whole cents or in BigDecimal, never in double, and splits lose no cents."
+ejemplo:
+  es: "1000 céntimos entre 3: 334, 333 y 333."
+  en: "1000 cents among 3: 334, 333 and 333."
+alias: { es: ["Importe con moneda"], en: ["Amount with a currency"] }
+relacionados: [cantidad, objeto-valor]
+errores:
+  - es: "Usar double: 0.1 + 0.2 no da exactamente 0,3."
+    en: "Using double: 0.1 + 0.2 does not give exactly 0,3."

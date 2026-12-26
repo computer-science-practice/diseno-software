@@ -1,0 +1,9 @@
+nombre: { es: "Patrón de análisis", en: "Analysis pattern" }
+tipo: definicion
+definicion:
+  es: "Forma conocida de representar una situación del mundo real que se repite en negocios distintos. Dice qué conceptos hay y cómo se relacionan."
+  en: "Well-known way of representing a real-world situation that comes up in different businesses. It says which concepts there are and how they are related."
+ejemplo:
+  es: "Una reserva de sala y la baja de un trabajador necesitan un rango de fechas."
+  en: "A room booking and a worker's sick leave both need a range of dates."
+relacionados: [patron-de-diseno, niveles-de-patrones, { id: ingenieria-software/modelo-del-dominio, nombre: { es: "Modelo del dominio", en: "Domain model" } }]

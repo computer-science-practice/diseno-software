@@ -1,0 +1,9 @@
+nombre: { es: "Solape de rangos", en: "Overlapping ranges" }
+tipo: metodo
+definicion:
+  es: "Dos rangos se solapan si cada uno empieza antes de que acabe el otro: desde < otro.hasta y otro.desde < hasta."
+  en: "Two ranges overlap if each one starts before the other ends: from < other.to and other.from < to."
+ejemplo:
+  es: "De 16 a 18 y de 17 a 20 se solapan; de 16 a 18 y de 18 a 20, no."
+  en: "From 16 to 18 and from 17 to 20 overlap; from 16 to 18 and from 18 to 20 do not."
+relacionados: [rango]

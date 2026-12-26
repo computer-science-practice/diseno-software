@@ -1,0 +1,13 @@
+nombre: { es: "Asociación histórica", en: "Historical association" }
+tipo: definicion
+definicion:
+  es: "Forma de guardar lo que cambia con el tiempo: cada valor, con el rango de fechas en que era válido. Al cambiar se cierra uno y se añade otro."
+  en: "Way of keeping what changes over time: each value, with the range of dates when it was valid. When it changes, one is closed and another added."
+ejemplo:
+  es: "La tarifa valía 8 euros hasta marzo de 2026, y 9 desde entonces."
+  en: "The rate was 8 euros until March 2026, and 9 since then."
+alias: { es: ["Vigencia", "historial"], en: ["Validity", "history"] }
+relacionados: [rango, copia-del-momento]
+errores:
+  - es: "Cambiar el valor encima del anterior y perder la historia."
+    en: "Overwriting the previous value and losing the history."

@@ -1,0 +1,44 @@
+entidades:
+  Producto:
+    nombre: Producto|Product
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-nombre: String|-name: String'
+    operaciones:
+    - texto: '+precio(): int|+price(): int'
+      abstracto: true
+    abstracta: true
+  Suelto:
+    nombre: Suelto|Single
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-importe: int|-amount: int'
+    operaciones:
+    - '+precio(): int|+price(): int'
+  Lote:
+    nombre: Lote|Bundle
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '-descuento: int|-discount: int'
+    operaciones:
+    - '+precio(): int|+price(): int'
+relaciones:
+- de: Lote
+  a: Producto
+  tipo: agregacion
+  codo: derecha
+  m:
+  - '*'
+  - '*'
+  nombre: contiene|contains
+jerarquias:
+- general: Producto
+  especificas:
+  - Suelto
+  - Lote
