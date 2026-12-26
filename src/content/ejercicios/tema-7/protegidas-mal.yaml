@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: ¿Qué cambio **sí** atraviesa la interfaz `Cobro { boolean cobrar(int centimos); }`?
+  en: Which change **does** get through the interface `Charging { boolean charge(int cents); }`?
+opciones:
+- texto:
+    es: Que haya que cobrar también en dólares
+    en: Having to charge in dollars as well
+  correcta: true
+  porque:
+    es: La interfaz no habla de monedas.
+    en: The interface does not mention currencies.
+- texto:
+    es: Que el banco cambie de servidor
+    en: The bank changing server
+  porque:
+    es: Queda dentro de quien la cumple.
+    en: It stays inside whoever fulfils it.
+- texto:
+    es: Que se cambie de banco
+    en: Changing bank
+  porque:
+    es: Es una implementación nueva.
+    en: It is a new implementation.
+- texto:
+    es: Que se quiera un cobro falso en las pruebas
+    en: Wanting a fake charge in the tests
+  porque:
+    es: Es otra implementación.
+    en: It is another implementation.
+pistas:
+- es: ¿Qué no se puede decir con esos parámetros?
+  en: What cannot be said with those parameters?
+explicacion:
+  es: Una interfaz protege de lo que se pensó, no de todo ([[proteger-lo-que-varia]]).
+  en: An interface protects from what was thought of, not from everything ([[proteger-lo-que-varia|protected
+    variations]]).

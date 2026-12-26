@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- creador
+enunciado:
+  es: '`Cartelera` guarda las sesiones; `Pelicula` y `Sala` existen antes. ¿Quién crea las sesiones?'
+  en: '`Listings` keeps the screenings; `Film` and `Room` exist beforehand. Who creates the screenings?'
+opciones:
+- texto:
+    es: '`Entrada`, porque es de una sesión'
+    en: '`Ticket`, because it is for a screening'
+  porque:
+    es: La sesión existe antes que la entrada.
+    en: The screening exists before the ticket.
+- texto:
+    es: '`Sala`, porque ahí se proyectan'
+    en: '`Room`, because they are shown there'
+  porque:
+    es: No las guarda ni tiene la película.
+    en: It does not keep them or have the film.
+- texto:
+    es: '`Cartelera`, que las guarda'
+    en: '`Listings`, which keeps them'
+  correcta: true
+  porque:
+    es: Ya depende de `Sesion`.
+    en: It already depends on `Screening`.
+- texto:
+    es: '`Pantalla`, porque ahí se escribe la hora'
+    en: '`Screen`, because the time is typed there'
+  porque:
+    es: Uniría la pantalla con el dominio.
+    en: It would join the screen to the domain.
+pistas:
+- es: Contiene, guarda, usa, tiene los datos.
+  en: Contains, keeps, uses, has the data.
+explicacion:
+  es: Es la condición de guardar ([[creador]]).
+  en: It is the condition of keeping ([[creador|creator]]).

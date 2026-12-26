@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- creador
+enunciado:
+  es: ¿Cuándo **no** conviene seguir al creador y es mejor una clase aparte que fabrique los objetos?
+  en: When is it **not** best to follow the creator, with a separate class making the objects being better?
+opciones:
+- texto:
+    es: Cuando la clase que contiene al objeto ya tiene sus datos
+    en: When the class containing the object already has its data
+  porque:
+    es: Ahí el creador va perfecto.
+    en: There the creator fits perfectly.
+- texto:
+    es: Cuando el objeto que se crea tiene solo dos atributos
+    en: When the object created has only two attributes
+  porque:
+    es: Es el caso más sencillo.
+    en: That is the simplest case.
+- texto:
+    es: Cuando hay que elegir entre varias clases según la configuración
+    en: When a class has to be chosen among several according to the configuration
+  correcta: true
+  porque:
+    es: Esa decisión tiene su propio sitio.
+    en: That decision has its own place.
+- texto:
+    es: Cuando se crean muchos objetos dentro de un bucle
+    en: When many objects are created inside a loop
+  porque:
+    es: El número no importa.
+    en: The number does not matter.
+pistas:
+- es: ¿Cuándo es complicado crear?
+  en: When is creating complicated?
+explicacion:
+  es: Es el tema siguiente ([[creador]]).
+  en: It is the next topic ([[creador|creator]]).

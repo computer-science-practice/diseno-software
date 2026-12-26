@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabricacion-pura
+- responsabilidad-unica
+enunciado:
+  es: ¿Qué principio SOLID explica por qué se inventan las fabricaciones puras?
+  en: Which SOLID principle explains why pure fabrications are invented?
+opciones:
+- texto:
+    es: 'Segregación de interfaces: hay una interfaz por cada clase real'
+    en: 'Interface segregation: there is one interface for each real class'
+  porque:
+    es: No habla de interfaces.
+    en: It is not about interfaces.
+- texto:
+    es: 'Ninguno: SOLID y GRASP se contradicen en este punto'
+    en: 'None: SOLID and GRASP contradict each other on this point'
+  porque:
+    es: Van en la misma dirección.
+    en: They go in the same direction.
+- texto:
+    es: 'Responsabilidad única: el dominio no debe cambiar por un motivo técnico'
+    en: 'Single responsibility: the domain must not change for a technical reason'
+  correcta: true
+  porque:
+    es: Guardar es otro motivo.
+    en: Saving is another reason.
+- texto:
+    es: 'Sustitución de Liskov: la clase inventada sustituye a la del dominio'
+    en: 'Liskov substitution: the invented class replaces the domain one'
+  porque:
+    es: No hay herencia.
+    en: There is no inheritance.
+pistas:
+- es: ¿Quién pediría cambios en cada clase?
+  en: Who would ask for changes in each class?
+explicacion:
+  es: GRASP y SOLID dicen lo mismo desde dos lados ([[fabricacion-pura]]).
+  en: GRASP and SOLID say the same thing from two sides ([[fabricacion-pura|pure fabrication]]).

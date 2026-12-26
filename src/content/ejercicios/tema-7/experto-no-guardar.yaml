@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fabricacion-pura
+enunciado:
+  es: '`Reserva` tiene todos sus datos. ¿Por qué no se guarda ella misma en la base de datos?'
+  en: '`Booking` has all its data. Why does it not save itself to the database?'
+opciones:
+- texto:
+    es: Porque una reserva no se guarda nunca
+    en: Because a booking is never saved
+  porque:
+    es: Hay que guardarla.
+    en: It has to be saved.
+- texto:
+    es: Porque una clase no puede usar una base de datos
+    en: Because a class cannot use a database
+  porque:
+    es: Alguna tiene que hacerlo.
+    en: Some class has to.
+- texto:
+    es: Porque no tiene la información necesaria
+    en: Because it does not have the necessary information
+  porque:
+    es: Sí la tiene.
+    en: It does.
+- texto:
+    es: Porque quedaría atada a un detalle técnico
+    en: Because it would be tied to a technical detail
+  correcta: true
+  porque:
+    es: Y tendría otro motivo para cambiar.
+    en: And it would have another reason to change.
+pistas:
+- es: El experto no siempre gana.
+  en: The expert does not always win.
+explicacion:
+  es: Se da a una [[fabricacion-pura]], el repositorio.
+  en: It is given to a [[fabricacion-pura|pure fabrication]], the repository.

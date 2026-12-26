@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador
+enunciado:
+  es: Un sistema tiene 60 operaciones en 12 casos de uso, y hay cuatro equipos trabajando. ¿Qué controladores
+    convienen?
+  en: A system has 60 operations in 12 use cases, and there are four teams working. Which controllers
+    are best?
+opciones:
+- texto:
+    es: Uno, para que todos sepan dónde mirar
+    en: One, so that everybody knows where to look
+  porque:
+    es: Los cuatro equipos chocarían en él.
+    en: The four teams would clash in it.
+- texto:
+    es: Sesenta, uno por operación
+    en: Sixty, one for each operation
+  porque:
+    es: Las operaciones de un caso comparten estado.
+    en: The operations in a use case share state.
+- texto:
+    es: Cuatro, uno por equipo
+    en: Four, one for each team
+  porque:
+    es: Los equipos cambian; los casos, menos.
+    en: Teams change; use cases, less so.
+- texto:
+    es: Doce, uno por caso de uso
+    en: Twelve, one for each use case
+  correcta: true
+  porque:
+    es: Cada equipo toca los suyos.
+    en: Each team touches its own.
+pistas:
+- es: Muchas operaciones, y agrupadas.
+  en: Many operations, and in groups.
+explicacion:
+  es: De fachada para pocas; de caso de uso para muchas ([[controlador]]).
+  en: Facade for few; use case for many ([[controlador|controller]]).

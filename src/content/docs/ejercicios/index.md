@@ -22,3 +22,4 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 ## Análisis y responsabilidades
 
 6. [Patrones de análisis](tema-6/) · [examen](tema-6/examen/)
+7. [Quién hace qué: GRASP](tema-7/) · [examen](tema-7/examen/)

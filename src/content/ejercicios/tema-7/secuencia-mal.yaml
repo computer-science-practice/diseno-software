@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador-hinchado
+- repartir-un-caso-de-uso
+enunciado:
+  es: ¿Qué defecto tiene este reparto?
+  en: What is wrong with this way of sharing out?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      c: :Cancelar|:Cancel
+      r: :Reserva|:Booking
+      s: :Sesion|:Screening
+    mensajes:
+    - de: c
+      a: r
+      texto: getCantidad()|getQuantity()
+    - de: r
+      a: c
+      texto: 2|2
+      tipo: respuesta
+    - de: c
+      a: r
+      texto: getSesion()|getScreening()
+    - de: r
+      a: c
+      texto: sesion|screening
+      tipo: respuesta
+    - de: c
+      a: s
+      texto: setLibres(12)|setFree(12)
+    - de: c
+      a: r
+      texto: setCancelada(true)|setCancelled(true)
+opciones:
+- texto:
+    es: Falta crear una entrada antes de cancelar
+    en: A ticket must be created before cancelling
+  porque:
+    es: Cancelar no crea nada.
+    en: Cancelling creates nothing.
+- texto:
+    es: La sesión recibe dos mensajes seguidos
+    en: The screening receives two messages in a row
+  porque:
+    es: Recibe uno.
+    en: It receives one.
+- texto:
+    es: La reserva habla con una desconocida
+    en: The booking talks to a stranger
+  porque:
+    es: La reserva no llama a nadie.
+    en: The booking calls nobody.
+- texto:
+    es: El controlador hace el trabajo de `Reserva`
+    en: The controller does the work of `Booking`
+  correcta: true
+  porque:
+    es: Pregunta, calcula y cambia los datos de otros.
+    en: It asks, computes and changes others' data.
+pistas:
+- es: Cuenta cuántas veces pregunta.
+  en: Count how many times it asks.
+explicacion:
+  es: Con `r.cancelar()`, la reserva avisa a su sesión ([[controlador-hinchado]]).
+  en: With `r.cancel()`, the booking tells its screening ([[controlador-hinchado|bloated controller]]).

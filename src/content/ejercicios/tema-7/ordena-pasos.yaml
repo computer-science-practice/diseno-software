@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- repartir-un-caso-de-uso
+enunciado:
+  es: ¿Qué orden es el correcto para repartir un caso de uso?
+  en: Which is the right order for sharing out a use case?
+opciones:
+- texto:
+    es: Fabricaciones, controlador, mensaje, expertos
+    en: Fabrications, controller, message, experts
+  porque:
+    es: Se inventa solo si no hay experto.
+    en: We only invent if there is no expert.
+- texto:
+    es: Expertos, mensaje, controlador, repaso
+    en: Experts, message, controller, review
+  porque:
+    es: Sin mensaje no se sabe qué hace falta.
+    en: Without a message we do not know what is needed.
+- texto:
+    es: Mensaje, controlador, expertos y creadores, repaso
+    en: Message, controller, experts and creators, review
+  correcta: true
+  porque:
+    es: Primero qué se pide y quién lo recibe.
+    en: First what is asked for and who receives it.
+- texto:
+    es: Repaso, creadores, mensaje, controlador
+    en: Review, creators, message, controller
+  porque:
+    es: No hay nada que repasar aún.
+    en: There is nothing to review yet.
+pistas:
+- es: Desde fuera hacia dentro.
+  en: From the outside in.
+explicacion:
+  es: Se hace dibujando el diagrama de secuencia ([[repartir-un-caso-de-uso]]).
+  en: It is done while drawing the sequence diagram ([[repartir-un-caso-de-uso|sharing out a use case]]).

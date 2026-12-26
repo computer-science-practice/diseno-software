@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- grasp
+enunciado:
+  es: 'Para cobrar una reserva, `HacerReserva` puede: (1) pedir el total a `Reserva`; (2) pedirle las
+    entradas y sumar. ¿Por qué es mejor (1)?'
+  en: 'To charge for a booking, `MakeBooking` can: (1) ask `Booking` for the total; (2) ask it for the
+    tickets and add up. Why is (1) better?'
+opciones:
+- texto:
+    es: Se ejecuta en menos tiempo
+    en: It runs in less time
+  porque:
+    es: Es lo mismo.
+    en: It is the same.
+- texto:
+    es: No hay que crear entradas
+    en: No tickets have to be created
+  porque:
+    es: Existen en los dos casos.
+    en: They exist in both cases.
+- texto:
+    es: Usa menos memoria
+    en: It uses less memory
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: No depende de `Entrada`
+    en: It does not depend on `Ticket`
+  correcta: true
+  porque:
+    es: Conoce una clase menos.
+    en: It knows one class fewer.
+pistas:
+- es: Cuenta las clases que conoce el controlador en cada caso.
+  en: Count the classes the controller knows in each case.
+explicacion:
+  es: Bajo acoplamiento sirve para elegir ([[grasp]]).
+  en: Low coupling is used to choose ([[grasp]]).

@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: ¿Qué clase debe tener `butacasLibres()`?
+  en: Which class should have `freeSeats()`?
+figura:
+  diagrama:
+    entidades:
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-aforo: int|-capacity: int'
+        operaciones: []
+      Sesion:
+        nombre: Sesion|Screening
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-hora: int|-hour: int'
+        operaciones: []
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 2.0
+        - 0.0
+        atributos:
+        - '-butaca: int|-seat: int'
+        operaciones: []
+    relaciones:
+    - de: Sesion
+      a: Sala
+      flecha: a
+      m:
+      - '*'
+      - '1'
+    - de: Sesion
+      a: Entrada
+      tipo: composicion
+      m:
+      - '1'
+      - '*'
+opciones:
+- texto:
+    es: '`Butaca`'
+    en: '`Seat`'
+  porque:
+    es: No existe en el diagrama.
+    en: It does not exist in the diagram.
+- texto:
+    es: '`Sesion`'
+    en: '`Screening`'
+  correcta: true
+  porque:
+    es: Conoce la sala y sus entradas.
+    en: It knows the room and its tickets.
+- texto:
+    es: '`Entrada`'
+    en: '`Ticket`'
+  porque:
+    es: Solo conoce su butaca.
+    en: It only knows its seat.
+- texto:
+    es: '`Sala`'
+    en: '`Room`'
+  porque:
+    es: No sabe qué se ha vendido en cada sesión.
+    en: It does not know what has been sold in each screening.
+pistas:
+- es: Aforo menos entradas vendidas.
+  en: Capacity minus tickets sold.
+explicacion:
+  es: Es la única unida a los dos datos ([[experto-en-informacion]]).
+  en: It is the only one joined to both pieces of data ([[experto-en-informacion|information expert]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- responsabilidad
+enunciado:
+  es: ¿Cuál es una responsabilidad de **conocer** (y no de hacer)?
+  en: Which one is a responsibility for **knowing** (and not for doing)?
+opciones:
+- texto:
+    es: Crear una entrada nueva
+    en: Creating a new ticket
+  porque:
+    es: Es hacer.
+    en: That is doing.
+- texto:
+    es: Saber qué butacas están ocupadas
+    en: Knowing which seats are taken
+  correcta: true
+  porque:
+    es: Es información que alguien guarda.
+    en: It is information somebody keeps.
+- texto:
+    es: Coordinar la apertura de la sala
+    en: Coordinating the opening of the room
+  porque:
+    es: Es hacer.
+    en: That is doing.
+- texto:
+    es: Mandar el recibo por correo
+    en: Sending the receipt by email
+  porque:
+    es: Es hacer.
+    en: That is doing.
+pistas:
+- es: ¿Cuál es información?
+  en: Which one is information?
+explicacion:
+  es: Las hay de conocer y de hacer ([[responsabilidad]]).
+  en: There are those for knowing and those for doing ([[responsabilidad|responsibility]]).

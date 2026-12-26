@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- creador
+- experto-en-informacion
+enunciado:
+  es: ¿Qué escribe este programa? ¿Quién crea los rangos nuevos?
+  en: What does this program print? Who creates the new ranges?
+figura:
+  java:
+    es: "class Rango {\n    private final int desde;\n    private final int hasta;\n\n    Rango(int desde,\
+      \ int hasta) {\n        this.desde = desde;\n        this.hasta = hasta;\n    }\n\n    Rango mover(int\
+      \ cantidad) {\n        return new Rango(desde + cantidad, hasta + cantidad);\n    }\n\n    String\
+      \ texto() {\n        return desde + \"-\" + hasta;\n    }\n}\n\nRango tarde = new Rango(16, 18);\n\
+      Rango noche = tarde.mover(2).mover(3);\nSystem.out.println(tarde.texto());\nSystem.out.println(noche.texto());\n"
+    en: "class Range {\n    private final int from;\n    private final int to;\n\n    Range(int from,\
+      \ int to) {\n        this.from = from;\n        this.to = to;\n    }\n\n    Range move(int quantity)\
+      \ {\n        return new Range(from + quantity, to + quantity);\n    }\n\n    String text() {\n \
+      \       return from + \"-\" + to;\n    }\n}\n\nRange afternoon = new Range(16, 18);\nRange night\
+      \ = afternoon.move(2).move(3);\nSystem.out.println(afternoon.text());\nSystem.out.println(night.text());"
+opciones:
+- texto:
+    es: '`21-23 / 21-23`; los crea el propio `Rango`'
+    en: '`21-23 / 21-23`; `Range` itself creates them'
+  porque:
+    es: El primero no cambia.
+    en: The first one does not change.
+- texto:
+    es: '`16-18 / 21-23`; los crea el propio `Rango`'
+    en: '`16-18 / 21-23`; `Range` itself creates them'
+  correcta: true
+  porque:
+    es: Tiene los datos para inicializarlos.
+    en: It has the data to initialise them.
+- texto:
+    es: '`16-18 / 19-21`; los crea quien llama'
+    en: '`16-18 / 19-21`; the caller creates them'
+  porque:
+    es: 'Se mueve dos veces: 2 y 3.'
+    en: 'It moves twice: 2 and 3.'
+- texto:
+    es: '`16-18 / 18-20`; los crea quien llama'
+    en: '`16-18 / 18-20`; the caller creates them'
+  porque:
+    es: Falta el segundo cambio.
+    en: The second move is missing.
+pistas:
+- es: Cada `mover` devuelve un objeto nuevo.
+  en: Each `move` returns a new object.
+explicacion:
+  es: Un objeto valor puede ser el [[creador]] de otros de su clase.
+  en: A value object can be the [[creador|creator]] of others of its class.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repartir-un-caso-de-uso
+enunciado:
+  es: Para repartir el caso de uso "comprar una entrada", ¿qué se escribe primero?
+  en: To share out the use case "buy a ticket", what is written first?
+opciones:
+- texto:
+    es: Las tablas en las que se va a guardar la compra
+    en: The tables where the purchase is going to be saved
+  porque:
+    es: Es un detalle posterior.
+    en: That is a later detail.
+- texto:
+    es: Todas las clases con todos sus métodos `get`
+    en: All the classes with all their `get` methods
+  porque:
+    es: Los métodos salen del reparto.
+    en: The methods come from the sharing out.
+- texto:
+    es: El color y el sitio del botón de comprar
+    en: The colour and place of the buy button
+  porque:
+    es: Es de la pantalla.
+    en: That belongs to the screen.
+- texto:
+    es: 'El mensaje que llega al sistema: `comprar(sesion, butaca)`'
+    en: 'The message that reaches the system: `buy(screening, seat)`'
+  correcta: true
+  porque:
+    es: Después se decide quién lo recibe.
+    en: Then we decide who receives it.
+pistas:
+- es: El diseño empieza por lo que se pide.
+  en: Design starts from what is asked for.
+explicacion:
+  es: Mensaje, controlador, expertos, creadores ([[repartir-un-caso-de-uso]]).
+  en: Message, controller, experts, creators ([[repartir-un-caso-de-uso|sharing out a use case]]).

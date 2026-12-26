@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador
+enunciado:
+  es: 'Una máquina de hielo tiene dos operaciones: servir y parar. ¿Qué controlador le va mejor?'
+  en: 'An ice machine has two operations: serving and stopping. Which controller suits it best?'
+opciones:
+- texto:
+    es: Uno solo que represente la máquina
+    en: A single one representing the machine
+  correcta: true
+  porque:
+    es: Son pocas operaciones.
+    en: There are few operations.
+- texto:
+    es: 'Ninguno: el botón hace el hielo'
+    en: 'None: the button makes the ice'
+  porque:
+    es: Mezcla pantalla y trabajo.
+    en: It mixes screen and work.
+- texto:
+    es: Uno por cada pulsación del botón
+    en: One for each press of the button
+  porque:
+    es: No tiene sentido.
+    en: It makes no sense.
+- texto:
+    es: Diez, por si se amplía algún día
+    en: Ten, in case it grows some day
+  porque:
+    es: Es adelantarse.
+    en: It is getting ahead.
+pistas:
+- es: ¿Cuántas operaciones hay?
+  en: How many operations are there?
+explicacion:
+  es: De fachada si hay pocas; por casos de uso si hay muchas ([[controlador]]).
+  en: Facade controller if there are few; by use cases if there are many ([[controlador|controller]]).

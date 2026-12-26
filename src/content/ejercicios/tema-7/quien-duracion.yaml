@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: ¿Quién calcula a qué hora acaba una sesión, si `Sesion` tiene la hora de inicio y su `Pelicula`,
+    la duración?
+  en: Who computes what time a screening ends, if `Screening` has the start time and its `Film`, the length?
+opciones:
+- texto:
+    es: '`Sesion`, que le pide la duración a su película'
+    en: '`Screening`, which asks its film for the length'
+  correcta: true
+  porque:
+    es: Tiene un dato y conoce a quien tiene el otro.
+    en: It has one piece of data and knows who has the other.
+- texto:
+    es: '`Cliente`, que es quien quiere saberlo'
+    en: '`Customer`, which is the one who wants to know'
+  porque:
+    es: Preguntar no es saber.
+    en: Asking is not knowing.
+- texto:
+    es: '`Pelicula`, que recorre todas sus sesiones'
+    en: '`Film`, which goes through all its screenings'
+  porque:
+    es: No sabe a qué hora empieza cada una.
+    en: It does not know when each one starts.
+- texto:
+    es: '`Taquilla`, que pide los dos datos y suma'
+    en: '`BoxOffice`, which asks for both pieces of data and adds'
+  porque:
+    es: Tendría envidia de datos.
+    en: It would have feature envy.
+pistas:
+- es: ¿Quién está más cerca de los dos datos?
+  en: Who is closest to both pieces of data?
+explicacion:
+  es: La película es una experta parcial ([[experto-en-informacion]]).
+  en: The film is a partial expert ([[experto-en-informacion|information expert]]).

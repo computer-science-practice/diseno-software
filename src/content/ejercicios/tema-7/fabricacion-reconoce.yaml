@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fabricacion-pura
+enunciado:
+  es: ¿Cuál de estas clases es una **fabricación pura**?
+  en: Which of these classes is a **pure fabrication**?
+opciones:
+- texto:
+    es: '`RepositorioSocios`'
+    en: '`MemberRepository`'
+  correcta: true
+  porque:
+    es: En el cine nadie habla de ella.
+    en: Nobody at the cinema talks about it.
+- texto:
+    es: '`Pelicula`'
+    en: '`Film`'
+  porque:
+    es: Es un concepto del cine.
+    en: It is a concept of the cinema.
+- texto:
+    es: '`Socio`'
+    en: '`Member`'
+  porque:
+    es: Es un concepto del cine.
+    en: It is a concept of the cinema.
+- texto:
+    es: '`Sala`'
+    en: '`Room`'
+  porque:
+    es: Es un concepto del cine.
+    en: It is a concept of the cinema.
+pistas:
+- es: ¿Cuál no existe en el mundo real?
+  en: Which one does not exist in the real world?
+explicacion:
+  es: Se inventa para no cargar al dominio ([[fabricacion-pura]]).
+  en: It is invented so as not to burden the domain ([[fabricacion-pura|pure fabrication]]).

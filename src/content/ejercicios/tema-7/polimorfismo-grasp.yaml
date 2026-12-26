@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- grasp
+enunciado:
+  es: Según el tipo de sesión (normal, 3D, ópera) cambia cómo se calcula el recargo. ¿Qué dice GRASP?
+  en: The way the surcharge is computed changes with the type of screening (regular, 3D, opera). What
+    does GRASP say?
+opciones:
+- texto:
+    es: 'Creador: que lo calcule quien crea la sesión'
+    en: 'Creator: let whoever creates the screening compute it'
+  porque:
+    es: Crear no es calcular.
+    en: Creating is not computing.
+- texto:
+    es: 'Polimorfismo: cada tipo calcula el suyo'
+    en: 'Polymorphism: each type computes its own'
+  correcta: true
+  porque:
+    es: Sin preguntar por el tipo.
+    en: Without asking for the type.
+- texto:
+    es: 'Controlador: un `switch` que lo reparta'
+    en: 'Controller: a `switch` that shares it out'
+  porque:
+    es: Habría que tocarlo con cada tipo.
+    en: It would have to be touched with each type.
+- texto:
+    es: 'Fabricación pura: una clase por cada precio'
+    en: 'Pure fabrication: one class for each price'
+  porque:
+    es: El precio es un dato.
+    en: The price is a piece of data.
+pistas:
+- es: '"Si depende del tipo…"'
+  en: '"If it depends on the type…"'
+explicacion:
+  es: Es uno de los nueve patrones [[grasp|GRASP]].
+  en: It is one of the nine [[grasp|GRASP]] patterns.

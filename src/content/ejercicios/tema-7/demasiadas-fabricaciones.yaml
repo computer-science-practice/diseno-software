@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- fabricacion-pura
+enunciado:
+  es: ¿Qué problema tiene este diseño?
+  en: What is wrong with this design?
+figura:
+  diagrama:
+    entidades:
+      CalculadorTotal:
+        nombre: CalculadorTotal|TotalCalculator
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+total(r: Reserva): int|+total(r: Booking): int'
+      Validador:
+        nombre: Validador|Validator
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+vale(r: Reserva): boolean|+valid(r: Booking): boolean'
+      Reserva:
+        nombre: Reserva|Booking
+        en:
+        - 0.0
+        - 1.0
+        atributos:
+        - '-importes: List<Integer>|-amounts: List<Integer>'
+        - '-pagada: boolean|-paid: boolean'
+        operaciones: []
+    relaciones:
+    - de: CalculadorTotal
+      a: Reserva
+      tipo: dependencia
+    - de: Validador
+      a: Reserva
+      tipo: dependencia
+opciones:
+- texto:
+    es: 'La reserva no hace nada: sus cálculos están fuera'
+    en: 'The booking does nothing: its computations are outside'
+  correcta: true
+  porque:
+    es: Tenía toda la información.
+    en: It had all the information.
+- texto:
+    es: Faltan dos clases más para guardarla e imprimirla
+    en: Two more classes are missing to save it and print it
+  porque:
+    es: No se han pedido.
+    en: They have not been asked for.
+- texto:
+    es: Las dos clases de arriba tendrían que heredar de `Reserva`
+    en: The two classes above should inherit from `Booking`
+  porque:
+    es: Un validador no es una reserva.
+    en: A validator is not a booking.
+- texto:
+    es: 'Ninguno: cada clase tiene una sola responsabilidad'
+    en: 'Nothing: each class has a single responsibility'
+  porque:
+    es: A costa de vaciar la reserva.
+    en: At the price of emptying the booking.
+pistas:
+- es: ¿Quién es el experto?
+  en: Who is the expert?
+explicacion:
+  es: Primero el experto; se inventa solo si sale mal ([[fabricacion-pura]]).
+  en: First the expert; we only invent if it turns out badly ([[fabricacion-pura|pure fabrication]]).

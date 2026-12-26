@@ -1,0 +1,89 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabricacion-pura
+- proteger-lo-que-varia
+enunciado:
+  es: ¿Qué cambio de este diseño obliga a tocar `Reserva`?
+  en: Which change in this design means touching `Booking`?
+figura:
+  diagrama:
+    entidades:
+      HacerReserva:
+        nombre: HacerReserva|MakeBooking
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+reservar(n: int): void|+book(n: int): void'
+      Repositorio:
+        nombre: Repositorio|Repository
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+guardar(r: Reserva): void|+save(r: Booking): void'
+        estereotipo: interface
+      Reserva:
+        nombre: Reserva|Booking
+        en:
+        - 0.0
+        - 1.0
+        atributos:
+        - '-cantidad: int|-quantity: int'
+        operaciones:
+        - '+total(): int|+total(): int'
+      EnArchivo:
+        nombre: EnArchivo|InFile
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: HacerReserva
+      a: Repositorio
+      flecha: a
+    - de: HacerReserva
+      a: Reserva
+      tipo: dependencia
+    - de: EnArchivo
+      a: Reserva
+      tipo: dependencia
+    jerarquias:
+    - general: Repositorio
+      especificas:
+      - EnArchivo
+      realizacion: true
+opciones:
+- texto:
+    es: Que el archivo cambie de formato
+    en: The file changing format
+  porque:
+    es: Solo toca `EnArchivo`.
+    en: It only touches `InFile`.
+- texto:
+    es: Que el total lleve un descuento por grupo
+    en: The total having a group discount
+  correcta: true
+  porque:
+    es: Es una regla de la reserva.
+    en: It is a rule of the booking.
+- texto:
+    es: Que se guarde en una base de datos
+    en: Saving to a database
+  porque:
+    es: Es otra clase que cumple `Repositorio`.
+    en: It is another class that fulfils `Repository`.
+- texto:
+    es: Que se reserve desde una máquina
+    en: Booking from a machine
+  porque:
+    es: Llama al mismo controlador.
+    en: It calls the same controller.
+pistas:
+- es: ¿De qué se encarga `Reserva`?
+  en: What does `Booking` take care of?
+explicacion:
+  es: Lo técnico está en fabricaciones, detrás de una interfaz ([[fabricacion-pura]]).
+  en: The technical part is in fabrications, behind an interface ([[fabricacion-pura|pure fabrication]]).

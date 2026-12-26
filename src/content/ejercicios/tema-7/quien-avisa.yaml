@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grasp
+enunciado:
+  es: Al cancelar una sesión hay que devolver el dinero de todas sus reservas y mandar un correo a cada
+    cliente. ¿Qué reparto es más razonable?
+  en: When a screening is cancelled, the money for all its bookings must be refunded and an email sent
+    to each customer. Which option is most reasonable?
+opciones:
+- texto:
+    es: La pantalla recorre las reservas y va llamando al banco una por una
+    en: The screen goes through the bookings and calls the bank one by one
+  porque:
+    es: La pantalla no decide.
+    en: The screen does not decide.
+- texto:
+    es: '`Sesion` se conecta con el banco y con el servidor de correo para hacerlo todo'
+    en: '`Screening` connects to the bank and the email server to do everything'
+  porque:
+    es: Se ata a dos detalles técnicos.
+    en: It is tied to two technical details.
+- texto:
+    es: Cada `Reserva` manda su correo y llama al banco cuando nota que no hay sesión
+    en: Each `Booking` sends its email and calls the bank when it notices there is no screening
+  porque:
+    es: Lo técnico entra en el dominio.
+    en: The technical part enters the domain.
+- texto:
+    es: El controlador pide a `Sesion` que se cancele y, con lo que devuelve, usa el banco y el correo
+    en: The controller asks `Screening` to cancel itself and, with what it returns, uses the bank and
+      the email
+  correcta: true
+  porque:
+    es: El dominio decide; lo técnico va fuera.
+    en: The domain decides; the technical part goes outside.
+pistas:
+- es: Separa lo que se decide de lo que se hace fuera.
+  en: Separate what is decided from what is done outside.
+explicacion:
+  es: Experto para decidir, fabricaciones para lo técnico, controlador para coordinar ([[grasp]]).
+  en: Expert for deciding, fabrications for the technical part, controller for coordinating ([[grasp]]).

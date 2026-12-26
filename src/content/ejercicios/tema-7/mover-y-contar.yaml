@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: '`Torno.puedeEntrar(entrada)` usa tres `get` de `Entrada`, y `Entrada` no conoce al torno. Si se
+    mueve el método a `Entrada`, ¿qué pasa con las dependencias?'
+  en: '`Turnstile.canEnter(ticket)` uses three `get` calls on `Ticket`, and `Ticket` does not know the
+    turnstile. If the method is moved to `Ticket`, what happens to the dependencies?'
+opciones:
+- texto:
+    es: 'Desaparecen todas: ya no se conocen'
+    en: 'They all disappear: they no longer know each other'
+  porque:
+    es: El torno sigue llamando a la entrada.
+    en: The turnstile still calls the ticket.
+- texto:
+    es: Aparece una nueva, de `Entrada` a `Torno`
+    en: A new one appears, from `Ticket` to `Turnstile`
+  porque:
+    es: El método no necesita al torno.
+    en: The method does not need the turnstile.
+- texto:
+    es: Se crea una dependencia circular entre las dos
+    en: A circular dependency is created between the two
+  porque:
+    es: Solo va en un sentido.
+    en: It only goes one way.
+- texto:
+    es: Son las mismas, pero el torno solo usa un método
+    en: They are the same, but the turnstile only uses one method
+  correcta: true
+  porque:
+    es: Sabe menos de la entrada.
+    en: It knows less about the ticket.
+pistas:
+- es: ¿Quién nombra a quién después del cambio?
+  en: Who names whom after the change?
+explicacion:
+  es: El acoplamiento no es solo cuántas clases se conocen, sino cuánto ([[experto-en-informacion]]).
+  en: Coupling is not only how many classes are known, but how much ([[experto-en-informacion|information
+    expert]]).

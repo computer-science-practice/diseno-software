@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: La compra usa el banco a través de una interfaz `Cobro`. ¿Qué patrones GRASP hay?
+  en: Purchases use the bank through an interface `Charging`. Which GRASP patterns are there?
+opciones:
+- texto:
+    es: Controlador y variaciones protegidas
+    en: Controller and protected variations
+  porque:
+    es: El usuario no habla con `Cobro`.
+    en: The user does not talk to `Charging`.
+- texto:
+    es: Solo experto
+    en: Only expert
+  porque:
+    es: El experto sería quien sabe cobrar.
+    en: The expert would be whoever knows how to charge.
+- texto:
+    es: Indirección y variaciones protegidas
+    en: Indirection and protected variations
+  correcta: true
+  porque:
+    es: Hay alguien en medio, y protege del cambio de banco.
+    en: There is somebody in between, and it protects from a change of bank.
+- texto:
+    es: Creador y experto en información
+    en: Creator and information expert
+  porque:
+    es: No se crea ni se calcula nada.
+    en: Nothing is created or computed.
+pistas:
+- es: ¿Qué puede cambiar? ¿Quién está en medio?
+  en: What may change? Who is in between?
+explicacion:
+  es: La indirección es el medio; la protección, el fin ([[proteger-lo-que-varia]]).
+  en: Indirection is the means; protection, the end ([[proteger-lo-que-varia|protected variations]]).

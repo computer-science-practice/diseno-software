@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fabricacion-pura
+- creador
+- controlador
+enunciado:
+  es: En este programa, ¿qué papel tiene cada clase?
+  en: In this program, what role does each class play?
+figura:
+  java:
+    es: "class Entrada {\n    private String titulo;\n\n    Entrada(String titulo) {\n        this.titulo\
+      \ = titulo;\n    }\n\n    String getTitulo() {\n        return titulo;\n    }\n}\n\nclass Archivador\
+      \ {\n    private List<Entrada> guardadas = new ArrayList<>();\n\n    int guardar(Entrada entrada)\
+      \ {\n        guardadas.add(entrada);\n        return guardadas.size();\n    }\n}\n\nclass Cartelera\
+      \ {\n    Entrada emitir(String titulo) {\n        return new Entrada(titulo);\n    }\n}\n\nclass\
+      \ VenderEntrada {\n    private Cartelera cartelera = new Cartelera();\n    private Archivador archivador\
+      \ = new Archivador();\n\n    int vender(String titulo) {\n        return archivador.guardar(cartelera.emitir(titulo));\n\
+      \    }\n}\n\nVenderEntrada venta = new VenderEntrada();\nventa.vender(\"Dune\");\nSystem.out.println(venta.vender(\"\
+      Momo\"));\n"
+    en: "class Ticket {\n    private String title;\n\n    Ticket(String title) {\n        this.title =\
+      \ title;\n    }\n\n    String getTitle() {\n        return title;\n    }\n}\n\nclass Archive {\n\
+      \    private List<Ticket> saved = new ArrayList<>();\n\n    int save(Ticket ticket) {\n        saved.add(ticket);\n\
+      \        return saved.size();\n    }\n}\n\nclass Listings {\n    Ticket issue(String title) {\n\
+      \        return new Ticket(title);\n    }\n}\n\nclass SellTicket {\n    private Listings listings\
+      \ = new Listings();\n    private Archive archive = new Archive();\n\n    int sell(String title)\
+      \ {\n        return archive.save(listings.issue(title));\n    }\n}\n\nSellTicket sale = new SellTicket();\n\
+      sale.sell(\"Dune\");\nSystem.out.println(sale.sell(\"Momo\"));"
+opciones:
+- texto:
+    es: '`Cartelera`, controlador; `VenderEntrada`, creador; `Archivador`, experto'
+    en: '`Listings`, controller; `SellTicket`, creator; `Archive`, expert'
+  porque:
+    es: '`VenderEntrada` no hace el `new` de la entrada.'
+    en: '`SellTicket` does not do the `new` of the ticket.'
+- texto:
+    es: '`VenderEntrada`, fabricación pura; `Archivador`, creador; `Entrada`, controlador'
+    en: '`SellTicket`, pure fabrication; `Archive`, creator; `Ticket`, controller'
+  porque:
+    es: El archivador no crea entradas.
+    en: The archive creates no tickets.
+- texto:
+    es: '`VenderEntrada`, controlador; `Archivador`, fabricación pura; `Cartelera`, creador'
+    en: '`SellTicket`, controller; `Archive`, pure fabrication; `Listings`, creator'
+  correcta: true
+  porque:
+    es: Coordina, guarda y crea.
+    en: It coordinates, saves and creates.
+- texto:
+    es: '`Archivador`, controlador; `Entrada`, fabricación pura; `Cartelera`, creador'
+    en: '`Archive`, controller; `Ticket`, pure fabrication; `Listings`, creator'
+  porque:
+    es: La entrada existe en el cine.
+    en: The ticket exists at the cinema.
+pistas:
+- es: ¿Quién recibe, quién hace `new`, quién guarda?
+  en: Who receives, who does `new`, who saves?
+explicacion:
+  es: Los tres patrones aparecen casi siempre juntos ([[controlador]], [[creador]], [[fabricacion-pura]]).
+  en: The three patterns almost always turn up together ([[controlador|controller]], [[creador|creator]],
+    [[fabricacion-pura|pure fabrication]]).

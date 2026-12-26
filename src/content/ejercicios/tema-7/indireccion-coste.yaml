@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: Una llamada atraviesa siete objetos, y cada uno solo la pasa al siguiente. ¿Qué criterio ayuda a
+    quitar los que sobran?
+  en: A call goes through seven objects, and each one only passes it to the next. Which criterion helps
+    to remove the unnecessary ones?
+opciones:
+- texto:
+    es: Dejar solo el primero y el último de la cadena
+    en: Leaving only the first and the last in the chain
+  porque:
+    es: Alguno de los de en medio puede proteger.
+    en: One of those in between may protect.
+- texto:
+    es: Quitar los que tengan menos líneas de código
+    en: Removing those with the fewest lines of code
+  porque:
+    es: Uno corto puede ser muy útil.
+    en: A short one may be very useful.
+- texto:
+    es: Quitar los que tengan una interfaz delante
+    en: Removing those with an interface in front
+  porque:
+    es: Suelen ser los que protegen.
+    en: They are usually the ones that protect.
+- texto:
+    es: Preguntar de qué cambio protege cada uno
+    en: Asking which change each one protects from
+  correcta: true
+  porque:
+    es: Si la respuesta es "de ninguno", sobra.
+    en: If the answer is "none", it is not needed.
+pistas:
+- es: Un objeto en medio tiene que ganarse el sitio.
+  en: An object in between has to earn its place.
+explicacion:
+  es: La indirección es un medio, no un fin ([[proteger-lo-que-varia]]).
+  en: Indirection is a means, not an end ([[proteger-lo-que-varia|protected variations]]).

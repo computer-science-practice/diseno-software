@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- repartir-un-caso-de-uso
+enunciado:
+  es: ¿Cuántas clases conoce directamente `CancelarReserva` en este diseño (sin contar textos ni números)?
+  en: How many classes does `CancelBooking` know directly in this design (not counting texts or numbers)?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      x: :CancelarReserva|:CancelBooking
+      r: :Repositorio|:Repository
+      v: :Reserva|:Booking
+      s: :Sesion|:Screening
+    mensajes:
+    - de: x
+      a: r
+      texto: buscar(7)|find(7)
+    - de: r
+      a: x
+      texto: reserva|booking
+      tipo: respuesta
+    - de: x
+      a: v
+      texto: cancelar()|cancel()
+    - de: v
+      a: s
+      texto: liberar(2)|release(2)
+    - de: x
+      a: r
+      texto: guardar(reserva)|save(booking)
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: ¿A quién envía mensajes?
+  en: Whom does it send messages to?
+explicacion:
+  es: '`Repositorio` y `Reserva`. A `Sesion` solo la conoce la reserva ([[repartir-un-caso-de-uso]]).'
+  en: '`Repository` and `Booking`. Only the booking knows `Screening` ([[repartir-un-caso-de-uso|sharing
+    out a use case]]).'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- creador
+enunciado:
+  es: '`Entrada` se podría crear en `Reserva` (la contiene) o en `Pantalla` (tiene los datos que escribió
+    el cliente). ¿Quién gana y cómo llegan los datos?'
+  en: '`Ticket` could be created in `Booking` (which contains it) or in `Screen` (which has the data the
+    customer typed). Who wins and how does the data get there?'
+opciones:
+- texto:
+    es: 'Las dos: cada una crea la mitad de los atributos'
+    en: 'Both: each one creates half of the attributes'
+  porque:
+    es: Un objeto se crea entero.
+    en: An object is created whole.
+- texto:
+    es: 'Ninguna: la entrada se crea a sí misma'
+    en: 'Neither: the ticket creates itself'
+  porque:
+    es: No puede llamar a su propio constructor sin existir.
+    en: It cannot call its own constructor before existing.
+- texto:
+    es: '`Pantalla`, y le pasa la entrada ya hecha a la reserva'
+    en: '`Screen`, and it passes the finished ticket to the booking'
+  porque:
+    es: Une la pantalla con el dominio.
+    en: It joins the screen to the domain.
+- texto:
+    es: '`Reserva`, y los datos llegan como parámetros'
+    en: '`Booking`, and the data arrives as parameters'
+  correcta: true
+  porque:
+    es: Contener pesa más, y los datos se pasan.
+    en: Containing weighs more, and the data is passed.
+pistas:
+- es: Con varias condiciones, ¿cuál pesa más?
+  en: With several conditions, which one weighs more?
+explicacion:
+  es: Se prefiere quien contiene o guarda ([[creador]]).
+  en: Whoever contains or keeps is preferred ([[creador|creator]]).

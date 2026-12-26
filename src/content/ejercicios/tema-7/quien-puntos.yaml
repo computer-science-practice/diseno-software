@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: Un socio de nivel oro suma el doble de puntos. `Socio` tiene su `Nivel`, y cada `Nivel`, su multiplicador.
+    ¿Qué reparto sigue al experto?
+  en: A gold level member gets double points. `Member` has its `Level`, and each `Level`, its multiplier.
+    Which option follows the expert?
+opciones:
+- texto:
+    es: '`Socio` suma los puntos y le pregunta a su nivel por cuánto multiplica'
+    en: '`Member` adds the points and asks its level how much to multiply by'
+  correcta: true
+  porque:
+    es: Cada uno usa lo que tiene.
+    en: Each one uses what it has.
+- texto:
+    es: '`Nivel` recorre todos los socios de ese nivel y les suma'
+    en: '`Level` goes through all the members of that level and adds to them'
+  porque:
+    es: No tiene a los socios.
+    en: It does not have the members.
+- texto:
+    es: '`Compra` mira el nivel del socio con un `switch` y multiplica'
+    en: '`Purchase` looks at the member''s level with a `switch` and multiplies'
+  porque:
+    es: Decide con datos de otros.
+    en: It decides with data from others.
+- texto:
+    es: '`Pantalla` calcula los puntos antes de enseñarlos'
+    en: '`Screen` computes the points before showing them'
+  porque:
+    es: Se repetiría en cada pantalla.
+    en: It would be repeated on every screen.
+pistas:
+- es: Dos datos, dos expertos parciales.
+  en: Two pieces of data, two partial experts.
+explicacion:
+  es: El saldo es del socio; el multiplicador, del nivel ([[experto-en-informacion]]).
+  en: The balance belongs to the member; the multiplier, to the level ([[experto-en-informacion|information
+    expert]]).

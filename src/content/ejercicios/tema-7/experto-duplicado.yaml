@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: Para saber si un socio puede votar una película hacen falta sus compras (`Socio`) y las sesiones
+    ya acabadas (`Sesion`). ¿Qué reparto es mejor?
+  en: To know whether a member can rate a film we need their purchases (`Member`) and the finished screenings
+    (`Screening`). Which option is best?
+opciones:
+- texto:
+    es: El controlador pide las compras y las horas y lo decide él
+    en: The controller asks for the purchases and times and decides itself
+  porque:
+    es: Se hincha.
+    en: It bloats.
+- texto:
+    es: '`Socio` recorre sus compras y pregunta a cada sesión si ya acabó'
+    en: '`Member` goes through their purchases and asks each screening whether it has finished'
+  correcta: true
+  porque:
+    es: Dos expertos parciales.
+    en: Two partial experts.
+- texto:
+    es: '`Pelicula` recorre todos los socios del cine buscando compras'
+    en: '`Film` goes through all the members of the cinema looking for purchases'
+  porque:
+    es: No los conoce y son muchos.
+    en: It does not know them and there are many.
+- texto:
+    es: '`Sesion` guarda una lista de los socios que pueden votar'
+    en: '`Screening` keeps a list of the members who can rate'
+  porque:
+    es: Dato repetido que hay que mantener.
+    en: Repeated data that has to be maintained.
+pistas:
+- es: ¿Quién tiene la lista y quién sabe la hora?
+  en: Who has the list and who knows the time?
+explicacion:
+  es: Si no hay un experto único, colaboran ([[experto-en-informacion]]).
+  en: If there is no single expert, they work together ([[experto-en-informacion|information expert]]).

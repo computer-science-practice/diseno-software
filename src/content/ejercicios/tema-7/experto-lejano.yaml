@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- experto-en-informacion
+- ley-de-demeter
+enunciado:
+  es: ¿Quién contesta mejor a "¿en qué ciudad está la sala de esta entrada?", si la entrada tiene su sesión;
+    la sesión, su sala; la sala, su cine; y el cine, la ciudad?
+  en: Who best answers "which city is the room for this ticket in?", if the ticket has its screening;
+    the screening, its room; the room, its cinema; and the cinema, the city?
+opciones:
+- texto:
+    es: Cada una le pregunta a la siguiente
+    en: Each one asks the next one
+  correcta: true
+  porque:
+    es: Cuatro expertos parciales en cadena.
+    en: Four partial experts in a chain.
+- texto:
+    es: Quien llama recorre los cuatro `get`
+    en: The caller goes through the four `get` calls
+  porque:
+    es: Habla con desconocidos.
+    en: It talks to strangers.
+- texto:
+    es: La entrada guarda copia de todo el cine
+    en: The ticket keeps a copy of the whole cinema
+  porque:
+    es: Se repiten los datos.
+    en: The data is repeated.
+- texto:
+    es: El cine recorre todas las entradas vendidas
+    en: The cinema goes through all the tickets sold
+  porque:
+    es: Es el camino contrario.
+    en: It is the opposite way.
+pistas:
+- es: Experto y ley de Demeter a la vez.
+  en: Expert and the law of Demeter at once.
+explicacion:
+  es: Cada clase conoce solo a su vecina ([[experto-en-informacion]]).
+  en: Each class only knows its neighbour ([[experto-en-informacion|information expert]]).

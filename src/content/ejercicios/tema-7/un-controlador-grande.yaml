@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador-hinchado
+enunciado:
+  es: '`ControladorCine` atiende 45 operaciones de compra, socios, bar y personal, y casi no calcula nada.
+    ¿Qué conviene?'
+  en: '`CinemaController` handles 45 operations about purchases, members, bar and staff, and hardly computes
+    anything. What is best?'
+opciones:
+- texto:
+    es: 'Dejarlo: si delega, el tamaño da igual'
+    en: 'Leaving it: if it delegates, size does not matter'
+  porque:
+    es: Cambia por muchos motivos.
+    en: It changes for many reasons.
+- texto:
+    es: Partirlo en controladores por casos de uso
+    en: Splitting it into controllers by use cases
+  correcta: true
+  porque:
+    es: Tiene poca cohesión, aunque delegue.
+    en: It has low cohesion, even though it delegates.
+- texto:
+    es: Quitarlo y que decidan las pantallas
+    en: Removing it and letting the screens decide
+  porque:
+    es: Las reglas se irían a la pantalla.
+    en: The rules would go to the screen.
+- texto:
+    es: Añadirle los cálculos que faltan
+    en: Adding the missing computations to it
+  porque:
+    es: Lo empeora.
+    en: It makes it worse.
+pistas:
+- es: ¿Cuántos motivos tiene para cambiar?
+  en: How many reasons does it have to change?
+explicacion:
+  es: 'Hay dos formas de hincharse: hacer de más y atender de más ([[controlador-hinchado]]).'
+  en: 'There are two ways of bloating: doing too much and handling too much ([[controlador-hinchado|bloated
+    controller]]).'

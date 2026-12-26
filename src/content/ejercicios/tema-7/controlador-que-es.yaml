@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador
+enunciado:
+  es: ¿Qué hace un controlador?
+  en: What does a controller do?
+opciones:
+- texto:
+    es: Dibuja los botones y los textos
+    en: It draws the buttons and the texts
+  porque:
+    es: Es de la pantalla.
+    en: That belongs to the screen.
+- texto:
+    es: Recibe la petición y reparte el trabajo
+    en: It receives the request and shares out the work
+  correcta: true
+  porque:
+    es: Coordina.
+    en: It coordinates.
+- texto:
+    es: Comprueba que Java compila
+    en: It checks that Java compiles
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Guarda los datos en el disco
+    en: It saves the data to disk
+  porque:
+    es: Es de un repositorio.
+    en: That belongs to a repository.
+pistas:
+- es: Está justo detrás de la pantalla.
+  en: It is right behind the screen.
+explicacion:
+  es: Decide a quién pedir cada cosa ([[controlador]]).
+  en: It decides whom to ask for each thing ([[controlador|controller]]).

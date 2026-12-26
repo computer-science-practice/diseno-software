@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- creador
+enunciado:
+  es: ¿Qué patrón GRASP se ve cuando `Reserva` crea `Entrada`?
+  en: Which GRASP pattern is seen when `Booking` creates `Ticket`?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      x: :HacerReserva|:MakeBooking
+      r: :Reserva|:Booking
+      e: :Entrada|:Ticket
+    mensajes:
+    - de: x
+      a: r
+      texto: anadir(9)|add(9)
+    - de: r
+      a: e
+      texto: crear(9)|create(9)
+      tipo: crear
+opciones:
+- texto:
+    es: 'Controlador: la reserva recibe la petición del usuario'
+    en: 'Controller: the booking receives the user''s request'
+  porque:
+    es: La recibe `HacerReserva`.
+    en: '`MakeBooking` receives it.'
+- texto:
+    es: 'Creador: la reserva contiene sus entradas'
+    en: 'Creator: the booking contains its tickets'
+  correcta: true
+  porque:
+    es: Por eso hace ella el `new`.
+    en: That is why it does the `new`.
+- texto:
+    es: 'Fabricación pura: la entrada no existe en el cine'
+    en: 'Pure fabrication: the ticket does not exist at the cinema'
+  porque:
+    es: Sí existe.
+    en: It does exist.
+- texto:
+    es: 'Indirección: la reserva está en medio sin hacer nada'
+    en: 'Indirection: the booking is in between doing nothing'
+  porque:
+    es: 'Hace algo: guarda la entrada.'
+    en: 'It does something: it keeps the ticket.'
+pistas:
+- es: ¿Quién hace el `new`?
+  en: Who does the `new`?
+explicacion:
+  es: El controlador no necesita conocer `Entrada` ([[creador]]).
+  en: The controller does not need to know `Ticket` ([[creador|creator]]).

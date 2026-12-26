@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- creador
+enunciado:
+  es: ¿Qué razón **no** es buena para que `A` cree objetos `B`?
+  en: Which reason is **not** a good one for `A` to create `B` objects?
+opciones:
+- texto:
+    es: '`A` tiene los datos para inicializar `B`'
+    en: '`A` has the data to initialise `B`'
+  porque:
+    es: Es una de las condiciones.
+    en: It is one of the conditions.
+- texto:
+    es: '`A` guarda los objetos `B` en una lista'
+    en: '`A` keeps the `B` objects in a list'
+  porque:
+    es: Es una de las condiciones.
+    en: It is one of the conditions.
+- texto:
+    es: '`A` es la clase más grande del programa'
+    en: '`A` is the largest class in the program'
+  correcta: true
+  porque:
+    es: El tamaño no dice nada.
+    en: Size says nothing.
+- texto:
+    es: '`A` está compuesta de objetos `B`'
+    en: '`A` is composed of `B` objects'
+  porque:
+    es: Es la mejor razón.
+    en: It is the best reason.
+pistas:
+- es: Contiene, guarda, usa o tiene los datos.
+  en: Contains, keeps, uses or has the data.
+explicacion:
+  es: Se busca una clase que ya esté unida a `B` ([[creador]]).
+  en: We look for a class that is already joined to `B` ([[creador|creator]]).

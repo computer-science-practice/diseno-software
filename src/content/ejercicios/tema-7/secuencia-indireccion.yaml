@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- proteger-lo-que-varia
+- fabricacion-pura
+enunciado:
+  es: ¿Qué papel tiene `Avisador` en este diagrama?
+  en: What role does `Notifier` play in this diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      x: :Cancelar|:Cancel
+      a: :Avisador|:Notifier
+      m: :Movil|:Mobile
+      c: :Correo|:Email
+    mensajes:
+    - de: x
+      a: a
+      texto: avisar("7")|notify("7")
+    - de: a
+      a: m
+      texto: enviar("7")|send("7")
+    - de: a
+      a: c
+      texto: enviar("7")|send("7")
+opciones:
+- texto:
+    es: 'Creador: hace el `new` de `Movil` y `Correo`'
+    en: 'Creator: it does the `new` of `Mobile` and `Email`'
+  porque:
+    es: Les manda mensajes, no los crea.
+    en: It sends them messages, it does not create them.
+- texto:
+    es: 'Indirección: `Cancelar` no conoce ni `Movil` ni `Correo`'
+    en: 'Indirection: `Cancel` knows neither `Mobile` nor `Email`'
+  correcta: true
+  porque:
+    es: Y es una fabricación pura.
+    en: And it is a pure fabrication.
+- texto:
+    es: 'Experto: tiene los datos de la reserva'
+    en: 'Expert: it has the data of the booking'
+  porque:
+    es: Solo sabe por dónde avisar.
+    en: It only knows how to notify.
+- texto:
+    es: 'Controlador: recibe la petición del usuario'
+    en: 'Controller: it receives the user''s request'
+  porque:
+    es: La recibe `Cancelar`.
+    en: '`Cancel` receives it.'
+pistas:
+- es: ¿Qué pasa si se añade otro canal?
+  en: What happens if another channel is added?
+explicacion:
+  es: Un canal más solo toca `Avisador` ([[proteger-lo-que-varia]]).
+  en: One more channel only touches `Notifier` ([[proteger-lo-que-varia|protected variations]]).

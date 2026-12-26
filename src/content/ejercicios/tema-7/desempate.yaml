@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grasp
+enunciado:
+  es: Dos clases podrían encargarse de lo mismo. ¿Qué patrones GRASP ayudan a elegir?
+  en: Two classes could take care of the same thing. Which GRASP patterns help to choose?
+opciones:
+- texto:
+    es: Estrategia y observador
+    en: Strategy and observer
+  porque:
+    es: No son de GRASP.
+    en: They are not GRASP ones.
+- texto:
+    es: 'Ninguno: se echa a suertes'
+    en: 'None: it is decided by chance'
+  porque:
+    es: Hay un criterio.
+    en: There is a criterion.
+- texto:
+    es: Creador y controlador
+    en: Creator and controller
+  porque:
+    es: Contestan a otras preguntas.
+    en: They answer other questions.
+- texto:
+    es: Bajo acoplamiento y alta cohesión
+    en: Low coupling and high cohesion
+  correcta: true
+  porque:
+    es: Se comparan los dos resultados.
+    en: Both results are compared.
+pistas:
+- es: Los dos del tema 1.
+  en: The two from topic 1.
+explicacion:
+  es: Sirven para valorar cualquier reparto ([[grasp]]).
+  en: They are used to assess any way of sharing out ([[grasp]]).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: '`IntermediarioSala` tiene los mismos métodos que `Sala` y solo pasa las llamadas; nadie espera
+    otra sala. ¿Qué aporta?'
+  en: '`RoomMiddleman` has the same methods as `Room` and only passes the calls on; nobody expects another
+    room. What does it bring?'
+opciones:
+- texto:
+    es: 'Nada: un salto más que seguir'
+    en: 'Nothing: one more jump to follow'
+  correcta: true
+  porque:
+    es: No protege de ningún cambio.
+    en: It protects from no change.
+- texto:
+    es: Un creador para las butacas
+    en: A creator for the seats
+  porque:
+    es: No crea nada.
+    en: It creates nothing.
+- texto:
+    es: Menos clases en el programa
+    en: Fewer classes in the program
+  porque:
+    es: Hay una más.
+    en: There is one more.
+- texto:
+    es: Más cohesión en `Sala`
+    en: More cohesion in `Room`
+  porque:
+    es: '`Sala` no cambia.'
+    en: '`Room` does not change.'
+pistas:
+- es: ¿Qué cambio se queda ahí dentro?
+  en: Which change stays inside it?
+explicacion:
+  es: Una indirección tiene que proteger de algo ([[proteger-lo-que-varia]]).
+  en: An indirection has to protect from something ([[proteger-lo-que-varia|protected variations]]).

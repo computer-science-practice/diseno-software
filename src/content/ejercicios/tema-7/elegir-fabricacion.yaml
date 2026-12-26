@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fabricacion-pura
+enunciado:
+  es: ¿A quién se da la tarea de convertir una reserva en un PDF?
+  en: Who is given the task of turning a booking into a PDF?
+opciones:
+- texto:
+    es: A `HacerReserva`, porque es quien la crea
+    en: '`MakeBooking`, because it is the one that creates it'
+  porque:
+    es: El controlador no hace el trabajo.
+    en: The controller does not do the work.
+- texto:
+    es: A `ReservaPdf`, una clase inventada para eso
+    en: '`BookingPdf`, a class invented for that'
+  correcta: true
+  porque:
+    es: El formato no es cosa de la reserva.
+    en: The format is not the business of the booking.
+- texto:
+    es: A `Reserva`, porque tiene todos los datos
+    en: '`Booking`, because it has all the data'
+  porque:
+    es: Se ataría al formato PDF.
+    en: It would be tied to the PDF format.
+- texto:
+    es: A `Sesion`, porque la reserva es de una sesión
+    en: '`Screening`, because the booking is for a screening'
+  porque:
+    es: No tiene los datos ni el motivo.
+    en: It has neither the data nor the reason.
+pistas:
+- es: El experto daría poca cohesión.
+  en: The expert would give low cohesion.
+explicacion:
+  es: Es una [[fabricacion-pura]].
+  en: It is a [[fabricacion-pura|pure fabrication]].

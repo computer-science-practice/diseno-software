@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador-hinchado
+enunciado:
+  es: ¿Cuándo se dice que un controlador está **hinchado**?
+  en: When is a controller said to be **bloated**?
+opciones:
+- texto:
+    es: Cuando llama a otros tres objetos
+    en: When it calls three other objects
+  porque:
+    es: Es justo lo que debe hacer.
+    en: That is exactly what it should do.
+- texto:
+    es: Cuando hace el trabajo en lugar de pedirlo
+    en: When it does the work instead of asking for it
+  correcta: true
+  porque:
+    es: Calcula, comprueba y guarda.
+    en: It computes, checks and saves.
+- texto:
+    es: Cuando tiene un nombre demasiado largo
+    en: When its name is too long
+  porque:
+    es: El nombre no importa.
+    en: The name does not matter.
+- texto:
+    es: Cuando atiende a muchos usuarios a la vez
+    en: When it serves many users at the same time
+  porque:
+    es: No es cuestión de usuarios.
+    en: It is not a matter of users.
+pistas:
+- es: Va camino de ser una clase dios.
+  en: It is on its way to becoming a god class.
+explicacion:
+  es: Se arregla delegando ([[controlador-hinchado]]).
+  en: It is fixed by delegating ([[controlador-hinchado|bloated controller]]).

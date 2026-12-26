@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- grasp
+enunciado:
+  es: '`HacerReserva` conoce `Sesion`, `Reserva`, `Entrada`, `Tarifa` y `Butaca`. Se cambia para que solo
+    hable con `Sesion` y `Reserva`, y estas con las demás. ¿Cuántas clases **menos** conoce?'
+  en: '`MakeBooking` knows `Screening`, `Booking`, `Ticket`, `Rate` and `Seat`. It is changed to talk
+    only to `Screening` and `Booking`, and these to the rest. How many **fewer** classes does it know?'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Antes cinco.
+  en: Five before.
+explicacion:
+  es: 5 − 2 = 3. Las reglas de las otras tres las aplican sus vecinas ([[grasp]]).
+  en: 5 − 2 = 3. The rules of the other three are applied by their neighbours ([[grasp]]).

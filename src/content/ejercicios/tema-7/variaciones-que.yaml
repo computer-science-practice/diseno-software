@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: ¿Qué se busca con las **variaciones protegidas**?
+  en: What is the aim of **protected variations**?
+opciones:
+- texto:
+    es: Que nadie pueda leer el código que cambia a menudo
+    en: That nobody can read the code that often changes
+  porque:
+    es: No se esconde el archivo.
+    en: The file is not hidden.
+- texto:
+    es: Que haya siempre dos copias de cada clase importante
+    en: That there are always two copies of each important class
+  porque:
+    es: Se repetiría.
+    en: It would be repeated.
+- texto:
+    es: Que un cambio no salga de donde ha ocurrido
+    en: That a change does not get out of where it happened
+  correcta: true
+  porque:
+    es: Se rodea con una interfaz estable.
+    en: It is surrounded with a stable interface.
+- texto:
+    es: Que el programa no pueda cambiar después de entregarlo
+    en: That the program cannot change after delivery
+  porque:
+    es: Los cambios llegan igual.
+    en: Changes come anyway.
+pistas:
+- es: '"Protegidas" de propagarse.'
+  en: '"Protected" from spreading.'
+explicacion:
+  es: Es la idea de fondo de abierto y cerrado ([[proteger-lo-que-varia]]).
+  en: It is the underlying idea of open-closed ([[proteger-lo-que-varia|protected variations]]).

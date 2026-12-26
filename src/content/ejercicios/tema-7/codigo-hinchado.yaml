@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador-hinchado
+enunciado:
+  es: ¿Qué hay que cambiar en este controlador?
+  en: What has to be changed in this controller?
+figura:
+  java:
+    es: "class Sesion {\n    private int libres = 10;\n\n    int getLibres() {\n        return libres;\n\
+      \    }\n\n    void setLibres(int libres) {\n        this.libres = libres;\n    }\n}\n\nclass Comprar\
+      \ {\n    String comprar(Sesion sesion, int cantidad) {\n        if (sesion.getLibres() < cantidad)\
+      \ {\n            return \"no\";\n        }\n        sesion.setLibres(sesion.getLibres() - cantidad);\n\
+      \        int total = cantidad >= 5 ? cantidad * 8 : cantidad * 9;\n        return \"Total: \" +\
+      \ total;\n    }\n}\n\nSystem.out.println(new Comprar().comprar(new Sesion(), 5));\n"
+    en: "class Screening {\n    private int free = 10;\n\n    int getFree() {\n        return free;\n\
+      \    }\n\n    void setFree(int free) {\n        this.free = free;\n    }\n}\n\nclass Buy {\n   \
+      \ String buy(Screening screening, int quantity) {\n        if (screening.getFree() < quantity) {\n\
+      \            return \"no\";\n        }\n        screening.setFree(screening.getFree() - quantity);\n\
+      \        int total = quantity >= 5 ? quantity * 8 : quantity * 9;\n        return \"Total: \" +\
+      \ total;\n    }\n}\n\nSystem.out.println(new Buy().buy(new Screening(), 5));"
+opciones:
+- texto:
+    es: Llevar la comprobación de plazas y el precio a `Sesion`
+    en: Taking the check on places and the price to `Screening`
+  correcta: true
+  porque:
+    es: Son reglas sobre sus datos.
+    en: They are rules about its data.
+- texto:
+    es: Pasar todo el método a la pantalla de compra
+    en: Moving the whole method to the purchase screen
+  porque:
+    es: Sería peor.
+    en: It would be worse.
+- texto:
+    es: Añadir otro `set` para el precio
+    en: Adding another `set` for the price
+  porque:
+    es: Seguiría decidiendo él.
+    en: It would still be deciding.
+- texto:
+    es: Hacer que `Comprar` herede de `Sesion`
+    en: Making `Buy` inherit from `Screening`
+  porque:
+    es: Una compra no es una sesión.
+    en: A purchase is not a screening.
+pistas:
+- es: ¿De quién son los datos que mira?
+  en: Whose is the data it looks at?
+explicacion:
+  es: 'Quedaría en dos mensajes: `ocupar` y `precio` ([[controlador-hinchado]]).'
+  en: 'It would come down to two messages: `occupy` and `price` ([[controlador-hinchado|bloated controller]]).'

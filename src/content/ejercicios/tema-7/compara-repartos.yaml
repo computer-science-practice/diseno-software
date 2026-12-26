@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grasp
+enunciado:
+  es: Hay que comprobar que una persona puede comprar para una película con edad mínima. ¿Qué reparto
+    deja menos acoplamiento?
+  en: We must check that a person can buy for a film with a minimum age. Which option leaves the least
+    coupling?
+opciones:
+- texto:
+    es: '`Pelicula` recibe al cliente y consulta su fecha de nacimiento'
+    en: '`Film` receives the customer and checks their date of birth'
+  porque:
+    es: Une la película con los clientes.
+    en: It joins the film to the customers.
+- texto:
+    es: '`Cliente` recibe la sesión y busca la edad en su película'
+    en: '`Customer` receives the screening and looks up the age in its film'
+  porque:
+    es: Une al cliente con dos clases.
+    en: It joins the customer to two classes.
+- texto:
+    es: '`Comprar` pide la película a `Sesion` y compara las edades'
+    en: '`Buy` asks `Screening` for the film and compares the ages'
+  porque:
+    es: Conoce una clase más y decide ella.
+    en: It knows one more class and decides itself.
+- texto:
+    es: '`Comprar` pide a `Sesion` si admite esa edad, y ella pregunta a su película'
+    en: '`Buy` asks `Screening` whether it admits that age, and it asks its film'
+  correcta: true
+  porque:
+    es: '`Comprar` no conoce `Pelicula`.'
+    en: '`Buy` does not know `Film`.'
+pistas:
+- es: Cuenta las uniones nuevas que aparecen.
+  en: Count the new links that appear.
+explicacion:
+  es: La edad viaja como un número y cada una habla con su vecina ([[grasp]], [[ley-de-demeter]]).
+  en: The age travels as a number and each one talks to its neighbour ([[grasp]], [[ley-de-demeter|law
+    of Demeter]]).

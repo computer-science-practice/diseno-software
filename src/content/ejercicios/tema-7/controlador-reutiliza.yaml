@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador
+enunciado:
+  es: La compra se hace desde la web y ahora también desde una máquina. ¿Qué hace falta si había un controlador
+    `Comprar`?
+  en: Purchases are made from the web and now also from a machine. What is needed if there was a controller
+    `Buy`?
+opciones:
+- texto:
+    es: Una pantalla para la máquina, y nada más
+    en: A screen for the machine, and nothing else
+  correcta: true
+  porque:
+    es: El resto no cambia.
+    en: The rest does not change.
+- texto:
+    es: Que la web llame a la pantalla de la máquina
+    en: Having the web call the machine's screen
+  porque:
+    es: Una pantalla no depende de otra.
+    en: One screen does not depend on another.
+- texto:
+    es: Copiar las reglas de la web en la máquina
+    en: Copying the rules of the web into the machine
+  porque:
+    es: Se repetirían.
+    en: They would be repeated.
+- texto:
+    es: Otro controlador igual con otro nombre
+    en: Another equal controller with another name
+  porque:
+    es: Se repetiría.
+    en: It would be repeated.
+pistas:
+- es: ¿Qué cambia de una a otra?
+  en: What changes from one to the other?
+explicacion:
+  es: Es lo que se gana al separar pantalla y sistema ([[controlador]]).
+  en: That is what is gained by separating screen and system ([[controlador|controller]]).

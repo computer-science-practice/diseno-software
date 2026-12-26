@@ -22,3 +22,4 @@ slash (" / ") separates the lines.
 ## Analysis and responsibilities
 
 6. [Analysis patterns](tema-6/) · [exam](tema-6/examen/)
+7. [Who does what: GRASP](tema-7/) · [exam](tema-7/examen/)

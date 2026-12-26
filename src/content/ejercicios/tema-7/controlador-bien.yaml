@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador
+enunciado:
+  es: ¿Qué línea **no** debería estar en un controlador?
+  en: Which line should **not** be in a controller?
+opciones:
+- texto:
+    es: '`r.cancelar();`'
+    en: '`r.cancel();`'
+  porque:
+    es: Pide a otro.
+    en: It asks another.
+- texto:
+    es: '`if (edad < 12) total = total / 2;`'
+    en: '`if (age < 12) total = total / 2;`'
+  correcta: true
+  porque:
+    es: 'Es una regla del cine: es de la tarifa.'
+    en: 'It is a rule of the cinema: it belongs to the rate.'
+- texto:
+    es: '`Reserva r = repositorio.buscar(codigo);`'
+    en: '`Booking r = repository.find(code);`'
+  porque:
+    es: Pide a otro.
+    en: It asks another.
+- texto:
+    es: '`return r.total();`'
+    en: '`return r.total();`'
+  porque:
+    es: Pide y devuelve.
+    en: It asks and returns.
+pistas:
+- es: ¿Cuál decide algo del negocio?
+  en: Which one decides something about the business?
+explicacion:
+  es: Un controlador coordina ([[controlador]]).
+  en: A controller coordinates ([[controlador|controller]]).

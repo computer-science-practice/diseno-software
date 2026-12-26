@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- creador
+enunciado:
+  es: '`Pedido` contiene objetos `Linea`. ¿Quién hace `new Linea(…)`?'
+  en: '`Order` contains `Line` objects. Who does `new Line(…)`?'
+opciones:
+- texto:
+    es: '`Pantalla`'
+    en: '`Screen`'
+  porque:
+    es: Se uniría a una clase que no necesita.
+    en: It would be joined to a class it does not need.
+- texto:
+    es: '`Producto`'
+    en: '`Product`'
+  porque:
+    es: No guarda las líneas.
+    en: It does not keep the lines.
+- texto:
+    es: '`Pedido`'
+    en: '`Order`'
+  correcta: true
+  porque:
+    es: Las contiene y las guarda.
+    en: It contains and keeps them.
+- texto:
+    es: '`Linea`'
+    en: '`Line`'
+  porque:
+    es: Aún no existe.
+    en: It does not exist yet.
+pistas:
+- es: ¿Quién está ya unido a las líneas?
+  en: Who is already joined to the lines?
+explicacion:
+  es: 'Es el [[creador]]: no se añade acoplamiento.'
+  en: 'It is the [[creador|creator]]: no coupling is added.'

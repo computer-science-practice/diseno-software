@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fabricacion-pura
+enunciado:
+  es: ¿Verdadero o falso? Inventar una clase que no existe en el mundo real es siempre un error de diseño.
+  en: True or false? Inventing a class that does not exist in the real world is always a design mistake.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Dónde se pondría el código que manda un correo?
+  en: Where would the code that sends an email go?
+explicacion:
+  es: Si deja mejor cohesión y menos acoplamiento, es una buena clase ([[fabricacion-pura]]).
+  en: If it leaves better cohesion and less coupling, it is a good class ([[fabricacion-pura|pure fabrication]]).

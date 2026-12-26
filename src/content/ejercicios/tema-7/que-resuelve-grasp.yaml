@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grasp
+enunciado:
+  es: ¿A qué pregunta contestan los patrones GRASP?
+  en: Which question do the GRASP patterns answer?
+opciones:
+- texto:
+    es: ¿Cuánto tarda el programa?
+    en: How long does the program take?
+  porque:
+    es: No hablan de velocidad.
+    en: They are not about speed.
+- texto:
+    es: ¿Qué conceptos hay en el negocio?
+    en: Which concepts are there in the business?
+  porque:
+    es: Es del modelo del dominio.
+    en: That belongs to the domain model.
+- texto:
+    es: ¿Qué clase se encarga de esto?
+    en: Which class takes care of this?
+  correcta: true
+  porque:
+    es: Reparten responsabilidades.
+    en: They share out responsibilities.
+- texto:
+    es: ¿Cómo se guarda esto en disco?
+    en: How is this saved to disk?
+  porque:
+    es: Es un detalle técnico.
+    en: That is a technical detail.
+pistas:
+- es: '*Responsibility assignment*.'
+  en: Responsibility assignment.
+explicacion:
+  es: Dan un criterio, no un dibujo ([[grasp]]).
+  en: They give a criterion, not a drawing ([[grasp]]).

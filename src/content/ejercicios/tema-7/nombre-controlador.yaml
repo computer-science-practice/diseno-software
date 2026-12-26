@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador
+enunciado:
+  es: ¿Qué nombre es de un controlador **de caso de uso**?
+  en: Which name belongs to a **use case** controller?
+opciones:
+- texto:
+    es: '`BaseDatos`'
+    en: '`Database`'
+  porque:
+    es: Es un detalle técnico.
+    en: It is a technical detail.
+- texto:
+    es: '`DevolverEntrada`'
+    en: '`RefundTicket`'
+  correcta: true
+  porque:
+    es: Es lo que quiere hacer el cliente.
+    en: It is what the customer wants to do.
+- texto:
+    es: '`PantallaInicio`'
+    en: '`HomeScreen`'
+  porque:
+    es: Es de la interfaz.
+    en: It belongs to the interface.
+- texto:
+    es: '`Entrada`'
+    en: '`Ticket`'
+  porque:
+    es: Es un concepto del dominio.
+    en: It is a concept of the domain.
+pistas:
+- es: Suena a algo que hace el usuario.
+  en: It sounds like something the user does.
+explicacion:
+  es: Hay uno por caso de uso ([[controlador]]).
+  en: There is one for each use case ([[controlador|controller]]).

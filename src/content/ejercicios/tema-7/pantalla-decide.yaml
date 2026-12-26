@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador
+enunciado:
+  es: ¿Verdadero o falso? La pantalla de compra debe decidir si quedan butacas, porque es la primera que
+    recibe el clic.
+  en: True or false? The purchase screen must decide whether there are seats left, because it is the first
+    to receive the click.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Y si la compra se hace desde otra pantalla?
+  en: What if the purchase is made from another screen?
+explicacion:
+  es: La pantalla pasa el mensaje al [[controlador]], y la sesión decide.
+  en: The screen passes the message to the [[controlador|controller]], and the screening decides.

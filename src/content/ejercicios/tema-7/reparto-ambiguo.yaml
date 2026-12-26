@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repartir-un-caso-de-uso
+enunciado:
+  es: Dos personas reparten el mismo caso de uso y llegan a dos diagramas distintos. ¿Qué se puede decir?
+  en: Two people share out the same use case and reach two different diagrams. What can be said?
+opciones:
+- texto:
+    es: Que los dos pueden valer, y se comparan acoplamiento y cohesión
+    en: That both may be valid, and coupling and cohesion are compared
+  correcta: true
+  porque:
+    es: No hay una única solución.
+    en: There is no single solution.
+- texto:
+    es: Que gana el que tenga menos mensajes, siempre
+    en: That the one with fewer messages always wins
+  porque:
+    es: Menos mensajes puede ser una clase dios.
+    en: Fewer messages may mean a god class.
+- texto:
+    es: Que los dos están mal, porque tendrían que coincidir
+    en: That both are wrong, because they should match
+  porque:
+    es: No tienen por qué.
+    en: They need not.
+- texto:
+    es: Que uno está mal, porque GRASP da siempre el mismo resultado
+    en: That one is wrong, because GRASP always gives the same result
+  porque:
+    es: Son criterios, no una fórmula.
+    en: They are criteria, not a formula.
+pistas:
+- es: GRASP da razones para discutir.
+  en: GRASP gives reasons to argue with.
+explicacion:
+  es: Lo importante es poder explicar por qué ([[repartir-un-caso-de-uso]]).
+  en: What matters is being able to explain why ([[repartir-un-caso-de-uso|sharing out a use case]]).

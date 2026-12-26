@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador
+enunciado:
+  es: 'Una compra se hace en tres pantallas: sesión, butacas y pago. ¿Dónde se guarda lo elegido hasta
+    pagar?'
+  en: 'A purchase is made on three screens: screening, seats and payment. Where is what has been chosen
+    kept until payment?'
+opciones:
+- texto:
+    es: En `Sesion`, con un atributo por cliente
+    en: In `Screening`, with an attribute for each customer
+  porque:
+    es: No es cosa suya.
+    en: It is not its business.
+- texto:
+    es: En un controlador de ese caso de uso, uno por compra
+    en: In a controller for that use case, one for each purchase
+  correcta: true
+  porque:
+    es: Sabe en qué paso va y qué falta.
+    en: It knows which step it is at and what is missing.
+- texto:
+    es: En una variable global para todo el cine
+    en: In a global variable for the whole cinema
+  porque:
+    es: Se mezclarían las compras.
+    en: The purchases would get mixed up.
+- texto:
+    es: En las tres pantallas, cada una con un trozo
+    en: On the three screens, each with a piece
+  porque:
+    es: Ninguna sabría si está completo.
+    en: None would know whether it is complete.
+pistas:
+- es: ¿Quién conoce el caso de uso entero?
+  en: Who knows the whole use case?
+explicacion:
+  es: Es una ventaja de los controladores de caso de uso ([[controlador]]).
+  en: It is an advantage of use case controllers ([[controlador|controller]]).

@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repartir-un-caso-de-uso
+enunciado:
+  es: En este diagrama de "añadir una entrada", ¿qué mensaje está mal colocado?
+  en: In this diagram for "adding a ticket", which message is in the wrong place?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      p:
+        nombre: Cliente|Customer
+        actor: true
+      x: :HacerReserva|:MakeBooking
+      r: :Reserva|:Booking
+      s: :Sesion|:Screening
+    mensajes:
+    - de: p
+      a: x
+      texto: anadir(2)|add(2)
+    - de: x
+      a: r
+      texto: anadir(2)|add(2)
+    - de: r
+      a: s
+      texto: ocupar(2)|occupy(2)
+    - de: s
+      a: r
+      texto: true|true
+      tipo: respuesta
+    - de: r
+      a: x
+      texto: 18|18
+      tipo: respuesta
+    - de: x
+      a: s
+      texto: setPrecio(9)|setPrice(9)
+    - de: x
+      a: p
+      texto: 18|18
+      tipo: respuesta
+opciones:
+- texto:
+    es: '`anadir(2)` del cliente: el usuario no puede hablar con el controlador'
+    en: 'The customer''s `add(2)`: the user cannot talk to the controller'
+  porque:
+    es: Es justo a quien habla.
+    en: That is exactly whom it talks to.
+- texto:
+    es: '`ocupar(2)`: la reserva no puede hablar con su sesión'
+    en: '`occupy(2)`: the booking cannot talk to its screening'
+  porque:
+    es: Es su vecina.
+    en: It is its neighbour.
+- texto:
+    es: '`setPrecio(9)`: el controlador no debe tocar los datos de la sesión'
+    en: '`setPrice(9)`: the controller must not touch the screening''s data'
+  correcta: true
+  porque:
+    es: Y comprar no cambia el precio.
+    en: And buying does not change the price.
+- texto:
+    es: '`18`: la respuesta tendría que volver a la sesión'
+    en: '`18`: the reply should go back to the screening'
+  porque:
+    es: Vuelve a quien preguntó.
+    en: It goes back to whoever asked.
+pistas:
+- es: ¿Qué mensaje cambia datos ajenos?
+  en: Which message changes somebody else's data?
+explicacion:
+  es: El último paso es repasar ([[repartir-un-caso-de-uso]]).
+  en: The last step is to review ([[repartir-un-caso-de-uso|sharing out a use case]]).

@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- controlador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Socio {\n    private int puntos;\n\n    Socio(int puntos) {\n        this.puntos = puntos;\n\
+      \    }\n\n    boolean gastar(int cantidad) {\n        if (cantidad > puntos) {\n            return\
+      \ false;\n        }\n        puntos -= cantidad;\n        return true;\n    }\n}\n\nclass CanjearRegalo\
+      \ {\n    private Map<Integer, Socio> socios;\n\n    CanjearRegalo(Map<Integer, Socio> socios) {\n\
+      \        this.socios = socios;\n    }\n\n    String canjear(int numero) {\n        Socio socio =\
+      \ socios.get(numero);\n        if (socio == null) {\n            return \"no existe\";\n       \
+      \ }\n        return socio.gastar(50) ? \"regalo\" : \"faltan puntos\";\n    }\n}\n\nCanjearRegalo\
+      \ canje = new CanjearRegalo(Map.of(1, new Socio(80)));\nSystem.out.println(canje.canjear(1));\n\
+      System.out.println(canje.canjear(1));\n"
+    en: "class Member {\n    private int points;\n\n    Member(int points) {\n        this.points = points;\n\
+      \    }\n\n    boolean spend(int quantity) {\n        if (quantity > points) {\n            return\
+      \ false;\n        }\n        points -= quantity;\n        return true;\n    }\n}\n\nclass RedeemGift\
+      \ {\n    private Map<Integer, Member> members;\n\n    RedeemGift(Map<Integer, Member> members) {\n\
+      \        this.members = members;\n    }\n\n    String redeem(int number) {\n        Member member\
+      \ = members.get(number);\n        if (member == null) {\n            return \"not found\";\n   \
+      \     }\n        return member.spend(50) ? \"gift\" : \"not enough points\";\n    }\n}\n\nRedeemGift\
+      \ redemption = new RedeemGift(Map.of(1, new Member(80)));\nSystem.out.println(redemption.redeem(1));\n\
+      System.out.println(redemption.redeem(1));"
+opciones:
+- texto:
+    es: '`regalo / no existe`'
+    en: '`gift / not found`'
+  porque:
+    es: El socio sigue ahí.
+    en: The member is still there.
+- texto:
+    es: '`faltan puntos / faltan puntos`'
+    en: '`not enough points / not enough points`'
+  porque:
+    es: 80 llega para uno.
+    en: 80 is enough for one.
+- texto:
+    es: '`regalo / regalo`'
+    en: '`gift / gift`'
+  porque:
+    es: Harían falta 100 puntos.
+    en: 100 points would be needed.
+- texto:
+    es: '`regalo / faltan puntos`'
+    en: '`gift / not enough points`'
+  correcta: true
+  porque:
+    es: Le quedan 30 tras el primero.
+    en: It has 30 left after the first one.
+pistas:
+- es: 80 menos 50.
+  en: 80 minus 50.
+explicacion:
+  es: El controlador busca y pide; `Socio` decide ([[controlador]]).
+  en: The controller finds and asks; `Member` decides ([[controlador|controller]]).

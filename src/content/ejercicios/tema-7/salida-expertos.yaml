@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Linea {\n    private int precio;\n    private int cantidad;\n\n    Linea(int precio, int\
+      \ cantidad) {\n        this.precio = precio;\n        this.cantidad = cantidad;\n    }\n\n    int\
+      \ importe() {\n        return precio * cantidad;\n    }\n}\n\nclass Pedido {\n    private List<Linea>\
+      \ lineas = new ArrayList<>();\n\n    void anadir(int precio, int cantidad) {\n        lineas.add(new\
+      \ Linea(precio, cantidad));\n    }\n\n    int total() {\n        int suma = 0;\n        for (Linea\
+      \ linea : lineas) {\n            suma += linea.importe();\n        }\n        return suma;\n   \
+      \ }\n}\n\nPedido pedido = new Pedido();\npedido.anadir(5, 2);\npedido.anadir(3, 4);\nSystem.out.println(pedido.total());\n"
+    en: "class Line {\n    private int price;\n    private int quantity;\n\n    Line(int price, int quantity)\
+      \ {\n        this.price = price;\n        this.quantity = quantity;\n    }\n\n    int amount() {\n\
+      \        return price * quantity;\n    }\n}\n\nclass Order {\n    private List<Line> lines = new\
+      \ ArrayList<>();\n\n    void add(int price, int quantity) {\n        lines.add(new Line(price, quantity));\n\
+      \    }\n\n    int total() {\n        int sum = 0;\n        for (Line line : lines) {\n         \
+      \   sum += line.amount();\n        }\n        return sum;\n    }\n}\n\nOrder order = new Order();\n\
+      order.add(5, 2);\norder.add(3, 4);\nSystem.out.println(order.total());"
+respuestas:
+  es:
+  - '22'
+  en:
+  - '22'
+pistas:
+- es: Cada línea calcula lo suyo.
+  en: Each line computes its own.
+explicacion:
+  es: 5 · 2 + 3 · 4 = 22. `Pedido` es además el [[creador]] de las líneas ([[experto-en-informacion]]).
+  en: 5 · 2 + 3 · 4 = 22. `Order` is also the [[creador|creator]] of the lines ([[experto-en-informacion|information
+    expert]]).

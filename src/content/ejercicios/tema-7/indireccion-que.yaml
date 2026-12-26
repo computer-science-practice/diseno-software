@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proteger-lo-que-varia
+enunciado:
+  es: ¿Qué es una **indirección**?
+  en: What is an **indirection**?
+opciones:
+- texto:
+    es: Llamar a un método desde otro método de la misma clase
+    en: Calling a method from another method of the same class
+  porque:
+    es: No hay nadie en medio.
+    en: There is nobody in between.
+- texto:
+    es: Poner un objeto en medio para que otros dos no se conozcan
+    en: Putting an object in between so that two others do not know each other
+  correcta: true
+  porque:
+    es: Baja el acoplamiento entre ellos.
+    en: It lowers the coupling between them.
+- texto:
+    es: Escribir un comentario que lleve a otro archivo
+    en: Writing a comment that leads to another file
+  porque:
+    es: No es código.
+    en: It is not code.
+- texto:
+    es: Ejecutar los pasos de un programa en orden contrario
+    en: Running the steps of a program in the opposite order
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: No ir directo.
+  en: Not going straight.
+explicacion:
+  es: Sirve para proteger lo que varía ([[proteger-lo-que-varia]]).
+  en: It is used to protect what varies ([[proteger-lo-que-varia|protected variations]]).

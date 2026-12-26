@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- experto-en-informacion
+enunciado:
+  es: Según el patrón experto, ¿a quién se da una responsabilidad?
+  en: According to the expert pattern, who is given a responsibility?
+opciones:
+- texto:
+    es: A la clase que tiene más métodos públicos
+    en: The class that has the most public methods
+  porque:
+    es: Llevaría a una clase dios.
+    en: It would lead to a god class.
+- texto:
+    es: A la clase que tiene la información para cumplirla
+    en: The class that has the information to fulfil it
+  correcta: true
+  porque:
+    es: Así no hay que sacar los datos fuera.
+    en: That way the data need not be taken outside.
+- texto:
+    es: A la clase que se escribió antes que las demás
+    en: The class that was written before the others
+  porque:
+    es: El orden no importa.
+    en: The order does not matter.
+- texto:
+    es: A la clase que escribe quien más sabe del cine
+    en: The class written by whoever knows most about cinema
+  porque:
+    es: El experto es un objeto, no una persona.
+    en: The expert is an object, not a person.
+pistas:
+- es: ¿Quién tiene los datos?
+  en: Who has the data?
+explicacion:
+  es: Es el primero que se prueba ([[experto-en-informacion]]).
+  en: It is the first one to be tried ([[experto-en-informacion|information expert]]).

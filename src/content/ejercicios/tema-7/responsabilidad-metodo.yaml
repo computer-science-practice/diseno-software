@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- responsabilidad
+enunciado:
+  es: ¿Verdadero o falso? Cada responsabilidad se corresponde siempre con un único método.
+  en: True or false? Each responsibility always corresponds to a single method.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cuántos métodos hacen falta para "cobrar una compra"?
+  en: How many methods are needed to "charge for a purchase"?
+explicacion:
+  es: Puede necesitar varios métodos de varias clases ([[responsabilidad]]).
+  en: It may need several methods of several classes ([[responsabilidad|responsibility]]).

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- experto-en-informacion
+- fabricacion-pura
+enunciado:
+  es: ¿En qué caso hay que **ignorar** al experto?
+  en: In which case must the expert be **ignored**?
+opciones:
+- texto:
+    es: '`Pedido` tiene las líneas para calcular el total'
+    en: '`Order` has the lines to compute the total'
+  porque:
+    es: Es su trabajo.
+    en: It is its job.
+- texto:
+    es: '`Pelicula` tiene los datos para decir si es apta para una edad'
+    en: '`Film` has the data to say whether it is suitable for an age'
+  porque:
+    es: Es una regla suya.
+    en: It is a rule of its own.
+- texto:
+    es: '`Pelicula` tiene los datos para escribirse en HTML'
+    en: '`Film` has the data to write itself in HTML'
+  correcta: true
+  porque:
+    es: La uniría a cómo es la web.
+    en: It would join it to what the web is like.
+- texto:
+    es: '`Rango` tiene los extremos para decir si se solapa con otro'
+    en: '`Range` has the ends to say whether it overlaps another'
+  porque:
+    es: Es su trabajo.
+    en: It is its job.
+pistas:
+- es: ¿Cuál mezcla el dominio con un detalle técnico?
+  en: Which one mixes the domain with a technical detail?
+explicacion:
+  es: Cuando el experto baja la cohesión, se inventa una clase ([[fabricacion-pura]]).
+  en: When the expert lowers cohesion, a class is invented ([[fabricacion-pura|pure fabrication]]).

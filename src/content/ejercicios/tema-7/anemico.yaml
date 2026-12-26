@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador-hinchado
+- clase-dios
+enunciado:
+  es: Un equipo tiene clases `SocioServicio`, `SesionServicio` y `ReservaServicio` con todas las reglas,
+    y `Socio`, `Sesion` y `Reserva` solo con `get` y `set`. ¿Qué ha pasado?
+  en: A team has classes `MemberService`, `ScreeningService` and `BookingService` with all the rules,
+    and `Member`, `Screening` and `Booking` with only `get` and `set`. What has happened?
+opciones:
+- texto:
+    es: Falta un controlador que una los tres servicios en una sola clase
+    en: A controller is missing to join the three services into a single class
+  porque:
+    es: Sería una clase dios.
+    en: It would be a god class.
+- texto:
+    es: Hay demasiado polimorfismo, porque las clases se parecen mucho
+    en: There is too much polymorphism, because the classes are very alike
+  porque:
+    es: No hay ninguno.
+    en: There is none.
+- texto:
+    es: 'El experto no se ha usado: las reglas están lejos de los datos'
+    en: 'The expert has not been used: the rules are far from the data'
+  correcta: true
+  porque:
+    es: Es un modelo sin comportamiento.
+    en: It is a model without behaviour.
+- texto:
+    es: 'Es un reparto perfecto: tres clases para datos y tres para reglas'
+    en: 'It is a perfect option: three classes for data and three for rules'
+  porque:
+    es: Datos y reglas cambian juntos.
+    en: Data and rules change together.
+pistas:
+- es: ¿Quién hace y quién sabe?
+  en: Who does and who knows?
+explicacion:
+  es: Se arregla moviendo cada regla a su clase ([[experto-en-informacion]], [[clase-dios]]).
+  en: It is fixed by moving each rule to its class ([[experto-en-informacion|information expert]], [[clase-dios|god
+    class]]).
