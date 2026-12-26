@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rango
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Rango {\n    private final int desde;\n    private final int hasta;\n\n    Rango(int desde,\
+      \ int hasta) {\n        this.desde = desde;\n        this.hasta = hasta;\n    }\n\n    boolean vacio()\
+      \ {\n        return desde >= hasta;\n    }\n\n    Rango comun(Rango otro) {\n        return new\
+      \ Rango(Math.max(desde, otro.desde), Math.min(hasta, otro.hasta));\n    }\n\n    int longitud()\
+      \ {\n        return vacio() ? 0 : hasta - desde;\n    }\n}\n\nRango a = new Rango(10, 20);\nSystem.out.println(a.comun(new\
+      \ Rango(15, 30)).longitud());\nSystem.out.println(a.comun(new Rango(25, 30)).longitud());\n"
+    en: "class Range {\n    private final int from;\n    private final int to;\n\n    Range(int from,\
+      \ int to) {\n        this.from = from;\n        this.to = to;\n    }\n\n    boolean empty() {\n\
+      \        return from >= to;\n    }\n\n    Range common(Range other) {\n        return new Range(Math.max(from,\
+      \ other.from), Math.min(to, other.to));\n    }\n\n    int length() {\n        return empty() ? 0\
+      \ : to - from;\n    }\n}\n\nRange a = new Range(10, 20);\nSystem.out.println(a.common(new Range(15,\
+      \ 30)).length());\nSystem.out.println(a.common(new Range(25, 30)).length());"
+opciones:
+- texto:
+    es: '`15 / 5`'
+    en: '`15 / 5`'
+  porque:
+    es: Se toma el mayor inicio y el menor final.
+    en: The later start and the earlier end are taken.
+- texto:
+    es: '`5 / -5`'
+    en: '`5 / -5`'
+  porque:
+    es: Un rango vacío mide 0.
+    en: An empty range has length 0.
+- texto:
+    es: '`5 / 0`'
+    en: '`5 / 0`'
+  correcta: true
+  porque:
+    es: De 15 a 20, y nada en común.
+    en: From 15 to 20, and nothing in common.
+- texto:
+    es: '`10 / 0`'
+    en: '`10 / 0`'
+  porque:
+    es: Lo común no es todo `a`.
+    en: What is common is not the whole of `a`.
+pistas:
+- es: El mayor de los principios y el menor de los finales.
+  en: The later of the starts and the earlier of the ends.
+explicacion:
+  es: Las preguntas sobre rangos viven en el rango ([[rango]]).
+  en: Questions about ranges live in the range ([[rango|range]]).

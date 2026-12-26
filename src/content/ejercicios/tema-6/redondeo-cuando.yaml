@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dinero
+enunciado:
+  es: El IVA de una línea sale 0,4 céntimos, y hay 10 líneas iguales. ¿Qué diferencia hay entre redondear
+    cada línea o solo el total?
+  en: The VAT for a line comes to 0,4 cents, and there are 10 equal lines. What is the difference between
+    rounding each line or only the total?
+opciones:
+- texto:
+    es: 0 céntimos de las dos formas
+    en: 0 cents both ways
+  porque:
+    es: En el total son 4.
+    en: In the total there are 4.
+- texto:
+    es: 0 céntimos por líneas y 4 en el total
+    en: 0 cents by lines and 4 in the total
+  correcta: true
+  porque:
+    es: 0,4 redondea a 0; 4,0 es 4.
+    en: 0,4 rounds to 0; 4,0 is 4.
+- texto:
+    es: 10 céntimos por líneas y 4 en el total
+    en: 10 cents by lines and 4 in the total
+  porque:
+    es: 0,4 no sube a 1.
+    en: 0,4 does not go up to 1.
+- texto:
+    es: 4 céntimos de las dos formas
+    en: 4 cents both ways
+  porque:
+    es: Por líneas se pierde todo.
+    en: By lines everything is lost.
+pistas:
+- es: Redondea 0,4 y después 4.
+  en: Round 0,4 and then 4.
+explicacion:
+  es: La regla de redondeo es del negocio y va en un solo sitio ([[dinero]]).
+  en: The rounding rule belongs to the business and goes in a single place ([[dinero|money]]).

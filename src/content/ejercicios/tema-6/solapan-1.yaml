@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- solape-de-rangos
+enunciado:
+  es: Con el final fuera, ¿qué sesión se solapa con la de 17 a 19?
+  en: With the end left out, which screening overlaps the one from 17 to 19?
+opciones:
+- texto:
+    es: De 20 a 22
+    en: From 20 to 22
+  porque:
+    es: Es más tarde.
+    en: It is later.
+- texto:
+    es: De 18 a 20
+    en: From 18 to 20
+  correcta: true
+  porque:
+    es: Coinciden de 18 a 19.
+    en: They coincide from 18 to 19.
+- texto:
+    es: De 19 a 21
+    en: From 19 to 21
+  porque:
+    es: Empieza justo al acabar.
+    en: It starts exactly at the end.
+- texto:
+    es: De 15 a 17
+    en: From 15 to 17
+  porque:
+    es: Acaba justo al empezar.
+    en: It ends exactly at the start.
+pistas:
+- es: ¿Hay algún momento común?
+  en: Is there any moment in common?
+explicacion:
+  es: Cada una empieza antes de que acabe la otra ([[solape-de-rangos]]).
+  en: Each one starts before the other ends ([[solape-de-rangos|overlapping ranges]]).

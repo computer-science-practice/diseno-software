@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- conversion-de-unidades
+enunciado:
+  es: Un programa convierte entre 8 monedas con un `switch` de 56 casos. ¿Qué cambio lo mejora?
+  en: A program converts between 8 currencies with a `switch` of 56 cases. Which change improves it?
+opciones:
+- texto:
+    es: Partir el `switch` en ocho métodos más cortos
+    en: Splitting the `switch` into eight shorter methods
+  porque:
+    es: Los números siguen en el código.
+    en: The numbers are still in the code.
+- texto:
+    es: Dejar una sola moneda y quitar las otras siete
+    en: Leaving a single currency and removing the other seven
+  porque:
+    es: Se usan.
+    en: They are used.
+- texto:
+    es: Poner una subclase de `Dinero` por cada moneda
+    en: Adding a subclass of `Money` for each currency
+  porque:
+    es: Solo cambia un dato, no el comportamiento.
+    en: Only a piece of data changes, not the behaviour.
+- texto:
+    es: 'Guardar cada cambio como un dato: de, a, número y fecha'
+    en: 'Keeping each exchange rate as data: from, to, number and date'
+  correcta: true
+  porque:
+    es: Una moneda nueva son filas, no código.
+    en: A new currency means rows, not code.
+pistas:
+- es: '¿Qué cambia cada día: el código o los números?'
+  en: 'What changes every day: the code or the numbers?'
+explicacion:
+  es: La [[conversion-de-unidades|conversión]] es información.
+  en: The [[conversion-de-unidades|conversion]] is information.

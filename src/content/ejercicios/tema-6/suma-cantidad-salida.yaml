@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- cantidad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "enum Unidad {\n    LITRO, KILO\n}\n\nclass Cantidad {\n    private final int valor;\n    private\
+      \ final Unidad unidad;\n\n    Cantidad(int valor, Unidad unidad) {\n        this.valor = valor;\n\
+      \        this.unidad = unidad;\n    }\n\n    Cantidad mas(Cantidad otra) {\n        if (unidad !=\
+      \ otra.unidad) {\n            throw new IllegalArgumentException();\n        }\n        return new\
+      \ Cantidad(valor + otra.valor, unidad);\n    }\n\n    int getValor() {\n        return valor;\n\
+      \    }\n}\n\nCantidad agua = new Cantidad(2, Unidad.LITRO);\nSystem.out.println(agua.mas(agua).getValor());\n\
+      System.out.println(agua.mas(new Cantidad(3, Unidad.KILO)).getValor());\n"
+    en: "enum Unit {\n    LITRE, KILO\n}\n\nclass Quantity {\n    private final int value;\n    private\
+      \ final Unit unit;\n\n    Quantity(int value, Unit unit) {\n        this.value = value;\n      \
+      \  this.unit = unit;\n    }\n\n    Quantity plus(Quantity other) {\n        if (unit != other.unit)\
+      \ {\n            throw new IllegalArgumentException();\n        }\n        return new Quantity(value\
+      \ + other.value, unit);\n    }\n\n    int getValue() {\n        return value;\n    }\n}\n\nQuantity\
+      \ water = new Quantity(2, Unit.LITRE);\nSystem.out.println(water.plus(water).getValue());\nSystem.out.println(water.plus(new\
+      \ Quantity(3, Unit.KILO)).getValue());"
+opciones:
+- texto:
+    es: '`2` y después `5`, que son 2 + 3'
+    en: '`2` and then `5`, which is 2 + 3'
+  porque:
+    es: '`mas` devuelve otro objeto con la suma.'
+    en: '`plus` returns another object with the sum.'
+- texto:
+    es: '`4`, y después se detiene con una excepción'
+    en: '`4`, and then it stops with an exception'
+  correcta: true
+  porque:
+    es: Litros y kilos no se suman.
+    en: Litres and kilos are not added.
+- texto:
+    es: 'Nada: se detiene en la primera suma'
+    en: 'Nothing: it stops at the first sum'
+  porque:
+    es: La primera suma es correcta.
+    en: The first sum is right.
+- texto:
+    es: '`4` y después `5`, la suma de los dos'
+    en: '`4` and then `5`, the sum of both'
+  porque:
+    es: Las unidades son distintas.
+    en: The units are different.
+pistas:
+- es: Compara las unidades de cada suma.
+  en: Compare the units in each sum.
+explicacion:
+  es: Es mejor un error a tiempo que un 5 sin sentido ([[cantidad]]).
+  en: An error in time is better than a meaningless 5 ([[cantidad|quantity]]).

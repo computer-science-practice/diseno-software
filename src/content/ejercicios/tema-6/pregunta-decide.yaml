@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-analisis
+- sencillez
+enunciado:
+  es: ¿Hay que guardar el historial de todos los atributos por si acaso?
+  en: Must the history of all the attributes be kept just in case?
+opciones:
+- texto:
+    es: 'No: solo de los que se van a preguntar o que exige la ley'
+    en: 'No: only of those that will be asked about or that the law demands'
+  correcta: true
+  porque:
+    es: Cada historial complica el modelo.
+    en: Each history complicates the model.
+- texto:
+    es: Sí, pero solo de los atributos de tipo `String`
+    en: Yes, but only of attributes of type `String`
+  porque:
+    es: El tipo no decide.
+    en: The type does not decide.
+- texto:
+    es: 'No: la historia de un dato nunca hace falta'
+    en: 'No: the history of a piece of data is never needed'
+  porque:
+    es: A veces es imprescindible.
+    en: Sometimes it is essential.
+- texto:
+    es: 'Sí: un atributo sin historia es un error de análisis'
+    en: 'Yes: an attribute without history is an analysis mistake'
+  porque:
+    es: El color de la puerta no importa a nadie.
+    en: Nobody cares about the colour of the door.
+pistas:
+- es: ¿Quién va a preguntar por el valor antiguo?
+  en: Who is going to ask for the old value?
+explicacion:
+  es: Un patrón de análisis también tiene su coste ([[patron-de-analisis]], [[sencillez]]).
+  en: An analysis pattern also has its cost ([[patron-de-analisis|analysis pattern]], [[sencillez|simplicity]]).

@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- solape-de-rangos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Rango {\n    private final int desde;\n    private final int hasta;\n\n    Rango(int desde,\
+      \ int hasta) {\n        this.desde = desde;\n        this.hasta = hasta;\n    }\n\n    boolean solapa(Rango\
+      \ otro) {\n        return desde < otro.hasta && otro.desde < hasta;\n    }\n}\n\nList<Rango> ocupados\
+      \ = List.of(new Rango(16, 18), new Rango(18, 20), new Rango(21, 23));\nRango noche = new Rango(19,\
+      \ 22);\nint choques = 0;\nfor (Rango ocupado : ocupados) {\n    if (ocupado.solapa(noche)) {\n \
+      \       choques++;\n    }\n}\nSystem.out.println(choques);\n"
+    en: "class Range {\n    private final int from;\n    private final int to;\n\n    Range(int from,\
+      \ int to) {\n        this.from = from;\n        this.to = to;\n    }\n\n    boolean overlaps(Range\
+      \ other) {\n        return from < other.to && other.from < to;\n    }\n}\n\nList<Range> busy = List.of(new\
+      \ Range(16, 18), new Range(18, 20), new Range(21, 23));\nRange night = new Range(19, 22);\nint clashes\
+      \ = 0;\nfor (Range taken : busy) {\n    if (taken.overlaps(night)) {\n        clashes++;\n    }\n\
+      }\nSystem.out.println(clashes);"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Compara de 19 a 22 con cada una.
+  en: Compare 19 to 22 with each one.
+explicacion:
+  es: Choca con 18 a 20 y con 21 a 23. De 16 a 18 acaba antes ([[solape-de-rangos]]).
+  en: It clashes with 18 to 20 and with 21 to 23. 16 to 18 ends earlier ([[solape-de-rangos|overlapping
+    ranges]]).

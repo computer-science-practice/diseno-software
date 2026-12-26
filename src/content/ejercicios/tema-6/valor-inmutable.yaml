@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-valor
+enunciado:
+  es: ¿Verdadero o falso? Para subir un precio, un objeto valor `Dinero` cambia su atributo con un método
+    `set`.
+  en: True or false? To raise a price, a value object `Money` changes its attribute with a `set` method.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasaría con los demás que usan ese mismo objeto?
+  en: What would happen to the others using that same object?
+explicacion:
+  es: 'Un objeto valor es inmutable: se crea otro con el valor nuevo ([[objeto-valor]]).'
+  en: 'A value object is immutable: another one is created with the new value ([[objeto-valor|value object]]).'

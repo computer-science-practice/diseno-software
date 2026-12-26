@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- patron-de-analisis
+enunciado:
+  es: ¿Qué dice un patrón de **análisis**?
+  en: What does an **analysis** pattern say?
+opciones:
+- texto:
+    es: Cómo se organiza el programa entero en capas
+    en: How the whole program is organised in layers
+  porque:
+    es: Es de arquitectura.
+    en: That is architectural.
+- texto:
+    es: En qué lenguaje conviene escribir el programa
+    en: In which language the program is best written
+  porque:
+    es: No habla de lenguajes.
+    en: It is not about languages.
+- texto:
+    es: Qué conceptos hay en una situación y cómo se relacionan
+    en: Which concepts there are in a situation and how they are related
+  correcta: true
+  porque:
+    es: Habla del mundo real.
+    en: It is about the real world.
+- texto:
+    es: Qué clase tiene que hacer los `new` de las demás
+    en: Which class has to do the `new` calls for the others
+  porque:
+    es: Es de los patrones de diseño.
+    en: That belongs to design patterns.
+pistas:
+- es: Se aplica antes de pensar en el programa.
+  en: It is applied before thinking about the program.
+explicacion:
+  es: Los de diseño dicen cómo se reparte el trabajo ([[patron-de-analisis]]).
+  en: Design patterns say how the work is shared out ([[patron-de-analisis|analysis pattern]]).

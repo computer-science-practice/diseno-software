@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-compuesto-en-el-dominio
+- sencillez
+enunciado:
+  es: Un cine tiene salas y una sala tiene butacas. ¿Hace falta el objeto compuesto?
+  en: A cinema has rooms and a room has seats. Is the composite object needed?
+opciones:
+- texto:
+    es: 'Sí: siempre que hay partes y todo hay que usarlo'
+    en: 'Yes: it must be used whenever there are parts and a whole'
+  porque:
+    es: Solo si una parte puede ser otro todo igual.
+    en: Only if a part can be another whole of the same kind.
+- texto:
+    es: 'No: hay niveles fijos y cada uno es de una clase distinta'
+    en: 'No: the levels are fixed and each one is of a different class'
+  correcta: true
+  porque:
+    es: Bastan dos composiciones normales.
+    en: Two ordinary compositions are enough.
+- texto:
+    es: No, porque un cine no puede tener varias salas
+    en: No, because a cinema cannot have several rooms
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: 'Sí: si no, no se podría contar el aforo del cine'
+    en: 'Yes: otherwise the capacity of the cinema could not be counted'
+  porque:
+    es: Se suma el de las salas.
+    en: That of the rooms is added up.
+pistas:
+- es: ¿Puede una sala contener un cine?
+  en: Can a room contain a cinema?
+explicacion:
+  es: El compuesto es para niveles que no se conocen de antemano ([[objeto-compuesto-en-el-dominio]]).
+  en: The composite is for levels that are not known in advance ([[objeto-compuesto-en-el-dominio|composite
+    object]]).

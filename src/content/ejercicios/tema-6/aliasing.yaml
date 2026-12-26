@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-valor
+enunciado:
+  es: ¿Qué escribe este programa y qué regla se ha incumplido?
+  en: What does this program print and which rule has been broken?
+figura:
+  java:
+    es: "class Rango {\n    int desde;\n    int hasta;\n\n    Rango(int desde, int hasta) {\n        this.desde\
+      \ = desde;\n        this.hasta = hasta;\n    }\n}\n\nclass Sesion {\n    private Rango horas;\n\n\
+      \    Sesion(Rango horas) {\n        this.horas = horas;\n    }\n\n    void retrasar(int cantidad)\
+      \ {\n        horas.desde += cantidad;\n        horas.hasta += cantidad;\n    }\n\n    int empieza()\
+      \ {\n        return horas.desde;\n    }\n}\n\nRango tarde = new Rango(16, 18);\nSesion uno = new\
+      \ Sesion(tarde);\nSesion dos = new Sesion(tarde);\nuno.retrasar(1);\nSystem.out.println(dos.empieza());\n"
+    en: "class Range {\n    int from;\n    int to;\n\n    Range(int from, int to) {\n        this.from\
+      \ = from;\n        this.to = to;\n    }\n}\n\nclass Screening {\n    private Range hours;\n\n  \
+      \  Screening(Range hours) {\n        this.hours = hours;\n    }\n\n    void delay(int quantity)\
+      \ {\n        hours.from += quantity;\n        hours.to += quantity;\n    }\n\n    int starts() {\n\
+      \        return hours.from;\n    }\n}\n\nRange afternoon = new Range(16, 18);\nScreening one = new\
+      \ Screening(afternoon);\nScreening two = new Screening(afternoon);\none.delay(1);\nSystem.out.println(two.starts());"
+opciones:
+- texto:
+    es: '`16`: falta un `equals` en `Rango`'
+    en: '`16`: an `equals` is missing in `Range`'
+  porque:
+    es: No influye en lo que sale.
+    en: It has no influence on the output.
+- texto:
+    es: '`16`: cada sesión tiene su propio rango'
+    en: '`16`: each screening has its own range'
+  porque:
+    es: Se les ha dado el mismo objeto.
+    en: They were given the same object.
+- texto:
+    es: '`17`: una sesión no puede tener un rango'
+    en: '`17`: a screening cannot have a range'
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: '`17`: un objeto valor tiene que ser inmutable'
+    en: '`17`: a value object must be immutable'
+  correcta: true
+  porque:
+    es: Las dos comparten el rango, y una lo ha cambiado.
+    en: They both share the range, and one has changed it.
+pistas:
+- es: ¿Cuántos objetos `Rango` hay?
+  en: How many `Range` objects are there?
+explicacion:
+  es: '`retrasar` tendría que crear un rango nuevo ([[objeto-valor]]).'
+  en: '`delay` should create a new range ([[objeto-valor|value object]]).'

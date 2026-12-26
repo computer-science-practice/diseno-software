@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: Todo está en una clase `Proyector` con marca, modelo, brillo, serie y horas. Hay 40 proyectores
+    de 3 modelos. ¿Qué problema aparece?
+  en: Everything is in one class `Projector` with brand, model, brightness, serial number and hours. There
+    are 40 projectors of 3 models. Which problem arises?
+opciones:
+- texto:
+    es: Dos proyectores no pueden ser del mismo modelo
+    en: Two projectors cannot be of the same model
+  porque:
+    es: Sí pueden.
+    en: They can.
+- texto:
+    es: Java no deja crear 40 objetos de la misma clase
+    en: Java does not allow creating 40 objects of the same class
+  porque:
+    es: No hay límite.
+    en: There is no limit.
+- texto:
+    es: Los datos de cada modelo se repiten en todos los suyos
+    en: The data of each model is repeated in all of its projectors
+  correcta: true
+  porque:
+    es: Corregir el brillo toca muchos objetos.
+    en: Correcting the brightness touches many objects.
+- texto:
+    es: No se puede saber cuántas horas lleva cada proyector
+    en: It is impossible to know how many hours each projector has
+  porque:
+    es: Está en cada uno.
+    en: It is in each one.
+pistas:
+- es: ¿Cuántas veces está escrita la marca de un modelo?
+  en: How many times is the brand of a model written?
+explicacion:
+  es: 'Hay que separar [[tipo-y-ejemplar|tipo y ejemplar]]: 3 modelos y 40 proyectores.'
+  en: 'We must separate [[tipo-y-ejemplar|type and instance]]: 3 models and 40 projectors.'

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rango
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Rango {\n    private final int desde;\n    private final int hasta;\n\n    Rango(int desde,\
+      \ int hasta) {\n        this.desde = desde;\n        this.hasta = hasta;\n    }\n\n    boolean contiene(int\
+      \ valor) {\n        return desde <= valor && valor < hasta;\n    }\n}\n\nRango joven = new Rango(12,\
+      \ 26);\nSystem.out.println(joven.contiene(12));\nSystem.out.println(joven.contiene(26));\n"
+    en: "class Range {\n    private final int from;\n    private final int to;\n\n    Range(int from,\
+      \ int to) {\n        this.from = from;\n        this.to = to;\n    }\n\n    boolean contains(int\
+      \ value) {\n        return from <= value && value < to;\n    }\n}\n\nRange young = new Range(12,\
+      \ 26);\nSystem.out.println(young.contains(12));\nSystem.out.println(young.contains(26));"
+opciones:
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  correcta: true
+  porque:
+    es: El principio entra y el final no.
+    en: The start is included and the end is not.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: 26 no es menor que 26.
+    en: 26 is not below 26.
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: 12 es igual a 12, y con `<=` vale.
+    en: 12 equals 12, and with `<=` it counts.
+pistas:
+- es: Mira `<=` y `<`.
+  en: Look at `<=` and `<`.
+explicacion:
+  es: '"De 12 a 25 años" se escribe aquí como [12, 26) ([[rango]]).'
+  en: '"Aged 12 to 25" is written here as [12, 26) ([[rango|range]]).'

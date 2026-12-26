@@ -1,0 +1,80 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: Con este modelo, ¿puede un lote contener otro lote?
+  en: With this model, can a bundle contain another bundle?
+figura:
+  diagrama:
+    entidades:
+      Producto:
+        nombre: Producto|Product
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-nombre: String|-name: String'
+        operaciones: []
+        abstracta: true
+      Suelto:
+        nombre: Suelto|Single
+        en:
+        - 0.0
+        - 1.0
+        atributos:
+        - '-importe: int|-amount: int'
+        operaciones: []
+      Lote:
+        nombre: Lote|Bundle
+        en:
+        - 1.0
+        - 1.0
+        atributos:
+        - '-descuento: int|-discount: int'
+        operaciones: []
+    relaciones:
+    - de: Lote
+      a: Suelto
+      tipo: agregacion
+      m:
+      - '*'
+      - '*'
+    jerarquias:
+    - general: Producto
+      especificas:
+      - Suelto
+      - Lote
+opciones:
+- texto:
+    es: 'No: contiene solo productos sueltos'
+    en: 'No: it only contains single products'
+  correcta: true
+  porque:
+    es: La relación va a `Suelto`.
+    en: The relationship goes to `Single`.
+- texto:
+    es: 'No: un lote no tiene nombre'
+    en: 'No: a bundle has no name'
+  porque:
+    es: Lo hereda de `Producto`.
+    en: It inherits it from `Product`.
+- texto:
+    es: 'Sí: la multiplicidad es `*`'
+    en: 'Yes: the multiplicity is `*`'
+  porque:
+    es: Muchos sueltos, pero ningún lote.
+    en: Many single ones, but no bundle.
+- texto:
+    es: 'Sí: `Lote` hereda de `Producto`'
+    en: 'Yes: `Bundle` inherits from `Product`'
+  porque:
+    es: Heredar no lo mete en la relación.
+    en: Inheriting does not put it into the relationship.
+pistas:
+- es: ¿A qué clase llega la línea del rombo?
+  en: Which class does the diamond line reach?
+explicacion:
+  es: Para que haya niveles, la relación tiene que ir al concepto general ([[objeto-compuesto-en-el-dominio]]).
+  en: For levels to exist, the relationship must go to the general concept ([[objeto-compuesto-en-el-dominio|composite
+    object]]).

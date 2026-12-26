@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- patron-de-analisis
+enunciado:
+  es: ¿Cuál de estas frases es de un patrón de **análisis** y no de diseño?
+  en: Which of these sentences belongs to an **analysis** pattern and not to a design one?
+opciones:
+- texto:
+    es: '"El objeto avisa a su lista de interesados al cambiar"'
+    en: '"The object tells its list of interested parties when it changes"'
+  porque:
+    es: Es el observador, de diseño.
+    en: That is the observer, a design one.
+- texto:
+    es: '"Una clase esconde el orden en que se llaman las demás"'
+    en: '"One class hides the order in which the others are called"'
+  porque:
+    es: Es la fachada, de diseño.
+    en: That is the facade, a design one.
+- texto:
+    es: '"Un contrato tiene un rango de fechas en el que es válido"'
+    en: '"A contract has a range of dates when it is valid"'
+  correcta: true
+  porque:
+    es: Habla del negocio.
+    en: It is about the business.
+- texto:
+    es: '"La caja recibe la tarifa detrás de una interfaz"'
+    en: '"The till receives the rate behind an interface"'
+  porque:
+    es: Reparte trabajo entre clases.
+    en: It shares out work among classes.
+pistas:
+- es: ¿Cuál entendería quien nunca ha programado?
+  en: Which one would somebody who has never programmed understand?
+explicacion:
+  es: Dice qué hay, no cómo se programa ([[patron-de-analisis]]).
+  en: It says what there is, not how it is programmed ([[patron-de-analisis|analysis pattern]]).

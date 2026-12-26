@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-del-momento
+enunciado:
+  es: Una entrada vendida guarda una referencia a su tarifa, y la tarifa sube. ¿Qué dirá el recibo del
+    año pasado?
+  en: A sold ticket keeps a reference to its rate, and the rate goes up. What will last year's receipt
+    say?
+opciones:
+- texto:
+    es: Los dos precios, uno detrás de otro, con su fecha
+    en: Both prices, one after the other, with their date
+  porque:
+    es: Solo hay uno.
+    en: There is only one.
+- texto:
+    es: El precio viejo, porque la entrada ya estaba vendida
+    en: The old price, because the ticket was already sold
+  porque:
+    es: No lo ha guardado.
+    en: It has not kept it.
+- texto:
+    es: El precio nuevo, que no es el que se pagó
+    en: The new price, which is not the one paid
+  correcta: true
+  porque:
+    es: La entrada mira la tarifa de ahora.
+    en: The ticket looks at the current rate.
+- texto:
+    es: Nada, porque Java borra las tarifas que ya son antiguas
+    en: Nothing, because Java deletes rates that are already old
+  porque:
+    es: No hace eso.
+    en: It does not do that.
+pistas:
+- es: ¿Dónde está escrito lo que se pagó?
+  en: Where is what was paid written down?
+explicacion:
+  es: Había que guardar una [[copia-del-momento]].
+  en: A [[copia-del-momento|copy of the moment]] had to be kept.

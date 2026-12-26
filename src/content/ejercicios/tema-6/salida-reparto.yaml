@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- dinero
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Dinero {\n    private final int centimos;\n\n    Dinero(int centimos) {\n        this.centimos\
+      \ = centimos;\n    }\n\n    List<Integer> repartir(int partes) {\n        List<Integer> trozos =\
+      \ new ArrayList<>();\n        for (int i = 0; i < partes; i++) {\n            trozos.add(centimos\
+      \ / partes + (i < centimos % partes ? 1 : 0));\n        }\n        return trozos;\n    }\n}\n\n\
+      System.out.println(new Dinero(1002).repartir(4));\n"
+    en: "class Money {\n    private final int cents;\n\n    Money(int cents) {\n        this.cents = cents;\n\
+      \    }\n\n    List<Integer> split(int parts) {\n        List<Integer> pieces = new ArrayList<>();\n\
+      \        for (int i = 0; i < parts; i++) {\n            pieces.add(cents / parts + (i < cents %\
+      \ parts ? 1 : 0));\n        }\n        return pieces;\n    }\n}\n\nSystem.out.println(new Money(1002).split(4));"
+opciones:
+- texto:
+    es: '`[251, 251, 251, 251]`'
+    en: '`[251, 251, 251, 251]`'
+  porque:
+    es: Suman 1004.
+    en: They add up to 1004.
+- texto:
+    es: '`[250, 250, 250, 250]`'
+    en: '`[250, 250, 250, 250]`'
+  porque:
+    es: Se pierden 2 céntimos.
+    en: 2 cents are lost.
+- texto:
+    es: '`[251, 251, 250, 250]`'
+    en: '`[251, 251, 250, 250]`'
+  correcta: true
+  porque:
+    es: 'Sobran 2 céntimos: uno para cada uno de los dos primeros.'
+    en: '2 cents are left over: one for each of the first two.'
+- texto:
+    es: '`[252, 250, 250, 250]`'
+    en: '`[252, 250, 250, 250]`'
+  porque:
+    es: Se reparten de uno en uno.
+    en: They are given out one by one.
+pistas:
+- es: 1002 entre 4 da 250 y sobran 2.
+  en: 1002 divided by 4 is 250 and 2 are left over.
+explicacion:
+  es: La suma de las partes es siempre el total ([[dinero]]).
+  en: The parts always add up to the total ([[dinero|money]]).

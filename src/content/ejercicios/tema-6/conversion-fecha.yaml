@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- conversion-de-unidades
+enunciado:
+  es: ¿Qué conversión necesita además una **fecha**?
+  en: Which conversion also needs a **date**?
+opciones:
+- texto:
+    es: De kilos a gramos
+    en: From kilos to grams
+  porque:
+    es: Siempre es 1000.
+    en: It is always 1000.
+- texto:
+    es: De semanas a días
+    en: From weeks to days
+  porque:
+    es: Siempre es 7.
+    en: It is always 7.
+- texto:
+    es: De dólares a euros
+    en: From dollars to euros
+  correcta: true
+  porque:
+    es: El cambio varía cada día.
+    en: The rate varies every day.
+- texto:
+    es: De horas a minutos
+    en: From hours to minutes
+  porque:
+    es: Siempre es 60.
+    en: It is always 60.
+pistas:
+- es: ¿Cuál no es siempre el mismo número?
+  en: Which one is not always the same number?
+explicacion:
+  es: Se une con la [[asociacion-historica|asociación histórica]] ([[conversion-de-unidades]]).
+  en: It joins with the [[asociacion-historica|historical association]] ([[conversion-de-unidades|unit
+    conversion]]).

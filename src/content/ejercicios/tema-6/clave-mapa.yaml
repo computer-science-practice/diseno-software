@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-valor
+enunciado:
+  es: Un objeto valor tiene `equals`, pero no `hashCode`, y se usa como clave de un `HashMap`. ¿Qué puede
+    pasar?
+  en: A value object has `equals`, but not `hashCode`, and is used as a key in a `HashMap`. What can happen?
+opciones:
+- texto:
+    es: Que el programa no compile, porque Java lo exige
+    en: That the program does not compile, because Java requires it
+  porque:
+    es: No avisa.
+    en: It gives no warning.
+- texto:
+    es: Que el mapa cambie el valor de la clave
+    en: That the map changes the value of the key
+  porque:
+    es: No la toca.
+    en: It does not touch it.
+- texto:
+    es: 'Nada: el mapa solo usa `equals` para buscar'
+    en: 'Nothing: the map only uses `equals` to search'
+  porque:
+    es: Primero usa `hashCode`.
+    en: First it uses `hashCode`.
+- texto:
+    es: Que no se encuentre una clave que sí está
+    en: That a key that is there is not found
+  correcta: true
+  porque:
+    es: Dos objetos iguales van a sitios distintos.
+    en: Two equal objects go to different places.
+pistas:
+- es: ¿Cómo elige el mapa dónde mirar?
+  en: How does the map choose where to look?
+explicacion:
+  es: Los dos métodos van siempre juntos ([[objeto-valor]]).
+  en: Both methods always go together ([[objeto-valor|value object]]).

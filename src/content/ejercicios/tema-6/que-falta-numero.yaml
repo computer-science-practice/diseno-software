@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cantidad
+enunciado:
+  es: 'En una ficha pone "duración: 2". ¿Qué falta?'
+  en: 'A record says "length: 2". What is missing?'
+opciones:
+- texto:
+    es: La moneda
+    en: The currency
+  porque:
+    es: No es un importe.
+    en: It is not an amount of money.
+- texto:
+    es: La fecha
+    en: The date
+  porque:
+    es: No hace falta para una duración.
+    en: It is not needed for a length.
+- texto:
+    es: Un rango
+    en: A range
+  porque:
+    es: Es un solo valor.
+    en: It is a single value.
+- texto:
+    es: La unidad
+    en: The unit
+  correcta: true
+  porque:
+    es: ¿2 horas, 2 minutos, 2 rollos?
+    en: 2 hours, 2 minutes, 2 reels?
+pistas:
+- es: Un número suelto no dice nada.
+  en: A number on its own says nothing.
+explicacion:
+  es: Valor y unidad van juntos en una [[cantidad]].
+  en: Value and unit go together in a [[cantidad|quantity]].

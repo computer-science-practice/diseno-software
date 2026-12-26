@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-valor
+enunciado:
+  es: ¿Cuál de estos conceptos es un **objeto valor**?
+  en: Which of these concepts is a **value object**?
+opciones:
+- texto:
+    es: Un proyector averiado
+    en: A broken projector
+  porque:
+    es: Es un aparato concreto.
+    en: It is a particular device.
+- texto:
+    es: Un importe de 12 euros
+    en: An amount of 12 euros
+  correcta: true
+  porque:
+    es: 'Da igual cuál tengas: solo importan sus datos.'
+    en: 'It does not matter which one you have: only its data matters.'
+- texto:
+    es: Un socio del cine
+    en: A member of the cinema
+  porque:
+    es: Sigue siendo el mismo aunque cambie de teléfono.
+    en: It is still the same one after changing phone number.
+- texto:
+    es: La sala 3
+    en: Room 3
+  porque:
+    es: Es una sala concreta.
+    en: It is a particular room.
+pistas:
+- es: ¿Cuál se puede cambiar por otro igual sin que nadie lo note?
+  en: Which one can be swapped for an equal one without anybody noticing?
+explicacion:
+  es: Los demás son entidades ([[objeto-valor]]).
+  en: The others are entities ([[objeto-valor|value object]]).

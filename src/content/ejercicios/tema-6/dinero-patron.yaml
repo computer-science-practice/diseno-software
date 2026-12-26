@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dinero
+enunciado:
+  es: ¿Qué guarda un objeto del patrón **dinero**?
+  en: What does an object of the **money** pattern keep?
+opciones:
+- texto:
+    es: Todas las ventas del día
+    en: All the sales of the day
+  porque:
+    es: Eso es una lista.
+    en: That is a list.
+- texto:
+    es: Solo un número entero
+    en: Just a whole number
+  porque:
+    es: ¿De qué moneda?
+    en: Of which currency?
+- texto:
+    es: Un importe y su moneda
+    en: An amount and its currency
+  correcta: true
+  porque:
+    es: Es una cantidad con la moneda como unidad.
+    en: It is a quantity with the currency as its unit.
+- texto:
+    es: Un importe y su dueño
+    en: An amount and its owner
+  porque:
+    es: El dueño no forma parte del valor.
+    en: The owner is not part of the value.
+pistas:
+- es: Es un caso de cantidad.
+  en: It is a case of quantity.
+explicacion:
+  es: 5 euros y 5 dólares no son iguales ([[dinero]]).
+  en: 5 euros and 5 dollars are not equal ([[dinero|money]]).

@@ -1,0 +1,94 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-y-ejemplar
+- asociacion-historica
+enunciado:
+  es: ¿Qué pregunta **no** contesta este modelo?
+  en: Which question does this model **not** answer?
+figura:
+  diagrama:
+    entidades:
+      Modelo:
+        nombre: Modelo|Model
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-marca: String|-brand: String'
+        - '-brillo: int|-brightness: int'
+        operaciones: []
+      Proyector:
+        nombre: Proyector|Projector
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-serie: String|-serial: String'
+        operaciones: []
+      Destino:
+        nombre: Destino|Post
+        en:
+        - 1.0
+        - 1.0
+        atributos:
+        - '-desde: LocalDate|-from: LocalDate'
+        - '-hasta: LocalDate|-to: LocalDate'
+        operaciones: []
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 0.0
+        - 1.0
+        atributos:
+        - '-numero: int|-number: int'
+        operaciones: []
+    relaciones:
+    - de: Modelo
+      a: Proyector
+      m:
+      - '1'
+      - '*'
+    - de: Proyector
+      a: Destino
+      tipo: composicion
+      m:
+      - '1'
+      - '*'
+    - de: Sala
+      a: Destino
+      m:
+      - '1'
+      - '*'
+opciones:
+- texto:
+    es: ¿Cuántos proyectores hay de cada modelo?
+    en: How many projectors are there of each model?
+  porque:
+    es: Se cuentan.
+    en: They are counted.
+- texto:
+    es: ¿En qué sala estaba el proyector 7 en mayo?
+    en: Which room was projector 7 in during May?
+  porque:
+    es: En sus destinos.
+    en: In its posts.
+- texto:
+    es: ¿Qué marca tenía el proyector de la sala 2 el año pasado?
+    en: Which brand was the projector in room 2 last year?
+  porque:
+    es: Del destino al proyector, y de ahí al modelo.
+    en: From the post to the projector, and from there to the model.
+- texto:
+    es: ¿Cuántas horas ha funcionado cada proyector?
+    en: How many hours has each projector worked?
+  correcta: true
+  porque:
+    es: Ninguna clase lo guarda.
+    en: No class keeps it.
+pistas:
+- es: Recorre las líneas para cada pregunta.
+  en: Follow the lines for each question.
+explicacion:
+  es: Une [[tipo-y-ejemplar|tipo y ejemplar]] con una [[asociacion-historica|asociación histórica]].
+  en: It joins [[tipo-y-ejemplar|type and instance]] with a [[asociacion-historica|historical association]].

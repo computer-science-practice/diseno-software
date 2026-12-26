@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rango
+- objeto-valor
+enunciado:
+  es: ¿Dónde conviene comprobar que `hasta` no es anterior a `desde`?
+  en: Where is it best to check that `to` is not before `from`?
+opciones:
+- texto:
+    es: En cada método que recibe un `Rango`
+    en: In each method that receives a `Range`
+  porque:
+    es: Se repetiría por todo el programa.
+    en: It would be repeated all over the program.
+- texto:
+    es: En la pantalla, antes de escribir el resultado
+    en: On the screen, before printing the result
+  porque:
+    es: Llega tarde.
+    en: It comes too late.
+- texto:
+    es: En `contiene`, que devolvería siempre `false`
+    en: In `contains`, which would always return `false`
+  porque:
+    es: Tapa el error.
+    en: It hides the mistake.
+- texto:
+    es: En el constructor de `Rango`, y solo ahí
+    en: In the constructor of `Range`, and only there
+  correcta: true
+  porque:
+    es: Si es inmutable, ya no puede estropearse.
+    en: If it is immutable, it can no longer go wrong.
+pistas:
+- es: ¿Quién debe garantizar que un rango es correcto?
+  en: Who must guarantee that a range is right?
+explicacion:
+  es: Un [[objeto-valor|objeto valor]] no se puede crear mal.
+  en: A [[objeto-valor|value object]] cannot be created wrong.

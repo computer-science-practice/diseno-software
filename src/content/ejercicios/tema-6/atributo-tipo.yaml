@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: Con las clases `ModeloProyector` (el tipo) y `Proyector` (el ejemplar), ¿qué atributo va en `Proyector`?
+  en: With the classes `ProjectorModel` (the type) and `Projector` (the instance), which attribute goes
+    in `Projector`?
+opciones:
+- texto:
+    es: La marca
+    en: The brand
+  porque:
+    es: Es igual en todos los del modelo.
+    en: It is the same in all of that model.
+- texto:
+    es: El número de serie
+    en: The serial number
+  correcta: true
+  porque:
+    es: Cada uno tiene el suyo.
+    en: Each one has its own.
+- texto:
+    es: El nombre del modelo
+    en: The name of the model
+  porque:
+    es: Es del tipo.
+    en: It belongs to the type.
+- texto:
+    es: El brillo de fábrica
+    en: The factory brightness
+  porque:
+    es: Es igual en todos.
+    en: It is the same in all of them.
+pistas:
+- es: ¿Qué cambia de un proyector a otro?
+  en: What changes from one projector to another?
+explicacion:
+  es: Lo común, en el tipo; lo propio, en el [[tipo-y-ejemplar|ejemplar]].
+  en: What is common, in the type; what is its own, in the [[tipo-y-ejemplar|instance]].

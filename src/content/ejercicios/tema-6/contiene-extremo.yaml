@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rango
+enunciado:
+  es: Una sala está ocupada de 16 a 18; el principio entra y el final no. ¿Está ocupada a las 18 en punto?
+  en: A room is taken from 16 to 18; the start is included and the end is not. Is it taken at exactly
+    18?
+opciones:
+- texto:
+    es: Solo si hay otra sesión a las 18
+    en: Only if there is another screening at 18
+  porque:
+    es: Sería por esa otra.
+    en: That would be because of the other one.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: La regla está escrita.
+    en: The rule is written down.
+- texto:
+    es: 'No'
+    en: 'No'
+  correcta: true
+  porque:
+    es: Ya se puede usar para la siguiente.
+    en: It can already be used for the next one.
+- texto:
+    es: Sí
+    en: 'Yes'
+  porque:
+    es: El final no entra.
+    en: The end is not included.
+pistas:
+- es: El final no entra.
+  en: The end is not included.
+explicacion:
+  es: Así las sesiones encajan una detrás de otra ([[rango]]).
+  en: That way screenings fit one after another ([[rango|range]]).

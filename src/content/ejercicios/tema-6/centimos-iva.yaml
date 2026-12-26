@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dinero
+enunciado:
+  es: Una entrada de 9,99 euros lleva un 10 % de IVA aparte. Se calcula y se redondea al céntimo por entrada,
+    y se venden 3. ¿Cuántos céntimos de IVA son en total?
+  en: A ticket for 9,99 euros has 10% VAT on top. It is computed and rounded to the cent for each ticket,
+    and 3 are sold. How many cents of VAT is that in total?
+respuestas:
+  es:
+  - '300'
+  en:
+  - '300'
+pistas:
+- es: 10 % de 999 céntimos, redondeado, y por 3.
+  en: 10% of 999 cents, rounded, times 3.
+explicacion:
+  es: '99,9 se redondea a 100, y 100 · 3 = 300. Redondeando al final también saldría 300 (299,7), pero
+    no siempre coincide: hay que decidir cuándo se redondea ([[dinero]]).'
+  en: '99,9 is rounded to 100, and 100 · 3 = 300. Rounding at the end would also give 300 (299,7), but
+    they do not always match: we must decide when to round ([[dinero|money]]).'

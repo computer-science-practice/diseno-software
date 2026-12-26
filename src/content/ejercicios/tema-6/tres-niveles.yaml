@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: '"Película", "sesión" y "entrada": ¿qué parejas siguen el patrón tipo y ejemplar?'
+  en: '"Film", "screening" and "ticket": which pairs follow the type and instance pattern?'
+opciones:
+- texto:
+    es: 'Sesión y entrada: la entrada es una sesión concreta de la película'
+    en: 'Screening and ticket: the ticket is a particular screening of the film'
+  porque:
+    es: Da derecho a una butaca, no es una sesión.
+    en: It gives the right to a seat, it is not a screening.
+- texto:
+    es: 'Película y entrada: la entrada es una película concreta que se vende'
+    en: 'Film and ticket: the ticket is a particular film that is sold'
+  porque:
+    es: Una entrada no es una película.
+    en: A ticket is not a film.
+- texto:
+    es: 'Película y sesión: la sesión es una proyección concreta de la película'
+    en: 'Film and screening: the screening is a particular showing of the film'
+  correcta: true
+  porque:
+    es: El título es común; la hora, propia.
+    en: The title is common; the time, its own.
+- texto:
+    es: 'Ninguna: las tres son entidades y no pueden seguir el patrón'
+    en: 'None: all three are entities and cannot follow the pattern'
+  porque:
+    es: Las entidades también pueden.
+    en: Entities can too.
+pistas:
+- es: '"Un ejemplar de…"'
+  en: '"An instance of…"'
+explicacion:
+  es: '"Voy a ver Dune" y "voy a la de las ocho" ([[tipo-y-ejemplar]]).'
+  en: '"I am going to see Dune" and "I am going to the eight o''clock one" ([[tipo-y-ejemplar|type and
+    instance]]).'

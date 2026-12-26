@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: Hay 200 modelos de proyector, y cada mes salen nuevos. ¿Por qué no se hace una subclase de `Proyector`
+    por modelo?
+  en: There are 200 projector models, and new ones come out every month. Why not make a subclass of `Projector`
+    for each model?
+opciones:
+- texto:
+    es: Porque la herencia no se puede dibujar con tantas clases
+    en: Because inheritance cannot be drawn with so many classes
+  porque:
+    es: No es la razón.
+    en: That is not the reason.
+- texto:
+    es: Porque Java no deja tener más de cien subclases
+    en: Because Java does not allow more than one hundred subclasses
+  porque:
+    es: No hay ese límite.
+    en: There is no such limit.
+- texto:
+    es: Porque solo cambian los datos, y cada modelo nuevo pediría código
+    en: Because only the data changes, and each new model would call for code
+  correcta: true
+  porque:
+    es: Un modelo es un objeto de `ModeloProyector`.
+    en: A model is an object of `ProjectorModel`.
+- texto:
+    es: Porque una subclase no puede tener una marca distinta
+    en: Because a subclass cannot have a different brand
+  porque:
+    es: Podría.
+    en: It could.
+pistas:
+- es: ¿Un modelo hace algo distinto o solo tiene otros números?
+  en: Does a model do something different or does it only have other numbers?
+explicacion:
+  es: Lo que cambia a menudo va mejor en datos que en clases ([[tipo-y-ejemplar]]).
+  en: What changes often is better kept in data than in classes ([[tipo-y-ejemplar|type and instance]]).

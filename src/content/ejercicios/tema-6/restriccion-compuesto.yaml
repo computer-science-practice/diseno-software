@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: ¿Qué regla hay que escribir aparte en un modelo de lotes que contienen productos?
+  en: Which rule has to be written separately in a model of bundles that contain products?
+opciones:
+- texto:
+    es: Un lote solo puede contener productos sueltos
+    en: A bundle can only contain single products
+  porque:
+    es: Quitaría los niveles.
+    en: It would remove the levels.
+- texto:
+    es: Un lote tiene que tener un nombre distinto de sus productos
+    en: A bundle must have a different name from its products
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Un producto suelto solo puede estar en un lote
+    en: A single product can only be in one bundle
+  porque:
+    es: Puede estar en muchos.
+    en: It may be in many.
+- texto:
+    es: Un lote no puede estar dentro de sí mismo, ni a través de otros
+    en: A bundle cannot be inside itself, not even through others
+  correcta: true
+  porque:
+    es: El diagrama no lo impide.
+    en: The diagram does not prevent it.
+pistas:
+- es: ¿Qué pasaría al calcular el precio?
+  en: What would happen when computing the price?
+explicacion:
+  es: Con un ciclo, el precio no se podría calcular nunca ([[objeto-compuesto-en-el-dominio]]).
+  en: With a cycle, the price could never be computed ([[objeto-compuesto-en-el-dominio|composite object]]).

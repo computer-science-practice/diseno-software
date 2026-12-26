@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-valor
+enunciado:
+  es: Un socio cambia de domicilio. `Domicilio` es un objeto valor. ¿Qué se hace?
+  en: A member changes address. `Address` is a value object. What is done?
+opciones:
+- texto:
+    es: Dar al socio un `Domicilio` nuevo
+    en: Giving the member a new `Address`
+  correcta: true
+  porque:
+    es: El socio es el mismo; el valor, otro.
+    en: The member is the same; the value, another.
+- texto:
+    es: Cambiar la calle dentro del `Domicilio` que ya tiene
+    en: Changing the street inside the `Address` it already has
+  porque:
+    es: Es inmutable, y otro socio podría compartirlo.
+    en: It is immutable, and another member might share it.
+- texto:
+    es: Hacer que `Socio` herede de `Domicilio`
+    en: Making `Member` inherit from `Address`
+  porque:
+    es: Un socio no es un domicilio.
+    en: A member is not an address.
+- texto:
+    es: Crear un `Socio` nuevo con el domicilio nuevo
+    en: Creating a new `Member` with the new address
+  porque:
+    es: Sigue siendo la misma persona.
+    en: It is still the same person.
+pistas:
+- es: '¿Qué cambia: el socio o lo que tiene?'
+  en: 'What changes: the member or what it has?'
+explicacion:
+  es: La entidad cambia; el [[objeto-valor|valor]] se sustituye.
+  en: The entity changes; the [[objeto-valor|value]] is replaced.

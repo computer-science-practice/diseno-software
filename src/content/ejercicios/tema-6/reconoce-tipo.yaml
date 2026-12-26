@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: '"Tenemos ese libro" y "este libro está manchado". ¿Qué hay que modelar?'
+  en: '"We have that book" and "this book is stained". What has to be modelled?'
+opciones:
+- texto:
+    es: Una clase para los libros limpios y otra para los manchados
+    en: One class for clean books and another for stained ones
+  porque:
+    es: Es el estado de una copia.
+    en: That is the state of a copy.
+- texto:
+    es: Una clase, con un atributo `manchado`
+    en: One class, with an attribute `stained`
+  porque:
+    es: Una mancha afectaría a todas las copias.
+    en: One stain would affect all the copies.
+- texto:
+    es: 'Dos clases: el libro publicado y cada copia'
+    en: 'Two classes: the published book and each copy'
+  correcta: true
+  porque:
+    es: El título es de uno; la mancha, de la otra.
+    en: The title belongs to one; the stain, to the other.
+- texto:
+    es: Una clase por cada título que haya
+    en: One class for each title there is
+  porque:
+    es: Son datos, no clases.
+    en: They are data, not classes.
+pistas:
+- es: La misma palabra dice dos cosas.
+  en: The same word says two things.
+explicacion:
+  es: Es el patrón [[tipo-y-ejemplar|tipo y ejemplar]].
+  en: It is the [[tipo-y-ejemplar|type and instance]] pattern.

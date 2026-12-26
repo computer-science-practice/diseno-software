@@ -18,3 +18,7 @@ slash (" / ") separates the lines.
 3. [SOLID principles](tema-3/) · [exam](tema-3/examen/)
 4. [Other principles and signs of bad design](tema-4/) · [exam](tema-4/examen/)
 5. [What a pattern is and how to choose one](tema-5/) · [exam](tema-5/examen/)
+
+## Analysis and responsibilities
+
+6. [Analysis patterns](tema-6/) · [exam](tema-6/examen/)

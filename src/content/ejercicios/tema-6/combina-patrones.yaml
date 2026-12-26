@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rango
+- dinero
+- asociacion-historica
+enunciado:
+  es: '"El cambio del dólar es de 0,92 euros desde el lunes hasta el jueves." ¿Qué patrones hay en esta
+    frase?'
+  en: '"The dollar has been worth 0,92 euros from Monday to Thursday." Which patterns are there in this
+    sentence?'
+opciones:
+- texto:
+    es: Objeto compuesto, rango y tipo y ejemplar
+    en: Composite object, range and type and instance
+  porque:
+    es: No hay partes ni ejemplares.
+    en: There are no parts or instances.
+- texto:
+    es: Copia del momento, dinero y objeto compuesto
+    en: Copy of the moment, money and composite object
+  porque:
+    es: No se habla de una venta.
+    en: It is not about a sale.
+- texto:
+    es: Solo dinero, porque se habla de monedas
+    en: Only money, because it is about currencies
+  porque:
+    es: Falta el tiempo.
+    en: Time is missing.
+- texto:
+    es: Conversión, rango y asociación histórica
+    en: Conversion, range and historical association
+  correcta: true
+  porque:
+    es: Un cambio entre monedas, válido entre dos fechas.
+    en: An exchange rate, valid between two dates.
+pistas:
+- es: ¿Qué se convierte? ¿Cuándo vale?
+  en: What is converted? When does it hold?
+explicacion:
+  es: Los patrones de análisis se combinan ([[conversion-de-unidades]], [[asociacion-historica]]).
+  en: Analysis patterns are combined ([[conversion-de-unidades|conversion]], [[asociacion-historica|historical
+    association]]).

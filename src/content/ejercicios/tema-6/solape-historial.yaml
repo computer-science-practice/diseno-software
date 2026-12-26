@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solape-de-rangos
+- asociacion-historica
+enunciado:
+  es: En un historial de precios, ¿qué pareja de rangos es un **error** (final fuera)?
+  en: In a price history, which pair of ranges is an **error** (end left out)?
+opciones:
+- texto:
+    es: Del 1 al 5 de enero, y del 6 al 9 de enero
+    en: From 1 to 5 January, and from 6 to 9 January
+  porque:
+    es: No coinciden.
+    en: They do not coincide.
+- texto:
+    es: Del 1 de enero al 1 de marzo, y del 10 de marzo en adelante
+    en: From 1 January to 1 March, and from 10 March onwards
+  porque:
+    es: Hay un hueco, pero no un solape.
+    en: There is a gap, but no overlap.
+- texto:
+    es: Del 1 de enero al 1 de marzo, y del 1 de marzo en adelante
+    en: From 1 January to 1 March, and from 1 March onwards
+  porque:
+    es: Se tocan sin solaparse.
+    en: They touch without overlapping.
+- texto:
+    es: Del 1 de enero al 1 de marzo, y del 15 de febrero en adelante
+    en: From 1 January to 1 March, and from 15 February onwards
+  correcta: true
+  porque:
+    es: El 20 de febrero tendría dos precios.
+    en: 20 February would have two prices.
+pistas:
+- es: Busca un día con dos precios.
+  en: Look for a day with two prices.
+explicacion:
+  es: Los rangos de un mismo dato no se pueden solapar ([[asociacion-historica]]).
+  en: The ranges for one piece of data cannot overlap ([[asociacion-historica|historical association]]).

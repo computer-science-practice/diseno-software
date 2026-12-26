@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "interface Espacio {\n    int aforo();\n}\n\nclass Sala implements Espacio {\n    private int\
+      \ butacas;\n\n    Sala(int butacas) {\n        this.butacas = butacas;\n    }\n\n    public int\
+      \ aforo() {\n        return butacas;\n    }\n}\n\nclass Zona implements Espacio {\n    private List<Espacio>\
+      \ partes;\n\n    Zona(List<Espacio> partes) {\n        this.partes = partes;\n    }\n\n    public\
+      \ int aforo() {\n        int total = 0;\n        for (Espacio parte : partes) {\n            total\
+      \ += parte.aforo();\n        }\n        return total;\n    }\n}\n\nZona norte = new Zona(List.of(new\
+      \ Sala(50), new Sala(30)));\nZona cine = new Zona(List.of(norte, new Sala(100), new Zona(List.of())));\n\
+      System.out.println(cine.aforo());\n"
+    en: "interface Space {\n    int capacity();\n}\n\nclass Room implements Space {\n    private int seats;\n\
+      \n    Room(int seats) {\n        this.seats = seats;\n    }\n\n    public int capacity() {\n   \
+      \     return seats;\n    }\n}\n\nclass Zone implements Space {\n    private List<Space> parts;\n\
+      \n    Zone(List<Space> parts) {\n        this.parts = parts;\n    }\n\n    public int capacity()\
+      \ {\n        int total = 0;\n        for (Space part : parts) {\n            total += part.capacity();\n\
+      \        }\n        return total;\n    }\n}\n\nZone north = new Zone(List.of(new Room(50), new Room(30)));\n\
+      Zone cinema = new Zone(List.of(north, new Room(100), new Zone(List.of())));\nSystem.out.println(cinema.capacity());"
+respuestas:
+  es:
+  - '180'
+  en:
+  - '180'
+pistas:
+- es: La zona vacía suma cero.
+  en: The empty area adds zero.
+explicacion:
+  es: 'Norte: 80. En total, 80 + 100 + 0 = 180 ([[objeto-compuesto-en-el-dominio]]).'
+  en: 'North: 80. In total, 80 + 100 + 0 = 180 ([[objeto-compuesto-en-el-dominio|composite object]]).'

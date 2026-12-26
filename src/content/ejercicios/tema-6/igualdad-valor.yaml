@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-valor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Dinero {\n    private final int centimos;\n\n    Dinero(int centimos) {\n        this.centimos\
+      \ = centimos;\n    }\n\n    public boolean equals(Object otro) {\n        return otro instanceof\
+      \ Dinero && ((Dinero) otro).centimos == centimos;\n    }\n\n    public int hashCode() {\n      \
+      \  return centimos;\n    }\n}\n\nDinero a = new Dinero(500);\nDinero b = new Dinero(500);\nSystem.out.println(a\
+      \ == b);\nSystem.out.println(a.equals(b));\n"
+    en: "class Money {\n    private final int cents;\n\n    Money(int cents) {\n        this.cents = cents;\n\
+      \    }\n\n    public boolean equals(Object other) {\n        return other instanceof Money && ((Money)\
+      \ other).cents == cents;\n    }\n\n    public int hashCode() {\n        return cents;\n    }\n}\n\
+      \nMoney a = new Money(500);\nMoney b = new Money(500);\nSystem.out.println(a == b);\nSystem.out.println(a.equals(b));"
+opciones:
+- texto:
+    es: '`true / false`'
+    en: '`true / false`'
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: '`true / true`'
+    en: '`true / true`'
+  porque:
+    es: '`==` mira si es el mismo objeto.'
+    en: '`==` checks whether it is the same object.'
+- texto:
+    es: '`false / true`'
+    en: '`false / true`'
+  correcta: true
+  porque:
+    es: Son dos objetos con el mismo valor.
+    en: They are two objects with the same value.
+- texto:
+    es: '`false / false`'
+    en: '`false / false`'
+  porque:
+    es: '`equals` compara los céntimos.'
+    en: '`equals` compares the cents.'
+pistas:
+- es: '`==` y `equals` preguntan cosas distintas.'
+  en: '`==` and `equals` ask different things.'
+explicacion:
+  es: Un [[objeto-valor]] se compara con `equals`.
+  en: A [[objeto-valor|value object]] is compared with `equals`.

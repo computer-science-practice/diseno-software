@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: ¿En qué caso hace falta el patrón **objeto compuesto**?
+  en: In which case is the **composite object** pattern needed?
+opciones:
+- texto:
+    es: Una carpeta tiene otras carpetas
+    en: A folder has other folders
+  correcta: true
+  porque:
+    es: Una parte puede ser también un todo.
+    en: A part can also be a whole.
+- texto:
+    es: Un socio tiene dos teléfonos
+    en: A member has two phone numbers
+  porque:
+    es: No hay niveles.
+    en: There are no levels.
+- texto:
+    es: Una entrada es de una sesión
+    en: A ticket is for one screening
+  porque:
+    es: Es una asociación normal.
+    en: It is an ordinary association.
+- texto:
+    es: Una sala tiene 80 butacas
+    en: A room has 80 seats
+  porque:
+    es: Una butaca no tiene butacas.
+    en: A seat has no seats.
+pistas:
+- es: ¿Dónde puede haber niveles dentro de niveles?
+  en: Where can there be levels within levels?
+explicacion:
+  es: El todo contiene elementos del concepto general ([[objeto-compuesto-en-el-dominio]]).
+  en: The whole contains elements of the general concept ([[objeto-compuesto-en-el-dominio|composite object]]).

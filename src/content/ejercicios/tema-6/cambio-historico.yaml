@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion-historica
+enunciado:
+  es: ¿Verdadero o falso? En una asociación histórica, cambiar un precio es borrar el anterior y escribir
+    el nuevo.
+  en: True or false? In a historical association, changing a price means deleting the previous one and
+    writing the new one.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cómo se sabría el precio de ayer?
+  en: How would yesterday's price be known?
+explicacion:
+  es: Se cierra el rango del anterior y se añade otro ([[asociacion-historica]]).
+  en: The range of the previous one is closed and another one is added ([[asociacion-historica|historical
+    association]]).

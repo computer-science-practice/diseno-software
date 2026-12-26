@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-valor
+enunciado:
+  es: Dos socios se llaman Ana Gil y nacieron el mismo día. ¿Son el mismo socio?
+  en: Two members are called Ana Gil and were born on the same day. Are they the same member?
+opciones:
+- texto:
+    es: 'No: un socio tiene identidad propia'
+    en: 'No: a member has its own identity'
+  correcta: true
+  porque:
+    es: Cada uno tiene su número de socio.
+    en: Each one has a membership number.
+- texto:
+    es: Sí, mientras no cambien de nombre
+    en: Yes, as long as they do not change their name
+  porque:
+    es: El nombre no los identifica.
+    en: The name does not identify them.
+- texto:
+    es: 'Sí: tienen los mismos datos'
+    en: 'Yes: they have the same data'
+  porque:
+    es: Eso vale para los objetos valor.
+    en: That is true of value objects.
+- texto:
+    es: No, porque un socio no tiene datos
+    en: No, because a member has no data
+  porque:
+    es: Sí los tiene.
+    en: It does.
+pistas:
+- es: ¿Son una persona o dos?
+  en: Are they one person or two?
+explicacion:
+  es: Es una entidad, no un [[objeto-valor|valor]].
+  en: It is an entity, not a [[objeto-valor|value]].

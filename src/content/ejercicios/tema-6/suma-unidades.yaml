@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cantidad
+enunciado:
+  es: ¿Qué debe hacer una cantidad de 90 minutos cuando se le suman 2 horas?
+  en: What must a quantity of 90 minutes do when 2 hours are added to it?
+opciones:
+- texto:
+    es: Dar 92 y conservar las horas
+    en: Give 92 and keep the hours
+  porque:
+    es: Ha sumado cosas distintas.
+    en: It has added different things.
+- texto:
+    es: Dar 92 y conservar los minutos
+    en: Give 92 and keep the minutes
+  porque:
+    es: Ha sumado cosas distintas.
+    en: It has added different things.
+- texto:
+    es: Dejar la suma en cero y seguir
+    en: Leave the sum at zero and go on
+  porque:
+    es: Es un error en silencio.
+    en: That is a silent mistake.
+- texto:
+    es: Convertir antes de sumar, o avisar
+    en: Convert before adding, or give a warning
+  correcta: true
+  porque:
+    es: Son 210 minutos.
+    en: It is 210 minutes.
+pistas:
+- es: ¿Se pueden sumar los números tal cual?
+  en: Can the numbers be added as they are?
+explicacion:
+  es: El objeto conoce su unidad y protege la suma ([[cantidad]]).
+  en: The object knows its unit and protects the sum ([[cantidad|quantity]]).

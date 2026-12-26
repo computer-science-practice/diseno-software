@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- dinero
+enunciado:
+  es: Se reparten 100 céntimos entre 3 personas sin perder ninguno. ¿Cuántos se lleva quien más recibe?
+  en: 100 cents are split among 3 people without losing any. How many does whoever gets the most receive?
+respuestas:
+  es:
+  - '34'
+  en:
+  - '34'
+pistas:
+- es: 33 para cada uno y sobra algo.
+  en: 33 for each and something is left over.
+explicacion:
+  es: '33 · 3 = 99: el céntimo que sobra se da a uno ([[dinero]]).'
+  en: '33 · 3 = 99: the cent left over is given to one of them ([[dinero|money]]).'

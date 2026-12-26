@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-y-ejemplar
+enunciado:
+  es: '"El menú mediano lleva 400 gramos de palomitas. Ayer se tiró un menú mediano al suelo." ¿Qué patrón
+    separa los dos usos de la palabra?'
+  en: '"The medium menu has 400 grams of popcorn. Yesterday a medium menu was dropped on the floor." Which
+    pattern separates the two uses of the word?'
+opciones:
+- texto:
+    es: Objeto compuesto
+    en: Composite object
+  porque:
+    es: No habla de menús dentro de menús.
+    en: It is not about menus within menus.
+- texto:
+    es: Rango
+    en: Range
+  porque:
+    es: No hay extremos.
+    en: There are no ends.
+- texto:
+    es: Dinero
+    en: Money
+  porque:
+    es: No hay importes.
+    en: There are no amounts of money.
+- texto:
+    es: Tipo y ejemplar
+    en: Type and instance
+  correcta: true
+  porque:
+    es: El de la carta y el que se sirvió.
+    en: The one on the list and the one served.
+pistas:
+- es: ¿Se puede tirar al suelo una línea de la carta?
+  en: Can a line on the list be dropped on the floor?
+explicacion:
+  es: Los gramos son del tipo; la caída, del [[tipo-y-ejemplar|ejemplar]].
+  en: The grams belong to the type; the fall, to the [[tipo-y-ejemplar|instance]].

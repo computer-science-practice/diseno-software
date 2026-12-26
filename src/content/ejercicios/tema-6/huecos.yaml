@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-historica
+enunciado:
+  es: En ese historial solo se guarda el "desde". ¿Qué situación **no** se puede representar?
+  en: A history keeps only the "from" of each value, and each one ends when the next one starts. Which
+    situation **cannot** be represented?
+opciones:
+- texto:
+    es: Tres responsables, uno detrás de otro
+    en: Three people in charge, one after another
+  porque:
+    es: Son tres entradas.
+    en: They are three entries.
+- texto:
+    es: El mismo responsable en dos épocas
+    en: The same person in charge at two times
+  porque:
+    es: Aparece dos veces.
+    en: They appear twice.
+- texto:
+    es: Un mes sin nadie entre dos responsables
+    en: A month with nobody between two people in charge
+  correcta: true
+  porque:
+    es: Haría falta también el "hasta".
+    en: The "to" would be needed as well.
+- texto:
+    es: Un responsable que sigue en su puesto
+    en: A person in charge who is still there
+  porque:
+    es: Es el último, sin fin.
+    en: That is the last one, with no end.
+pistas:
+- es: ¿Cuándo no coincide el final de uno con el principio del siguiente?
+  en: When does the end of one not match the start of the next?
+explicacion:
+  es: Con los dos extremos se admiten huecos, y hay que vigilar los solapes ([[asociacion-historica]],
+    [[rango]]).
+  en: With both ends gaps are allowed, and overlaps have to be watched ([[asociacion-historica|historical
+    association]], [[rango|range]]).

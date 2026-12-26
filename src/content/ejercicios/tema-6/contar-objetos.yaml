@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tipo-y-ejemplar
+- asociacion-historica
+enunciado:
+  es: Hay 5 modelos y 12 proyectores. Cada proyector ha estado en 3 salas distintas, una vez en cada una.
+    ¿Cuántos objetos `Destino` (proyector, sala, fechas) hay?
+  en: There are 5 models and 12 projectors. Each projector has been in 3 different rooms, once in each.
+    How many `Post` objects (projector, room, dates) are there?
+respuestas:
+  es:
+  - '36'
+  en:
+  - '36'
+pistas:
+- es: Un destino por cada estancia de cada proyector.
+  en: One post for each stay of each projector.
+explicacion:
+  es: 12 · 3 = 36. El modelo no interviene ([[asociacion-historica]]).
+  en: 12 · 3 = 36. The model plays no part ([[asociacion-historica|historical association]]).

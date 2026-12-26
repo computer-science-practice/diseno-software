@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- rango
+enunciado:
+  es: Con el principio dentro y el final fuera, ¿cuántos días hay en el rango del 10 al 17 de mayo?
+  en: With the start included and the end left out, how many days are there in the range from 10 to 17
+    May?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Es una resta.
+  en: It is a subtraction.
+explicacion:
+  es: Son los días 10, 11, 12, 13, 14, 15 y 16. Si el final entrara, habría que sumar uno ([[rango]]).
+  en: They are the 10th, 11th, 12th, 13th, 14th, 15th and 16th. If the end were included, one would have
+    to be added ([[rango|range]]).

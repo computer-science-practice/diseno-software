@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion-historica
+enunciado:
+  es: ¿Qué pregunta obliga a guardar una **asociación histórica**?
+  en: Which question makes it necessary to keep a **historical association**?
+opciones:
+- texto:
+    es: '"¿Cómo se llama la película de esta noche?"'
+    en: '"What is tonight''s film called?"'
+  porque:
+    es: No se pregunta por el pasado.
+    en: It does not ask about the past.
+- texto:
+    es: '"¿Cuántas salas tiene el cine hoy?"'
+    en: '"How many rooms does the cinema have today?"'
+  porque:
+    es: Es de ahora.
+    en: It is about now.
+- texto:
+    es: '"¿Quién era responsable de la sala 2 en mayo?"'
+    en: '"Who was in charge of room 2 in May?"'
+  correcta: true
+  porque:
+    es: Se pregunta por otra fecha.
+    en: It asks about another date.
+- texto:
+    es: '"¿Quién es ahora responsable de la sala 2?"'
+    en: '"Who is in charge of room 2 now?"'
+  porque:
+    es: Basta con el valor actual.
+    en: The current value is enough.
+pistas:
+- es: ¿Cuál no se contesta con el dato de ahora?
+  en: Which one cannot be answered with the current data?
+explicacion:
+  es: Cada valor lleva sus fechas ([[asociacion-historica]]).
+  en: Each value has its dates ([[asociacion-historica|historical association]]).

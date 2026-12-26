@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- solape-de-rangos
+enunciado:
+  es: 'Un compañero escribe el solape así: `otro.desde >= desde && otro.desde < hasta`. ¿Qué caso se le
+    escapa?'
+  en: 'A colleague writes the overlap like this: `other.from >= from && other.from < to`. Which case is
+    missed?'
+opciones:
+- texto:
+    es: El otro empieza antes y acaba dentro
+    en: The other one starts before and ends inside
+  correcta: true
+  porque:
+    es: De 15 a 17 con 16 a 18, por ejemplo.
+    en: From 15 to 17 with 16 to 18, for example.
+- texto:
+    es: El otro empieza dentro y acaba después
+    en: The other one starts inside and ends later
+  porque:
+    es: Ese sí lo ve.
+    en: That one is seen.
+- texto:
+    es: El otro está entero dentro de este
+    en: The other one is entirely inside this one
+  porque:
+    es: Ese sí lo ve.
+    en: That one is seen.
+- texto:
+    es: El otro empieza justo a la misma hora
+    en: The other one starts exactly at the same time
+  porque:
+    es: Con `>=` lo ve.
+    en: With `>=` it is seen.
+pistas:
+- es: Prueba con uno que empiece antes.
+  en: Try one that starts before.
+explicacion:
+  es: La condición correcta es simétrica ([[solape-de-rangos]]).
+  en: The right condition is symmetrical ([[solape-de-rangos|overlapping ranges]]).

@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-historica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Vigencia {\n    private final String nombre;\n    private final int desde;\n\n    Vigencia(String\
+      \ nombre, int desde) {\n        this.nombre = nombre;\n        this.desde = desde;\n    }\n\n  \
+      \  String getNombre() {\n        return nombre;\n    }\n\n    int getDesde() {\n        return desde;\n\
+      \    }\n}\n\nclass Encargo {\n    private List<Vigencia> historial = new ArrayList<>();\n\n    void\
+      \ cambiar(String nombre, int anio) {\n        historial.add(new Vigencia(nombre, anio));\n    }\n\
+      \n    String en(int anio) {\n        String quien = \"nadie\";\n        for (Vigencia vigencia :\
+      \ historial) {\n            if (vigencia.getDesde() <= anio) {\n                quien = vigencia.getNombre();\n\
+      \            }\n        }\n        return quien;\n    }\n}\n\nEncargo sala = new Encargo();\nsala.cambiar(\"\
+      Ana\", 2020);\nsala.cambiar(\"Luis\", 2024);\nSystem.out.println(sala.en(2023));\nSystem.out.println(sala.en(2019));\n"
+    en: "class Validity {\n    private final String name;\n    private final int from;\n\n    Validity(String\
+      \ name, int from) {\n        this.name = name;\n        this.from = from;\n    }\n\n    String getName()\
+      \ {\n        return name;\n    }\n\n    int getFrom() {\n        return from;\n    }\n}\n\nclass\
+      \ Job {\n    private List<Validity> history = new ArrayList<>();\n\n    void change(String name,\
+      \ int year) {\n        history.add(new Validity(name, year));\n    }\n\n    String at(int year)\
+      \ {\n        String who = \"nobody\";\n        for (Validity validity : history) {\n           \
+      \ if (validity.getFrom() <= year) {\n                who = validity.getName();\n            }\n\
+      \        }\n        return who;\n    }\n}\n\nJob room = new Job();\nroom.change(\"Ana\", 2020);\n\
+      room.change(\"Luis\", 2024);\nSystem.out.println(room.at(2023));\nSystem.out.println(room.at(2019));"
+opciones:
+- texto:
+    es: '`Luis / nadie`'
+    en: '`Luis / nobody`'
+  porque:
+    es: Luis empieza en 2024.
+    en: Luis starts in 2024.
+- texto:
+    es: '`Ana / Ana`'
+    en: '`Ana / Ana`'
+  porque:
+    es: En 2019 no había nadie.
+    en: In 2019 there was nobody.
+- texto:
+    es: '`Ana / nadie`'
+    en: '`Ana / nobody`'
+  correcta: true
+  porque:
+    es: En 2023 aún no había llegado Luis.
+    en: In 2023 Luis had not arrived yet.
+- texto:
+    es: '`Luis / Ana`'
+    en: '`Luis / Ana`'
+  porque:
+    es: No es el orden de la lista.
+    en: It is not the order of the list.
+pistas:
+- es: Se queda con el último que ya había empezado.
+  en: It keeps the last one that had already started.
+explicacion:
+  es: 'Aquí basta con el "desde": cada uno acaba cuando empieza el siguiente ([[asociacion-historica]]).'
+  en: 'Here the "from" is enough: each one ends when the next one starts ([[asociacion-historica|historical
+    association]]).'

@@ -18,3 +18,7 @@ esencial: faltan los `import`, y las instrucciones sueltas del final son las de 
 3. [Principios SOLID](tema-3/) · [examen](tema-3/examen/)
 4. [Otros principios y señales de mal diseño](tema-4/) · [examen](tema-4/examen/)
 5. [Qué es un patrón y cómo se elige](tema-5/) · [examen](tema-5/examen/)
+
+## Análisis y responsabilidades
+
+6. [Patrones de análisis](tema-6/) · [examen](tema-6/examen/)

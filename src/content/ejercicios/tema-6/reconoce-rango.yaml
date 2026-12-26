@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rango
+enunciado:
+  es: ¿Qué texto pide el patrón **rango**?
+  en: Which text calls for the **range** pattern?
+opciones:
+- texto:
+    es: '"La tarifa vale de 12 a 25 años"'
+    en: '"The rate is for ages 12 to 25"'
+  correcta: true
+  porque:
+    es: Hay un desde y un hasta.
+    en: There is a from and a to.
+- texto:
+    es: '"La película dura 95 minutos"'
+    en: '"The film lasts 95 minutes"'
+  porque:
+    es: Es una cantidad.
+    en: It is a quantity.
+- texto:
+    es: '"La entrada cuesta 9 euros"'
+    en: '"The ticket costs 9 euros"'
+  porque:
+    es: Es dinero.
+    en: It is money.
+- texto:
+    es: '"La sala tiene 80 butacas rojas"'
+    en: '"The room has 80 red seats"'
+  porque:
+    es: Es un número de cosas.
+    en: It is a number of things.
+pistas:
+- es: Busca dos extremos.
+  en: Look for two ends.
+explicacion:
+  es: Los dos extremos van juntos en un objeto ([[rango]]).
+  en: Both ends go together in one object ([[rango|range]]).

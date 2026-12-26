@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-historica
+enunciado:
+  es: '"Un empleado cambia de cine varias veces, y hay que poder saber en cuál trabajaba en cualquier
+    fecha." ¿Qué patrón encaja?'
+  en: '"An employee moves between cinemas several times, and we need to know which one they worked at
+    on any date." Which pattern fits?'
+opciones:
+- texto:
+    es: Copia del momento
+    en: Copy of the moment
+  porque:
+    es: Se pregunta por cualquier fecha, no por un hecho.
+    en: It asks about any date, not about one event.
+- texto:
+    es: Tipo y ejemplar
+    en: Type and instance
+  porque:
+    es: No hay un modelo de empleado.
+    en: There is no employee model.
+- texto:
+    es: Objeto compuesto
+    en: Composite object
+  porque:
+    es: No hay partes dentro de partes.
+    en: There are no parts within parts.
+- texto:
+    es: Asociación histórica
+    en: Historical association
+  correcta: true
+  porque:
+    es: Cada destino, con sus fechas.
+    en: Each post, with its dates.
+pistas:
+- es: '"En cualquier fecha."'
+  en: '"On any date."'
+explicacion:
+  es: Una clase `Destino` con el cine y un rango de fechas ([[asociacion-historica]]).
+  en: A class `Post` with the cinema and a range of dates ([[asociacion-historica|historical association]]).

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-historica
+enunciado:
+  es: En este cambio de precio falta un mensaje. ¿Cuál y dónde?
+  en: One message is missing in this price change. Which one and where?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      o:
+        nombre: Oficina|Office
+        actor: true
+      t: :Tarifa|:Rate
+      n: :PrecioNuevo|:NewPrice
+    mensajes:
+    - de: o
+      a: t
+      texto: cambiar(9, hoy)|change(9, today)
+    - de: t
+      a: n
+      texto: crear(9, hoy)|create(9, today)
+      tipo: crear
+opciones:
+- texto:
+    es: '`cerrar(hoy)`, de la tarifa al precio que valía hasta ahora'
+    en: '`close(today)`, from the rate to the price that held until now'
+  correcta: true
+  porque:
+    es: Si no, habría dos precios abiertos.
+    en: Otherwise there would be two open prices.
+- texto:
+    es: '`cambiar(9, hoy)`, de la tarifa a cada entrada vendida'
+    en: '`change(9, today)`, from the rate to each ticket sold'
+  porque:
+    es: Lo vendido no cambia.
+    en: What has been sold does not change.
+- texto:
+    es: '`cerrar(hoy)`, de la oficina al precio nuevo'
+    en: '`close(today)`, from the office to the new price'
+  porque:
+    es: El nuevo acaba de empezar.
+    en: The new one has just started.
+- texto:
+    es: '`borrar()`, de la tarifa a todos los precios anteriores'
+    en: '`delete()`, from the rate to all the previous prices'
+  porque:
+    es: Se perdería la historia.
+    en: The history would be lost.
+pistas:
+- es: ¿Qué pasa con el precio anterior?
+  en: What happens to the previous price?
+explicacion:
+  es: Cambiar es cerrar uno y añadir otro ([[asociacion-historica]]).
+  en: Changing is closing one and adding another ([[asociacion-historica|historical association]]).

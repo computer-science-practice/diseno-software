@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: '"Una zona del cine puede dividirse en otras zonas, y al final están las salas. Queremos el aforo
+    de cualquiera." ¿Qué patrón encaja?'
+  en: '"An area of the cinema can be divided into other areas, and in the end there are the rooms. We
+    want the capacity of any of them." Which pattern fits?'
+opciones:
+- texto:
+    es: Asociación histórica
+    en: Historical association
+  porque:
+    es: No cambia con el tiempo.
+    en: It does not change over time.
+- texto:
+    es: Cantidad
+    en: Quantity
+  porque:
+    es: El aforo es un dato, no la estructura.
+    en: The capacity is a piece of data, not the structure.
+- texto:
+    es: Tipo y ejemplar
+    en: Type and instance
+  porque:
+    es: No hay modelos.
+    en: There are no models.
+- texto:
+    es: Objeto compuesto
+    en: Composite object
+  correcta: true
+  porque:
+    es: Zonas dentro de zonas.
+    en: Areas within areas.
+pistas:
+- es: Una parte que también es un todo.
+  en: A part that is also a whole.
+explicacion:
+  es: '`Espacio` es lo común, `Sala` lo simple y `Zona` lo compuesto ([[objeto-compuesto-en-el-dominio]]).'
+  en: '`Space` is what is common, `Room` what is simple and `Zone` what is composite ([[objeto-compuesto-en-el-dominio|composite
+    object]]).'

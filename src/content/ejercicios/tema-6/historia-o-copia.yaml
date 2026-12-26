@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-del-momento
+enunciado:
+  es: '¿Qué se guarda en la línea de una factura: la tarifa histórica o una copia del precio?'
+  en: 'What is kept in an invoice line: the historical rate or a copy of the price?'
+opciones:
+- texto:
+    es: 'Una copia: una factura no puede cambiar nunca'
+    en: 'A copy: an invoice can never change'
+  correcta: true
+  porque:
+    es: Importa lo que se cobró.
+    en: What was charged is what matters.
+- texto:
+    es: 'Una referencia: así siempre está al día'
+    en: 'A reference: that way it is always up to date'
+  porque:
+    es: Es justo el problema.
+    en: That is exactly the problem.
+- texto:
+    es: 'Ninguna: el precio se calcula al imprimirla'
+    en: 'Neither: the price is computed when printing it'
+  porque:
+    es: Saldría distinto cada vez.
+    en: It would come out different each time.
+- texto:
+    es: 'La historia: por si alguien pregunta por otra fecha'
+    en: 'The history: in case somebody asks about another date'
+  porque:
+    es: La factura habla de un solo momento.
+    en: The invoice is about a single moment.
+pistas:
+- es: ¿Debe cambiar una factura ya emitida?
+  en: Must an issued invoice change?
+explicacion:
+  es: Es una [[copia-del-momento|copia del momento]] de la venta.
+  en: It is a [[copia-del-momento|copy of the moment]] of the sale.

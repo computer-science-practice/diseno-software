@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dinero
+enunciado:
+  es: ¿Por qué no se guarda el dinero en un `double`?
+  en: Why is money not kept in a `double`?
+opciones:
+- texto:
+    es: Porque un `double` no puede guardar importes mayores de mil
+    en: Because a `double` cannot hold amounts above a thousand
+  porque:
+    es: Llega a números enormes.
+    en: It reaches huge numbers.
+- texto:
+    es: Porque no representa bien los decimales y se pierden céntimos
+    en: Because it does not represent decimals well and cents are lost
+  correcta: true
+  porque:
+    es: '`0.1 + 0.2` no da 0,3 exacto.'
+    en: '`0.1 + 0.2` does not give exactly 0,3.'
+- texto:
+    es: Porque un `double` no puede tener un valor negativo
+    en: Because a `double` cannot have a negative value
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque Java no deja sumar dos `double` seguidos
+    en: Because Java does not allow adding two `double` in a row
+  porque:
+    es: Sí deja.
+    en: It does.
+pistas:
+- es: Suma 0,1 y 0,2 en Java.
+  en: Add 0,1 and 0,2 in Java.
+explicacion:
+  es: Céntimos enteros o `BigDecimal` ([[dinero]]).
+  en: Whole cents or `BigDecimal` ([[dinero|money]]).

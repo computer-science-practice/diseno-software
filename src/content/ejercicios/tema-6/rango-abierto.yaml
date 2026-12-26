@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rango
+enunciado:
+  es: '"Esta tarifa vale desde el 1 de marzo, sin fecha de fin." ¿Cómo se representa?'
+  en: '"This rate is valid from 1 March, with no end date." How is it represented?'
+opciones:
+- texto:
+    es: 'No se puede: un rango necesita dos extremos'
+    en: 'It cannot be done: a range needs two ends'
+  porque:
+    es: Puede faltar uno.
+    en: One may be missing.
+- texto:
+    es: Con un rango que acaba el 1 de marzo
+    en: With a range ending on 1 March
+  porque:
+    es: Ahí es donde empieza.
+    en: That is where it starts.
+- texto:
+    es: Con un rango abierto por el final
+    en: With a range open at the end
+  correcta: true
+  porque:
+    es: El "hasta" falta.
+    en: The "to" is missing.
+- texto:
+    es: Con una cantidad de días igual a cero
+    en: With a quantity of days equal to zero
+  porque:
+    es: No dice cuándo empieza.
+    en: It does not say when it starts.
+pistas:
+- es: ¿Qué extremo falta?
+  en: Which end is missing?
+explicacion:
+  es: Un extremo puede quedar sin poner ([[rango]]).
+  en: One end can be left out ([[rango|range]]).

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-historica
+enunciado:
+  es: El 10 de mayo se descubre que el precio de marzo estaba mal apuntado y se corrige. Un informe de
+    abril ya usaba el malo. ¿Qué **no** puede contestar un historial de un solo rango por precio?
+  en: On 10 May it is discovered that the price for March was written down wrong and it is corrected.
+    A report from April already used the wrong one. What **can't** a history with a single range for each
+    price answer?
+opciones:
+- texto:
+    es: Qué precio está vigente hoy mismo
+    en: Which price holds this very day
+  porque:
+    es: Es el último.
+    en: It is the last one.
+- texto:
+    es: Qué precio de marzo se creía en abril
+    en: Which price for March was believed in April
+  correcta: true
+  porque:
+    es: 'Haría falta otra fecha: cuándo se supo.'
+    en: 'Another date would be needed: when it was known.'
+- texto:
+    es: Qué precio valía de verdad en marzo
+    en: Which price really held in March
+  porque:
+    es: Es el corregido.
+    en: It is the corrected one.
+- texto:
+    es: Cuántos precios ha habido
+    en: How many prices there have been
+  porque:
+    es: Se cuentan.
+    en: They are counted.
+pistas:
+- es: 'Hay dos tiempos: cuándo pasó y cuándo se supo.'
+  en: 'There are two times: when it happened and when it was known.'
+explicacion:
+  es: Con dos rangos (cuándo valía y cuándo se apuntó) se guardan las dos cosas ([[asociacion-historica]]).
+  en: With two ranges (when it held and when it was written down) both are kept ([[asociacion-historica|historical
+    association]]).

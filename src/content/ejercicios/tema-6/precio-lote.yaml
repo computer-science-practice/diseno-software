@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- objeto-compuesto-en-el-dominio
+enunciado:
+  es: Unas palomitas valen 4 euros y un refresco, 3. El lote pequeño lleva uno de cada y descuenta 1 euro.
+    El lote familiar lleva dos lotes pequeños y unas chuches de 2 euros, y descuenta 2. ¿Cuántos euros
+    vale el familiar?
+  en: Popcorn costs 4 euros and a soda, 3. The small bundle has one of each and takes off 1 euro. The
+    family bundle has two small bundles and some sweets for 2 euros, and takes off 2. How many euros is
+    the family bundle?
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: Empieza por el lote pequeño.
+  en: Start with the small bundle.
+explicacion:
+  es: 'Pequeño: 4 + 3 − 1 = 6. Familiar: 6 + 6 + 2 − 2 = 12. Cada lote pregunta el precio a sus partes
+    ([[objeto-compuesto-en-el-dominio]]).'
+  en: 'Small: 4 + 3 − 1 = 6. Family: 6 + 6 + 2 − 2 = 12. Each bundle asks its parts for their price ([[objeto-compuesto-en-el-dominio|composite
+    object]]).'

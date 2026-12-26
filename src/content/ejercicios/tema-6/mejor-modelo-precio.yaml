@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-historica
+- copia-del-momento
+enunciado:
+  es: Se quiere saber el precio de una tarifa en cualquier fecha **y** lo que se cobró en cada entrada,
+    que a veces lleva un descuento a mano. ¿Qué modelo sirve?
+  en: We want to know the price of a rate on any date **and** what was charged for each ticket, which
+    sometimes has a manual discount. Which model works?
+opciones:
+- texto:
+    es: Solo el historial, porque lo cobrado se deduce de la fecha
+    en: Only the history, because what was charged follows from the date
+  porque:
+    es: El descuento a mano se perdería.
+    en: The manual discount would be lost.
+- texto:
+    es: Solo el importe en la entrada, y la tarifa con su precio de hoy
+    en: Only the amount in the ticket, and the rate with today's price
+  porque:
+    es: Falta el precio de los días sin ventas.
+    en: The price on days without sales is missing.
+- texto:
+    es: Una referencia de la entrada al precio vigente, sin importe
+    en: A reference from the ticket to the valid price, without an amount
+  porque:
+    es: No recoge el descuento.
+    en: It does not record the discount.
+- texto:
+    es: Historial de precios en la tarifa e importe pagado en la entrada
+    en: Price history in the rate and amount paid in the ticket
+  correcta: true
+  porque:
+    es: Cada pregunta tiene su dato.
+    en: Each question has its data.
+pistas:
+- es: ¿Se puede deducir lo cobrado a partir de la tarifa?
+  en: Can what was charged be worked out from the rate?
+explicacion:
+  es: Son dos preguntas distintas ([[asociacion-historica]], [[copia-del-momento]]).
+  en: They are two different questions ([[asociacion-historica|historical association]], [[copia-del-momento|copy
+    of the moment]]).
