@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: ¿Con qué marcos se dibuja este método?
+  en: With which frames is this method drawn?
+figura:
+  java:
+    es: "void avisar(List<Socio> socios) {\n    for (Socio socio : socios) {\n        if (socio.tieneCorreo())\
+      \ {\n            correo.enviar(socio);\n        } else {\n            movil.enviar(socio);\n   \
+      \     }\n    }\n}\n"
+    en: "void notify(List<Member> members) {\n    for (Member member : members) {\n        if (member.hasEmail())\
+      \ {\n            email.send(member);\n        } else {\n            mobile.send(member);\n     \
+      \   }\n    }\n}"
+opciones:
+- texto:
+    es: Un `alt` con un `loop` dentro
+    en: An `alt` with a `loop` inside
+  porque:
+    es: El bucle está fuera.
+    en: The loop is outside.
+- texto:
+    es: Un `loop` con un `alt` dentro
+    en: A `loop` with an `alt` inside
+  correcta: true
+  porque:
+    es: Por cada socio, una de las dos partes.
+    en: For each member, one of the two parts.
+- texto:
+    es: Un `loop` con dos `opt` seguidos dentro
+    en: A `loop` with two `opt` in a row inside
+  porque:
+    es: Con dos `opt` podrían pasar los dos o ninguno.
+    en: With two `opt` both or neither could happen.
+- texto:
+    es: Un `opt` con dos partes
+    en: An `opt` with two parts
+  porque:
+    es: '`opt` tiene una sola parte.'
+    en: '`opt` has a single part.'
+pistas:
+- es: Un bucle, y dentro un `if` con `else`.
+  en: A loop, and inside it an `if` with an `else`.
+explicacion:
+  es: Los marcos se anidan como las instrucciones ([[marcos-de-secuencia]]).
+  en: Frames are nested like the statements ([[marcos-de-secuencia|frames]]).

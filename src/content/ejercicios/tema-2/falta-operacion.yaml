@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: '¿Qué falta en el diagrama de clases para que esta secuencia sea posible?
+
+
+    Clases: `Taquilla` conoce a `Sesion`, que tiene `vender(edad: int)`; `Sesion` conoce a `Tarifa`, que
+    solo tiene `getNombre(): String`.'
+  en: 'What is missing in the class diagram for this sequence to be possible?
+
+
+    Classes: `BoxOffice` knows `Screening`, which has `sell(age: int)`; `Screening` knows `Rate`, which
+    only has `getName(): String`.'
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      t: :Taquilla|:BoxOffice
+      s: :Sesion|:Screening
+      r: :Tarifa|:Rate
+    mensajes:
+    - de: t
+      a: s
+      texto: vender(8)|sell(8)
+    - de: s
+      a: r
+      texto: precio(8)|price(8)
+    - de: r
+      a: s
+      texto: 5|5
+      tipo: respuesta
+opciones:
+- texto:
+    es: 'La operación `precio(edad: int): int` en `Tarifa`'
+    en: 'The operation `price(age: int): int` in `Rate`'
+  correcta: true
+  porque:
+    es: Recibe ese mensaje y contesta un número.
+    en: It receives that message and answers a number.
+- texto:
+    es: 'La operación `precio(edad: int): int` en `Sesion`'
+    en: 'The operation `price(age: int): int` in `Screening`'
+  porque:
+    es: '`Sesion` lo llama, no lo recibe.'
+    en: '`Screening` calls it, and does not receive it.'
+- texto:
+    es: Una flecha de `Taquilla` a `Tarifa`
+    en: An arrow from `BoxOffice` to `Rate`
+  porque:
+    es: Nunca le habla directamente.
+    en: It never talks to it directly.
+- texto:
+    es: Una flecha de `Tarifa` a `Sesion`
+    en: An arrow from `Rate` to `Screening`
+  porque:
+    es: Responder no obliga a conocer a quien llama.
+    en: Answering does not require knowing the caller.
+pistas:
+- es: Compara cada mensaje con las operaciones de quien lo recibe.
+  en: Compare each message with the operations of the one that receives it.
+explicacion:
+  es: Así se descubren muchas operaciones ([[coherencia-entre-diagramas]]).
+  en: That is how many operations are found ([[coherencia-entre-diagramas|consistency]]).

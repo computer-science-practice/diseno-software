@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relaciones-de-diseno
+- coherencia-entre-diagramas
+enunciado:
+  es: En una reunión alguien dibuja `Correo → Taquilla` porque "el correo sale de la taquilla". En el
+    código, `Taquilla` llama a `correo.enviar(…)`. ¿Qué hay que decirle?
+  en: At a meeting someone draws `Email → BoxOffice` because "the email comes from the box office". In
+    the code, `BoxOffice` calls `email.send(…)`. What should they be told?
+opciones:
+- texto:
+    es: Que falta un rombo, porque el correo es parte de la taquilla
+    en: That a diamond is missing, because the email is part of the box office
+  porque:
+    es: Usar no es tener como parte.
+    en: Using is not having as a part.
+- texto:
+    es: 'Que está bien: la flecha sigue el camino del mensaje'
+    en: 'That it is right: the arrow follows the path of the message'
+  porque:
+    es: En ese caso saldría de `Taquilla` igualmente.
+    en: In that case it would start at `BoxOffice` anyway.
+- texto:
+    es: Que entre esas dos clases no hay ninguna relación
+    en: That there is no relationship between those two classes
+  porque:
+    es: '`Taquilla` no compila sin `Correo`.'
+    en: '`BoxOffice` does not compile without `Email`.'
+- texto:
+    es: 'Que la flecha va al revés: depende quien llama'
+    en: 'That the arrow goes the other way: the caller depends'
+  correcta: true
+  porque:
+    es: Es `Taquilla` la que conoce a `Correo`.
+    en: It is `BoxOffice` that knows `Email`.
+pistas:
+- es: ¿Cuál de las dos no compilaría sin la otra?
+  en: Which of the two would not compile without the other?
+explicacion:
+  es: La flecha dice quién depende, no por dónde van los datos ([[relaciones-de-diseno]]).
+  en: The arrow says who depends, not where the data go ([[relaciones-de-diseno|relationships]]).

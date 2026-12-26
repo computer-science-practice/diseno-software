@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- notacion-de-una-clase
+enunciado:
+  es: ¿Desde qué clases se puede usar `porcentaje`, si cada clase está en un paquete distinto?
+  en: From which classes can `percentage` be used, if each class is in a different package?
+figura:
+  diagrama:
+    entidades:
+      Descuento:
+        nombre: Descuento|Discount
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '#porcentaje: int|#percentage: int'
+        operaciones:
+        - texto: '+aplicar(p: int): int|+apply(p: int): int'
+          abstracto: true
+        abstracta: true
+      DescuentoSocio:
+        nombre: DescuentoSocio|MemberDiscount
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+aplicar(p: int): int|+apply(p: int): int'
+      Caja:
+        nombre: Caja|Till
+        en:
+        - 1.0
+        - 0.0
+    relaciones:
+    - de: Caja
+      a: Descuento
+      flecha: a
+    jerarquias:
+    - general: Descuento
+      especificas:
+      - DescuentoSocio
+opciones:
+- texto:
+    es: '`Descuento` y `Caja`'
+    en: '`Discount` and `Till`'
+  porque:
+    es: '`Caja` no hereda.'
+    en: '`Till` does not inherit.'
+- texto:
+    es: '`Descuento` y `DescuentoSocio`'
+    en: '`Discount` and `MemberDiscount`'
+  correcta: true
+  porque:
+    es: '`#` es protegido: la clase y sus subclases.'
+    en: '`#` is protected: the class and its subclasses.'
+- texto:
+    es: Solo `Descuento`
+    en: Only `Discount`
+  porque:
+    es: Sería con `-`.
+    en: That would be with `-`.
+- texto:
+    es: '`Descuento`, `DescuentoSocio` y `Caja`'
+    en: '`Discount`, `MemberDiscount` and `Till`'
+  porque:
+    es: Sería con `+`.
+    en: That would be with `+`.
+pistas:
+- es: '`#` es `protected`.'
+  en: '`#` is `protected`.'
+explicacion:
+  es: En el mismo paquete también lo vería `Caja` ([[notacion-de-una-clase]]).
+  en: In the same package `Till` would see it as well ([[notacion-de-una-clase|notation]]).

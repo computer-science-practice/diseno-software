@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: Este diagrama dice lo mismo dos veces. ¿Qué sobra?
+  en: This diagram says the same thing twice. What is superfluous?
+figura:
+  diagrama:
+    entidades:
+      Cine:
+        nombre: Cine|Cinema
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-nombre: String|-name: String'
+        - '-salas: List<Sala>|-rooms: List<Room>'
+        operaciones:
+        - '+abrir(): void|+open(): void'
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-aforo: int|-capacity: int'
+        operaciones: []
+    relaciones:
+    - de: Cine
+      a: Sala
+      flecha: a
+      m:
+      - '1'
+      - '*'
+opciones:
+- texto:
+    es: El atributo `nombre`, porque no se usa
+    en: The attribute `name`, because it is not used
+  porque:
+    es: No está repetido.
+    en: It is not repeated.
+- texto:
+    es: La multiplicidad `1`, porque es la habitual
+    en: The multiplicity `1`, because it is the usual one
+  porque:
+    es: No repite nada de la caja.
+    en: It repeats nothing from the box.
+- texto:
+    es: El atributo `salas`, porque ya es la asociación
+    en: The attribute `rooms`, because it is already the association
+  correcta: true
+  porque:
+    es: La flecha con `*` ya dice que hay una lista.
+    en: The arrow with `*` already says there is a list.
+- texto:
+    es: La clase `Sala`, porque está en la lista
+    en: The class `Room`, because it is in the list
+  porque:
+    es: Es una de las dos clases.
+    en: It is one of the two classes.
+pistas:
+- es: Una asociación se convierte en un atributo.
+  en: An association becomes an attribute.
+explicacion:
+  es: Se elige una de las dos formas ([[del-diagrama-al-codigo]]).
+  en: One of the two forms is chosen ([[del-diagrama-al-codigo|from the diagram to Java]]).

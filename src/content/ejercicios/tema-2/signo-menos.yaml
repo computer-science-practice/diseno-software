@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- notacion-de-una-clase
+enunciado:
+  es: '¿Qué quiere decir el signo `-` en `-aforo: int`?'
+  en: 'What does the sign `-` mean in `-capacity: int`?'
+opciones:
+- texto:
+    es: Que el valor es negativo
+    en: That the value is negative
+  porque:
+    es: No habla del valor.
+    en: It says nothing about the value.
+- texto:
+    es: Que el atributo es privado
+    en: That the attribute is private
+  correcta: true
+  porque:
+    es: En Java, `private int aforo;`.
+    en: In Java, `private int capacity;`.
+- texto:
+    es: Que el atributo se ha quitado
+    en: That the attribute has been removed
+  porque:
+    es: Está en la clase.
+    en: It is in the class.
+- texto:
+    es: Que es de solo lectura
+    en: That it is read-only
+  porque:
+    es: La visibilidad no dice eso.
+    en: Visibility does not say that.
+pistas:
+- es: Es la visibilidad.
+  en: It is the visibility.
+explicacion:
+  es: '`+` pública, `-` privada, `#` protegida y `~` de paquete ([[notacion-de-una-clase]]).'
+  en: '`+` public, `-` private, `#` protected and `~` package ([[notacion-de-una-clase|notation]]).'

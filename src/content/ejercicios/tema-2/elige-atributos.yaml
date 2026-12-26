@@ -1,0 +1,63 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- del-diagrama-al-codigo
+- relaciones-de-diseno
+enunciado:
+  es: ¿Cuántos atributos tiene en Java la clase `Sesion`?
+  en: How many attributes does the class `Screening` have in Java?
+figura:
+  diagrama:
+    entidades:
+      Sesion:
+        nombre: Sesion|Screening
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-hora: String|-hour: String'
+        operaciones:
+        - '+vender(c: Cliente): Entrada|+sell(c: Customer): Ticket'
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 0.0
+        - 1.0
+      Cliente:
+        nombre: Cliente|Customer
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Sesion
+      a: Sala
+      flecha: a
+      m:
+      - '*'
+      - '1'
+    - de: Sesion
+      a: Entrada
+      tipo: composicion
+      m:
+      - '1'
+      - '*'
+    - de: Sesion
+      a: Cliente
+      tipo: dependencia
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: El de la caja y uno por cada asociación que sale.
+  en: The one in the box and one for each association going out.
+explicacion:
+  es: '`hora`, la sala y la lista de entradas. La dependencia de `Cliente` no deja atributo ([[del-diagrama-al-codigo]]).'
+  en: '`hour`, the room and the list of tickets. The dependency on `Customer` leaves no attribute ([[del-diagrama-al-codigo|from
+    the diagram to Java]]).'

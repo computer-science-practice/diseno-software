@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: Al ejecutar `new Bar().servir()`, ¿cuántas llamadas recibe el objeto `Caja`?
+  en: When running `new Bar().serve()`, how many calls does the `Till` object receive?
+figura:
+  java:
+    es: "class Caja {\n    int saldo = 0;\n\n    void cobrar(int importe) {\n        sumar(importe);\n\
+      \    }\n\n    private void sumar(int importe) {\n        saldo += importe;\n    }\n}\n\nclass Bar\
+      \ {\n    private Caja caja = new Caja();\n\n    void servir() {\n        caja.cobrar(4);\n     \
+      \   caja.cobrar(3);\n    }\n}\n"
+    en: "class Till {\n    int balance = 0;\n\n    void charge(int amount) {\n        add(amount);\n \
+      \   }\n\n    private void add(int amount) {\n        balance += amount;\n    }\n}\n\nclass Bar {\n\
+      \    private Till till = new Till();\n\n    void serve() {\n        till.charge(4);\n        till.charge(3);\n\
+      \    }\n}"
+opciones:
+- texto:
+    es: 4, con las suyas
+    en: 4, with its own
+  correcta: true
+  porque:
+    es: Dos `cobrar` y, dentro de cada uno, un `sumar`.
+    en: Two `charge` and, inside each one, a `add`.
+- texto:
+    es: 2, sin las suyas
+    en: 2, without its own
+  porque:
+    es: '`cobrar` llama a `sumar`.'
+    en: '`charge` calls `add`.'
+- texto:
+    es: 3, con la creación
+    en: 3, with the creation
+  porque:
+    es: La creación no es una llamada, y faltan los `sumar`.
+    en: Creation is not a call, and the `add` ones are missing.
+- texto:
+    es: 1, la primera
+    en: 1, the first one
+  porque:
+    es: Son dos instrucciones.
+    en: There are two statements.
+pistas:
+- es: '`sumar` es un mensaje de la caja a sí misma.'
+  en: '`add` is a message from the till to itself.'
+explicacion:
+  es: Los mensajes a uno mismo vuelven a la propia línea ([[mensajes-de-secuencia]]).
+  en: Messages to oneself come back to one's own line ([[mensajes-de-secuencia|messages]]).

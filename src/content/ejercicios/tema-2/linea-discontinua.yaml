@@ -1,0 +1,62 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: ¿Qué relación hay entre `Informe` y `Venta`?
+  en: Which relationship is there between `Report` and `Sale`?
+figura:
+  diagrama:
+    entidades:
+      Informe:
+        nombre: Informe|Report
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+total(ventas: List<Venta>): int|+total(sales: List<Sale>): int'
+      Venta:
+        nombre: Venta|Sale
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-importe: int|-amount: int'
+        operaciones: []
+    relaciones:
+    - de: Informe
+      a: Venta
+      tipo: dependencia
+opciones:
+- texto:
+    es: Una composición
+    en: A composition
+  porque:
+    es: Llevaría un rombo relleno.
+    en: It would have a filled diamond.
+- texto:
+    es: Una asociación
+    en: An association
+  porque:
+    es: Sería una línea continua.
+    en: That would be a solid line.
+- texto:
+    es: Una realización
+    en: A realisation
+  porque:
+    es: Llevaría un triángulo.
+    en: It would have a triangle.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  correcta: true
+  porque:
+    es: La recibe como parámetro y no la guarda.
+    en: It receives it as a parameter and does not keep it.
+pistas:
+- es: Discontinua y con flecha abierta.
+  en: Dashed and with an open arrow.
+explicacion:
+  es: Es la relación más débil ([[relaciones-de-diseno]]).
+  en: It is the weakest relationship ([[relaciones-de-diseno|relationships]]).

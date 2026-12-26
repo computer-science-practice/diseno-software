@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Por qué en un diagrama de secuencia de un programa en Java casi nunca se dibuja la cruz de destrucción?
+  en: Why is the destruction cross almost never drawn in a sequence diagram of a Java program?
+opciones:
+- texto:
+    es: Porque la cruz solo vale para las personas
+    en: Because the cross is only for people
+  porque:
+    es: Es para cualquier participante.
+    en: It is for any participant.
+- texto:
+    es: Porque UML prohíbe usarla con objetos creados
+    en: Because UML forbids using it with created objects
+  porque:
+    es: 'Al contrario: suele ir con ellos.'
+    en: 'On the contrary: it usually goes with them.'
+- texto:
+    es: Porque en Java los objetos no terminan nunca
+    en: Because in Java objects never come to an end
+  porque:
+    es: Terminan, pero no se ve en el código.
+    en: They do, but it is not seen in the code.
+- texto:
+    es: Porque los objetos no se destruyen con una orden
+    en: Because objects are not destroyed with a command
+  correcta: true
+  porque:
+    es: Los recoge la máquina virtual cuando nadie los usa.
+    en: The virtual machine collects them when nobody uses them.
+pistas:
+- es: ¿Qué instrucción de Java destruye un objeto?
+  en: Which Java statement destroys an object?
+explicacion:
+  es: 'No hay ninguna: se encarga el recolector de basura ([[mensajes-de-secuencia]]).'
+  en: 'There is none: the garbage collector takes care of it ([[mensajes-de-secuencia|messages]]).'

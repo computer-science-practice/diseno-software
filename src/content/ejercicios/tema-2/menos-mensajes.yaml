@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vista-estatica-y-dinamica
+enunciado:
+  es: Para saber el precio, `:Web` pide la edad al `:Cliente`, pide el día a la `:Sesion`, pide los precios
+    a `:Tarifas` y calcula. ¿Qué cambio deja a `Web` con menos dependencias?
+  en: To find out the price, `:Web` asks the `:Customer` for the age, asks the `:Screening` for the day,
+    asks `:Rates` for the prices and computes. Which change leaves `Web` with fewer dependencies?
+opciones:
+- texto:
+    es: Que `Web` pida `precioPara(cliente)` a la sesión
+    en: Having `Web` ask the screening for `priceFor(customer)`
+  correcta: true
+  porque:
+    es: La sesión hace las otras preguntas.
+    en: The screening asks the other questions.
+- texto:
+    es: Que `Web` guarde la edad, el día y los precios
+    en: Having `Web` keep the age, the day and the prices
+  porque:
+    es: Hay que seguir pidiéndolos.
+    en: They still have to be asked for.
+- texto:
+    es: Que `Cliente` pida los precios a `Web`
+    en: Having `Customer` ask `Web` for the prices
+  porque:
+    es: Añade una flecha en círculo.
+    en: It adds an arrow in a circle.
+- texto:
+    es: Que los cuatro objetos se conozcan entre sí
+    en: Having the four objects know each other
+  porque:
+    es: Es lo contrario.
+    en: It is the opposite.
+pistas:
+- es: ¿Quién podría calcular el precio con lo que ya sabe?
+  en: Who could compute the price with what they already know?
+explicacion:
+  es: 'El reparto se ve en la [[vista-estatica-y-dinamica|vista dinámica]]: demasiadas flechas saliendo
+    de un mismo objeto.'
+  en: 'How work is shared shows in the [[vista-estatica-y-dinamica|dynamic view]]: too many arrows going
+    out of one object.'

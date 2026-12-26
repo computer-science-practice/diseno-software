@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diagrama-de-secuencia
+enunciado:
+  es: En un diagrama de secuencia, ¿qué quiere decir que un mensaje esté más abajo que otro?
+  en: In a sequence diagram, what does it mean for a message to be lower than another?
+opciones:
+- texto:
+    es: Que pasa después
+    en: That it happens later
+  correcta: true
+  porque:
+    es: El tiempo baja.
+    en: Time goes down.
+- texto:
+    es: Que es menos importante
+    en: That it is less important
+  porque:
+    es: El orden no dice la importancia.
+    en: Order does not say importance.
+- texto:
+    es: Que tarda más en ejecutarse
+    en: That it takes longer to run
+  porque:
+    es: La altura no mide la duración exacta.
+    en: Height does not measure the exact duration.
+- texto:
+    es: Que lo manda un objeto de una subclase
+    en: That it is sent by an object of a subclass
+  porque:
+    es: La herencia no se ve aquí.
+    en: Inheritance is not seen here.
+pistas:
+- es: ¿Qué eje es el vertical?
+  en: Which axis is the vertical one?
+explicacion:
+  es: De arriba abajo va el tiempo ([[diagrama-de-secuencia]]).
+  en: Time goes from top to bottom ([[diagrama-de-secuencia|sequence diagram]]).

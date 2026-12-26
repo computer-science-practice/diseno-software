@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: ¿Qué relación hay de `Taquilla` a `Tarifas` y de `Taquilla` a `Sala`?
+  en: Which relationship is there from `BoxOffice` to `Rates` and from `BoxOffice` to `Room`?
+figura:
+  java:
+    es: "class Sala {\n    boolean ocupar(int butaca) {\n        return true;\n    }\n}\n\nclass Tarifas\
+      \ {\n    int precio(int edad) {\n        return edad < 12 ? 5 : 9;\n    }\n}\n\nclass Taquilla {\n\
+      \    private Sala sala = new Sala();\n\n    int vender(int butaca, int edad, Tarifas tarifas) {\n\
+      \        sala.ocupar(butaca);\n        return tarifas.precio(edad);\n    }\n}\n"
+    en: "class Room {\n    boolean occupy(int seat) {\n        return true;\n    }\n}\n\nclass Rates {\n\
+      \    int price(int age) {\n        return age < 12 ? 5 : 9;\n    }\n}\n\nclass BoxOffice {\n   \
+      \ private Room room = new Room();\n\n    int sell(int seat, int age, Rates rates) {\n        room.occupy(seat);\n\
+      \        return rates.price(age);\n    }\n}"
+opciones:
+- texto:
+    es: Asociación con las dos
+    en: Association with both
+  porque:
+    es: '`Tarifas` no se guarda.'
+    en: '`Rates` is not kept.'
+- texto:
+    es: Dependencia de `Tarifas` y asociación con `Sala`
+    en: Dependency on `Rates` and association with `Room`
+  correcta: true
+  porque:
+    es: Una es un parámetro; la otra, un atributo.
+    en: One is a parameter; the other, an attribute.
+- texto:
+    es: Dependencia de las dos
+    en: Dependency on both
+  porque:
+    es: '`Sala` es un atributo.'
+    en: '`Room` is an attribute.'
+- texto:
+    es: Asociación con `Tarifas` y dependencia de `Sala`
+    en: Association with `Rates` and dependency on `Room`
+  porque:
+    es: Está al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Cuál se guarda en un atributo?
+  en: Which one is kept in an attribute?
+explicacion:
+  es: Con atributo, asociación; sin él, [[relaciones-de-diseno|dependencia]].
+  en: With an attribute, association; without one, [[relaciones-de-diseno|dependency]].

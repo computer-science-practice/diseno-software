@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diagrama-de-secuencia
+enunciado:
+  es: Cada objeto escribe su nombre al **empezar** el método que se le llama. ¿Qué escribe `ana -> t vender(7)`?
+  en: Each object prints its name when it **starts** the method it is called on. What does `ana -> t sell(7)`
+    print?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      ana:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      c: :Correo|:Email
+    mensajes:
+    - de: ana
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: c
+      texto: enviar()|send()
+    - de: t
+      a: c
+      texto: enviar()|send()
+    - de: t
+      a: ana
+      texto: entrada|ticket
+      tipo: respuesta
+opciones:
+- texto:
+    es: Taquilla, Sala, Correo
+    en: BoxOffice, Room, Email
+  porque:
+    es: El correo recibe dos llamadas.
+    en: The email receives two calls.
+- texto:
+    es: Taquilla, Sala, Correo, Correo
+    en: BoxOffice, Room, Email, Email
+  correcta: true
+  porque:
+    es: Es el orden de las llamadas de arriba abajo.
+    en: It is the order of the calls from top to bottom.
+- texto:
+    es: Sala, Correo, Taquilla, Correo
+    en: Room, Email, BoxOffice, Email
+  porque:
+    es: La taquilla empieza antes de llamar a la sala.
+    en: The box office starts before calling the room.
+- texto:
+    es: Correo, Sala, Correo, Taquilla
+    en: Email, Room, Email, BoxOffice
+  porque:
+    es: Sería el orden al terminar.
+    en: That would be the order on finishing.
+pistas:
+- es: Lee las llamadas de arriba abajo.
+  en: Read the calls from top to bottom.
+explicacion:
+  es: Si escribieran al terminar, saldría primero el correo y la última sería la taquilla ([[diagrama-de-secuencia]]).
+  en: If they printed on finishing, the email would come first and the box office last ([[diagrama-de-secuencia|sequence
+    diagram]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista-estatica-y-dinamica
+enunciado:
+  es: ¿Qué cuenta la vista estática de un programa?
+  en: What does the static view of a program tell?
+opciones:
+- texto:
+    es: Qué hace la clase cuando nadie la usa
+    en: What the class does when nobody uses it
+  porque:
+    es: No hace nada.
+    en: It does nothing.
+- texto:
+    es: Cuánto tarda en ejecutarse cada método
+    en: How long each method takes to run
+  porque:
+    es: Ningún diagrama de los dos lo dice.
+    en: Neither of the two diagrams says so.
+- texto:
+    es: Qué objetos se crean al vender una entrada
+    en: Which objects are created when a ticket is sold
+  porque:
+    es: 'Eso pasa en un momento: es dinámico.'
+    en: 'That happens at a moment: it is dynamic.'
+- texto:
+    es: Qué clases hay y a quién conoce cada una
+    en: Which classes there are and whom each one knows
+  correcta: true
+  porque:
+    es: Es la estructura, que no cambia al ejecutar.
+    en: It is the structure, which does not change at run time.
+pistas:
+- es: No depende del momento.
+  en: It does not depend on the moment.
+explicacion:
+  es: Se dibuja con un diagrama de clases ([[vista-estatica-y-dinamica]]).
+  en: It is drawn with a class diagram ([[vista-estatica-y-dinamica|static view]]).

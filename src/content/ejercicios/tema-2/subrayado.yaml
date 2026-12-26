@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- notacion-de-una-clase
+enunciado:
+  es: En este diagrama, ¿qué tiene de especial `siguiente`?
+  en: In this diagram, what is special about `next`?
+figura:
+  diagrama:
+    entidades:
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-numero: int|-number: int'
+        - texto: '-siguiente: int|-next: int'
+          estatico: true
+        operaciones:
+        - '+getNumero(): int|+getNumber(): int'
+opciones:
+- texto:
+    es: 'Es público: lo puede usar cualquier otra clase del programa'
+    en: 'It is public: any other class of the program can use it'
+  porque:
+    es: Lleva un `-`.
+    en: It has a `-`.
+- texto:
+    es: 'Es de la clase: hay uno solo para todas las entradas'
+    en: 'It is static: there is only one for all tickets'
+  correcta: true
+  porque:
+    es: El subrayado es `static`.
+    en: Underlined means `static`.
+- texto:
+    es: 'Es abstracto: lo ponen las subclases'
+    en: 'It is abstract: the subclasses provide it'
+  porque:
+    es: Eso va en cursiva.
+    en: That goes in italics.
+- texto:
+    es: 'Es constante: no se puede cambiar'
+    en: 'It is constant: it cannot be changed'
+  porque:
+    es: No se marca así.
+    en: That is not how it is marked.
+pistas:
+- es: Fíjate en el subrayado.
+  en: Look at the underlining.
+explicacion:
+  es: En Java, `private static int siguiente;` ([[notacion-de-una-clase]]).
+  en: In Java, `private static int next;` ([[notacion-de-una-clase|notation]]).

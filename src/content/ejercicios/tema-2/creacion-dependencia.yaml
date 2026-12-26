@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: '`Taquilla` hace `new Entrada(precio)`, la devuelve y no la guarda. ¿Cómo se dibuja?'
+  en: '`BoxOffice` does `new Ticket(price)`, returns it and does not keep it. How is it drawn?'
+opciones:
+- texto:
+    es: Una composición con el rombo en `Taquilla`
+    en: A composition with the diamond at `BoxOffice`
+  porque:
+    es: La entrada sigue viva después, en manos de otro.
+    en: The ticket lives on afterwards, in somebody else's hands.
+- texto:
+    es: Una dependencia de `Taquilla` a `Entrada`
+    en: A dependency from `BoxOffice` to `Ticket`
+  correcta: true
+  porque:
+    es: La nombra, pero no la guarda.
+    en: It names it, but does not keep it.
+- texto:
+    es: Una asociación con un `*` en `Entrada`
+    en: An association with a `*` at `Ticket`
+  porque:
+    es: No hay ninguna lista.
+    en: There is no list.
+- texto:
+    es: Una dependencia de `Entrada` a `Taquilla`
+    en: A dependency from `Ticket` to `BoxOffice`
+  porque:
+    es: La entrada no sabe quién la creó.
+    en: The ticket does not know who created it.
+pistas:
+- es: ¿Queda algún atributo?
+  en: Is any attribute left?
+explicacion:
+  es: Crear también es depender ([[relaciones-de-diseno]]).
+  en: Creating is depending too ([[relaciones-de-diseno|relationships]]).

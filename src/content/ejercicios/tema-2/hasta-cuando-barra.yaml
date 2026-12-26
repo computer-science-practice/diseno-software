@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- linea-de-vida
+enunciado:
+  es: ¿Hasta cuándo está activa `:Taquilla`?
+  en: Until when is `:BoxOffice` active?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      ana:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      e: :Entrada|:Ticket
+    mensajes:
+    - de: ana
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+    - de: t
+      a: e
+      texto: 7|7
+      tipo: crear
+    - de: t
+      a: ana
+      texto: entrada|ticket
+      tipo: respuesta
+opciones:
+- texto:
+    es: Hasta que devuelve la entrada a Ana
+    en: Until it returns the ticket to Ana
+  correcta: true
+  porque:
+    es: Ahí termina `vender`.
+    en: That is where `sell` finishes.
+- texto:
+    es: Hasta que llama a `ocupar`
+    en: Until it calls `occupy`
+  porque:
+    es: Espera, pero no ha terminado.
+    en: It waits, but it has not finished.
+- texto:
+    es: Hasta que se crea la entrada
+    en: Until the ticket is created
+  porque:
+    es: Todavía tiene que devolverla.
+    en: It still has to return it.
+- texto:
+    es: Hasta que la sala contesta `true`
+    en: Until the room answers `true`
+  porque:
+    es: Después todavía crea la entrada.
+    en: Afterwards it still creates the ticket.
+pistas:
+- es: ¿Cuándo acaba su método?
+  en: When does its method end?
+explicacion:
+  es: La [[linea-de-vida|barra de activación]] dura lo que el método.
+  en: The [[linea-de-vida|activation bar]] lasts as long as the method.

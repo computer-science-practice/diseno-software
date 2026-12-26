@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diagrama-de-secuencia
+enunciado:
+  es: ¿Qué quiere decir `:Sala` en la cabecera de un participante?
+  en: What does `:Room` mean at the head of a participant?
+opciones:
+- texto:
+    es: Un objeto cualquiera de la clase `Sala`
+    en: Some object of the class `Room`
+  correcta: true
+  porque:
+    es: 'Con nombre sería `sala1: Sala`.'
+    en: 'With a name it would be `room1: Room`.'
+- texto:
+    es: Una interfaz llamada `Sala`
+    en: An interface called `Room`
+  porque:
+    es: Se marcaría con `<<interface>>` en un diagrama de clases.
+    en: It would be marked with `<<interface>>` in a class diagram.
+- texto:
+    es: La clase `Sala`, con todos sus métodos `static`
+    en: The class `Room`, with all its `static` methods
+  porque:
+    es: Los participantes son objetos.
+    en: Participants are objects.
+- texto:
+    es: Todas las salas del cine a la vez
+    en: All the rooms in the cinema at once
+  porque:
+    es: Es una.
+    en: It is one.
+pistas:
+- es: Antes de los dos puntos va el nombre del objeto.
+  en: Before the colon goes the name of the object.
+explicacion:
+  es: Los participantes de un [[diagrama-de-secuencia]] son objetos.
+  en: The participants of a [[diagrama-de-secuencia|sequence diagram]] are objects.

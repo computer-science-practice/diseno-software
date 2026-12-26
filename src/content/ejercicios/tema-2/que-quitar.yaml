@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nivel-de-detalle
+enunciado:
+  es: Quieres explicar quién decide el precio de una entrada. ¿Qué **no** hace falta dibujar?
+  en: You want to explain who decides the price of a ticket. What does **not** need to be drawn?
+opciones:
+- texto:
+    es: La operación `precio`
+    en: The operation `price`
+  porque:
+    es: Es la respuesta.
+    en: It is the answer.
+- texto:
+    es: La clase `Tarifa`
+    en: The class `Rate`
+  porque:
+    es: Es la protagonista.
+    en: It is the main character.
+- texto:
+    es: Los `get` y `set` de todas las clases
+    en: The `get` and `set` methods of all the classes
+  correcta: true
+  porque:
+    es: No ayudan a contestar la pregunta.
+    en: They do not help to answer the question.
+- texto:
+    es: La flecha de `Sesion` a `Tarifa`
+    en: The arrow from `Screening` to `Rate`
+  porque:
+    es: Dice quién le pregunta.
+    en: It says who asks it.
+pistas:
+- es: ¿Qué sobra para esa pregunta?
+  en: What is superfluous for that question?
+explicacion:
+  es: Un diagrama lleva solo lo que hace falta ([[nivel-de-detalle]]).
+  en: A diagram has only what is needed ([[nivel-de-detalle|level of detail]]).

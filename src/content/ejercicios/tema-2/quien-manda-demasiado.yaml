@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-estatica-y-dinamica
+enunciado:
+  es: En un diagrama de secuencia, todas las flechas salen de `:Gestor` y ninguna de los demás objetos.
+    ¿Qué hace sospechar?
+  en: In a sequence diagram, all the arrows go out of `:Manager` and none out of the other objects. What
+    does it suggest?
+opciones:
+- texto:
+    es: Que los demás objetos no existen
+    en: That the other objects do not exist
+  porque:
+    es: Reciben mensajes.
+    en: They receive messages.
+- texto:
+    es: Que `Gestor` tiene muy poco acoplamiento
+    en: That `Manager` has very low coupling
+  porque:
+    es: Conoce a todos.
+    en: It knows everybody.
+- texto:
+    es: Que `Gestor` hace el trabajo de todos
+    en: That `Manager` does everybody's work
+  correcta: true
+  porque:
+    es: Los demás solo guardan datos.
+    en: The others only keep data.
+- texto:
+    es: Que falta dibujar el tiempo
+    en: That time has not been drawn
+  porque:
+    es: El tiempo siempre baja.
+    en: Time always goes down.
+pistas:
+- es: ¿Quién toma las decisiones?
+  en: Who makes the decisions?
+explicacion:
+  es: Este reparto se ve mucho antes en la [[vista-estatica-y-dinamica|vista dinámica]].
+  en: This split is seen much sooner in the [[vista-estatica-y-dinamica|dynamic view]].

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "class Sala {\n    boolean ocupar(int n) {\n        System.out.print(\"sala \");\n        return\
+      \ n < 10;\n    }\n}\n\nclass Entrada {\n    Entrada(int n) {\n        System.out.print(\"entrada\
+      \ \");\n    }\n}\n\nclass Taquilla {\n    private Sala sala = new Sala();\n\n    Entrada vender(int\
+      \ n) {\n        System.out.print(\"taquilla \");\n        return sala.ocupar(n) ? new Entrada(n)\
+      \ : null;\n    }\n}\n\nTaquilla taquilla = new Taquilla();\ntaquilla.vender(12);\ntaquilla.vender(3);\n"
+    en: "class Room {\n    boolean occupy(int n) {\n        System.out.print(\"room \");\n        return\
+      \ n < 10;\n    }\n}\n\nclass Ticket {\n    Ticket(int n) {\n        System.out.print(\"ticket \"\
+      );\n    }\n}\n\nclass BoxOffice {\n    private Room room = new Room();\n\n    Ticket sell(int n)\
+      \ {\n        System.out.print(\"box office \");\n        return room.occupy(n) ? new Ticket(n) :\
+      \ null;\n    }\n}\n\nBoxOffice boxOffice = new BoxOffice();\nboxOffice.sell(12);\nboxOffice.sell(3);"
+opciones:
+- texto:
+    es: '`sala taquilla sala taquilla entrada`'
+    en: '`room box office room box office ticket`'
+  porque:
+    es: La taquilla escribe antes de llamar.
+    en: The box office prints before calling.
+- texto:
+    es: '`taquilla sala entrada taquilla sala entrada`'
+    en: '`box office room ticket box office room ticket`'
+  porque:
+    es: La butaca 12 no es menor que 10.
+    en: Seat 12 is not below 10.
+- texto:
+    es: '`taquilla sala taquilla sala entrada`'
+    en: '`box office room box office room ticket`'
+  correcta: true
+  porque:
+    es: Con 12 no se crea la entrada.
+    en: With 12 no ticket is created.
+- texto:
+    es: '`taquilla taquilla sala sala entrada`'
+    en: '`box office box office room room ticket`'
+  porque:
+    es: La primera venta acaba antes de la segunda.
+    en: The first sale finishes before the second.
+pistas:
+- es: Sigue la primera venta entera antes de pasar a la segunda.
+  en: Follow the whole first sale before moving on to the second.
+explicacion:
+  es: Es el mismo caso con un `opt` alrededor de la creación ([[mensajes-de-secuencia]], [[marcos-de-secuencia]]).
+  en: It is the same case with an `opt` around the creation ([[mensajes-de-secuencia|messages]], [[marcos-de-secuencia|frames]]).

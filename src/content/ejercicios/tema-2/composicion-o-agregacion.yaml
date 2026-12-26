@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: Una `Entrada` está hecha de sus `LineaPrecio`, que no tienen sentido fuera de ella. ¿Qué relación
+    es?
+  en: A `Ticket` is made of its `PriceLine` objects, which make no sense outside it. Which relationship
+    is it?
+opciones:
+- texto:
+    es: Generalización, con el triángulo en `Entrada`
+    en: Generalisation, with the triangle at `Ticket`
+  porque:
+    es: Una línea no es un tipo de entrada.
+    en: A line is not a kind of ticket.
+- texto:
+    es: Composición, con el rombo relleno en `LineaPrecio`
+    en: Composition, with the filled diamond at `PriceLine`
+  porque:
+    es: El rombo va en el todo.
+    en: The diamond goes at the whole.
+- texto:
+    es: Composición, con el rombo relleno en `Entrada`
+    en: Composition, with the filled diamond at `Ticket`
+  correcta: true
+  porque:
+    es: Las partes desaparecen con el todo.
+    en: The parts disappear with the whole.
+- texto:
+    es: Agregación, con el rombo hueco en `Entrada`
+    en: Aggregation, with the hollow diamond at `Ticket`
+  porque:
+    es: Sería si las partes vivieran aparte.
+    en: That would be if the parts lived apart.
+pistas:
+- es: ¿Dónde va el rombo, y relleno o hueco?
+  en: Where does the diamond go, and filled or hollow?
+explicacion:
+  es: 'Rombo relleno en el todo: [[relaciones-de-diseno|composición]].'
+  en: 'Filled diamond at the whole: [[relaciones-de-diseno|composition]].'

@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- notacion-de-una-clase
+enunciado:
+  es: ¿Qué se puede decir de `Descuento` por cómo está dibujada?
+  en: What can be said about `Discount` from the way it is drawn?
+figura:
+  diagrama:
+    entidades:
+      Descuento:
+        nombre: Descuento|Discount
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '#porcentaje: int|#percentage: int'
+        operaciones:
+        - texto: '+aplicar(precio: int): int|+apply(price: int): int'
+          abstracto: true
+        abstracta: true
+      DescuentoSocio:
+        nombre: DescuentoSocio|MemberDiscount
+        en:
+        - 0.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+aplicar(precio: int): int|+apply(price: int): int'
+    jerarquias:
+    - general: Descuento
+      especificas:
+      - DescuentoSocio
+opciones:
+- texto:
+    es: Que `porcentaje` es privado
+    en: That `percentage` is private
+  porque:
+    es: '`#` es protegido.'
+    en: '`#` is protected.'
+- texto:
+    es: Que no se puede hacer `new Descuento()`
+    en: That `new Discount()` cannot be done
+  correcta: true
+  porque:
+    es: 'Su nombre va en cursiva: es abstracta.'
+    en: 'Its name is in italics: it is abstract.'
+- texto:
+    es: Que `aplicar` es de clase
+    en: That `apply` is static
+  porque:
+    es: Iría subrayado.
+    en: It would be underlined.
+- texto:
+    es: Que es una interfaz sin atributos
+    en: That it is an interface without attributes
+  porque:
+    es: No lleva `<<interface>>`, y tiene un atributo.
+    en: It has no `<<interface>>`, and it has an attribute.
+pistas:
+- es: Fíjate en la letra del nombre y de la operación.
+  en: Look at the lettering of the name and of the operation.
+explicacion:
+  es: Cursiva, abstracto ([[notacion-de-una-clase]]).
+  en: Italics, abstract ([[notacion-de-una-clase|notation]]).

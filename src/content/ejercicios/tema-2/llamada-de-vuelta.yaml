@@ -1,0 +1,63 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Cuántas barras de activación de `:Sesion` hay en este diagrama?
+  en: How many activation bars of `:Screening` are there in this diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      t: :Taquilla|:BoxOffice
+      s: :Sesion|:Screening
+    mensajes:
+    - de: t
+      a: s
+      texto: libres()|free()
+    - de: s
+      a: t
+      texto: 3|3
+      tipo: respuesta
+    - de: t
+      a: s
+      texto: vender(8)|sell(8)
+    - de: s
+      a: s
+      texto: calcular()|calculate()
+    - de: s
+      a: t
+      texto: entrada|ticket
+      tipo: respuesta
+opciones:
+- texto:
+    es: Una sola, de arriba abajo del diagrama
+    en: Just one, from top to bottom of the diagram
+  porque:
+    es: Entre las dos llamadas no está trabajando.
+    en: Between the two calls it is not working.
+- texto:
+    es: Tres, y una de ellas encima de otra
+    en: Three, and one of them on top of another
+  correcta: true
+  porque:
+    es: '`libres`, `vender` y, dentro, `calcular`.'
+    en: '`free`, `sell` and, inside, `calculate`.'
+- texto:
+    es: Cinco, una por cada flecha del diagrama
+    en: Five, one for each arrow in the diagram
+  porque:
+    es: Las respuestas no activan.
+    en: Returns do not activate.
+- texto:
+    es: Dos, una por cada respuesta que manda
+    en: Two, one for each return it sends
+  porque:
+    es: Falta la llamada a sí misma.
+    en: The call to itself is missing.
+pistas:
+- es: Una por cada método que se ejecuta.
+  en: One for each method that runs.
+explicacion:
+  es: Un mensaje a uno mismo pone una barra encima de la que ya había ([[linea-de-vida]]).
+  en: A message to oneself puts a bar on top of the one already there ([[linea-de-vida|activation]]).

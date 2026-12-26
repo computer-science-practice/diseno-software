@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- linea-de-vida
+enunciado:
+  es: En el momento en que `:Correo` empieza a trabajar, ¿qué objetos tienen la barra de activación encendida,
+    además de Ana?
+  en: At the moment `:Email` starts working, which objects have their activation bar on, besides Ana?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      a:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      c: :Correo|:Email
+    mensajes:
+    - de: a
+      a: t
+      texto: vender(3)|sell(3)
+    - de: t
+      a: s
+      texto: ocupar(3)|occupy(3)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+    - de: t
+      a: c
+      texto: enviar()|send()
+opciones:
+- texto:
+    es: '`:Taquilla` y `:Correo`'
+    en: '`:BoxOffice` and `:Email`'
+  correcta: true
+  porque:
+    es: La sala ya ha terminado.
+    en: The room has already finished.
+- texto:
+    es: '`:Sala` y `:Correo`'
+    en: '`:Room` and `:Email`'
+  porque:
+    es: Quien llama es la taquilla.
+    en: The caller is the box office.
+- texto:
+    es: '`:Taquilla`, `:Sala` y `:Correo`'
+    en: '`:BoxOffice`, `:Room` and `:Email`'
+  porque:
+    es: La sala ha contestado antes.
+    en: The room answered earlier.
+- texto:
+    es: Solo `:Correo`
+    en: Only `:Email`
+  porque:
+    es: '`vender` no ha acabado.'
+    en: '`sell` has not finished.'
+pistas:
+- es: ¿Qué métodos están a medias?
+  en: Which methods are halfway through?
+explicacion:
+  es: Son los métodos que hay en la pila de llamadas en ese momento ([[linea-de-vida|activación]]).
+  en: They are the methods on the call stack at that moment ([[linea-de-vida|activation]]).

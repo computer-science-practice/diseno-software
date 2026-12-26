@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: '`Web` conoce a `Taquilla`, pero no a `Sala`, y necesita ocupar una butaca. ¿Qué arreglo mantiene
+    menos acoplamiento?'
+  en: '`Web` knows `BoxOffice`, but not `Room`, and needs to occupy a seat. Which fix keeps coupling lower?'
+opciones:
+- texto:
+    es: Pedírselo a `Taquilla`, que ya conoce la sala
+    en: Asking `BoxOffice`, which already knows the room
+  correcta: true
+  porque:
+    es: No aparece ninguna flecha nueva.
+    en: No new arrow appears.
+- texto:
+    es: Que `Taquilla` le devuelva la sala y `Web` la llame
+    en: Having `BoxOffice` return the room and `Web` call it
+  porque:
+    es: '`Web` pasa a depender también de `Sala`.'
+    en: '`Web` comes to depend on `Room` too.'
+- texto:
+    es: Guardar la sala en una variable global
+    en: Keeping the room in a global variable
+  porque:
+    es: Acoplamiento común.
+    en: Common coupling.
+- texto:
+    es: Que `Web` cree otra sala con `new`
+    en: Having `Web` create another room with `new`
+  porque:
+    es: Sería una sala distinta, vacía.
+    en: It would be a different, empty room.
+pistas:
+- es: Cuenta las dependencias nuevas en cada caso.
+  en: Count the new dependencies in each case.
+explicacion:
+  es: Hablar solo con quien ya se conoce ayuda a que haya poco [[acoplamiento]] ([[coherencia-entre-diagramas]]).
+  en: Talking only to those already known helps to keep [[acoplamiento|coupling]] low ([[coherencia-entre-diagramas|consistency]]).

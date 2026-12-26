@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: Con este diagrama de clases, ¿qué mensaje **no** puede mandar `Web`?
+  en: With this class diagram, which message can `Web` **not** send?
+figura:
+  diagrama:
+    entidades:
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 0.0
+      Taquilla:
+        nombre: Taquilla|BoxOffice
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+vender(n: int): Entrada|+sell(n: int): Ticket'
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 1.0
+        atributos: []
+        operaciones:
+        - '+ocupar(n: int): boolean|+occupy(n: int): boolean'
+    relaciones:
+    - de: Web
+      a: Taquilla
+      flecha: a
+    - de: Taquilla
+      a: Sala
+      flecha: a
+opciones:
+- texto:
+    es: '`vender(0)` a la taquilla'
+    en: '`sell(0)` to the box office'
+  porque:
+    es: El diagrama no limita el número.
+    en: The diagram does not limit the number.
+- texto:
+    es: '`ocupar(5)` a la sala'
+    en: '`occupy(5)` to the room'
+  correcta: true
+  porque:
+    es: '`Web` no conoce ninguna sala.'
+    en: '`Web` knows no room.'
+- texto:
+    es: Ninguno a nadie
+    en: None to anybody
+  porque:
+    es: Puede hablar con la taquilla.
+    en: It can talk to the box office.
+- texto:
+    es: '`vender(5)` a la taquilla'
+    en: '`sell(5)` to the box office'
+  porque:
+    es: La tiene en un atributo.
+    en: It has it in an attribute.
+pistas:
+- es: Sigue las flechas que salen de `Web`.
+  en: Follow the arrows going out of `Web`.
+explicacion:
+  es: Para llamar hay que conocer ([[coherencia-entre-diagramas]]).
+  en: To call, you have to know ([[coherencia-entre-diagramas|consistency]]).

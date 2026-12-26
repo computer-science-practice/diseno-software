@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diagrama-de-clases-de-diseno
+enunciado:
+  es: ¿Qué clase puede salir en el diagrama de diseño y **no** en el modelo del dominio del cine?
+  en: Which class may appear in the design diagram and **not** in the domain model of the cinema?
+opciones:
+- texto:
+    es: '`Sala`'
+    en: '`Room`'
+  porque:
+    es: Existe en el cine.
+    en: It exists in the cinema.
+- texto:
+    es: '`RepositorioSesiones`'
+    en: '`ScreeningRepository`'
+  correcta: true
+  porque:
+    es: Es una pieza del programa, no del cine.
+    en: It is a piece of the program, not of the cinema.
+- texto:
+    es: '`Pelicula`'
+    en: '`Film`'
+  porque:
+    es: Existe en el cine.
+    en: It exists in the cinema.
+- texto:
+    es: '`Entrada`'
+    en: '`Ticket`'
+  porque:
+    es: Existe en el cine.
+    en: It exists in the cinema.
+pistas:
+- es: ¿Cuál no reconocería quien trabaja en el cine?
+  en: Which one would somebody working at the cinema not recognise?
+explicacion:
+  es: El [[diagrama-de-clases-de-diseno|diagrama de diseño]] añade las clases que necesita la solución.
+  en: The [[diagrama-de-clases-de-diseno|design diagram]] adds the classes the solution needs.

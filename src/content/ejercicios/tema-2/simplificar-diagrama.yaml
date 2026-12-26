@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nivel-de-detalle
+enunciado:
+  es: Para explicar a alguien nuevo **cómo se vende una entrada**, ¿qué conjunto enseñarías?
+  en: To explain to a newcomer **how a ticket is sold**, which set would you show?
+opciones:
+- texto:
+    es: Un diagrama de clases generado del código, con las 140 clases del programa
+    en: A class diagram generated from the code, with the 140 classes of the program
+  porque:
+    es: No se sabe por dónde empezar.
+    en: Nobody knows where to start.
+- texto:
+    es: El código entero de `Taquilla`, `Sala` y `Sesion`, con comentarios
+    en: The whole code of `BoxOffice`, `Room` and `Screening`, with comments
+  porque:
+    es: Obliga a reconstruir el dibujo mentalmente.
+    en: It forces them to rebuild the drawing in their head.
+- texto:
+    es: Un diagrama de secuencia con todos los errores posibles en marcos
+    en: A sequence diagram with every possible error in frames
+  porque:
+    es: El caso normal se pierde.
+    en: The normal case is lost.
+- texto:
+    es: Un diagrama de secuencia del caso normal y uno de clases con sus participantes
+    en: A sequence diagram of the normal case and a class diagram with its participants
+  correcta: true
+  porque:
+    es: Lo que pasa y quién conoce a quién, sin nada más.
+    en: What happens and who knows whom, and nothing else.
+pistas:
+- es: Una pregunta, pocas cajas.
+  en: One question, few boxes.
+explicacion:
+  es: Dos diagramas pequeños cuentan más que uno enorme ([[nivel-de-detalle]]).
+  en: Two small diagrams tell more than a huge one ([[nivel-de-detalle|level of detail]]).

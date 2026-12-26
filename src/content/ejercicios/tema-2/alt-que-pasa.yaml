@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: La sala contesta `false`. ¿Qué recibe Ana?
+  en: The room answers `false`. What does Ana receive?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      a:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+    mensajes:
+    - de: a
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: t
+      texto: libre|free
+      tipo: respuesta
+    - marco: alt
+      partes:
+      - guarda: libre|free
+        mensajes:
+        - de: t
+          a: a
+          texto: entrada|ticket
+          tipo: respuesta
+      - guarda: si no|else
+        mensajes:
+        - de: t
+          a: a
+          texto: aviso|notice
+          tipo: respuesta
+opciones:
+- texto:
+    es: Solo el aviso
+    en: Only the notice
+  correcta: true
+  porque:
+    es: En un `alt` pasa una sola parte.
+    en: In an `alt` only one part happens.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: La segunda parte cubre este caso.
+    en: The second part covers this case.
+- texto:
+    es: Solo la entrada
+    en: Only the ticket
+  porque:
+    es: Es la parte de "libre".
+    en: That is the "free" part.
+- texto:
+    es: La entrada y después el aviso
+    en: The ticket and then the notice
+  porque:
+    es: Las partes son alternativas.
+    en: The parts are alternatives.
+pistas:
+- es: ¿Qué parte tiene la guarda que se cumple?
+  en: Which part has the guard that holds?
+explicacion:
+  es: '`alt` es un `if` con `else` ([[marcos-de-secuencia]]).'
+  en: '`alt` is an `if` with an `else` ([[marcos-de-secuencia|frames]]).'

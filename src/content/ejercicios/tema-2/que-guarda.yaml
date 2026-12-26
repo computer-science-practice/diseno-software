@@ -1,0 +1,56 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: ¿Cuándo se suman puntos?
+  en: When are points added?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      t: :Taquilla|:BoxOffice
+      c: :Cuenta|:Account
+    mensajes:
+    - de: t
+      a: c
+      texto: cobrar(9)|charge(9)
+    - marco: opt
+      partes:
+      - guarda: es socio|is a member
+        mensajes:
+        - de: t
+          a: c
+          texto: sumarPuntos(9)|addPoints(9)
+opciones:
+- texto:
+    es: Siempre, después de cobrar
+    en: Always, after charging
+  porque:
+    es: El marco lo hace opcional.
+    en: The frame makes it optional.
+- texto:
+    es: Solo si quien compra es socio
+    en: Only if the buyer is a member
+  correcta: true
+  porque:
+    es: Es la guarda del marco `opt`.
+    en: It is the guard of the `opt` frame.
+- texto:
+    es: Solo si no se ha podido cobrar
+    en: Only if charging was not possible
+  porque:
+    es: La guarda no dice eso.
+    en: The guard does not say that.
+- texto:
+    es: Mientras quien compra sea socio, muchas veces
+    en: As long as the buyer is a member, many times
+  porque:
+    es: Sería un `loop`.
+    en: That would be a `loop`.
+pistas:
+- es: Lee lo que hay entre corchetes.
+  en: Read what is in the square brackets.
+explicacion:
+  es: La condición entre corchetes es la [[marcos-de-secuencia|guarda]].
+  en: The condition in square brackets is the [[marcos-de-secuencia|guard]].

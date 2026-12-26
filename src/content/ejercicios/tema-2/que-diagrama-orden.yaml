@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista-estatica-y-dinamica
+enunciado:
+  es: Quieres explicar en qué orden se llaman los objetos al devolver una entrada. ¿Qué diagrama usas?
+  en: You want to explain in which order the objects call each other when a ticket is refunded. Which
+    diagram do you use?
+opciones:
+- texto:
+    es: Uno de casos de uso
+    en: A use case diagram
+  porque:
+    es: Dice qué quiere cada usuario.
+    en: It says what each user wants.
+- texto:
+    es: Uno de secuencia
+    en: A sequence diagram
+  correcta: true
+  porque:
+    es: El tiempo baja y los mensajes van en orden.
+    en: Time goes down and messages are in order.
+- texto:
+    es: Uno de clases
+    en: A class diagram
+  porque:
+    es: Dice quién conoce a quién, no en qué orden se llaman.
+    en: It says who knows whom, not in which order they call each other.
+- texto:
+    es: 'Ninguno: solo se puede con código'
+    en: 'None: it can only be done with code'
+  porque:
+    es: Es justo para lo que sirve un diagrama.
+    en: That is exactly what a diagram is for.
+pistas:
+- es: ¿Cuál tiene tiempo?
+  en: Which one has time?
+explicacion:
+  es: El de secuencia es la [[vista-estatica-y-dinamica|vista dinámica]].
+  en: The sequence diagram is the [[vista-estatica-y-dinamica|dynamic view]].

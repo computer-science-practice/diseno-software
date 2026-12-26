@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: En `Taquilla → Sala`, con una asociación en un solo sentido, ¿quién tiene el atributo?
+  en: In `BoxOffice → Room`, with an association going one way, which one has the attribute?
+opciones:
+- texto:
+    es: '`Taquilla`, uno de tipo `Sala`'
+    en: '`BoxOffice`, one of type `Room`'
+  correcta: true
+  porque:
+    es: La flecha va de quien conoce a quien es conocido.
+    en: The arrow goes from the one that knows to the one that is known.
+- texto:
+    es: 'Ninguna: es solo un dibujo'
+    en: 'Neither: it is just a drawing'
+  porque:
+    es: Una asociación es un atributo.
+    en: An association is an attribute.
+- texto:
+    es: '`Sala`, uno de tipo `Taquilla`'
+    en: '`Room`, one of type `BoxOffice`'
+  porque:
+    es: '`Sala` no sabe que existe la taquilla.'
+    en: '`Room` does not know that the box office exists.'
+- texto:
+    es: Las dos, uno de la otra
+    en: Both, one of each other
+  porque:
+    es: Sería sin flecha o con dos.
+    en: That would be without an arrow or with two.
+pistas:
+- es: ¿De dónde sale la flecha?
+  en: Where does the arrow start?
+explicacion:
+  es: En Java, `private Sala sala;` en `Taquilla` ([[del-diagrama-al-codigo]]).
+  en: In Java, `private Room room;` in `BoxOffice` ([[del-diagrama-al-codigo|from the diagram to Java]]).

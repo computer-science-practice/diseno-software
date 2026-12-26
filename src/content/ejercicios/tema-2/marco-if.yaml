@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: ¿Qué marco es como un `if` **sin** `else`?
+  en: Which frame is like an `if` **without** an `else`?
+opciones:
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: '`opt` es justo eso.'
+    en: '`opt` is exactly that.'
+- texto:
+    es: '`loop`'
+    en: '`loop`'
+  porque:
+    es: Repite.
+    en: It repeats.
+- texto:
+    es: '`alt`'
+    en: '`alt`'
+  porque:
+    es: Tiene al menos dos partes.
+    en: It has at least two parts.
+- texto:
+    es: '`opt`'
+    en: '`opt`'
+  correcta: true
+  porque:
+    es: Los mensajes pasan o no pasan.
+    en: The messages happen or they do not.
+pistas:
+- es: Viene de "opcional".
+  en: It comes from "optional".
+explicacion:
+  es: '`alt` es el `if` con `else`, y `loop`, un bucle ([[marcos-de-secuencia]]).'
+  en: '`alt` is the `if` with an `else`, and `loop`, a loop ([[marcos-de-secuencia|frames]]).'

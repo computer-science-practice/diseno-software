@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: Una asociación entre `Socio` y `Tarjeta` va sin flechas, con `1` en los dos extremos, y se quiere
+    poder ir en los dos sentidos. ¿Qué hay en Java?
+  en: An association between `Member` and `Card` has no arrows, with `1` at both ends, and we want to
+    be able to go both ways. What is there in Java?
+opciones:
+- texto:
+    es: Una lista en cada clase, aunque solo tengan un elemento cada una
+    en: A list in each class, although they only have one element each
+  porque:
+    es: Con un `1` no hace falta lista.
+    en: With a `1` no list is needed.
+- texto:
+    es: Una clase nueva que hereda de `Socio` y también de `Tarjeta`
+    en: A new class that inherits from `Member` and also from `Card`
+  porque:
+    es: Java no lo permite, y no es herencia.
+    en: Java does not allow it, and it is not inheritance.
+- texto:
+    es: Un atributo en cada clase, uno de tipo `Tarjeta` y otro de tipo `Socio`
+    en: An attribute in each class, one of type `Card` and another of type `Member`
+  correcta: true
+  porque:
+    es: Cada una conoce a la otra, y hay que mantener las dos de acuerdo.
+    en: Each one knows the other, and both must be kept in agreement.
+- texto:
+    es: Un atributo en `Socio` y ningún cambio en la clase `Tarjeta`
+    en: An attribute in `Member` and no change in the class `Card`
+  porque:
+    es: Desde la tarjeta no se llegaría al socio.
+    en: The member could not be reached from the card.
+pistas:
+- es: Dos sentidos, dos atributos.
+  en: Two directions, two attributes.
+explicacion:
+  es: Es también una dependencia en círculo, así que conviene preguntarse si hacen falta los dos sentidos
+    ([[del-diagrama-al-codigo]]).
+  en: It is also a circular dependency, so it is worth asking whether both directions are needed ([[del-diagrama-al-codigo|from
+    the diagram to Java]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- notacion-de-una-clase
+enunciado:
+  es: '¿Qué método de Java es `+buscar(titulo: String): Pelicula`?'
+  en: 'Which Java method is `+find(title: String): Film`?'
+opciones:
+- texto:
+    es: '`public String buscar(Pelicula titulo)`'
+    en: '`public String find(Film title)`'
+  porque:
+    es: Los tipos están cambiados.
+    en: The types are swapped.
+- texto:
+    es: '`public void buscar(String titulo, Pelicula p)`'
+    en: '`public void find(String title, Film p)`'
+  porque:
+    es: La película es el resultado, no un parámetro.
+    en: The film is the result, not a parameter.
+- texto:
+    es: '`private Pelicula buscar(String titulo)`'
+    en: '`private Film find(String title)`'
+  porque:
+    es: El `+` es pública.
+    en: The `+` is public.
+- texto:
+    es: '`public Pelicula buscar(String titulo)`'
+    en: '`public Film find(String title)`'
+  correcta: true
+  porque:
+    es: El tipo del resultado va al final en UML.
+    en: The result type goes at the end in UML.
+pistas:
+- es: En UML, primero el nombre y después el tipo.
+  en: In UML, first the name and then the type.
+explicacion:
+  es: '`nombre(parámetro: Tipo): Resultado` ([[notacion-de-una-clase]]).'
+  en: '`name(parameter: Type): Result` ([[notacion-de-una-clase|notation]]).'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- diagrama-de-clases-de-diseno
+enunciado:
+  es: Un diagrama tiene cajas con nombre y atributos, sin tipos, sin operaciones y sin flechas. ¿Qué es
+    lo más probable?
+  en: A diagram has boxes with name and attributes, without types, without operations and without arrows.
+    What is most likely?
+opciones:
+- texto:
+    es: Un diagrama de clases de diseño
+    en: A design class diagram
+  porque:
+    es: Llevaría operaciones, tipos y sentidos.
+    en: It would have operations, types and directions.
+- texto:
+    es: Un diagrama de diseño sin compilar
+    en: A design diagram not yet compiled
+  porque:
+    es: Los diagramas no se compilan.
+    en: Diagrams are not compiled.
+- texto:
+    es: Un modelo del dominio
+    en: A domain model
+  correcta: true
+  porque:
+    es: Cuenta el problema, no el programa.
+    en: It tells the problem, not the program.
+- texto:
+    es: Un diagrama de secuencia
+    en: A sequence diagram
+  porque:
+    es: Llevaría líneas de vida.
+    en: It would have lifelines.
+pistas:
+- es: ¿Qué añade el de diseño?
+  en: What does the design one add?
+explicacion:
+  es: Operaciones, tipos, visibilidad y navegación son del [[diagrama-de-clases-de-diseno|diagrama de
+    diseño]].
+  en: Operations, types, visibility and navigation belong to the [[diagrama-de-clases-de-diseno|design
+    diagram]].

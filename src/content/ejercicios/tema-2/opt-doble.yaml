@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: Un `alt` con guardas [edad < 12] y [edad ≥ 12] se cambia por dos `opt` con esas mismas guardas.
+    ¿Cambia algo?
+  en: An `alt` with guards [age < 12] and [age ≥ 12] is replaced by two `opt` with those same guards.
+    Does anything change?
+opciones:
+- texto:
+    es: 'Sí: ahora puede no pasar ninguna'
+    en: 'Yes: now it may be that neither happens'
+  porque:
+    es: Entre las dos cubren todas las edades.
+    en: Between them they cover every age.
+- texto:
+    es: 'Sí: ahora pasan siempre las dos partes'
+    en: 'Yes: now both parts always happen'
+  porque:
+    es: Las guardas se excluyen.
+    en: The guards exclude each other.
+- texto:
+    es: No, porque `alt` y `opt` son dos nombres de lo mismo
+    en: No, because `alt` and `opt` are two names for the same thing
+  porque:
+    es: '`alt` elige una parte; `opt`, si pasa o no.'
+    en: '`alt` chooses one part; `opt`, whether it happens.'
+- texto:
+    es: No, si la edad no cambia entre los dos marcos
+    en: No, if the age does not change between the two frames
+  correcta: true
+  porque:
+    es: Siempre se cumple una y solo una.
+    en: One and only one always holds.
+pistas:
+- es: ¿Se pueden cumplir las dos guardas? ¿Y ninguna?
+  en: Can both guards hold? And neither?
+explicacion:
+  es: 'Aun así, `alt` lo cuenta mejor: deja claro que es una cosa o la otra ([[marcos-de-secuencia]]).'
+  en: 'Even so, `alt` tells it better: it makes it clear that it is one thing or the other ([[marcos-de-secuencia|frames]]).'

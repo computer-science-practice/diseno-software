@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: Este código sale de un diagrama con `Cine` → `Sala` (`*`). ¿Qué escribe?
+  en: This code comes from a diagram with `Cinema` → `Room` (`*`). What does it print?
+figura:
+  java:
+    es: "class Sala {\n    private int aforo;\n\n    Sala(int aforo) {\n        this.aforo = aforo;\n\
+      \    }\n\n    int getAforo() {\n        return aforo;\n    }\n}\n\nclass Cine {\n    private List<Sala>\
+      \ salas = new ArrayList<>();\n\n    void anadir(Sala sala) {\n        salas.add(sala);\n    }\n\n\
+      \    int aforo() {\n        int total = 0;\n        for (Sala sala : salas) {\n            total\
+      \ += sala.getAforo();\n        }\n        return total;\n    }\n}\n\nCine cine = new Cine();\nSala\
+      \ grande = new Sala(200);\ncine.anadir(grande);\ncine.anadir(new Sala(80));\ncine.anadir(grande);\n\
+      System.out.println(cine.aforo());\n"
+    en: "class Room {\n    private int capacity;\n\n    Room(int capacity) {\n        this.capacity =\
+      \ capacity;\n    }\n\n    int getCapacity() {\n        return capacity;\n    }\n}\n\nclass Cinema\
+      \ {\n    private List<Room> rooms = new ArrayList<>();\n\n    void add(Room room) {\n        rooms.add(room);\n\
+      \    }\n\n    int capacity() {\n        int total = 0;\n        for (Room room : rooms) {\n    \
+      \        total += room.getCapacity();\n        }\n        return total;\n    }\n}\n\nCinema cinema\
+      \ = new Cinema();\nRoom large = new Room(200);\ncinema.add(large);\ncinema.add(new Room(80));\n\
+      cinema.add(large);\nSystem.out.println(cinema.capacity());"
+opciones:
+- texto:
+    es: '`480`'
+    en: '`480`'
+  correcta: true
+  porque:
+    es: La lista tiene la sala grande dos veces.
+    en: The list has the large room twice.
+- texto:
+    es: '`3`'
+    en: '`3`'
+  porque:
+    es: Suma los aforos, no cuenta salas.
+    en: It adds up capacities, and does not count rooms.
+- texto:
+    es: '`280`'
+    en: '`280`'
+  porque:
+    es: Una lista admite repetidos.
+    en: A list allows repeats.
+- texto:
+    es: '`200`'
+    en: '`200`'
+  porque:
+    es: Suma todas las salas.
+    en: It adds up all the rooms.
+pistas:
+- es: Nada impide añadir dos veces la misma sala.
+  en: Nothing prevents adding the same room twice.
+explicacion:
+  es: 'En UML, un extremo `*` normal no admite repetidos: con una lista, el código tendría que comprobarlo
+    ([[del-diagrama-al-codigo]]).'
+  en: 'In UML, an ordinary `*` end does not allow repeats: with a list, the code would have to check it
+    ([[del-diagrama-al-codigo|from the diagram to Java]]).'

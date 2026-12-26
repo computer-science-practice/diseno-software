@@ -14,3 +14,4 @@ slash (" / ") separates the lines.
 ## Principles
 
 1. [What good design is: coupling and cohesion](tema-1/) · [exam](tema-1/examen/)
+2. [Design diagrams: class and sequence](tema-2/) · [exam](tema-2/examen/)

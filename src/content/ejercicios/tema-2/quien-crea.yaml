@@ -1,0 +1,68 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diagrama-de-secuencia
+enunciado:
+  es: ¿Qué objeto crea la entrada?
+  en: Which object creates the ticket?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      ana:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      e: :Entrada|:Ticket
+    mensajes:
+    - de: ana
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+    - de: t
+      a: e
+      texto: 7|7
+      tipo: crear
+    - de: t
+      a: ana
+      texto: entrada|ticket
+      tipo: respuesta
+opciones:
+- texto:
+    es: '`:Entrada`, ella misma'
+    en: '`:Ticket`, itself'
+  porque:
+    es: Antes de crearse no existe.
+    en: Before being created it does not exist.
+- texto:
+    es: Ana
+    en: Ana
+  porque:
+    es: Pide una entrada, no la crea.
+    en: Ana asks for a ticket, and does not create it.
+- texto:
+    es: '`:Sala`'
+    en: '`:Room`'
+  porque:
+    es: Solo contesta `true`.
+    en: It only answers `true`.
+- texto:
+    es: '`:Taquilla`'
+    en: '`:BoxOffice`'
+  correcta: true
+  porque:
+    es: De ella sale la flecha hasta la caja de `:Entrada`.
+    en: The arrow up to the `:Ticket` box comes from it.
+pistas:
+- es: Busca la flecha que termina en la caja de un objeto.
+  en: Look for the arrow that ends at the box of an object.
+explicacion:
+  es: 'Es un mensaje de creación: en Java, `new Entrada(7)` ([[mensajes-de-secuencia]]).'
+  en: 'It is a creation message: in Java, `new Ticket(7)` ([[mensajes-de-secuencia|messages]]).'

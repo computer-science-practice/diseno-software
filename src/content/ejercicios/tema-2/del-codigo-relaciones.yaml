@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relaciones-de-diseno
+- del-diagrama-al-codigo
+enunciado:
+  es: ¿Qué relaciones salen de `Reserva`?
+  en: Which relationships go out of `Booking`?
+figura:
+  java:
+    es: "interface Aviso {\n    void enviar(String texto);\n}\n\nclass Cliente { }\n\nclass Linea { }\n\
+      \nclass Reserva implements Aviso {\n    private Cliente cliente;\n    private List<Linea> lineas\
+      \ = new ArrayList<>();\n\n    Reserva(Cliente cliente) {\n        this.cliente = cliente;\n    \
+      \    lineas.add(new Linea());\n    }\n\n    public void enviar(String texto) {\n        System.out.println(texto);\n\
+      \    }\n}\n"
+    en: "interface Notice {\n    void send(String text);\n}\n\nclass Customer { }\n\nclass Line { }\n\n\
+      class Booking implements Notice {\n    private Customer customer;\n    private List<Line> lines\
+      \ = new ArrayList<>();\n\n    Booking(Customer customer) {\n        this.customer = customer;\n\
+      \        lines.add(new Line());\n    }\n\n    public void send(String text) {\n        System.out.println(text);\n\
+      \    }\n}"
+opciones:
+- texto:
+    es: Dependencia de `Aviso`, agregación con `Cliente` y realización de `Linea`
+    en: Dependency on `Notice`, aggregation with `Customer` and realisation of `Line`
+  porque:
+    es: '`implements` es realización, y va con `Aviso`.'
+    en: '`implements` is realisation, and goes with `Notice`.'
+- texto:
+    es: Realización de `Aviso`, dependencia de `Cliente` y dependencia de `Linea`
+    en: Realisation of `Notice`, dependency on `Customer` and dependency on `Line`
+  porque:
+    es: Las dos se guardan en atributos.
+    en: Both are kept in attributes.
+- texto:
+    es: Realización de `Aviso`, asociación con `Cliente` y composición con `Linea`
+    en: Realisation of `Notice`, association with `Customer` and composition with `Line`
+  correcta: true
+  porque:
+    es: El cliente viene de fuera; las líneas las crea ella.
+    en: The customer comes from outside; it creates the lines itself.
+- texto:
+    es: Generalización de `Aviso`, composición con `Cliente` y asociación con `Linea`
+    en: Generalisation of `Notice`, composition with `Customer` and association with `Line`
+  porque:
+    es: '`Aviso` es una interfaz, y el cliente no es una parte suya.'
+    en: '`Notice` is an interface, and the customer is not one of its parts.'
+pistas:
+- es: ¿Quién crea las líneas? ¿Y el cliente?
+  en: Who creates the lines? And the customer?
+explicacion:
+  es: Que el propio objeto cree sus partes y no las enseñe es la señal de una composición ([[relaciones-de-diseno]]).
+  en: The object itself creating its parts and not showing them is the sign of a composition ([[relaciones-de-diseno|relationships]]).

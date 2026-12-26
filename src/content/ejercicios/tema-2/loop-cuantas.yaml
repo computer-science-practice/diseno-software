@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- marcos-de-secuencia
+enunciado:
+  es: Un cliente compra 3 butacas. ¿Cuántas veces se llama a `ocupar`?
+  en: A customer buys 3 seats. How many times is `occupy` called?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      c:
+        nombre: Cliente|Customer
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+    mensajes:
+    - de: c
+      a: t
+      texto: comprar(butacas)|buy(seats)
+    - de: t
+      a: s
+      texto: abrir()|open()
+    - marco: loop
+      partes:
+      - guarda: por cada butaca|for each seat
+        mensajes:
+        - de: t
+          a: s
+          texto: ocupar(n)|occupy(n)
+    - de: t
+      a: s
+      texto: cerrar()|close()
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: El marco `loop` se repite por cada butaca.
+  en: The `loop` frame is repeated for each seat.
+explicacion:
+  es: '`abrir` y `cerrar`, una vez cada uno; `ocupar`, una por butaca ([[marcos-de-secuencia]]).'
+  en: '`open` and `close`, once each; `occupy`, once per seat ([[marcos-de-secuencia|frames]]).'

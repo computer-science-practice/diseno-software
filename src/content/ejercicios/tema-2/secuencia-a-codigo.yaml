@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Qué código de `Taquilla.vender` corresponde al diagrama?
+  en: Which code of `BoxOffice.sell` matches the diagram?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      ana:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      e: :Entrada|:Ticket
+    mensajes:
+    - de: ana
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+    - de: t
+      a: e
+      texto: 7|7
+      tipo: crear
+    - de: t
+      a: ana
+      texto: entrada|ticket
+      tipo: respuesta
+opciones:
+- texto:
+    es: '`return sala.ocupar(n);`'
+    en: '`return room.occupy(n);`'
+  porque:
+    es: Devolvería un `boolean`, no la entrada.
+    en: It would return a `boolean`, not the ticket.
+- texto:
+    es: '`return new Entrada(n); sala.ocupar(n);`'
+    en: '`return new Ticket(n); room.occupy(n);`'
+  porque:
+    es: El orden es el contrario (y no compila).
+    en: The order is the opposite (and it does not compile).
+- texto:
+    es: '`sala.ocupar(n); return new Entrada(n);`'
+    en: '`room.occupy(n); return new Ticket(n);`'
+  correcta: true
+  porque:
+    es: Primero ocupa, después crea y devuelve.
+    en: It first occupies, then creates and returns.
+- texto:
+    es: '`Entrada e = sala.vender(n); return e;`'
+    en: '`Ticket e = room.sell(n); return e;`'
+  porque:
+    es: La entrada la crea la taquilla, no la sala.
+    en: The box office creates the ticket, not the room.
+pistas:
+- es: Sigue lo que sale de `:Taquilla`, de arriba abajo.
+  en: Follow what goes out of `:BoxOffice`, from top to bottom.
+explicacion:
+  es: Cada flecha que sale de su línea es una instrucción del método ([[mensajes-de-secuencia]]).
+  en: Each arrow going out of its line is a statement of the method ([[mensajes-de-secuencia|messages]]).

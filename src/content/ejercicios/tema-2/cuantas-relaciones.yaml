@@ -1,0 +1,69 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: ¿Cuántas clases tienen que cambiar si se quita la operación `libres()` de `Sala`? Todas las que
+    conocen `Sala` la usan.
+  en: How many classes have to change if the operation `free()` is removed from `Room`? All those that
+    know `Room` use it.
+figura:
+  diagrama:
+    entidades:
+      Cine:
+        nombre: Cine|Cinema
+        en:
+        - 0.0
+        - 0.0
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+libres(): int|+free(): int'
+      Taquilla:
+        nombre: Taquilla|BoxOffice
+        en:
+        - 2.0
+        - 0.0
+      Web:
+        nombre: Web|Web
+        en:
+        - 0.0
+        - 1.0
+      SalaVip:
+        nombre: SalaVip|VipRoom
+        en:
+        - 1.0
+        - 1.0
+    relaciones:
+    - de: Cine
+      a: Sala
+      flecha: a
+      m:
+      - '1'
+      - '*'
+    - de: Taquilla
+      a: Sala
+      tipo: dependencia
+    - de: Web
+      a: Taquilla
+      flecha: a
+    - de: SalaVip
+      a: Cine
+      flecha: a
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: La propia `Sala` también cambia.
+  en: '`Room` itself changes too.'
+explicacion:
+  es: '`Sala`, `Cine` y `Taquilla`. `Web` y `SalaVip` no la conocen: la dependencia no salta de una a
+    otra si la operación no se ve ([[relaciones-de-diseno]]).'
+  en: '`Room`, `Cinema` and `BoxOffice`. `Web` and `VipRoom` do not know it: the dependency does not jump
+    from one to another if the operation is not seen ([[relaciones-de-diseno|relationships]]).'

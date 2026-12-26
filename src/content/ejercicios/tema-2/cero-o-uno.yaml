@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: ¿Qué puede pasar al ejecutar `butaca.getEntrada().getPrecio()`?
+  en: What may happen when running `seat.getTicket().getPrice()`?
+figura:
+  diagrama:
+    entidades:
+      Butaca:
+        nombre: Butaca|Seat
+        en:
+        - 0.0
+        - 0.0
+        atributos:
+        - '-numero: int|-number: int'
+        operaciones:
+        - '+getEntrada(): Entrada|+getTicket(): Ticket'
+      Entrada:
+        nombre: Entrada|Ticket
+        en:
+        - 1.0
+        - 0.0
+        atributos:
+        - '-precio: int|-price: int'
+        operaciones:
+        - '+getPrecio(): int|+getPrice(): int'
+    relaciones:
+    - de: Butaca
+      a: Entrada
+      flecha: a
+      m:
+      - '1'
+      - 0..1
+opciones:
+- texto:
+    es: Que no compile, porque `precio` es privado
+    en: It may not compile, because `price` is private
+  porque:
+    es: Se usa el método público.
+    en: The public method is used.
+- texto:
+    es: Que devuelva una lista de precios
+    en: It may return a list of prices
+  porque:
+    es: Como mucho hay una entrada.
+    en: There is one ticket at most.
+- texto:
+    es: Que se pare, si la butaca no tiene entrada
+    en: It may stop, if the seat has no ticket
+  correcta: true
+  porque:
+    es: El `0..1` avisa de que puede ser `null`.
+    en: The `0..1` warns that it may be `null`.
+- texto:
+    es: 'Nada malo: siempre hay una entrada'
+    en: 'Nothing bad: there is always a ticket'
+  porque:
+    es: Sería así con un `1`.
+    en: It would be so with a `1`.
+pistas:
+- es: Mira la multiplicidad.
+  en: Look at the multiplicity.
+explicacion:
+  es: '`0..1` es un atributo que puede ser `null` ([[del-diagrama-al-codigo]]).'
+  en: '`0..1` is an attribute that may be `null` ([[del-diagrama-al-codigo|from the diagram to Java]]).'

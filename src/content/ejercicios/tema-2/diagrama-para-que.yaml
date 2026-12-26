@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nivel-de-detalle
+- vista-estatica-y-dinamica
+enunciado:
+  es: Al añadir una tarifa nueva, el equipo discute **qué clases habrá que tocar**. ¿Qué diagrama ayuda
+    más?
+  en: When adding a new rate, the team discusses **which classes will have to be touched**. Which diagram
+    helps most?
+opciones:
+- texto:
+    es: Uno de secuencia de la venta de una entrada
+    en: A sequence diagram of the sale of a ticket
+  porque:
+    es: Solo enseña un caso, y quizá faltan dependencias.
+    en: It only shows one case, and some dependencies may be missing.
+- texto:
+    es: Uno de secuencia con cada tarifa en su marco
+    en: A sequence diagram with each rate in its frame
+  porque:
+    es: Cuenta qué pasa, no quién depende.
+    en: It tells what happens, not who depends.
+- texto:
+    es: Uno de clases, con `Tarifa` y las que dependen de ella
+    en: A class diagram, with `Rate` and those that depend on it
+  correcta: true
+  porque:
+    es: Las flechas que entran son las afectadas.
+    en: The incoming arrows are the affected ones.
+- texto:
+    es: Uno de clases, con todas las clases y sus atributos
+    en: A class diagram, with all the classes and their attributes
+  porque:
+    es: La respuesta está, pero enterrada.
+    en: The answer is there, but buried.
+pistas:
+- es: La pregunta es de estructura.
+  en: The question is about structure.
+explicacion:
+  es: Vista estática y solo lo que hace falta ([[vista-estatica-y-dinamica]], [[nivel-de-detalle]]).
+  en: Static view and only what is needed ([[vista-estatica-y-dinamica|static view]], [[nivel-de-detalle|level
+    of detail]]).

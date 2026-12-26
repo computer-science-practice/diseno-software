@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Por qué la caja de un objeto creado a mitad del diagrama no se dibuja arriba?
+  en: Why is the box of an object created halfway through the diagram not drawn at the top?
+opciones:
+- texto:
+    es: Porque no tiene ningún método
+    en: Because it has no methods
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Porque arriba solo caben las personas
+    en: Because only people fit at the top
+  porque:
+    es: Arriba van todos los que ya existen.
+    en: All those that already exist go at the top.
+- texto:
+    es: Porque es menos importante que los demás
+    en: Because it is less important than the others
+  porque:
+    es: La altura es tiempo, no importancia.
+    en: Height is time, not importance.
+- texto:
+    es: Porque antes de ese mensaje no existe
+    en: Because before that message it does not exist
+  correcta: true
+  porque:
+    es: Su línea de vida empieza al crearse.
+    en: Its lifeline starts when it is created.
+pistas:
+- es: La altura es el tiempo.
+  en: Height is time.
+explicacion:
+  es: La [[linea-de-vida]] empieza cuando empieza el objeto.
+  en: The [[linea-de-vida|lifeline]] starts when the object starts.

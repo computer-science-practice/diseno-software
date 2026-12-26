@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diagrama-de-secuencia
+- relaciones-de-diseno
+enunciado:
+  es: En el diagrama de clases, `Sesion` depende de la interfaz `Tarifa`, y en el de secuencia aparece
+    `:TarifaInfantil`. ¿Es una contradicción?
+  en: In the class diagram, `Screening` depends on the interface `Rate`, and in the sequence diagram `:ChildRate`
+    appears. Is it a contradiction?
+opciones:
+- texto:
+    es: 'Sí: en el de secuencia tendría que poner `<<interface>>`'
+    en: 'Yes: the sequence diagram should say `<<interface>>`'
+  porque:
+    es: Los participantes son objetos.
+    en: Participants are objects.
+- texto:
+    es: 'No: `Sesion` depende de las dos clases'
+    en: 'No: `Screening` depends on both classes'
+  porque:
+    es: Solo conoce la interfaz.
+    en: It only knows the interface.
+- texto:
+    es: 'No: al ejecutar hay un objeto de una clase concreta'
+    en: 'No: at run time there is an object of a concrete class'
+  correcta: true
+  porque:
+    es: De una interfaz no hay objetos.
+    en: There are no objects of an interface.
+- texto:
+    es: 'Sí: falta una flecha de `Sesion` a `TarifaInfantil`'
+    en: 'Yes: an arrow from `Screening` to `ChildRate` is missing'
+  porque:
+    es: El código de `Sesion` no la nombra.
+    en: The code of `Screening` does not name it.
+pistas:
+- es: ¿De qué clase es un objeto que cumple una interfaz?
+  en: Which class is an object that fulfils an interface?
+explicacion:
+  es: El de secuencia cuenta un caso con objetos reales; el de clases, de quién depende el código ([[diagrama-de-secuencia]]).
+  en: The sequence diagram tells a case with real objects; the class diagram, whom the code depends on
+    ([[diagrama-de-secuencia|sequence diagram]]).

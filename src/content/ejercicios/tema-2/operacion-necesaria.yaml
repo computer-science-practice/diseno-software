@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: En un diagrama de secuencia, `:Taquilla` manda `ocupar(7)` a `:Sala`. ¿Qué tiene que haber en el
+    diagrama de clases?
+  en: In a sequence diagram, `:BoxOffice` sends `occupy(7)` to `:Room`. What must there be in the class
+    diagram?
+opciones:
+- texto:
+    es: Un atributo `ocupar` en `Sala`
+    en: An attribute `occupy` in `Room`
+  porque:
+    es: Es un método.
+    en: It is a method.
+- texto:
+    es: Una operación `ocupar` en `Taquilla`
+    en: An operation `occupy` in `BoxOffice`
+  porque:
+    es: '`Taquilla` la llama, no la tiene.'
+    en: '`BoxOffice` calls it, and does not have it.'
+- texto:
+    es: Una clase llamada `Ocupar`
+    en: A class called `Occupy`
+  porque:
+    es: El mensaje no es una clase.
+    en: The message is not a class.
+- texto:
+    es: Una operación `ocupar` en `Sala`
+    en: An operation `occupy` in `Room`
+  correcta: true
+  porque:
+    es: La operación es de quien recibe la llamada.
+    en: The operation belongs to the one that receives the call.
+pistas:
+- es: ¿Quién ejecuta el método?
+  en: Who runs the method?
+explicacion:
+  es: Cada llamada es una operación de la clase que la recibe ([[coherencia-entre-diagramas]]).
+  en: Each call is an operation of the class that receives it ([[coherencia-entre-diagramas|consistency]]).

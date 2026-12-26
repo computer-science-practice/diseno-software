@@ -1,0 +1,59 @@
+tipo: test
+dificultad: baja
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: ¿Qué atributo tiene `Cine` por esta asociación?
+  en: Which attribute does `Cinema` have because of this association?
+figura:
+  diagrama:
+    entidades:
+      Cine:
+        nombre: Cine|Cinema
+        en:
+        - 0.0
+        - 0.0
+      Sala:
+        nombre: Sala|Room
+        en:
+        - 1.0
+        - 0.0
+    relaciones:
+    - de: Cine
+      a: Sala
+      flecha: a
+      m:
+      - '1'
+      - '*'
+opciones:
+- texto:
+    es: '`private List<Sala> salas;`'
+    en: '`private List<Room> rooms;`'
+  correcta: true
+  porque:
+    es: El `*` está en el extremo de `Sala`.
+    en: The `*` is at the `Room` end.
+- texto:
+    es: '`private List<Cine> cines;`'
+    en: '`private List<Cinema> cinemas;`'
+  porque:
+    es: Un cine no guarda cines.
+    en: A cinema does not keep cinemas.
+- texto:
+    es: '`private Sala sala;`'
+    en: '`private Room room;`'
+  porque:
+    es: Sería con un `1` en ese extremo.
+    en: That would be with a `1` at that end.
+- texto:
+    es: '`private int salas;`'
+    en: '`private int rooms;`'
+  porque:
+    es: Conoce las salas, no solo cuántas hay.
+    en: It knows the rooms, not only how many there are.
+pistas:
+- es: Cada cine conoce varias salas.
+  en: Each cinema knows several rooms.
+explicacion:
+  es: Con `*`, una colección ([[del-diagrama-al-codigo]]).
+  en: With `*`, a collection ([[del-diagrama-al-codigo|from the diagram to Java]]).

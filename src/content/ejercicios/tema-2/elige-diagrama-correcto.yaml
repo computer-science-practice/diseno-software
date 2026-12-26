@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- del-diagrama-al-codigo
+enunciado:
+  es: En el código, `Sesion` tiene `private Sala sala;` y `private List<Entrada> entradas;`, y `Entrada`
+    no conoce a `Sesion`. ¿Qué diagrama lo cuenta bien?
+  en: In the code, `Screening` has `private Room room;` and `private List<Ticket> tickets;`, and `Ticket`
+    does not know `Screening`. Which diagram tells it correctly?
+opciones:
+- texto:
+    es: '`Sesion` ⇢ `Sala` y `Sesion` ⇢ `Entrada`, las dos discontinuas'
+    en: '`Screening` ⇢ `Room` and `Screening` ⇢ `Ticket`, both dashed'
+  porque:
+    es: 'Hay atributos: son asociaciones.'
+    en: 'There are attributes: they are associations.'
+- texto:
+    es: '`Sesion` → `Sala` con un `1` en `Sesion`, y `Sesion` → `Entrada` con un `*` en `Sesion`'
+    en: '`Screening` → `Room` with a `1` at `Screening`, and `Screening` → `Ticket` with a `*` at `Screening`'
+  porque:
+    es: Diría que cada entrada está en muchas sesiones.
+    en: It would say that each ticket is in many screenings.
+- texto:
+    es: '`Sesion` → `Sala` con un `1` en `Sala`, y `Sesion` → `Entrada` con un `*` en `Entrada`'
+    en: '`Screening` → `Room` with a `1` at `Room`, and `Screening` → `Ticket` with a `*` at `Ticket`'
+  correcta: true
+  porque:
+    es: La multiplicidad va en el extremo de lo que se guarda.
+    en: The multiplicity goes at the end of what is kept.
+- texto:
+    es: '`Sesion` → `Sala` con un `1` en `Sala`, y `Entrada` → `Sesion` con un `1` en `Sesion`'
+    en: '`Screening` → `Room` with a `1` at `Room`, and `Ticket` → `Screening` with a `1` at `Screening`'
+  porque:
+    es: '`Entrada` no tiene ese atributo.'
+    en: '`Ticket` does not have that attribute.'
+pistas:
+- es: ¿En qué extremo se escribe el `*`?
+  en: At which end is the `*` written?
+explicacion:
+  es: 'En el extremo de `Entrada`: una sesión tiene muchas ([[del-diagrama-al-codigo]]).'
+  en: 'At the `Ticket` end: a screening has many ([[del-diagrama-al-codigo|from the diagram to Java]]).'

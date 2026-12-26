@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- diagrama-de-secuencia
+enunciado:
+  es: ¿Cuántas **llamadas** a métodos hay en este diagrama, sin contar la creación ni las respuestas?
+  en: How many method **calls** are there in this diagram, not counting the creation or the returns?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      ana:
+        nombre: Ana|Ana
+        actor: true
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+      e: :Entrada|:Ticket
+    mensajes:
+    - de: ana
+      a: t
+      texto: vender(7)|sell(7)
+    - de: t
+      a: s
+      texto: ocupar(7)|occupy(7)
+    - de: s
+      a: t
+      texto: true|true
+      tipo: respuesta
+    - de: t
+      a: e
+      texto: 7|7
+      tipo: crear
+    - de: t
+      a: ana
+      texto: entrada|ticket
+      tipo: respuesta
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Las llamadas llevan la línea continua.
+  en: Calls have a solid line.
+explicacion:
+  es: '`vender(7)` y `ocupar(7)`. Las discontinuas son respuestas o creaciones ([[mensajes-de-secuencia]]).'
+  en: '`sell(7)` and `occupy(7)`. The dashed ones are returns or creations ([[mensajes-de-secuencia|messages]]).'

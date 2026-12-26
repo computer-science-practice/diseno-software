@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- linea-de-vida
+enunciado:
+  es: ¿Verdadero o falso? Mientras un objeto espera la respuesta de otro al que ha llamado, su barra de
+    activación se corta.
+  en: True or false? While an object waits for the answer of another it has called, its activation bar
+    is cut.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Ha terminado su método?
+  en: Has its method finished?
+explicacion:
+  es: El método sigue a medias, así que la barra continúa ([[linea-de-vida|activación]]).
+  en: The method is still halfway, so the bar goes on ([[linea-de-vida|activation]]).

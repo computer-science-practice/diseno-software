@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: Según esta secuencia, ¿qué dependencias hay **seguro** entre las clases?
+  en: According to this sequence, which dependencies are there **for certain** between the classes?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      w: :Web|:Web
+      r: :Reservas|:Bookings
+      s: :Sala|:Room
+      p: :Pago|:Payment
+    mensajes:
+    - de: w
+      a: r
+      texto: reservar(4)|book(4)
+    - de: r
+      a: s
+      texto: ocupar(4)|occupy(4)
+    - de: s
+      a: r
+      texto: true|true
+      tipo: respuesta
+    - de: r
+      a: p
+      texto: 9|9
+      tipo: crear
+    - de: r
+      a: w
+      texto: ok|ok
+      tipo: respuesta
+opciones:
+- texto:
+    es: '`Web` → `Reservas`, `Reservas` → `Sala` y `Reservas` → `Pago`'
+    en: '`Web` → `Bookings`, `Bookings` → `Room` and `Bookings` → `Payment`'
+  correcta: true
+  porque:
+    es: Quien llama o crea depende.
+    en: Whoever calls or creates depends.
+- texto:
+    es: '`Reservas` → `Web`, `Reservas` → `Sala` y `Sala` → `Pago`'
+    en: '`Bookings` → `Web`, `Bookings` → `Room` and `Room` → `Payment`'
+  porque:
+    es: La respuesta `ok` no es una dependencia.
+    en: The `ok` answer is not a dependency.
+- texto:
+    es: '`Web` → `Reservas`, `Web` → `Sala` y `Web` → `Pago`'
+    en: '`Web` → `Bookings`, `Web` → `Room` and `Web` → `Payment`'
+  porque:
+    es: '`Web` solo habla con las reservas.'
+    en: '`Web` only talks to the bookings.'
+- texto:
+    es: '`Web` → `Reservas`, `Sala` → `Reservas` y `Pago` → `Reservas`'
+    en: '`Web` → `Bookings`, `Room` → `Bookings` and `Payment` → `Bookings`'
+  porque:
+    es: Responder o ser creado no es depender.
+    en: Answering or being created is not depending.
+pistas:
+- es: Mira solo las llamadas y las creaciones.
+  en: Look only at calls and creations.
+explicacion:
+  es: Las respuestas no añaden dependencias ([[coherencia-entre-diagramas]]).
+  en: Returns add no dependencies ([[coherencia-entre-diagramas|consistency]]).

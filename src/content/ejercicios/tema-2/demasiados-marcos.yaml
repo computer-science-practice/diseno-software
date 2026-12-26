@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- nivel-de-detalle
+enunciado:
+  es: Un diagrama de secuencia tiene cinco marcos, unos dentro de otros. ¿Qué conviene hacer?
+  en: A sequence diagram has five frames, one inside another. What is best?
+opciones:
+- texto:
+    es: Contar solo el caso normal, y aparte los demás que importen
+    en: Telling only the normal case, and separately the others that matter
+  correcta: true
+  porque:
+    es: Cada diagrama contesta una pregunta.
+    en: Each diagram answers one question.
+- texto:
+    es: Añadir los `get` y `set` para que se entienda mejor
+    en: Adding the `get` and `set` calls to make it clearer
+  porque:
+    es: Hay demasiado detalle, no poco.
+    en: There is too much detail, not too little.
+- texto:
+    es: Quitar las guardas y dejar los marcos vacíos
+    en: Removing the guards and leaving the frames empty
+  porque:
+    es: Sin guardas no se sabe cuándo pasa cada cosa.
+    en: Without guards nobody knows when each thing happens.
+- texto:
+    es: Pasarlo a un diagrama de clases con los mismos marcos
+    en: Turning it into a class diagram with the same frames
+  porque:
+    es: Los diagramas de clases no tienen marcos.
+    en: Class diagrams have no frames.
+pistas:
+- es: ¿Se lee mejor que el código?
+  en: Does it read better than the code?
+explicacion:
+  es: Si no se entiende mejor que el código, no sirve ([[nivel-de-detalle]]).
+  en: If it is not easier to understand than the code, it is of no use ([[nivel-de-detalle|level of detail]]).

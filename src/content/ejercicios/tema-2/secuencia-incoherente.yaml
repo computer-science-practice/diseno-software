@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coherencia-entre-diagramas
+enunciado:
+  es: ¿Qué falla en este diagrama, si `Web` solo tiene un atributo de tipo `Taquilla`?
+  en: What is wrong with this diagram, if `Web` only has an attribute of type `BoxOffice`?
+figura:
+  diagrama:
+    tipo: secuencia
+    participantes:
+      w: :Web|:Web
+      t: :Taquilla|:BoxOffice
+      s: :Sala|:Room
+    mensajes:
+    - de: w
+      a: t
+      texto: hayLibres()|hasFree()
+    - de: t
+      a: s
+      texto: libres()|free()
+    - de: s
+      a: t
+      texto: 12|12
+      tipo: respuesta
+    - de: t
+      a: w
+      texto: true|true
+      tipo: respuesta
+    - de: w
+      a: s
+      texto: ocupar(7)|occupy(7)
+opciones:
+- texto:
+    es: '`Sala` contesta un número y tendría que contestar una sala'
+    en: '`Room` answers a number and should answer a room'
+  porque:
+    es: '`libres()` puede devolver un número.'
+    en: '`free()` may return a number.'
+- texto:
+    es: '`Web` llama a la sala sin que nadie se la haya dado'
+    en: '`Web` calls the room without anybody having given it'
+  correcta: true
+  porque:
+    es: '`Taquilla` le devuelve un `true`, no la sala.'
+    en: '`BoxOffice` returns a `true`, not the room.'
+- texto:
+    es: '`Web` no puede mandar dos mensajes en el mismo diagrama'
+    en: '`Web` cannot send two messages in the same diagram'
+  porque:
+    es: Puede mandar los que quiera.
+    en: It can send as many as it wants.
+- texto:
+    es: '`Taquilla` no puede llamar a la sala mientras la web espera'
+    en: '`BoxOffice` cannot call the room while the web waits'
+  porque:
+    es: 'Es lo normal: una llamada dentro de otra.'
+    en: 'That is normal: one call inside another.'
+pistas:
+- es: ¿Cómo ha conocido `Web` a la sala?
+  en: How has `Web` come to know the room?
+explicacion:
+  es: Para llamar a un objeto hace falta un atributo, un parámetro, haberlo creado o haberlo recibido
+    de otra llamada ([[coherencia-entre-diagramas]]).
+  en: To call an object you need an attribute, a parameter, having created it or having received it from
+    another call ([[coherencia-entre-diagramas|consistency]]).

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mensajes-de-secuencia
+enunciado:
+  es: ¿Cómo se dibuja la respuesta de una llamada?
+  en: How is the return of a call drawn?
+opciones:
+- texto:
+    es: Con una cruz en la línea de vida
+    en: With a cross on the lifeline
+  porque:
+    es: Es la destrucción.
+    en: That is destruction.
+- texto:
+    es: Con una flecha continua hacia quien llamó
+    en: With a solid arrow towards the caller
+  porque:
+    es: Sería otra llamada.
+    en: That would be another call.
+- texto:
+    es: Con un marco alrededor de la llamada
+    en: With a frame around the call
+  porque:
+    es: Los marcos son condiciones o repeticiones.
+    en: Frames are conditions or repetitions.
+- texto:
+    es: Con una flecha discontinua hacia quien llamó
+    en: With a dashed arrow towards the caller
+  correcta: true
+  porque:
+    es: Vuelve por donde vino la llamada.
+    en: It goes back the way the call came.
+pistas:
+- es: No es una llamada nueva.
+  en: It is not a new call.
+explicacion:
+  es: Si no aporta nada, se puede no dibujar ([[mensajes-de-secuencia]]).
+  en: If it adds nothing, it may be left out ([[mensajes-de-secuencia|messages]]).

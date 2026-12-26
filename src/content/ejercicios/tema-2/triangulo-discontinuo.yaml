@@ -1,0 +1,61 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relaciones-de-diseno
+enunciado:
+  es: ¿Cómo se escribe en Java la relación de `Correo` con `Aviso`?
+  en: How is the relationship of `Email` with `Notice` written in Java?
+figura:
+  diagrama:
+    entidades:
+      Aviso:
+        nombre: Aviso|Notice
+        en:
+        - 0.0
+        - 0.0
+        atributos: []
+        operaciones:
+        - '+enviar(texto: String): void|+send(text: String): void'
+        estereotipo: interface
+      Correo:
+        nombre: Correo|Email
+        en:
+        - 0.0
+        - 1.0
+    jerarquias:
+    - general: Aviso
+      especificas:
+      - Correo
+      realizacion: true
+opciones:
+- texto:
+    es: '`class Aviso implements Correo`'
+    en: '`class Notice implements Email`'
+  porque:
+    es: El triángulo apunta a la interfaz.
+    en: The triangle points at the interface.
+- texto:
+    es: '`class Correo implements Aviso`'
+    en: '`class Email implements Notice`'
+  correcta: true
+  porque:
+    es: 'Triángulo hueco y línea discontinua: realización.'
+    en: 'Hollow triangle and dashed line: realisation.'
+- texto:
+    es: '`private Aviso aviso;` dentro de `Correo`'
+    en: '`private Notice notice;` inside `Email`'
+  porque:
+    es: Eso sería una asociación.
+    en: That would be an association.
+- texto:
+    es: '`class Correo extends Aviso`'
+    en: '`class Email extends Notice`'
+  porque:
+    es: '`Aviso` es una interfaz.'
+    en: '`Notice` is an interface.'
+pistas:
+- es: ¿Qué es `Aviso`?
+  en: What is `Notice`?
+explicacion:
+  es: La [[relaciones-de-diseno|realización]] une una clase con la interfaz que cumple.
+  en: '[[relaciones-de-diseno|Realisation]] joins a class with the interface it fulfils.'
