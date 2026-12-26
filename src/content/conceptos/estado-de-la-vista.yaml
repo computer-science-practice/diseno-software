@@ -1,0 +1,9 @@
+nombre: { es: "Estado de la vista", en: "View state" }
+tipo: definicion
+definicion:
+  es: "Datos que solo le importan a una pantalla y se guardan en ella, no en el modelo."
+  en: "Data that only matters to one screen and is kept in it, not in the model."
+ejemplo:
+  es: "La pestaña abierta o la fila marcada."
+  en: "The open tab or the selected row."
+relacionados: [mvc, el-modelo-no-conoce-la-vista]

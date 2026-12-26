@@ -1,0 +1,9 @@
+nombre: { es: "Patrones dentro de MVC", en: "Patterns inside MVC" }
+tipo: teorema
+definicion:
+  es: "Observador (el modelo avisa a las vistas), estrategia (la vista puede cambiar de controlador) y compuesto (ventanas con paneles y botones)."
+  en: "Observer (the model notifies the views), strategy (the view can change its controller) and composite (windows with panels and buttons)."
+ejemplo:
+  es: "Un controlador que solo deja mirar es otra estrategia."
+  en: "A controller that only allows looking is another strategy."
+relacionados: [mvc, observador, estrategia, patron-compuesto]

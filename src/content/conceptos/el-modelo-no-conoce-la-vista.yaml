@@ -1,0 +1,9 @@
+nombre: { es: "El modelo no conoce la vista", en: "The model does not know the view" }
+tipo: regla
+definicion:
+  es: "La vista y el controlador dependen del modelo; él no depende de ninguno y avisa con un observador."
+  en: "The view and the controller depend on the model; it depends on neither and notifies through an observer."
+ejemplo:
+  es: "Si el modelo se puede usar sin pantalla, está bien separado."
+  en: "If the model can be used without a screen, it is well separated."
+relacionados: [mvc, observador, regla-de-las-capas]

@@ -1,0 +1,25 @@
+tipo: secuencia
+participantes:
+  u:
+    nombre: Usuario|User
+    actor: true
+  c: :ControladorPedido|:OrderController
+  m: :Pedido|:Order
+  v: :VistaTexto|:TextView
+mensajes:
+- de: u
+  a: c
+  texto: teclear("4")|type("4")
+- de: c
+  a: m
+  texto: anadir(4)|add(4)
+- de: m
+  a: v
+  texto: pintar()|paint()
+- de: v
+  a: m
+  texto: entradas()|tickets()
+- de: m
+  a: v
+  texto: 4|4
+  tipo: respuesta

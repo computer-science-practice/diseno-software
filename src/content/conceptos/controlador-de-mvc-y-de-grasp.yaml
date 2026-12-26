@@ -1,0 +1,9 @@
+nombre: { es: "Los dos controladores", en: "The two controllers" }
+tipo: regla
+definicion:
+  es: "El de MVC es de la presentación y sabe de botones; el de GRASP recibe operaciones del sistema y no sabe de dónde vienen."
+  en: "The MVC one belongs to the presentation and knows about buttons; the GRASP one receives system operations and does not know where they come from."
+ejemplo:
+  es: "alPulsar() llama a vender(7, 2)."
+  en: "onPress() calls sell(7, 2)."
+relacionados: [mvc, controlador, controlador-hinchado, capa-de-aplicacion]

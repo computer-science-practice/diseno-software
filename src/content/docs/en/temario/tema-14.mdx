@@ -1,0 +1,190 @@
+---
+title: 'Topic 14. Model, view and controller'
+description: 'The model, view and controller pattern: what each part does, how they notify one another, several views of the same model, how it changes on the web and its relatives MVP and MVVM.'
+sidebar:
+  label: '14. Model, view and controller'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Layers separate the screen from the rules. What is left is to tidy up **the screen itself**: showing data, receiving key presses and deciding what to do with them are three different jobs.
+
+## The three parts
+
+<Explica concepto="mvc">
+
+**Problem:** a window that keeps the data, draws it and handles the buttons grows endlessly, cannot be tested and cannot show the same thing another way.
+
+**Solution:** sharing the work among three parts.
+
+| Part | What it does | What it does not do |
+|---|---|---|
+| **Model** | Keeps the data and applies the rules | It does not know there is a screen |
+| **View** | Shows the model | It neither decides nor changes data |
+| **Controller** | Translates what the user does into requests to the model | It neither draws nor has rules |
+
+**Consequences:** the model is tested without a screen, and views can be added. In exchange, there are more pieces and the path of a change is longer.
+
+</Explica>
+
+The cinema has a counter with the number of tickets in an order. It is shown as text and as a bar:
+
+```java
+class Order {
+    private int tickets = 0;
+    private List<Runnable> views = new ArrayList<>();
+
+    void subscribe(Runnable view) {
+        views.add(view);
+    }
+
+    int tickets() {
+        return tickets;
+    }
+
+    void add(int quantity) {
+        tickets = Math.min(tickets + quantity, 10);
+        for (Runnable view : views) {
+            view.run();
+        }
+    }
+}
+
+class TextView {
+    private Order order;
+
+    TextView(Order order) {
+        this.order = order;
+        order.subscribe(() -> paint());
+    }
+
+    void paint() {
+        System.out.println("Tickets: " + order.tickets());
+    }
+}
+
+class BarView {
+    private Order order;
+
+    BarView(Order order) {
+        this.order = order;
+        order.subscribe(() -> paint());
+    }
+
+    void paint() {
+        System.out.println("#".repeat(order.tickets()));
+    }
+}
+
+class OrderController {
+    private Order order;
+
+    OrderController(Order order) {
+        this.order = order;
+    }
+
+    void type(String text) {
+        if (text.matches("[0-9]+")) {
+            order.add(Integer.parseInt(text));
+        }
+    }
+}
+
+Order order = new Order();
+new TextView(order);
+new BarView(order);
+OrderController controller = new OrderController(order);
+controller.type("4");
+controller.type("abc");
+controller.type("9");
+```
+
+```text
+Tickets: 4
+####
+Tickets: 10
+##########
+```
+
+An order not going over 10 tickets is a rule: it is in the model. What is typed being a number is a matter of data entry: it is in the controller. `Runnable` is the Java interface with a
+single method, `run`: here it plays the observer.
+
+## The path of a change
+
+<Explica concepto="ciclo-de-mvc">
+
+1. The user does something and the view passes it to the **controller**.
+2. The controller translates it and asks the **model**.
+3. The model changes and **notifies** whoever has signed up.
+4. Each **view** asks the model and paints itself again.
+
+The controller does **not** tell the view which number to show: the view finds out through the model. That is why, if the model changes for another reason, the views are also kept up to date.
+
+</Explica>
+
+<Diagrama nombre="tema-14/ciclo" />
+
+<Explica concepto="el-modelo-no-conoce-la-vista">
+
+Dependency arrows go **towards the model**: the view and the controller know it, and it knows neither. To notify, it uses an **observer**.
+
+A quick test: could the model be used in a program without a screen? If not, something from the view has got inside.
+
+</Explica>
+
+<Diagrama nombre="tema-14/partes" />
+
+<Explica concepto="patrones-dentro-de-mvc">
+
+The model, view and controller pattern is a large one, and it uses others inside:
+
+- **Observer:** the model notifies the views.
+- **Strategy:** the view has a controller, which can be swapped for another (one that only allows looking, for example).
+- **Composite:** a window contains panels, and the panels, buttons.
+
+</Explica>
+
+<Explica concepto="estado-de-la-vista">
+
+Not everything is model. Which tab is open, where the scroll is or which row is selected is **view state**: it only matters to that screen, and is kept in it. The question: if another person opens the same data, should they see it the same way? If not, it belongs to the view.
+
+</Explica>
+
+## On the web
+
+<Explica concepto="mvc-en-la-web">
+
+On a website made on the server, the browser asks for a page and the server sends it. The order changes:
+
+1. The **controller** receives the request.
+2. It asks for or changes whatever is needed in the **model**.
+3. It chooses a **view** (a template) and **passes it the data**.
+4. The view makes the page, and that is the end.
+
+There is no observer: the server cannot repaint a page it has already sent. It is the model used by many web frameworks, which also choose the controller according to the address requested.
+
+</Explica>
+
+<Explica concepto="controlador-de-mvc-y-de-grasp">
+
+The word **controller** has two uses:
+
+- In **MVC** it is a piece of the **presentation**: it knows about keys, buttons or web requests.
+- In **GRASP** it is the **first class behind the presentation**: it receives a system operation, such as `sell(7, 2)`, and does not know where it comes from.
+
+Usually the first calls the second. In both cases, a **bloated** controller is a bad sign.
+
+</Explica>
+
+## The relatives
+
+<Explica concepto="mvp-y-mvvm">
+
+- **MVP** (model, view and presenter): the view does not know the model. The **presenter** tells it exactly what to show, through an interface. The view is left so simple that it hardly needs testing.
+- **MVVM** (model, view and view model): between the two there is an object with the data **already prepared** to be shown, and the view is **bound** to it: when one changes, the framework updates the other.
+
+All three seek the same thing: taking out of the screen everything that can be tested without it.
+
+</Explica>

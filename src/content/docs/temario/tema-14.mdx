@@ -1,0 +1,190 @@
+---
+title: 'Tema 14. Modelo, vista y controlador'
+description: 'El patrón modelo, vista y controlador: qué hace cada parte, cómo se avisan, varias vistas de un mismo modelo, cómo cambia en la web y sus parientes MVP y MVVM.'
+sidebar:
+  label: '14. Modelo, vista y controlador'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Las capas separan la pantalla de las reglas. Queda ordenar **la propia pantalla**: enseñar datos, recibir pulsaciones y decidir qué se hace con ellas son tres trabajos distintos.
+
+## Las tres partes
+
+<Explica concepto="mvc">
+
+**Problema:** una ventana que guarda los datos, los dibuja y atiende los botones crece sin parar, no se puede probar y no se puede enseñar lo mismo de otra forma.
+
+**Solución:** repartir el trabajo entre tres partes.
+
+| Parte | Qué hace | Qué no hace |
+|---|---|---|
+| **Modelo** | Guarda los datos y aplica las reglas | No sabe que hay una pantalla |
+| **Vista** | Enseña el modelo | No decide ni cambia datos |
+| **Controlador** | Traduce lo que hace el usuario en órdenes al modelo | No dibuja ni tiene reglas |
+
+**Consecuencias:** el modelo se prueba sin pantalla, y se pueden añadir vistas. A cambio, hay más piezas y el camino de un cambio es más largo.
+
+</Explica>
+
+El cine tiene un mostrador con la cantidad de entradas de un pedido. Se enseña como texto y como una barra:
+
+```java
+class Pedido {
+    private int entradas = 0;
+    private List<Runnable> vistas = new ArrayList<>();
+
+    void suscribir(Runnable vista) {
+        vistas.add(vista);
+    }
+
+    int entradas() {
+        return entradas;
+    }
+
+    void anadir(int cantidad) {
+        entradas = Math.min(entradas + cantidad, 10);
+        for (Runnable vista : vistas) {
+            vista.run();
+        }
+    }
+}
+
+class VistaTexto {
+    private Pedido pedido;
+
+    VistaTexto(Pedido pedido) {
+        this.pedido = pedido;
+        pedido.suscribir(() -> pintar());
+    }
+
+    void pintar() {
+        System.out.println("Entradas: " + pedido.entradas());
+    }
+}
+
+class VistaBarra {
+    private Pedido pedido;
+
+    VistaBarra(Pedido pedido) {
+        this.pedido = pedido;
+        pedido.suscribir(() -> pintar());
+    }
+
+    void pintar() {
+        System.out.println("#".repeat(pedido.entradas()));
+    }
+}
+
+class ControladorPedido {
+    private Pedido pedido;
+
+    ControladorPedido(Pedido pedido) {
+        this.pedido = pedido;
+    }
+
+    void teclear(String texto) {
+        if (texto.matches("[0-9]+")) {
+            pedido.anadir(Integer.parseInt(texto));
+        }
+    }
+}
+
+Pedido pedido = new Pedido();
+new VistaTexto(pedido);
+new VistaBarra(pedido);
+ControladorPedido controlador = new ControladorPedido(pedido);
+controlador.teclear("4");
+controlador.teclear("abc");
+controlador.teclear("9");
+```
+
+```text
+Entradas: 4
+####
+Entradas: 10
+##########
+```
+
+Que un pedido no pase de 10 entradas es una regla: está en el modelo. Que lo escrito sea un número es cosa de la entrada de datos: está en el controlador. `Runnable` es la interfaz de Java con un
+único método, `run`: aquí hace de observador.
+
+## El camino de un cambio
+
+<Explica concepto="ciclo-de-mvc">
+
+1. El usuario hace algo y la vista se lo pasa al **controlador**.
+2. El controlador lo traduce y se lo pide al **modelo**.
+3. El modelo cambia y **avisa** a quien se haya apuntado.
+4. Cada **vista** pregunta al modelo y se vuelve a pintar.
+
+El controlador **no** le dice a la vista qué número enseñar: la vista se entera por el modelo. Por eso, si el modelo cambia por otro motivo, las vistas también quedan al día.
+
+</Explica>
+
+<Diagrama nombre="tema-14/ciclo" />
+
+<Explica concepto="el-modelo-no-conoce-la-vista">
+
+Las flechas de dependencia van **hacia el modelo**: la vista y el controlador lo conocen, y él no conoce a ninguno. Para avisar usa un **observador**.
+
+Una prueba rápida: ¿se podría usar el modelo en un programa sin pantalla? Si no, algo de la vista se ha metido dentro.
+
+</Explica>
+
+<Diagrama nombre="tema-14/partes" />
+
+<Explica concepto="patrones-dentro-de-mvc">
+
+El patrón modelo, vista y controlador es grande, y por dentro usa otros:
+
+- **Observador:** el modelo avisa a las vistas.
+- **Estrategia:** la vista tiene un controlador, y se puede cambiar por otro (uno que solo deje mirar, por ejemplo).
+- **Compuesto:** una ventana contiene paneles, y los paneles, botones.
+
+</Explica>
+
+<Explica concepto="estado-de-la-vista">
+
+No todo es modelo. Qué pestaña está abierta, por dónde va el desplazamiento o qué fila está marcada es **estado de la vista**: solo le importa a esa pantalla, y se guarda en ella. La pregunta: si otra persona abre los mismos datos, ¿tendría que verlo igual? Si no, es de la vista.
+
+</Explica>
+
+## En la web
+
+<Explica concepto="mvc-en-la-web">
+
+En una web hecha en el servidor, el navegador pide una página y el servidor la manda. Cambia el orden:
+
+1. El **controlador** recibe la petición.
+2. Pide o cambia lo que haga falta en el **modelo**.
+3. Elige una **vista** (una plantilla) y **le pasa los datos**.
+4. La vista fabrica la página, y ahí termina.
+
+No hay observador: el servidor no puede volver a pintar una página que ya ha enviado. Es el modelo que usan muchos frameworks web, que además eligen el controlador según la dirección pedida.
+
+</Explica>
+
+<Explica concepto="controlador-de-mvc-y-de-grasp">
+
+La palabra **controlador** tiene dos usos:
+
+- En **MVC** es una pieza de la **presentación**: sabe de teclas, botones o peticiones web.
+- En **GRASP** es la **primera clase detrás de la presentación**: recibe una operación del sistema, como `vender(7, 2)`, y no sabe de dónde viene.
+
+Lo normal es que el primero llame al segundo. En los dos casos, un controlador **hinchado** es una mala señal.
+
+</Explica>
+
+## Los parientes
+
+<Explica concepto="mvp-y-mvvm">
+
+- **MVP** (modelo, vista y presentador): la vista no conoce el modelo. El **presentador** le dice exactamente qué enseñar, a través de una interfaz. La vista queda tan simple que casi no hay que probarla.
+- **MVVM** (modelo, vista y modelo de la vista): entre los dos hay un objeto con los datos **ya preparados** para enseñar, y la vista se **enlaza** a él: cuando cambia uno, el framework actualiza el otro.
+
+Los tres buscan lo mismo: sacar de la pantalla todo lo que se pueda probar sin ella.
+
+</Explica>

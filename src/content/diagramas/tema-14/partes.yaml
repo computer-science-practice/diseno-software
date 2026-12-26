@@ -1,0 +1,50 @@
+entidades:
+  ControladorPedido:
+    nombre: ControladorPedido|OrderController
+    en:
+    - 0.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+teclear(texto: String): void|+type(text: String): void'
+  Pedido:
+    nombre: Pedido|Order
+    en:
+    - 1.0
+    - 0.0
+    atributos:
+    - '-entradas: int|-tickets: int'
+    operaciones:
+    - '+entradas(): int|+tickets(): int'
+    - '+anadir(n: int): void|+add(n: int): void'
+  VistaTexto:
+    nombre: VistaTexto|TextView
+    en:
+    - 2.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+pintar(): void|+paint(): void'
+  Runnable:
+    nombre: Runnable|Runnable
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - '+run(): void|+run(): void'
+    estereotipo: interface
+relaciones:
+- de: ControladorPedido
+  a: Pedido
+  flecha: a
+- de: VistaTexto
+  a: Pedido
+  flecha: a
+- de: Pedido
+  a: Runnable
+  flecha: a
+  m:
+  - '1'
+  - '*'
+  nombre: vistas|views

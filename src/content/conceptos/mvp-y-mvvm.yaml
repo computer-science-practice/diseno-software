@@ -1,0 +1,10 @@
+nombre: { es: "MVP y MVVM", en: "MVP and MVVM" }
+tipo: teorema
+definicion:
+  es: "MVP: un presentador dice a la vista qué enseñar, y ella no conoce el modelo. MVVM: la vista se enlaza a un objeto con los datos ya preparados."
+  en: "MVP: a presenter tells the view what to show, and it does not know the model. MVVM: the view is bound to an object with the data already prepared."
+ejemplo:
+  es: "vista.mostrarTotal(\"18 €\") es de MVP."
+  en: "view.showTotal(\"€18\") is MVP."
+alias: { es: ["Presentador", "modelo de la vista"], en: ["Presenter", "view model"] }
+relacionados: [mvc]

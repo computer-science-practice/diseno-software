@@ -1,0 +1,9 @@
+nombre: { es: "MVC en la web", en: "MVC on the web" }
+tipo: regla
+definicion:
+  es: "El controlador recibe la petición, usa el modelo, elige una vista y le pasa los datos. No hay aviso a las vistas."
+  en: "The controller receives the request, uses the model, chooses a view and passes it the data. Views are not notified."
+ejemplo:
+  es: "GET /sesiones/7 → controlador → datos de la sesión 7 → plantilla."
+  en: "GET /screenings/7 → controller → data of screening 7 → template."
+relacionados: [mvc, ciclo-de-mvc, framework]

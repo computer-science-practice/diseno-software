@@ -1,0 +1,10 @@
+nombre: { es: "Modelo, vista y controlador", en: "Model, view and controller" }
+tipo: definicion
+definicion:
+  es: "Patrón que reparte una pantalla en tres: el modelo guarda datos y reglas, la vista los enseña y el controlador traduce lo que hace el usuario."
+  en: "Pattern that splits a screen in three: the model keeps data and rules, the view shows them and the controller translates what the user does."
+ejemplo:
+  es: "Un pedido, dos vistas (texto y barra) y un controlador del teclado."
+  en: "An order, two views (text and bar) and a keyboard controller."
+alias: { es: ["MVC"], en: ["Model-view-controller"] }
+relacionados: [ciclo-de-mvc, el-modelo-no-conoce-la-vista, mvc-en-la-web, arquitectura-en-capas]

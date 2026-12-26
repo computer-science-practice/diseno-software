@@ -1,0 +1,9 @@
+nombre: { es: "El camino de un cambio en MVC", en: "The path of a change in MVC" }
+tipo: metodo
+definicion:
+  es: "El usuario actúa, el controlador lo traduce, el modelo cambia y avisa, y cada vista pregunta al modelo y se repinta."
+  en: "The user acts, the controller translates it, the model changes and notifies, and each view asks the model and repaints itself."
+ejemplo:
+  es: "Teclear 4 → añadir 4 → aviso → las dos vistas pintan 4."
+  en: "Typing 4 → adding 4 → notification → both views paint 4."
+relacionados: [mvc, observador]

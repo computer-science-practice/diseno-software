@@ -32,7 +32,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Arquitectura
 
 13. [Arquitectura en capas](tema-13/)
-14. Modelo, vista y controlador
+14. [Modelo, vista y controlador](tema-14/)
 15. Inyección de dependencias
 16. Guardar los objetos: repositorios y persistencia
 17. Un caso completo
