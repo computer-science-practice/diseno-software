@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: 'Una avería empieza en Nueva. ¿A qué estado **no** se puede llegar nunca con esta tabla?
+
+
+    | | asignar | cerrar |
+
+    |---|---|---|
+
+    | Nueva | En curso | Nueva |
+
+    | En curso | En curso | Resuelta |
+
+    | Resuelta | En curso | Resuelta |
+
+    | Descartada | Descartada | Descartada |'
+  en: 'A fault starts as New. Which state can **never** be reached with this table?
+
+
+    | | assign | close |
+
+    |---|---|---|
+
+    | New | In progress | New |
+
+    | In progress | In progress | Solved |
+
+    | Solved | In progress | Solved |
+
+    | Discarded | Discarded | Discarded |'
+opciones:
+- texto:
+    es: Descartada
+    en: Discarded
+  correcta: true
+  porque:
+    es: Ningún otro estado lleva a ella.
+    en: No other state leads to it.
+- texto:
+    es: En curso
+    en: In progress
+  porque:
+    es: Se llega al asignarla.
+    en: It is reached by assigning it.
+- texto:
+    es: Resuelta
+    en: Solved
+  porque:
+    es: Se llega al cerrar una en curso.
+    en: It is reached by closing one in progress.
+- texto:
+    es: Se llega a todos
+    en: All are reached
+  porque:
+    es: Busca cada uno en los huecos de las otras filas.
+    en: Look for each one in the cells of the other rows.
+pistas:
+- es: ¿Qué estado solo aparece en su propia fila?
+  en: Which state only appears in its own row?
+explicacion:
+  es: Falta un suceso, por ejemplo "descartar" ([[tabla-de-estados]]).
+  en: An event is missing, for example "discard" ([[tabla-de-estados|state table]]).
