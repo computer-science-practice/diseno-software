@@ -1,0 +1,403 @@
+---
+title: 'Topic 17. A complete case'
+description: 'A case from beginning to end: reading the requirements, finding what changes, sharing out responsibilities, choosing just the patterns needed, writing it, testing it and seeing what the design can take.'
+sidebar:
+  label: '17. A complete case'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+There are no new patterns in this topic. Everything before is put together in a complete case, to see **in what order** we think and, above all, **what is left out**.
+
+<Explica concepto="de-los-requisitos-al-diseno">
+
+The steps, in order:
+
+1. Reading the requirements: what things there are, what the system does and what rules it follows.
+2. Drawing the classes of the domain.
+3. Looking for **what changes** and what comes from outside.
+4. Sharing out responsibilities.
+5. Deciding on the patterns, only where there is a problem.
+6. Writing it and testing it without a database or a network.
+7. Putting it to the test with a change.
+
+It is not done just once from top to bottom: writing the code shows mistakes in the drawing, and we go back.
+
+</Explica>
+
+## 1. The requirements
+
+Bambalina Cinemas wants it to be possible to **return tickets**:
+
+- A ticket can be returned up to **two hours before** the screening starts, and only once.
+- How much is refunded depends on the **rate**: with the standard one, 80%; with the flexible one, everything; with the special offer, nothing.
+- The money goes back to the card through PagoRapido, the company that handles payments now.
+- The seat becomes free and the first person on that screening's **waiting list** is notified, if there is anyone. Today they are notified by email; an app for the phone is being prepared.
+
+<Explica concepto="leer-los-requisitos">
+
+They are read looking for three things:
+
+- **Nouns**: ticket, screening, rate, waiting list. They are candidates for classes or attributes.
+- **Verbs**: return, notify. They are use cases or operations.
+- **Conditions**: "up to", "only once", "depends on". They are rules, and somebody has to check them.
+
+What is not clear **is asked about**. Exactly two hours before, is it still possible? Here, it is.
+
+</Explica>
+
+## 2. The domain
+
+<Diagrama nombre="tema-17/dominio" />
+
+The waiting list stays as an attribute of the screening: it is only names in order.
+
+## 3. What changes
+
+<Explica concepto="lo-que-cambia">
+
+We mark in the requirements what **may change** and what **does not depend on us**. That is where an interface is worth having. The rest is written in the most direct way.
+
+</Explica>
+
+| In the text | What is it? |
+|---|---|
+| "the company that handles payments **now**" | It comes from outside and may change |
+| "**today** they are notified by email" | It is going to change |
+| "two hours before" | It depends on the clock, which gets in the way of a test |
+| Saving the tickets | Database: it comes from outside |
+| "depends on the rate" | The numbers change, not the way of calculating |
+
+## 4. Who does what
+
+| Responsibility | Class | Why |
+|---|---|---|
+| How much is refunded | `Rate` | [[experto-en-informacion|Expert]]: it has the percentage |
+| Whether it is in time | `Screening` | Expert: it knows when it starts |
+| Whether it was already returned | `Ticket` | Expert: it remembers |
+| Following the steps | `RefundTicket` | [[capa-de-aplicacion|Application layer]]: a use case |
+| Talking to PagoRapido | `PagoRapidoPayments` | [[adaptador|Adapter]] in the data layer |
+
+## 5. The decisions
+
+<Explica concepto="decision-de-diseno">
+
+A design decision is written down with **three things**: the problem, the options there were and why one was chosen. Two or three lines are enough. It is useful for not discussing it again and for knowing when it is no longer valid.
+
+</Explica>
+
+- **The rates: a [[estrategia|strategy]] for each one?** No. All three calculate in the same way and only the number changes: an **attribute** with the percentage is enough. Three classes would be [[exceso-de-patrones|one pattern too many]].
+- **The notice: an [[observador|observer]]?** No. Only one party is interested and we know who it is: an **interface** `Notices` received through the constructor is enough.
+- **The payment: calling PagoRapido directly?** No. It belongs to another company and its method does not speak as we do: an **adapter** behind the interface `Payments`.
+- **The tickets:** a [[repositorio|repository]], `TicketRepository`.
+
+Out of four doubts come two patterns and two simpler things. That is normal.
+
+<Diagrama nombre="tema-17/diseno" />
+
+The diagram does not show the parameters: they are not needed to decide who knows whom. The three interfaces belong to the domain. The classes below belong to the data layer and are chosen in the [[raiz-de-composicion|composition root]].
+
+## 6. The code
+
+```java
+class Rate {
+    private final int percentage;
+
+    Rate(int percentage) {
+        this.percentage = percentage;
+    }
+
+    int refund(int cents) {
+        return cents * percentage / 100;
+    }
+}
+
+class Screening {
+    private final LocalDateTime start;
+    private final List<String> waitingList = new ArrayList<>();
+    private int free = 0;
+
+    Screening(LocalDateTime start) {
+        this.start = start;
+    }
+
+    void addToWaitingList(String person) {
+        waitingList.add(person);
+    }
+
+    boolean allowsRefund(LocalDateTime now) {
+        return !now.isAfter(start.minusHours(2));
+    }
+
+    void release() {
+        free++;
+    }
+
+    Optional<String> firstWaiting() {
+        return waitingList.stream().findFirst();
+    }
+}
+
+class Ticket {
+    private final int number;
+    private final int cents;
+    private final String card;
+    private final Rate rate;
+    private final Screening screening;
+    private boolean refunded = false;
+
+    Ticket(int number, int cents, String card, Rate rate, Screening screening) {
+        this.number = number;
+        this.cents = cents;
+        this.card = card;
+        this.rate = rate;
+        this.screening = screening;
+    }
+
+    int refund(LocalDateTime now) {
+        if (refunded) {
+            throw new IllegalStateException("already returned");
+        }
+        if (!screening.allowsRefund(now)) {
+            throw new IllegalStateException("too late");
+        }
+        refunded = true;
+        screening.release();
+        return rate.refund(cents);
+    }
+
+    int number() {
+        return number;
+    }
+
+    String card() {
+        return card;
+    }
+
+    Optional<String> firstWaiting() {
+        return screening.firstWaiting();
+    }
+}
+```
+
+The rules are in the domain, and none of them knows about emails, tables or the payment company. The time is received **as a parameter**: that way any moment can be tested.
+
+```java
+interface TicketRepository {
+    Optional<Ticket> find(int number);
+
+    void save(Ticket ticket);
+}
+
+interface Payments {
+    void refund(String card, int cents);
+}
+
+interface Notices {
+    void notify(String person);
+}
+
+class RefundTicket {
+    private final TicketRepository tickets;
+    private final Payments payments;
+    private final Notices notices;
+
+    RefundTicket(TicketRepository tickets, Payments payments, Notices notices) {
+        this.tickets = tickets;
+        this.payments = payments;
+        this.notices = notices;
+    }
+
+    int refund(int number, LocalDateTime now) {
+        Ticket ticket = tickets.find(number).orElseThrow();
+        int cents = ticket.refund(now);
+        tickets.save(ticket);
+        if (cents > 0) {
+            payments.refund(ticket.card(), cents);
+        }
+        ticket.firstWaiting().ifPresent(person -> notices.notify(person));
+        return cents;
+    }
+}
+```
+
+The use case reads like the requirement, and it does not calculate anything. Careful: refunding also changes the screening, which has one more free seat. `SqlTickets` has to save both things in the same transaction, as a [[unidad-de-trabajo|unit of work]].
+
+<Diagrama nombre="tema-17/pasos" />
+
+<Explica concepto="efectos-externos">
+
+A payment or an email **is not undone** by the database transaction. That is why the order matters:
+
+1. First, the checks: if something is not fulfilled, nothing has happened.
+2. Then, saving the changes.
+3. At the end, what goes outside, and the least important thing, last.
+
+No order is perfect. Here, if the payment fails, the ticket is recorded as returned and the money is missing. It has to be written down in order to **try again**. The other way round would be worse: the refund could be paid twice.
+
+</Explica>
+
+The adapter translates cents into euros and the error code into an exception:
+
+```java
+class PagoRapido {
+    int credit(double euros, String account) {
+        System.out.println("PagoRapido: " + euros + " -> " + account);
+        return 0;
+    }
+}
+
+class PagoRapidoPayments implements Payments {
+    private final PagoRapido payment;
+
+    PagoRapidoPayments(PagoRapido payment) {
+        this.payment = payment;
+    }
+
+    public void refund(String card, int cents) {
+        int code = payment.credit(cents / 100.0, card);
+        if (code != 0) {
+            throw new IllegalStateException("payment rejected");
+        }
+    }
+}
+
+Payments payments = new PagoRapidoPayments(new PagoRapido());
+payments.refund("4000-1", 720);
+```
+
+```text
+PagoRapido: 7.2 -> 4000-1
+```
+
+## 7. Testing it
+
+With an in-memory repository and two [[doble-de-prueba|doubles]] that write down what they are asked:
+
+```java
+class InMemoryTickets implements TicketRepository {
+    private final Map<Integer, Ticket> tickets = new HashMap<>();
+
+    public Optional<Ticket> find(int number) {
+        return Optional.ofNullable(tickets.get(number));
+    }
+
+    public void save(Ticket ticket) {
+        tickets.put(ticket.number(), ticket);
+    }
+}
+
+LocalDateTime start = LocalDateTime.of(2027, 3, 5, 20, 0);
+Screening screening = new Screening(start);
+screening.addToWaitingList("Leo");
+InMemoryTickets tickets = new InMemoryTickets();
+tickets.save(new Ticket(12, 900, "4000-1", new Rate(80), screening));
+tickets.save(new Ticket(13, 500, "4000-2", new Rate(0), screening));
+List<String> notes = new ArrayList<>();
+RefundTicket useCase = new RefundTicket(tickets,
+    (card, cents) -> notes.add(card + ": " + cents),
+    person -> notes.add(person));
+
+System.out.println(useCase.refund(12, start.minusHours(2)));
+System.out.println(useCase.refund(13, start.minusDays(1)));
+System.out.println(notes);
+try {
+    useCase.refund(12, start.minusHours(5));
+} catch (IllegalStateException error) {
+    System.out.println(error.getMessage());
+}
+```
+
+```text
+720
+0
+[4000-1: 720, Leo, Leo]
+already returned
+```
+
+The output shows a **mistake in the design**: Leo has been notified twice, because nobody takes them off the list. Should they be taken off when notified, or when they buy? The requirements do not say: **we have to ask**. Writing the test has helped to find it out.
+
+## 8. Putting the design to the test
+
+<Explica concepto="caso-de-cambio">
+
+A **change case** is a question: "if they asked for this tomorrow, what would have to be touched?". A good design answers **likely** changes with **few classes**. It does not have to withstand them all.
+
+</Explica>
+
+| If they ask for… | What is touched |
+|---|---|
+| Notifying with the app | A new class that fulfils `Notices`, and the root |
+| Another payment company | A new adapter, and the root |
+| The standard rate refunds 70% | A number |
+| Returning only part of a purchase | The domain: it was not foreseen, and that is fine |
+
+<Explica concepto="refactorizar-hacia-un-patron">
+
+A pattern that was ruled out may be needed later. A change arrives: "the flexible rate refunds everything **except one euro of fees**". Now it is no longer a number that changes, but **the way of calculating**. It is time for the strategy:
+
+1. The interface is created and the existing calculation is moved to it. The tests still pass.
+2. The new class is added.
+
+Doing it now costs almost the same as having done it at the start, and **now we know what is needed**.
+
+</Explica>
+
+```java
+interface Refund {
+    int amount(int cents);
+}
+
+class Percentage implements Refund {
+    private final int percentage;
+
+    Percentage(int percentage) {
+        this.percentage = percentage;
+    }
+
+    public int amount(int cents) {
+        return cents * percentage / 100;
+    }
+}
+
+class WithCosts implements Refund {
+    private final int costs;
+
+    WithCosts(int costs) {
+        this.costs = costs;
+    }
+
+    public int amount(int cents) {
+        return Math.max(0, cents - costs);
+    }
+}
+
+System.out.println(new Percentage(80).amount(900));
+System.out.println(new WithCosts(100).amount(900));
+System.out.println(new WithCosts(100).amount(60));
+```
+
+```text
+720
+800
+0
+```
+
+`Rate` now keeps a `Refund` instead of the percentage. `Ticket` and `RefundTicket` are not touched.
+
+## Reviewing a design
+
+<Explica concepto="revisar-un-diseno">
+
+Questions for reviewing a design, our own or somebody else's:
+
+- Can each class be explained in **one sentence**, without "and also"?
+- Is there any business rule in the screen or in the SQL?
+- Do all the dependencies point to the domain?
+- Are the rules tested without a database or a network?
+- What **problem** does each interface solve? If nobody knows, it is not needed.
+- Do the diagrams match the code?
+
+</Explica>

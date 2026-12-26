@@ -1,0 +1,9 @@
+nombre: { es: "Caso de cambio", en: "Change case" }
+tipo: metodo
+definicion:
+  es: "Pregunta para probar un diseño: si pidieran esto, ¿qué habría que tocar? Los cambios probables deben tocar pocas clases."
+  en: "Question for testing a design: if they asked for this, what would have to be touched? Likely changes should touch few classes."
+ejemplo:
+  es: "Cambiar de empresa de pagos: un adaptador nuevo y la raíz de composición."
+  en: "Changing payment company: a new adapter and the composition root."
+relacionados: [coste-del-cambio, lo-que-cambia, cirugia-dispersa]

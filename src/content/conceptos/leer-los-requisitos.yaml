@@ -1,0 +1,12 @@
+nombre: { es: "Leer los requisitos para diseñar", en: "Reading requirements in order to design" }
+tipo: metodo
+definicion:
+  es: "Los nombres son candidatos a clases o atributos; los verbos, a operaciones; las condiciones son reglas."
+  en: "Nouns are candidates for classes or attributes; verbs, for operations; conditions are rules."
+ejemplo:
+  es: "\"Hasta dos horas antes\" es una regla, y la comprueba la sesión."
+  en: "\"Up to two hours before\" is a rule, and the screening checks it."
+relacionados: [de-los-requisitos-al-diseno, experto-en-informacion]
+errores:
+  - es: "Inventar lo que no está claro en lugar de preguntarlo."
+    en: "Making up what is not clear instead of asking about it."

@@ -1,0 +1,9 @@
+nombre: { es: "Decisión de diseño", en: "Design decision" }
+tipo: definicion
+definicion:
+  es: "Se apunta con el problema, las opciones y por qué se eligió una."
+  en: "It is written down with the problem, the options and why one was chosen."
+ejemplo:
+  es: "Tarifas: un porcentaje y no tres clases, porque solo cambia el número."
+  en: "Rates: a percentage and not three classes, because only the number changes."
+relacionados: [elegir-un-patron, exceso-de-patrones, sencillez]

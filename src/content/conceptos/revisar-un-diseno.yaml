@@ -1,0 +1,9 @@
+nombre: { es: "Repasar un diseño", en: "Reviewing a design" }
+tipo: metodo
+definicion:
+  es: "Preguntas sobre cada clase: si se explica en una frase, si las reglas están en el dominio, si se prueban sin base de datos y qué problema resuelve cada interfaz."
+  en: "Questions about each class: whether it is explained in one sentence, whether the rules are in the domain, whether they are tested without a database and what problem each interface solves."
+ejemplo:
+  es: "Una interfaz con una sola clase, y sin cambios a la vista ni pruebas que la usen, sobra."
+  en: "An interface with a single class, with no changes in sight or tests that use it, is not needed."
+relacionados: [senal-de-mal-diseno, medir-dependencias, coherencia-entre-diagramas]

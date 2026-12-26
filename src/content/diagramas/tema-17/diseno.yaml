@@ -1,0 +1,75 @@
+entidades:
+  DevolverEntrada:
+    nombre: DevolverEntrada|RefundTicket
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - +devolver()|+refund()
+  RepositorioEntradas:
+    nombre: RepositorioEntradas|TicketRepository
+    en:
+    - 0.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - +buscar()|+find()
+    - +guardar()|+save()
+    estereotipo: interface
+  Cobros:
+    nombre: Cobros|Payments
+    en:
+    - 1.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - +devolver()|+refund()
+    estereotipo: interface
+  Avisos:
+    nombre: Avisos|Notices
+    en:
+    - 2.0
+    - 1.0
+    atributos: []
+    operaciones:
+    - +avisar()|+notify()
+    estereotipo: interface
+  CobrosPagoRapido:
+    nombre: CobrosPagoRapido|PagoRapidoPayments
+    en:
+    - 1.0
+    - 2.0
+  AvisosPorCorreo:
+    nombre: AvisosPorCorreo|EmailNotices
+    en:
+    - 2.0
+    - 2.0
+  EntradasSql:
+    nombre: EntradasSql|SqlTickets
+    en:
+    - 0.0
+    - 2.0
+relaciones:
+- de: DevolverEntrada
+  a: RepositorioEntradas
+  flecha: a
+- de: DevolverEntrada
+  a: Cobros
+  flecha: a
+- de: DevolverEntrada
+  a: Avisos
+  flecha: a
+jerarquias:
+- general: Cobros
+  especificas:
+  - CobrosPagoRapido
+  realizacion: true
+- general: Avisos
+  especificas:
+  - AvisosPorCorreo
+  realizacion: true
+- general: RepositorioEntradas
+  especificas:
+  - EntradasSql
+  realizacion: true

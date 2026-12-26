@@ -1,0 +1,9 @@
+nombre: { es: "Refactorizar hacia un patrón", en: "Refactoring towards a pattern" }
+tipo: metodo
+definicion:
+  es: "Empezar con lo sencillo y, cuando llega el cambio que lo pide, mover el código a la forma del patrón con las pruebas pasando."
+  en: "Starting with what is simple and, when the change that calls for it arrives, moving the code to the shape of the pattern with the tests passing."
+ejemplo:
+  es: "De un porcentaje a una estrategia cuando una tarifa calcula de otra forma."
+  en: "From a percentage to a strategy when a rate calculates in a different way."
+relacionados: [elegir-un-patron, exceso-de-patrones, estrategia, { id: programacion-orientada-objetos/refactorizar, nombre: { es: "Refactorizar", en: "Refactoring" } }]

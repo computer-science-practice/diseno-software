@@ -1,0 +1,9 @@
+nombre: { es: "De los requisitos al diseño", en: "From requirements to design" }
+tipo: metodo
+definicion:
+  es: "Leer, dibujar el dominio, buscar lo que cambia, repartir responsabilidades, decidir los patrones, probar y poner a prueba con un cambio. Se vuelve atrás cuando hace falta."
+  en: "Reading, drawing the domain, looking for what changes, sharing out responsibilities, deciding on the patterns, testing and trying a change. We go back when needed."
+ejemplo:
+  es: "Una prueba enseña que falta una regla, y se vuelve a los requisitos."
+  en: "A test shows that a rule is missing, and we go back to the requirements."
+relacionados: [leer-los-requisitos, lo-que-cambia, repartir-un-caso-de-uso, caso-de-cambio]

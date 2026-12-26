@@ -1,0 +1,41 @@
+tipo: secuencia
+participantes:
+  p:
+    nombre: Ana|Ana
+    actor: true
+  u: :DevolverEntrada|:RefundTicket
+  e: :Entrada|:Ticket
+  r: :RepositorioEntradas|:TicketRepository
+  c: :Cobros|:Payments
+  a: :Avisos|:Notices
+mensajes:
+- de: p
+  a: u
+  texto: devolver(…)|refund(…)
+- de: u
+  a: r
+  texto: buscar(12)|find(12)
+- de: r
+  a: u
+  texto: entrada|ticket
+  tipo: respuesta
+- de: u
+  a: e
+  texto: devolver(ahora)|refund(now)
+- de: e
+  a: u
+  texto: 720|720
+  tipo: respuesta
+- de: u
+  a: r
+  texto: guardar(entrada)|save(ticket)
+- de: u
+  a: c
+  texto: devolver(tarjeta, 720)|refund(card, 720)
+- de: u
+  a: a
+  texto: avisar("Leo")|notify("Leo")
+- de: u
+  a: p
+  texto: 720|720
+  tipo: respuesta

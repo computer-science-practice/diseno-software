@@ -1,0 +1,9 @@
+nombre: { es: "Lo que sale fuera, al final", en: "What goes outside, at the end" }
+tipo: regla
+definicion:
+  es: "Un pago o un correo no se deshacen con la transacción: primero se comprueba, después se guarda y al final se paga y se avisa."
+  en: "A payment or an email is not undone by the transaction: first we check, then we save and at the end we pay and notify."
+ejemplo:
+  es: "Si el correo falla, la devolución sigue siendo válida."
+  en: "If the email fails, the refund is still valid."
+relacionados: [unidad-de-trabajo, capa-de-aplicacion]

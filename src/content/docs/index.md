@@ -61,5 +61,5 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 14. [Modelo, vista y controlador](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. [Inyección de dependencias](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
 16. [Guardar los objetos: repositorios y persistencia](temario/tema-16/) · [resumen](resumen/tema-16/) · [ejercicios](ejercicios/tema-16/) · [examen](ejercicios/tema-16/examen/)
-17. Un caso completo
+17. [Un caso completo](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
 

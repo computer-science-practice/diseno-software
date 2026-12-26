@@ -1,0 +1,9 @@
+nombre: { es: "Buscar lo que cambia", en: "Looking for what changes" }
+tipo: metodo
+definicion:
+  es: "Señalar en los requisitos lo que puede cambiar o viene de fuera, y poner interfaces solo ahí."
+  en: "Marking in the requirements what may change or comes from outside, and putting interfaces only there."
+ejemplo:
+  es: "\"Hoy se avisa por correo\" anuncia un cambio."
+  en: "\"Today they are notified by email\" announces a change."
+relacionados: [proteger-lo-que-varia, abierto-cerrado, punto-de-extension]

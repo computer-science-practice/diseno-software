@@ -1,0 +1,403 @@
+---
+title: 'Tema 17. Un caso completo'
+description: 'Un caso de principio a fin: leer los requisitos, encontrar lo que cambia, repartir responsabilidades, elegir los patrones justos, escribirlo, probarlo y ver qué aguanta el diseño.'
+sidebar:
+  label: '17. Un caso completo'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En este tema no hay patrones nuevos. Se junta lo anterior en un caso completo, para ver **en qué orden** se piensa y, sobre todo, **qué se deja fuera**.
+
+<Explica concepto="de-los-requisitos-al-diseno">
+
+Los pasos, en orden:
+
+1. Leer los requisitos: qué cosas hay, qué hace el sistema y qué reglas cumple.
+2. Dibujar las clases del dominio.
+3. Buscar **lo que cambia** y lo que viene de fuera.
+4. Repartir responsabilidades.
+5. Decidir los patrones, solo donde haya un problema.
+6. Escribirlo y probarlo sin base de datos ni red.
+7. Ponerlo a prueba con un cambio.
+
+No se hace una sola vez de arriba abajo: escribir el código enseña fallos del dibujo, y se vuelve atrás.
+
+</Explica>
+
+## 1. Los requisitos
+
+Cines Bambalina quiere que se puedan **devolver entradas**:
+
+- Una entrada se puede devolver hasta **dos horas antes** de que empiece la sesión, y solo una vez.
+- Lo que se devuelve depende de la **tarifa**: con la normal, el 80 %; con la flexible, todo; con la oferta, nada.
+- El dinero vuelve a la tarjeta por medio de PagoRapido, la empresa que cobra ahora.
+- La butaca queda libre y se avisa al primero de la **lista de espera** de esa sesión, si hay alguien. Hoy se avisa por correo; se está preparando una aplicación para el móvil.
+
+<Explica concepto="leer-los-requisitos">
+
+Se leen buscando tres cosas:
+
+- **Nombres**: entrada, sesión, tarifa, lista de espera. Son candidatos a clases o a atributos.
+- **Verbos**: devolver, avisar. Son casos de uso u operaciones.
+- **Condiciones**: "hasta", "solo una vez", "depende de". Son reglas, y alguien tiene que comprobarlas.
+
+Lo que no está claro **se pregunta**. ¿Exactamente dos horas antes todavía se puede? Aquí, sí.
+
+</Explica>
+
+## 2. El dominio
+
+<Diagrama nombre="tema-17/dominio" />
+
+La lista de espera se queda en un atributo de la sesión: solo son nombres en orden.
+
+## 3. Lo que cambia
+
+<Explica concepto="lo-que-cambia">
+
+Se marca en los requisitos lo que **puede cambiar** y lo que **no depende de nosotros**. Ahí es donde merece la pena poner una interfaz. El resto se escribe de la forma más directa.
+
+</Explica>
+
+| En el texto | ¿Qué es? |
+|---|---|
+| "la empresa que cobra **ahora**" | Viene de fuera y puede cambiar |
+| "**hoy** se avisa por correo" | Va a cambiar |
+| "dos horas antes" | Depende del reloj, que en una prueba estorba |
+| Guardar las entradas | Base de datos: viene de fuera |
+| "depende de la tarifa" | Cambian los números, no la forma de calcular |
+
+## 4. Quién hace qué
+
+| Responsabilidad | Clase | Por qué |
+|---|---|---|
+| Cuánto se devuelve | `Tarifa` | [[experto-en-informacion|Experta]]: tiene el porcentaje |
+| Si se llega a tiempo | `Sesion` | Experta: sabe cuándo empieza |
+| Si ya se devolvió | `Entrada` | Experta: lo recuerda |
+| Seguir los pasos | `DevolverEntrada` | [[capa-de-aplicacion|Capa de aplicación]]: un caso de uso |
+| Hablar con PagoRapido | `CobrosPagoRapido` | [[adaptador|Adaptador]] en la capa de datos |
+
+## 5. Las decisiones
+
+<Explica concepto="decision-de-diseno">
+
+Una decisión de diseño se apunta con **tres cosas**: el problema, las opciones que había y por qué se eligió una. Con dos o tres líneas basta. Sirve para no volver a discutirla y para saber cuándo deja de valer.
+
+</Explica>
+
+- **Las tarifas, ¿una [[estrategia|estrategia]] para cada una?** No. Las tres calculan igual y solo cambia el número: basta un **atributo** con el porcentaje. Tres clases serían un [[exceso-de-patrones|patrón de más]].
+- **El aviso, ¿un [[observador|observador]]?** No. Solo hay un interesado y se sabe quién es: basta una **interfaz** `Avisos` recibida por el constructor.
+- **El pago, ¿llamar a PagoRapido directamente?** No. Es de otra empresa y su método no habla como nosotros: un **adaptador** detrás de la interfaz `Cobros`.
+- **Las entradas:** un [[repositorio|repositorio]], `RepositorioEntradas`.
+
+De cuatro dudas salen dos patrones y dos cosas más sencillas. Es lo normal.
+
+<Diagrama nombre="tema-17/diseno" />
+
+El diagrama no enseña los parámetros: para decidir quién conoce a quién no hacen falta. Las tres interfaces son del dominio. Las clases de abajo son de la capa de datos y se eligen en la [[raiz-de-composicion|raíz de composición]].
+
+## 6. El código
+
+```java
+class Tarifa {
+    private final int porcentaje;
+
+    Tarifa(int porcentaje) {
+        this.porcentaje = porcentaje;
+    }
+
+    int devuelve(int centimos) {
+        return centimos * porcentaje / 100;
+    }
+}
+
+class Sesion {
+    private final LocalDateTime inicio;
+    private final List<String> espera = new ArrayList<>();
+    private int libres = 0;
+
+    Sesion(LocalDateTime inicio) {
+        this.inicio = inicio;
+    }
+
+    void ponerEnEspera(String persona) {
+        espera.add(persona);
+    }
+
+    boolean admiteDevolucion(LocalDateTime ahora) {
+        return !ahora.isAfter(inicio.minusHours(2));
+    }
+
+    void liberar() {
+        libres++;
+    }
+
+    Optional<String> primeroEnEspera() {
+        return espera.stream().findFirst();
+    }
+}
+
+class Entrada {
+    private final int numero;
+    private final int centimos;
+    private final String tarjeta;
+    private final Tarifa tarifa;
+    private final Sesion sesion;
+    private boolean devuelta = false;
+
+    Entrada(int numero, int centimos, String tarjeta, Tarifa tarifa, Sesion sesion) {
+        this.numero = numero;
+        this.centimos = centimos;
+        this.tarjeta = tarjeta;
+        this.tarifa = tarifa;
+        this.sesion = sesion;
+    }
+
+    int devolver(LocalDateTime ahora) {
+        if (devuelta) {
+            throw new IllegalStateException("ya devuelta");
+        }
+        if (!sesion.admiteDevolucion(ahora)) {
+            throw new IllegalStateException("fuera de plazo");
+        }
+        devuelta = true;
+        sesion.liberar();
+        return tarifa.devuelve(centimos);
+    }
+
+    int numero() {
+        return numero;
+    }
+
+    String tarjeta() {
+        return tarjeta;
+    }
+
+    Optional<String> primeroEnEspera() {
+        return sesion.primeroEnEspera();
+    }
+}
+```
+
+Las reglas están en el dominio, y ninguna sabe de correos, tablas ni de la empresa de pagos. La hora se recibe **por parámetro**: así se prueba cualquier momento.
+
+```java
+interface RepositorioEntradas {
+    Optional<Entrada> buscar(int numero);
+
+    void guardar(Entrada entrada);
+}
+
+interface Cobros {
+    void devolver(String tarjeta, int centimos);
+}
+
+interface Avisos {
+    void avisar(String persona);
+}
+
+class DevolverEntrada {
+    private final RepositorioEntradas entradas;
+    private final Cobros cobros;
+    private final Avisos avisos;
+
+    DevolverEntrada(RepositorioEntradas entradas, Cobros cobros, Avisos avisos) {
+        this.entradas = entradas;
+        this.cobros = cobros;
+        this.avisos = avisos;
+    }
+
+    int devolver(int numero, LocalDateTime ahora) {
+        Entrada entrada = entradas.buscar(numero).orElseThrow();
+        int centimos = entrada.devolver(ahora);
+        entradas.guardar(entrada);
+        if (centimos > 0) {
+            cobros.devolver(entrada.tarjeta(), centimos);
+        }
+        entrada.primeroEnEspera().ifPresent(persona -> avisos.avisar(persona));
+        return centimos;
+    }
+}
+```
+
+El caso de uso se lee como el requisito, y no calcula nada. Ojo: al devolver también cambia la sesión, que tiene una butaca libre más. `EntradasSql` tiene que guardar las dos cosas en la misma transacción, como una [[unidad-de-trabajo|unidad de trabajo]].
+
+<Diagrama nombre="tema-17/pasos" />
+
+<Explica concepto="efectos-externos">
+
+Un pago o un correo **no se deshacen** con la transacción de la base de datos. Por eso el orden importa:
+
+1. Primero, las comprobaciones: si algo no se cumple, no ha pasado nada.
+2. Después, guardar los cambios.
+3. Al final, lo que sale fuera, y lo menos importante, lo último.
+
+Ningún orden es perfecto. Aquí, si falla el pago, la entrada consta como devuelta y falta el dinero. Hay que apuntarlo para **reintentarlo**. Al revés sería peor: se podría cobrar la devolución dos veces.
+
+</Explica>
+
+El adaptador traduce los céntimos a euros y el código de error a una excepción:
+
+```java
+class PagoRapido {
+    int abono(double euros, String cuenta) {
+        System.out.println("PagoRapido: " + euros + " -> " + cuenta);
+        return 0;
+    }
+}
+
+class CobrosPagoRapido implements Cobros {
+    private final PagoRapido pago;
+
+    CobrosPagoRapido(PagoRapido pago) {
+        this.pago = pago;
+    }
+
+    public void devolver(String tarjeta, int centimos) {
+        int codigo = pago.abono(centimos / 100.0, tarjeta);
+        if (codigo != 0) {
+            throw new IllegalStateException("pago rechazado");
+        }
+    }
+}
+
+Cobros cobros = new CobrosPagoRapido(new PagoRapido());
+cobros.devolver("4000-1", 720);
+```
+
+```text
+PagoRapido: 7.2 -> 4000-1
+```
+
+## 7. Probarlo
+
+Con un repositorio en memoria y dos [[doble-de-prueba|dobles]] que apuntan lo que se les pide:
+
+```java
+class EntradasEnMemoria implements RepositorioEntradas {
+    private final Map<Integer, Entrada> entradas = new HashMap<>();
+
+    public Optional<Entrada> buscar(int numero) {
+        return Optional.ofNullable(entradas.get(numero));
+    }
+
+    public void guardar(Entrada entrada) {
+        entradas.put(entrada.numero(), entrada);
+    }
+}
+
+LocalDateTime inicio = LocalDateTime.of(2027, 3, 5, 20, 0);
+Sesion sesion = new Sesion(inicio);
+sesion.ponerEnEspera("Leo");
+EntradasEnMemoria entradas = new EntradasEnMemoria();
+entradas.guardar(new Entrada(12, 900, "4000-1", new Tarifa(80), sesion));
+entradas.guardar(new Entrada(13, 500, "4000-2", new Tarifa(0), sesion));
+List<String> apuntes = new ArrayList<>();
+DevolverEntrada caso = new DevolverEntrada(entradas,
+    (tarjeta, centimos) -> apuntes.add(tarjeta + ": " + centimos),
+    persona -> apuntes.add(persona));
+
+System.out.println(caso.devolver(12, inicio.minusHours(2)));
+System.out.println(caso.devolver(13, inicio.minusDays(1)));
+System.out.println(apuntes);
+try {
+    caso.devolver(12, inicio.minusHours(5));
+} catch (IllegalStateException error) {
+    System.out.println(error.getMessage());
+}
+```
+
+```text
+720
+0
+[4000-1: 720, Leo, Leo]
+ya devuelta
+```
+
+La salida enseña un **fallo del diseño**: se ha avisado a Leo dos veces, porque nadie lo quita de la lista. ¿Hay que quitarlo al avisarle, o cuando compre? Los requisitos no lo dicen: **hay que preguntar**. Escribir la prueba ha servido para descubrirlo.
+
+## 8. Poner el diseño a prueba
+
+<Explica concepto="caso-de-cambio">
+
+Un **caso de cambio** es una pregunta: "si mañana pidieran esto, ¿qué tocaría?". Un buen diseño contesta con **pocas clases** a los cambios **probables**. No tiene que aguantarlos todos.
+
+</Explica>
+
+| Si piden… | Se toca |
+|---|---|
+| Avisar con la aplicación | Una clase nueva que cumple `Avisos`, y la raíz |
+| Otra empresa de pagos | Un adaptador nuevo, y la raíz |
+| La tarifa normal devuelve el 70 % | Un número |
+| Devolver solo parte de una compra | El dominio: no estaba previsto, y no pasa nada |
+
+<Explica concepto="refactorizar-hacia-un-patron">
+
+Un patrón descartado puede hacer falta después. Llega un cambio: "la tarifa flexible devuelve todo **menos un euro de gastos**". Ahora ya no cambia un número, sino **la forma de calcular**. Es el momento de la estrategia:
+
+1. Se crea la interfaz y se lleva a ella el cálculo que había. Las pruebas siguen pasando.
+2. Se añade la clase nueva.
+
+Hacerlo ahora cuesta casi lo mismo que haberlo hecho al principio, y **ahora se sabe qué hace falta**.
+
+</Explica>
+
+```java
+interface Devolucion {
+    int importe(int centimos);
+}
+
+class Porcentaje implements Devolucion {
+    private final int porcentaje;
+
+    Porcentaje(int porcentaje) {
+        this.porcentaje = porcentaje;
+    }
+
+    public int importe(int centimos) {
+        return centimos * porcentaje / 100;
+    }
+}
+
+class ConGastos implements Devolucion {
+    private final int gastos;
+
+    ConGastos(int gastos) {
+        this.gastos = gastos;
+    }
+
+    public int importe(int centimos) {
+        return Math.max(0, centimos - gastos);
+    }
+}
+
+System.out.println(new Porcentaje(80).importe(900));
+System.out.println(new ConGastos(100).importe(900));
+System.out.println(new ConGastos(100).importe(60));
+```
+
+```text
+720
+800
+0
+```
+
+`Tarifa` pasa a guardar una `Devolucion` en lugar del porcentaje. `Entrada` y `DevolverEntrada` no se tocan.
+
+## Repasar un diseño
+
+<Explica concepto="revisar-un-diseno">
+
+Preguntas para repasar un diseño, propio o ajeno:
+
+- ¿Se puede explicar cada clase con **una frase**, sin "y además"?
+- ¿Hay alguna regla del negocio en la pantalla o en el SQL?
+- ¿Apuntan al dominio todas las dependencias?
+- ¿Se prueban las reglas sin base de datos ni red?
+- ¿Qué **problema** resuelve cada interfaz? Si nadie lo sabe, sobra.
+- ¿Coinciden los diagramas con el código?
+
+</Explica>

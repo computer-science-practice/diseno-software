@@ -1,0 +1,43 @@
+entidades:
+  Entrada:
+    nombre: Entrada|Ticket
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-numero: int|-number: int'
+    - '-centimos: int|-cents: int'
+    - '-tarjeta: String|-card: String'
+    - '-devuelta: boolean|-refunded: boolean'
+    operaciones: []
+  Tarifa:
+    nombre: Tarifa|Rate
+    en:
+    - 1.0
+    - 0.0
+    atributos:
+    - '-porcentaje: int|-percentage: int'
+    operaciones: []
+  Sesion:
+    nombre: Sesion|Screening
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-inicio: LocalDateTime|-start: LocalDateTime'
+    - '-libres: int|-free: int'
+    - '-espera: List<String>|-waitingList: List<String>'
+    operaciones: []
+relaciones:
+- de: Entrada
+  a: Tarifa
+  flecha: a
+  m:
+  - '*'
+  - '1'
+- de: Entrada
+  a: Sesion
+  flecha: a
+  m:
+  - '*'
+  - '1'
