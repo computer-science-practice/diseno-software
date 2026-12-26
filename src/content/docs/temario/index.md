@@ -14,7 +14,7 @@ Explicación completa de cada tema de la asignatura.
 2. [Diagramas de diseño: clases y secuencia](tema-2/)
 3. [Principios SOLID](tema-3/)
 4. [Otros principios y señales de mal diseño](tema-4/)
-5. Qué es un patrón y cómo se elige
+5. [Qué es un patrón y cómo se elige](tema-5/)
 
 ## Análisis y responsabilidades
 

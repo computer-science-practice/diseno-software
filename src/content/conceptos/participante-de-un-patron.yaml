@@ -1,0 +1,10 @@
+nombre: { es: "Participante de un patrón", en: "Participant of a pattern" }
+tipo: definicion
+definicion:
+  es: "Papel que hace una clase dentro de un patrón. Las clases llevan el nombre de lo que son en el programa, no el del papel."
+  en: "Role played by a class within a pattern. The classes are named after what they are in the program, not after the role."
+ejemplo:
+  es: "Caja hace de contexto y Tarifa, de estrategia."
+  en: "Till acts as the context and Rate, as the strategy."
+alias: { es: ["Papel"], en: ["Role"] }
+relacionados: [partes-de-un-patron]

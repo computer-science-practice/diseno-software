@@ -1,0 +1,9 @@
+nombre: { es: "Partes de un patrón", en: "Parts of a pattern" }
+tipo: definicion
+definicion:
+  es: "Nombre, problema (qué pasa y cuándo), solución (qué clases participan y cómo) y consecuencias (qué se gana y qué se paga)."
+  en: "Name, problem (what happens and when), solution (which classes take part and how) and consequences (what is gained and what is paid)."
+ejemplo:
+  es: "Consecuencia de estrategia: una clase más por cada variante."
+  en: "Consequence of strategy: one more class for each variant."
+relacionados: [patron-de-diseno, participante-de-un-patron]

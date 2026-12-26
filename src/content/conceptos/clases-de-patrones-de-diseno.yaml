@@ -1,0 +1,10 @@
+nombre: { es: "Clases de patrones de diseño", en: "Kinds of design patterns" }
+tipo: teorema
+definicion:
+  es: "De creación (quién crea los objetos), de estructura (cómo se unen) y de comportamiento (cómo se reparten el trabajo)."
+  en: "Creational (who creates the objects), structural (how they are joined) and behavioural (how they share out the work)."
+ejemplo:
+  es: "El adaptador es de estructura; el observador, de comportamiento."
+  en: "Adapter is structural; observer, behavioural."
+alias: { es: ["Patrones de creación", "patrones estructurales", "patrones de comportamiento"], en: ["Creational patterns", "structural patterns", "behavioural patterns"] }
+relacionados: [patron-de-diseno]

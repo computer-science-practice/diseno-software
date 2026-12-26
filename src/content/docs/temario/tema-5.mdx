@@ -1,0 +1,265 @@
+---
+title: 'Tema 5. Qué es un patrón y cómo se elige'
+description: 'Qué es un patrón, de qué partes consta y qué clases hay; cómo se elige uno por el problema y no por el dibujo, cuándo sobra, qué es un antipatrón y en qué se diferencian una biblioteca y un framework.'
+sidebar:
+  label: '5. Qué es un patrón y cómo se elige'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Muchos problemas de diseño se repiten: elegir entre variantes, avisar a varios objetos de un cambio, usar una clase ajena que no
+encaja. Alguien los resolvió antes, y sus soluciones tienen nombre.
+
+<Explica concepto="patron-de-diseno">
+
+Un **patrón** es una solución conocida a un problema que **se repite** en contextos parecidos. No se inventa: se descubre al ver la misma idea en
+muchos programas que funcionan bien.
+
+No es código para copiar. Es una **idea** de cómo repartir el trabajo entre las clases, y cada programa la escribe a su manera.
+
+</Explica>
+
+La idea viene de la arquitectura: Christopher Alexander reunió en los años setenta soluciones que se repetían en casas y ciudades. En 1994, Erich
+Gamma, Richard Helm, Ralph Johnson y John Vlissides publicaron un catálogo de 23 patrones de diseño orientado a objetos. A los cuatro
+se les conoce como la "banda de los cuatro", o **GoF** (*gang of four*).
+
+## Ya has usado uno
+
+Este programa, parecido a uno del tema 3, cambia de tarifa sin tocar la caja:
+
+```java
+interface Tarifa {
+    int aplicar(int precio);
+}
+
+class TarifaNormal implements Tarifa {
+    public int aplicar(int precio) {
+        return precio;
+    }
+}
+
+class TarifaSocio implements Tarifa {
+    public int aplicar(int precio) {
+        return precio - 2;
+    }
+}
+
+class Caja {
+    private Tarifa tarifa;
+
+    Caja(Tarifa tarifa) {
+        this.tarifa = tarifa;
+    }
+
+    int cobrar(int precio) {
+        return tarifa.aplicar(precio);
+    }
+}
+
+System.out.println(new Caja(new TarifaNormal()).cobrar(9));
+System.out.println(new Caja(new TarifaSocio()).cobrar(9));
+```
+
+```text
+9
+7
+```
+
+Es el patrón **estrategia**. Con saber el nombre, "las tarifas son una estrategia" cuenta en cinco palabras que hay una
+interfaz, una clase por tarifa y una caja que no sabe cuál tiene.
+
+<Explica concepto="partes-de-un-patron">
+
+Un patrón se describe siempre con cuatro partes:
+
+- **Nombre:** permite hablar de la solución sin explicarla cada vez.
+- **Problema:** qué pasa y en qué situación. Es la parte que dice si el patrón encaja.
+- **Solución:** qué clases participan, qué hace cada una y cómo se hablan. Suele llevar un diagrama.
+- **Consecuencias:** qué se gana y qué se paga. Todos los patrones cuestan algo: más clases, más saltos, más objetos.
+
+</Explica>
+
+<Explica concepto="participante-de-un-patron">
+
+Los **participantes** son los papeles de la solución. En estrategia son tres:
+
+| Papel | Qué hace | En el cine |
+|---|---|---|
+| Contexto | Usa la estrategia sin saber cuál es | `Caja` |
+| Estrategia | La interfaz común | `Tarifa` |
+| Estrategia concreta | Cada variante | `TarifaNormal`, `TarifaSocio` |
+
+Las clases se llaman como pida el programa, no como el papel. Una clase puede hacer dos papeles, y un mismo papel lo pueden hacer muchas.
+
+</Explica>
+
+<Diagrama nombre="tema-5/estrategia" />
+
+## Clases de patrones
+
+<Explica concepto="niveles-de-patrones">
+
+Hay patrones a varias escalas:
+
+- **De análisis:** cómo representar algo del mundo real, antes de pensar en el programa. Tema 6.
+- **De arquitectura:** cómo se organiza el programa entero, por ejemplo en capas. Temas 13 y 14.
+- **De diseño:** cómo colaboran unas pocas clases. Temas 8 a 12.
+- **Idiomas** (*idioms*): costumbres de un lenguaje concreto, como recorrer una lista en Java con `for (X x : lista)`.
+
+</Explica>
+
+<Explica concepto="clases-de-patrones-de-diseno">
+
+El catálogo de GoF reparte los patrones de diseño en tres clases, según lo que resuelven:
+
+- **De creación:** quién hace los `new` y cómo, para que el resto no dependa de clases concretas.
+- **De estructura:** cómo se unen clases y objetos para formar algo mayor.
+- **De comportamiento:** cómo se reparten el trabajo y cómo se avisan los objetos.
+
+</Explica>
+
+Estos son los que se ven en la asignatura:
+
+| Clase | Patrón | Problema que resuelve | Tema |
+|---|---|---|---|
+| Creación | Método factoría, fábrica abstracta | Crear objetos sin nombrar su clase concreta | 8 |
+| Creación | Instancia única | Que haya un solo objeto de una clase | 8 |
+| Estructura | Adaptador | Usar una clase que tiene otra interfaz | 9 |
+| Estructura | Fachada | Dar una entrada sencilla a un conjunto complicado | 9 |
+| Estructura | Representante | Poner algo delante de un objeto para controlar su acceso | 9 |
+| Estructura | Objeto compuesto | Tratar igual una pieza y un grupo de piezas | 10 |
+| Estructura | Decorador | Añadir funciones a un objeto sin tocar su clase | 10 |
+| Comportamiento | Estrategia | Cambiar una forma de hacer algo por otra | 11 |
+| Comportamiento | Método plantilla | Fijar los pasos y dejar abiertos algunos | 11 |
+| Comportamiento | Estado | Que un objeto se comporte según su estado | 11 |
+| Comportamiento | Observador | Avisar a muchos de un cambio | 12 |
+| Comportamiento | Iterador | Recorrer una colección sin saber cómo está hecha | 12 |
+| Comportamiento | Orden | Guardar una petición como un objeto | 12 |
+
+El objeto nulo, del tema 12, es posterior a ese catálogo. En él hay nueve más que no se explican aquí, como el visitante, el puente o el peso ligero.
+
+## Cómo se elige
+
+<Explica concepto="elegir-un-patron">
+
+Se elige por el **problema**, no por el dibujo. Hay patrones con el mismo diagrama de clases que sirven para cosas distintas.
+
+1. Decir en una frase **qué duele**: "cada tarifa nueva me obliga a tocar la caja".
+2. Preguntar **qué varía** y qué se queda igual. Lo que varía es lo que hay que aislar.
+3. Buscar un patrón cuyo **problema** sea ese.
+4. Leer sus **consecuencias** y ver si compensa.
+5. Si hay algo más sencillo que quita el dolor, hacerlo.
+
+</Explica>
+
+<Explica concepto="exceso-de-patrones">
+
+Usar un patrón **sin tener su problema** empeora el diseño: se pagan las consecuencias y no se gana nada. Es típico de cuando se acaban de
+aprender. El objetivo no es que el programa tenga patrones, sino que se pueda cambiar.
+
+Lo normal es **llegar** a un patrón: se empieza con algo sencillo y, cuando el segundo o el tercer cambio duele, se refactoriza hacia él.
+
+</Explica>
+
+<Explica concepto="antipatron">
+
+Un **antipatrón** es una solución que se usa mucho, que parece buena y que da más problemas de los que quita. Se describe como un patrón, con su
+nombre y sus consecuencias, y además con la forma de salir de él. Algunos con nombre:
+
+- **Código espagueti** (*spaghetti code*): no hay estructura; todo salta a todas partes.
+- **Copiar y pegar**: programar duplicando lo que ya funciona.
+- **Martillo de oro** (*golden hammer*): usar para todo la solución que uno ya conoce.
+- **Clase dios**, del tema 4.
+
+</Explica>
+
+No es lo mismo que una señal de mal diseño. La señal se ve en el código y dice dónde mirar; el antipatrón es una forma equivocada de resolver un problema.
+
+## Biblioteca y framework
+
+<Explica concepto="framework">
+
+Una **biblioteca** es un conjunto de clases ya hechas a las que **llama tu código**: `ArrayList`, `Math`. Un **framework** (marco de trabajo) es un programa a medio
+hacer que **llama a tu código**: trae la estructura y tú rellenas los huecos. JUnit es uno: tú escribes los métodos de prueba y él los busca, los ejecuta y cuenta los
+fallos.
+
+Un framework decide mucho por ti. Se avanza deprisa mientras el programa encaja en lo que esperaba, y cuesta cuando no.
+
+</Explica>
+
+<Explica concepto="inversion-de-control">
+
+En un programa normal, tu código lleva el control y llama a lo que necesita. Con un framework el control se **invierte**: es él quien
+decide cuándo se ejecuta lo tuyo. Es la **inversión de control**, o principio de Hollywood: "no nos llames, ya te llamaremos".
+
+No es lo mismo que la inversión de **dependencias**, que habla de quién conoce a quién. La inversión de control habla de quién **llama** a quién.
+
+</Explica>
+
+<Explica concepto="punto-de-extension">
+
+Un **punto de extensión** es un hueco que el framework deja preparado: una interfaz que hay que implementar, un método abstracto que hay
+que escribir o una anotación que hay que poner, como `@Test`. Todo lo demás está cerrado a cambios: es el principio de abierto y cerrado a lo grande.
+
+</Explica>
+
+Este framework diminuto abre el cine. No sabe qué tareas hay, pero las llama él y decide el orden y qué pasa si una falla:
+
+```java
+interface Tarea {
+    String nombre();
+
+    boolean hacer();
+}
+
+class Apertura {
+    private List<Tarea> tareas = new ArrayList<>();
+
+    void registrar(Tarea tarea) {
+        tareas.add(tarea);
+    }
+
+    void empezar() {
+        for (Tarea tarea : tareas) {
+            boolean bien = tarea.hacer();
+            System.out.println(tarea.nombre() + ": " + (bien ? "hecho" : "fallo"));
+        }
+    }
+}
+
+class EncenderLuces implements Tarea {
+    public String nombre() {
+        return "Luces";
+    }
+
+    public boolean hacer() {
+        return true;
+    }
+}
+
+class ProbarSonido implements Tarea {
+    public String nombre() {
+        return "Sonido";
+    }
+
+    public boolean hacer() {
+        return false;
+    }
+}
+
+Apertura apertura = new Apertura();
+apertura.registrar(new EncenderLuces());
+apertura.registrar(new ProbarSonido());
+apertura.empezar();
+```
+
+```text
+Luces: hecho
+Sonido: fallo
+```
+
+<Diagrama nombre="tema-5/control" />
+
+`Tarea` es el punto de extensión. `EncenderLuces` y `ProbarSonido` no llaman a nadie: esperan a que las llamen.

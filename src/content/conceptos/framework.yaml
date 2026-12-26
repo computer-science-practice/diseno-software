@@ -1,0 +1,10 @@
+nombre: { es: "Framework", en: "Framework" }
+tipo: definicion
+definicion:
+  es: "Programa a medio hacer que trae la estructura y llama a tu código en los huecos que deja. A una biblioteca, en cambio, la llamas tú."
+  en: "Half-finished program that brings the structure and calls your code in the gaps it leaves. A library, on the other hand, is called by you."
+ejemplo:
+  es: "JUnit busca tus métodos de prueba y los ejecuta."
+  en: "JUnit finds your test methods and runs them."
+alias: { es: ["Marco de trabajo", "biblioteca"], en: ["Library"] }
+relacionados: [inversion-de-control, punto-de-extension, { id: ingenieria-software/biblioteca-o-marco, nombre: { es: "Biblioteca o marco", en: "Library or framework" } }]

@@ -1,0 +1,10 @@
+nombre: { es: "Antipatrón", en: "Anti-pattern" }
+tipo: definicion
+definicion:
+  es: "Solución muy usada que parece buena y da más problemas de los que quita. Se describe con su nombre, sus consecuencias y cómo salir de ella."
+  en: "Widely used solution that looks good and brings more problems than it removes. It is described with its name, its consequences and the way out of it."
+ejemplo:
+  es: "Martillo de oro: resolverlo todo con lo único que se conoce."
+  en: "Golden hammer: solving everything with the only thing one knows."
+alias: { es: ["Código espagueti", "martillo de oro"], en: ["Spaghetti code", "golden hammer"] }
+relacionados: [senal-de-mal-diseno, clase-dios]

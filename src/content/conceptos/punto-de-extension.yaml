@@ -1,0 +1,9 @@
+nombre: { es: "Punto de extensión", en: "Extension point" }
+tipo: definicion
+definicion:
+  es: "Hueco que un framework deja preparado para tu código: una interfaz, un método abstracto o una anotación."
+  en: "Gap a framework leaves ready for your code: an interface, an abstract method or an annotation."
+ejemplo:
+  es: "La anotación @Test de JUnit."
+  en: "The @Test annotation in JUnit."
+relacionados: [framework, abierto-cerrado]

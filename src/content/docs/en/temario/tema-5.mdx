@@ -1,0 +1,265 @@
+---
+title: 'Topic 5. What a pattern is and how to choose one'
+description: 'What a pattern is, what parts it has and which kinds there are; how to choose one by the problem and not by the drawing, when it is not needed, what an anti-pattern is and how a library and a framework differ.'
+sidebar:
+  label: '5. What a pattern is and how to choose one'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Many design problems come up again and again: choosing between variants, telling several objects about a change, using somebody else's class that does not
+fit. Someone solved them before, and their solutions have a name.
+
+<Explica concepto="patron-de-diseno">
+
+A **pattern** is a well-known solution to a problem that **comes up again and again** in similar contexts. It is not invented: it is discovered by seeing the same idea in
+many programs that work well.
+
+It is not code to be copied. It is an **idea** of how to share out the work among the classes, and each program writes it in its own way.
+
+</Explica>
+
+The idea comes from architecture: in the seventies Christopher Alexander gathered solutions that were repeated in houses and cities. In 1994, Erich
+Gamma, Richard Helm, Ralph Johnson and John Vlissides published a catalogue of 23 object-oriented design patterns. The four of them
+are known as the *gang of four*, or **GoF**.
+
+## You have already used one
+
+This program, similar to one in topic 3, changes the rate without touching the till:
+
+```java
+interface Rate {
+    int apply(int price);
+}
+
+class RegularRate implements Rate {
+    public int apply(int price) {
+        return price;
+    }
+}
+
+class MemberRate implements Rate {
+    public int apply(int price) {
+        return price - 2;
+    }
+}
+
+class Till {
+    private Rate rate;
+
+    Till(Rate rate) {
+        this.rate = rate;
+    }
+
+    int charge(int price) {
+        return rate.apply(price);
+    }
+}
+
+System.out.println(new Till(new RegularRate()).charge(9));
+System.out.println(new Till(new MemberRate()).charge(9));
+```
+
+```text
+9
+7
+```
+
+It is the **strategy** pattern. Once we know the name, "the rates are a strategy" tells in five words that there is an
+interface, a class for each rate and a till that does not know which one it has.
+
+<Explica concepto="partes-de-un-patron">
+
+A pattern is always described with four parts:
+
+- **Name:** it lets us talk about the solution without explaining it every time.
+- **Problem:** what happens and in which situation. It is the part that tells whether the pattern fits.
+- **Solution:** which classes take part, what each one does and how they talk to each other. It usually has a diagram.
+- **Consequences:** what is gained and what is paid. Every pattern costs something: more classes, more jumps, more objects.
+
+</Explica>
+
+<Explica concepto="participante-de-un-patron">
+
+The **participants** are the roles in the solution. In strategy there are three:
+
+| Role | What it does | In the cinema |
+|---|---|---|
+| Context | Uses the strategy without knowing which one it is | `Till` |
+| Strategy | The common interface | `Rate` |
+| Concrete strategy | Each variant | `RegularRate`, `MemberRate` |
+
+The classes are named as the program requires, not after the role. A class can play two roles, and many classes can play the same role.
+
+</Explica>
+
+<Diagrama nombre="tema-5/estrategia" />
+
+## Kinds of patterns
+
+<Explica concepto="niveles-de-patrones">
+
+There are patterns at several scales:
+
+- **Analysis patterns:** how to represent something from the real world, before thinking about the program. Topic 6.
+- **Architectural patterns:** how the whole program is organised, for example in layers. Topics 13 and 14.
+- **Design patterns:** how a few classes work together. Topics 8 to 12.
+- **Idioms:** habits of a particular language, such as going through a list in Java with `for (X x : list)`.
+
+</Explica>
+
+<Explica concepto="clases-de-patrones-de-diseno">
+
+The GoF catalogue divides design patterns into three kinds, according to what they solve:
+
+- **Creational:** who does the `new` calls and how, so that the rest does not depend on concrete classes.
+- **Structural:** how classes and objects are joined to form something larger.
+- **Behavioural:** how objects share out the work and how they notify each other.
+
+</Explica>
+
+These are the ones covered in this subject:
+
+| Kind | Pattern | Problem it solves | Topic |
+|---|---|---|---|
+| Creational | Factory method, abstract factory | Creating objects without naming their concrete class | 8 |
+| Creational | Singleton | Having a single object of a class | 8 |
+| Structural | Adapter | Using a class that has another interface | 9 |
+| Structural | Facade | Giving a simple entrance to a complicated set | 9 |
+| Structural | Proxy | Putting something in front of an object to control access to it | 9 |
+| Structural | Composite | Treating a piece and a group of pieces alike | 10 |
+| Structural | Decorator | Adding functions to an object without touching its class | 10 |
+| Behavioural | Strategy | Replacing one way of doing something with another | 11 |
+| Behavioural | Template method | Fixing the steps and leaving some of them open | 11 |
+| Behavioural | State | Having an object behave according to its state | 11 |
+| Behavioural | Observer | Telling many about a change | 12 |
+| Behavioural | Iterator | Going through a collection without knowing how it is made | 12 |
+| Behavioural | Command | Keeping a request as an object | 12 |
+
+The null object, in topic 12, came after that catalogue. It has nine more that are not explained here, such as visitor, bridge or flyweight.
+
+## How to choose one
+
+<Explica concepto="elegir-un-patron">
+
+We choose by the **problem**, not by the drawing. There are patterns with the same class diagram that serve different purposes.
+
+1. Say in one sentence **what hurts**: "every new rate forces me to touch the till".
+2. Ask **what varies** and what stays the same. What varies is what has to be isolated.
+3. Look for a pattern whose **problem** is that one.
+4. Read its **consequences** and see whether it is worth it.
+5. If there is something simpler that removes the pain, do that.
+
+</Explica>
+
+<Explica concepto="exceso-de-patrones">
+
+Using a pattern **without having its problem** makes the design worse: the consequences are paid and nothing is gained. It is typical when they have just
+been learnt. The goal is not for the program to have patterns, but for it to be easy to change.
+
+The usual thing is to **arrive** at a pattern: we start with something simple and, when the second or third change hurts, we refactor towards it.
+
+</Explica>
+
+<Explica concepto="antipatron">
+
+An **anti-pattern** is a solution that is widely used, looks good and brings more problems than it removes. It is described like a pattern, with its
+name and its consequences, and also with the way out of it. Some with a name:
+
+- **Spaghetti code:** there is no structure; everything jumps everywhere.
+- **Copy and paste:** programming by duplicating what already works.
+- **Golden hammer:** using for everything the solution we already know.
+- **God class**, from topic 4.
+
+</Explica>
+
+It is not the same as a sign of bad design. The sign is seen in the code and tells where to look; the anti-pattern is a wrong way of solving a problem.
+
+## Library and framework
+
+<Explica concepto="framework">
+
+A **library** is a set of ready-made classes that **your code calls**: `ArrayList`, `Math`. A **framework** is a half-finished
+program that **calls your code**: it brings the structure and you fill in the gaps. JUnit is one: you write the test methods and it finds them, runs them and counts the
+failures.
+
+A framework decides a lot for you. Progress is fast while the program fits what it expected, and hard when it does not.
+
+</Explica>
+
+<Explica concepto="inversion-de-control">
+
+In an ordinary program, your code is in control and calls what it needs. With a framework control is **inverted**: the framework
+decides when your code runs. It is **inversion of control**, or the Hollywood principle: "don't call us, we'll call you".
+
+It is not the same as **dependency** inversion, which is about who knows whom. Inversion of control is about who **calls** whom.
+
+</Explica>
+
+<Explica concepto="punto-de-extension">
+
+An **extension point** is a gap the framework leaves ready: an interface to be implemented, an abstract method to be
+written or an annotation to be added, such as `@Test`. Everything else is closed to changes: it is the open-closed principle on a large scale.
+
+</Explica>
+
+This tiny framework opens the cinema. It does not know which tasks there are, but it calls them and decides the order and what happens if one fails:
+
+```java
+interface Task {
+    String name();
+
+    boolean perform();
+}
+
+class Opening {
+    private List<Task> tasks = new ArrayList<>();
+
+    void register(Task task) {
+        tasks.add(task);
+    }
+
+    void start() {
+        for (Task task : tasks) {
+            boolean good = task.perform();
+            System.out.println(task.name() + ": " + (good ? "done" : "failure"));
+        }
+    }
+}
+
+class TurnOnLights implements Task {
+    public String name() {
+        return "Lights";
+    }
+
+    public boolean perform() {
+        return true;
+    }
+}
+
+class TestSound implements Task {
+    public String name() {
+        return "Sound";
+    }
+
+    public boolean perform() {
+        return false;
+    }
+}
+
+Opening opening = new Opening();
+opening.register(new TurnOnLights());
+opening.register(new TestSound());
+opening.start();
+```
+
+```text
+Lights: done
+Sound: failure
+```
+
+<Diagrama nombre="tema-5/control" />
+
+`Task` is the extension point. `TurnOnLights` and `TestSound` call nobody: they wait to be called.

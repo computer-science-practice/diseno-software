@@ -1,0 +1,10 @@
+nombre: { es: "Niveles de patrones", en: "Levels of patterns" }
+tipo: teorema
+definicion:
+  es: "Los patrones se dan a varias escalas: de análisis, de arquitectura, de diseño e idiomas de un lenguaje."
+  en: "Patterns exist at several scales: analysis, architectural, design and idioms of a language."
+ejemplo:
+  es: "Organizar el programa en capas es un patrón de arquitectura."
+  en: "Organising the program in layers is an architectural pattern."
+alias: { es: ["Patrón de arquitectura", "idioma"], en: ["Architectural pattern", "idiom"] }
+relacionados: [patron-de-diseno]

@@ -1,0 +1,12 @@
+nombre: { es: "Elegir un patrón", en: "Choosing a pattern" }
+tipo: metodo
+definicion:
+  es: "Se dice qué duele, se busca qué varía, se elige el patrón que resuelve ese problema y se mira si sus consecuencias compensan."
+  en: "We say what hurts, look for what varies, choose the pattern that solves that problem and see whether its consequences are worth it."
+ejemplo:
+  es: "Duele tocar la caja con cada tarifa; varía la tarifa; estrategia."
+  en: "Touching the till with every rate hurts; the rate varies; strategy."
+relacionados: [patron-de-diseno, exceso-de-patrones, abierto-cerrado]
+errores:
+  - es: "Elegirlo por el dibujo: hay patrones distintos con el mismo diagrama."
+    en: "Choosing it by the drawing: there are different patterns with the same diagram."

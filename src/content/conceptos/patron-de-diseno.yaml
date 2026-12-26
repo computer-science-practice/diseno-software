@@ -1,0 +1,10 @@
+nombre: { es: "Patrón de diseño", en: "Design pattern" }
+tipo: definicion
+definicion:
+  es: "Solución conocida a un problema de diseño que se repite en contextos parecidos. Es una idea de cómo repartir el trabajo, no código para copiar."
+  en: "Well-known solution to a design problem that comes up again and again in similar contexts. It is an idea of how to share out the work, not code to be copied."
+ejemplo:
+  es: "\"Las tarifas son una estrategia\": una interfaz y una clase por tarifa."
+  en: "\"The rates are a strategy\": an interface and a class for each rate."
+alias: { es: ["Patrón", "patrones GoF"], en: ["Pattern", "GoF patterns"] }
+relacionados: [partes-de-un-patron, clases-de-patrones-de-diseno, elegir-un-patron, { id: ingenieria-software/patron, nombre: { es: "Patrón", en: "Pattern" } }]

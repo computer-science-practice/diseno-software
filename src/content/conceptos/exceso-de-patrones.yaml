@@ -1,0 +1,9 @@
+nombre: { es: "Exceso de patrones", en: "Pattern overuse" }
+tipo: definicion
+definicion:
+  es: "Usar patrones sin tener el problema que resuelven. Se paga su coste y no se gana nada."
+  en: "Using patterns without having the problem they solve. Their cost is paid and nothing is gained."
+ejemplo:
+  es: "Una fábrica para crear la única clase que hay."
+  en: "A factory to create the only class there is."
+relacionados: [elegir-un-patron, sencillez, cuando-aplicar-solid]

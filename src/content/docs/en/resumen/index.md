@@ -14,7 +14,7 @@ A condensed version of each topic, for revision.
 2. [Design diagrams: class and sequence](tema-2/)
 3. [SOLID principles](tema-3/)
 4. [Other principles and signs of bad design](tema-4/)
-5. What a pattern is and how to choose one
+5. [What a pattern is and how to choose one](tema-5/)
 
 ## Analysis and responsibilities
 

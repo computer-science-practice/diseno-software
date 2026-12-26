@@ -1,0 +1,24 @@
+tipo: secuencia
+participantes:
+  p: :Principal|:Principal
+  a: :Apertura|:Opening
+  l: :EncenderLuces|:TurnOnLights
+  s: :ProbarSonido|:TestSound
+mensajes:
+- de: p
+  a: a
+  texto: empezar()|start()
+- de: a
+  a: l
+  texto: hacer()|perform()
+- de: l
+  a: a
+  texto: true|true
+  tipo: respuesta
+- de: a
+  a: s
+  texto: hacer()|perform()
+- de: s
+  a: a
+  texto: false|false
+  tipo: respuesta

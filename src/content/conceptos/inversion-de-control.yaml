@@ -1,0 +1,13 @@
+nombre: { es: "Inversión de control", en: "Inversion of control" }
+tipo: definicion
+definicion:
+  es: "El framework decide cuándo se ejecuta tu código, en lugar de decidirlo tú. \"No nos llames, ya te llamaremos.\""
+  en: "The framework decides when your code runs, instead of you deciding it. \"Don't call us, we'll call you.\""
+ejemplo:
+  es: "Apertura recorre las tareas y llama a cada una."
+  en: "Opening goes through the tasks and calls each one."
+alias: { es: ["Principio de Hollywood", "IoC"], en: ["Hollywood principle", "IoC"] }
+relacionados: [framework, inversion-de-dependencias]
+errores:
+  - es: "Confundirla con la inversión de dependencias, que trata de quién conoce a quién."
+    en: "Confusing it with dependency inversion, which is about who knows whom."

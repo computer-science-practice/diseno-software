@@ -1,0 +1,45 @@
+entidades:
+  Caja:
+    nombre: Caja|Till
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-tarifa: Tarifa|-rate: Rate'
+    operaciones:
+    - '+cobrar(precio: int): int|+charge(price: int): int'
+  Tarifa:
+    nombre: Tarifa|Rate
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+aplicar(precio: int): int|+apply(price: int): int'
+    estereotipo: interface
+  TarifaNormal:
+    nombre: TarifaNormal|RegularRate
+    en:
+    - 1.0
+    - 1.0
+  TarifaSocio:
+    nombre: TarifaSocio|MemberRate
+    en:
+    - 2.0
+    - 1.0
+relaciones:
+- de: Caja
+  a: Tarifa
+  flecha: a
+jerarquias:
+- general: Tarifa
+  especificas:
+  - TarifaNormal
+  - TarifaSocio
+  realizacion: true
+notas:
+- texto: Hace de contexto|Acts as the context
+  en:
+  - 0.0
+  - 1.0
+  a: Caja
