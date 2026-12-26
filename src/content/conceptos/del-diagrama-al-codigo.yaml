@@ -1,0 +1,9 @@
+nombre: { es: "Del diagrama de clases a Java", en: "From the class diagram to Java" }
+tipo: metodo
+definicion:
+  es: "Una asociación con 1 es un atributo; con *, una lista; con 0..1, un atributo que puede ser null. Una dependencia no deja atributo. El triángulo es extends o implements."
+  en: "An association with 1 is an attribute; with *, a list; with 0..1, an attribute that may be null. A dependency leaves no attribute. The triangle is extends or implements."
+ejemplo:
+  es: "Sesion con * Entrada: private List<Entrada> entradas."
+  en: "`Screening` with * `Ticket`: `private List<Ticket> tickets`."
+relacionados: [relaciones-de-diseno, diagrama-de-clases-de-diseno]

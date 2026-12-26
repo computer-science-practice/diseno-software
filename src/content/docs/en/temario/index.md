@@ -11,7 +11,7 @@ A full explanation of each topic in the subject.
 ## Principles
 
 1. [What good design is: coupling and cohesion](tema-1/)
-2. Design diagrams: class and sequence
+2. [Design diagrams: class and sequence](tema-2/)
 3. SOLID principles
 4. Other principles and signs of bad design
 5. What a pattern is and how to choose one

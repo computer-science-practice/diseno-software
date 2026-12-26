@@ -1,0 +1,10 @@
+nombre: { es: "Línea de vida y activación", en: "Lifeline and activation" }
+tipo: definicion
+definicion:
+  es: "La línea de vida es la discontinua que baja de cada participante mientras existe. La barra de activación, encima, dura desde que recibe una llamada hasta que termina, también mientras espera a otro."
+  en: "The lifeline is the dashed one that goes down from each participant while it exists. The activation bar, on top, lasts from when it receives a call until it finishes, also while it waits for another."
+ejemplo:
+  es: "La barra de la sesión dura toda la venta; la de la tarifa, solo mientras calcula el precio."
+  en: "The bar of the screening lasts the whole sale; that of the rate, only while it computes the price."
+alias: { es: ["Barra de activación"], en: ["Activation bar"] }
+relacionados: [diagrama-de-secuencia, mensajes-de-secuencia]

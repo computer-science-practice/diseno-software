@@ -1,0 +1,10 @@
+nombre: { es: "Notación de una clase en UML", en: "UML notation of a class" }
+tipo: regla
+definicion:
+  es: "Nombre, atributos (nombre: Tipo) y operaciones (nombre(parámetro: Tipo): Resultado), con + pública, - privada, # protegida y ~ de paquete. Lo abstracto, en cursiva; lo de clase, subrayado."
+  en: "Name, attributes (name: Type) and operations (name(parameter: Type): Result), with + public, - private, # protected and ~ package. Abstract members in italics; static members underlined."
+ejemplo:
+  es: "+vender(edad: int): Entrada"
+  en: "`+sell(age: int): Ticket`"
+alias: { es: ["Visibilidad en UML"], en: ["Visibility in UML"] }
+relacionados: [diagrama-de-clases-de-diseno, relaciones-de-diseno]

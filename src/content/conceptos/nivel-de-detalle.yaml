@@ -1,0 +1,9 @@
+nombre: { es: "Nivel de detalle de un diagrama", en: "Level of detail of a diagram" }
+tipo: regla
+definicion:
+  es: "Dibujar solo lo que hace falta para la pregunta que se quiere contestar: sin getters, sin constructores y con las clases que participan."
+  en: "Drawing only what is needed for the question to be answered: without getters, without constructors and with the classes that take part."
+ejemplo:
+  es: "Para contar quién decide el precio no hace falta dibujar la clase Correo."
+  en: "To tell who decides the price, the Email class does not have to be drawn."
+relacionados: [vista-estatica-y-dinamica]

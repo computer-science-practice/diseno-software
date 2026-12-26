@@ -1,0 +1,13 @@
+nombre: { es: "Relaciones entre clases", en: "Relationships between classes" }
+tipo: definicion
+definicion:
+  es: "De más débil a más fuerte: dependencia (la usa un momento), asociación (la conoce siempre), agregación y composición (la tiene como parte), realización (cumple una interfaz) y generalización (hereda)."
+  en: "From weakest to strongest: dependency (uses it for a moment), association (always knows it), aggregation and composition (has it as a part), realisation (fulfils an interface) and generalisation (inherits)."
+ejemplo:
+  es: "Recibir un Cliente como parámetro es una dependencia; guardarlo en un atributo, una asociación."
+  en: "Receiving a Customer as a parameter is a dependency; keeping it in an attribute, an association."
+alias: { es: ["Realización", "generalización"], en: ["Realisation", "generalisation"] }
+relacionados: [del-diagrama-al-codigo, acoplamiento]
+errores:
+  - es: "Dibujar la flecha hacia quien usa, y no hacia quien es usado."
+    en: "Drawing the arrow towards the one that uses, and not towards the one that is used."

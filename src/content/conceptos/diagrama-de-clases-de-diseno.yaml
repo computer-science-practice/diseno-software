@@ -1,0 +1,9 @@
+nombre: { es: "Diagrama de clases de diseño", en: "Design class diagram" }
+tipo: definicion
+definicion:
+  es: "Un diagrama de las clases del programa, con operaciones, tipos, visibilidad y el sentido de cada relación."
+  en: "A diagram of the classes of the program, with operations, types, visibility and the direction of each relationship."
+ejemplo:
+  es: "RepositorioSesiones sale en el de diseño, pero no en el modelo del dominio: en un cine no hay repositorios."
+  en: "ScreeningRepository is in the design diagram, but not in the domain model: there are no repositories in a cinema."
+relacionados: [notacion-de-una-clase, relaciones-de-diseno, { id: ingenieria-software/modelo-del-dominio, nombre: { es: "Modelo del dominio", en: "Domain model" } }]

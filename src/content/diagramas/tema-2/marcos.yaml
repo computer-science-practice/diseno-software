@@ -1,0 +1,40 @@
+tipo: secuencia
+participantes:
+  c:
+    nombre: Cliente|Customer
+    actor: true
+  t: :Taquilla|:BoxOffice
+  s: :Sala|:Room
+  e: :Entrada|:Ticket
+mensajes:
+- de: c
+  a: t
+  texto: comprar(butacas)|buy(seats)
+- marco: loop
+  partes:
+  - guarda: por cada butaca|for each seat
+    mensajes:
+    - de: t
+      a: s
+      texto: ocupar(n)|occupy(n)
+    - de: s
+      a: t
+      texto: libre|free
+      tipo: respuesta
+    - marco: alt
+      partes:
+      - guarda: libre|free
+        mensajes:
+        - de: t
+          a: e
+          texto: n|n
+          tipo: crear
+      - guarda: si no|else
+        mensajes:
+        - de: t
+          a: t
+          texto: apuntar(n)|note(n)
+- de: t
+  a: c
+  texto: entradas|tickets
+  tipo: respuesta

@@ -1,0 +1,10 @@
+nombre: { es: "Mensajes de un diagrama de secuencia", en: "Messages in a sequence diagram" }
+tipo: definicion
+definicion:
+  es: "Llamada (continua, punta rellena), respuesta (discontinua), creación (discontinua, hasta la caja del objeto nuevo), a uno mismo y destrucción (una cruz)."
+  en: "Call (solid, filled head), return (dashed), creation (dashed, up to the box of the new object), to itself and destruction (a cross)."
+ejemplo:
+  es: "El new de Java es un mensaje de creación."
+  en: "Java's new is a creation message."
+alias: { es: ["Mensaje de respuesta", "mensaje de creación"], en: ["Return message", "creation message"] }
+relacionados: [diagrama-de-secuencia, linea-de-vida]

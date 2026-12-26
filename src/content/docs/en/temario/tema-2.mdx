@@ -1,0 +1,246 @@
+---
+title: 'Topic 2. Design diagrams: class and sequence'
+description: 'The two UML diagrams used to explain a design: the class diagram, with its relationships and how it becomes Java, and the sequence diagram, with calls, returns, object creation and alt, opt and loop frames.'
+sidebar:
+  label: '2. Design diagrams: class and sequence'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A design can be explained with code, but there soon is too much detail. A diagram shows only what
+matters for the conversation. Two types are enough for this subject: the **class** diagram, which says which pieces
+there are, and the **sequence** diagram, which says how they work together.
+
+## Two views of the same design
+
+<Explica concepto="vista-estatica-y-dinamica">
+
+- The **static view** is the structure: which classes there are, what they know and whom they know. It does not depend on the moment.
+  It is the class diagram.
+- The **dynamic view** is what happens: which objects call each other, in which order, in a particular case. It is the
+  sequence diagram.
+
+Both are needed. The class diagram does not say in which order the methods are called, and the sequence diagram only tells one
+case. A fault in how work is shared out, such as an object that gives all the orders, is seen much sooner in the sequence diagram.
+
+</Explica>
+
+## The design class diagram
+
+<Explica concepto="diagrama-de-clases-de-diseno">
+
+In [[ingenieria-software/modelo-del-dominio|the domain model]], the boxes are things of the cinema: a screening,
+a film. In a **design class diagram**, the boxes are classes of the program, and so it carries things that
+the other does not have: **operations**, **types**, **visibility** and **arrows** that say who knows whom. Classes that do not
+exist in the cinema also appear, such as a `ScreeningRepository` or an interface `Notice`.
+
+</Explica>
+
+<Explica concepto="notacion-de-una-clase">
+
+A box has up to three parts: the name, the attributes and the operations. Before each member goes its
+visibility:
+
+| Sign | Visibility | In Java |
+|---|---|---|
+| `+` | public | `public` |
+| `-` | private | `private` |
+| `#` | protected | `protected` |
+| `~` | package | nothing |
+
+Attributes are written `name: Type` and operations, `name(parameter: Type): Result`. What is **abstract** goes
+in italics, what is **static** goes underlined and an interface has `<<interface>>` above.
+
+</Explica>
+
+<Diagrama nombre="tema-2/sesion" />
+
+`Screening` knows a rate and has many tickets; `Rate` is an interface with two classes that realise it;
+`open`, underlined, belongs to the class and not to each screening.
+
+### Relationships, from weakest to strongest
+
+<Explica concepto="relaciones-de-diseno">
+
+| Relationship | Drawn as | Meaning | In Java |
+|---|---|---|---|
+| **Dependency** | dashed, open arrow | uses it for a moment | parameter, local variable, `new` |
+| **Association** | solid, with an arrow if it goes one way | always knows it | attribute |
+| **Aggregation** | hollow diamond at the whole | has it, but the part lives without it | attribute |
+| **Composition** | filled diamond at the whole | the part is its own and disappears with it | attribute it creates itself |
+| **Realisation** | dashed, hollow triangle | fulfils that interface | `implements` |
+| **Generalisation** | solid, hollow triangle | is a case of it | `extends` |
+
+The arrow always goes from the one that depends to the one that is used, and the triangle, towards the general class. The first four
+are explained at a gentler pace in
+[[programacion-orientada-objetos/elegir-la-relacion|Object-Oriented Design and Programming]].
+
+</Explica>
+
+### From the diagram to the code
+
+<Explica concepto="del-diagrama-al-codigo">
+
+Each part of the diagram has its translation, and it is best to know how to do it both ways:
+
+- An association with multiplicity `1` is an attribute; with `*`, a list.
+- An association with `0..1` is an attribute that may be `null`.
+- A dependency leaves no attribute: look for it in the parameters and inside the methods.
+- If the arrow goes only one way, the other class has no attribute towards this one.
+
+Lists are not written among the attributes of the box if they are already drawn as an association: that would be saying it twice.
+
+</Explica>
+
+The diagram above, in Java:
+
+```java
+interface Rate {
+    int price(int age);
+}
+
+class RegularRate implements Rate {
+    public int price(int age) {
+        return 9;
+    }
+}
+
+class ChildRate implements Rate {
+    public int price(int age) {
+        return age < 12 ? 5 : 9;
+    }
+}
+
+class Ticket {
+    private int price;
+
+    Ticket(int price) {
+        this.price = price;
+    }
+
+    int getPrice() {
+        return price;
+    }
+}
+
+class Screening {
+    private static int open = 0;
+    private String title;
+    private Rate rate;
+    private List<Ticket> tickets = new ArrayList<>();
+
+    Screening(String title, Rate rate) {
+        this.title = title;
+        this.rate = rate;
+        open++;
+    }
+
+    Ticket sell(int age) {
+        Ticket ticket = new Ticket(rate.price(age));
+        tickets.add(ticket);
+        return ticket;
+    }
+}
+
+Screening screening = new Screening("Momo", new ChildRate());
+System.out.println(screening.sell(8).getPrice());
+System.out.println(screening.sell(40).getPrice());
+```
+
+```text
+5
+9
+```
+
+## The sequence diagram
+
+<Explica concepto="diagrama-de-secuencia">
+
+A **sequence diagram** tells a particular case: which objects take part and which messages they send each other, in order. The
+participants go at the top, from left to right, and **time goes down**. Each message is an arrow from the caller to the one that
+receives the call.
+
+A participant is an object, not a class: it is written `name: Class` or, if the name does not matter, `:Class`. People
+and outside systems are drawn as a stick figure.
+
+</Explica>
+
+The sale of a ticket from above:
+
+<Diagrama nombre="tema-2/venta" />
+
+<Explica concepto="linea-de-vida">
+
+A dashed **lifeline** goes down from each participant: as long as it exists, it is there. The **activation bar**, the
+narrow rectangle on top, says when it is working: from when it receives a call until it finishes. While it waits for
+somebody else's answer, its bar goes on: the method has not finished.
+
+In the example, the bar of `:Screening` lasts the whole sale, and that of `:ChildRate`, only as long as it takes to say the price.
+
+</Explica>
+
+<Explica concepto="mensajes-de-secuencia">
+
+| Message | Drawn as | In Java |
+|---|---|---|
+| **Call** | solid, filled head | `rate.price(8)` |
+| **Return** | dashed, open head | the value of the `return` |
+| **Creation** | dashed, open head, up to the box of the new object | `new Ticket(5)` |
+| **To itself** | an arrow that comes back to its own line | `this.calculate()` |
+| **Destruction** | a cross at the end of the lifeline | the object is no longer used |
+
+Returns that add nothing, such as those of a `void` method, may be left out. The created object appears at the
+height of the message that creates it, not at the top, because it did not exist before. Java has no command to destroy objects, so
+the cross is little used.
+
+</Explica>
+
+### Conditions and repetitions
+
+<Explica concepto="marcos-de-secuencia">
+
+A **frame** surrounds the messages that do not always happen, or that happen several times. In the corner it has its type and, in
+square brackets, the condition (the **guard**):
+
+- `opt`: they happen only if the guard holds. It is an `if` without an `else`.
+- `alt`: two or more parts, separated by a dashed line, and only one happens. It is an `if` with an `else`.
+- `loop`: they are repeated while the guard holds. It is a loop.
+
+</Explica>
+
+<Diagrama nombre="tema-2/marcos" />
+
+A diagram with three frames, one inside another, no longer reads better than the code. Then it is best to tell only the
+normal case, or to make one diagram for each case.
+
+## Both saying the same
+
+<Explica concepto="coherencia-entre-diagramas">
+
+Both diagrams describe the same program, so they can be compared:
+
+1. Each **call** an object receives is an **operation** of its class, with those parameters.
+2. To call another object you have to **know** it: have it in an attribute, have received it as a parameter, have created it
+   or have got it from another call.
+3. If it is known through an attribute, there is an **association** in the class diagram; if not, a **dependency**.
+
+When a sequence diagram needs a message that the class does not have, an operation is missing. That is how many of them are
+found: first we draw who asks for what and then we write down the methods.
+
+</Explica>
+
+## How much to draw
+
+<Explica concepto="nivel-de-detalle">
+
+A diagram is for somebody to understand something. We draw **what is needed for that question** and nothing else:
+
+- Without getters or setters, constructors or obvious attributes, unless the conversation is about that.
+- With the classes that take part in what is being told, not with all those in the program.
+- On the whiteboard, by hand, is just as good. Many useful diagrams last one meeting.
+
+A diagram that copies the code line by line teaches nothing new and is out of date with the first change.
+
+</Explica>

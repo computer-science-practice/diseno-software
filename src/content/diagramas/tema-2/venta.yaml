@@ -1,0 +1,27 @@
+tipo: secuencia
+participantes:
+  ana:
+    nombre: Ana|Ana
+    actor: true
+  s: :Sesion|:Screening
+  t: :TarifaInfantil|:ChildRate
+  e: :Entrada|:Ticket
+mensajes:
+- de: ana
+  a: s
+  texto: vender(8)|sell(8)
+- de: s
+  a: t
+  texto: precio(8)|price(8)
+- de: t
+  a: s
+  texto: 5|5
+  tipo: respuesta
+- de: s
+  a: e
+  texto: 5|5
+  tipo: crear
+- de: s
+  a: ana
+  texto: entrada|ticket
+  tipo: respuesta

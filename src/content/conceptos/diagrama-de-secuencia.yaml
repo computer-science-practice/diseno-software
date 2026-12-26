@@ -1,0 +1,9 @@
+nombre: { es: "Diagrama de secuencia", en: "Sequence diagram" }
+tipo: definicion
+definicion:
+  es: "Cuenta un caso: los objetos que participan, arriba, y los mensajes que se mandan, en orden de arriba abajo."
+  en: "It tells one case: the objects that take part, at the top, and the messages they send each other, in order from top to bottom."
+ejemplo:
+  es: "Ana llama a vender(8) de la sesión, y la sesión pide el precio a la tarifa."
+  en: "Ana calls sell(8) on the screening, and the screening asks the rate for the price."
+relacionados: [linea-de-vida, mensajes-de-secuencia, marcos-de-secuencia]

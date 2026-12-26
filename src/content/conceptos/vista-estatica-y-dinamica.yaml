@@ -1,0 +1,10 @@
+nombre: { es: "Vista estática y vista dinámica", en: "Static view and dynamic view" }
+tipo: definicion
+definicion:
+  es: "La estática es la estructura (qué clases hay y a quién conocen); la dinámica, lo que pasa al ejecutar (qué objetos se llaman y en qué orden)."
+  en: "The static one is the structure (which classes there are and whom they know); the dynamic one, what happens at run time (which objects call each other and in which order)."
+ejemplo:
+  es: "Un diagrama de clases es la estática; uno de secuencia, la dinámica."
+  en: "A class diagram is the static one; a sequence diagram, the dynamic one."
+alias: { es: ["Vista estructural", "vista de comportamiento"], en: ["Structural view", "behavioural view"] }
+relacionados: [diagrama-de-clases-de-diseno, diagrama-de-secuencia]

@@ -1,0 +1,246 @@
+---
+title: 'Tema 2. Diagramas de diseño: clases y secuencia'
+description: 'Los dos diagramas UML con los que se cuenta un diseño: el de clases, con sus relaciones y su paso a Java, y el de secuencia, con llamadas, respuestas, creación de objetos y marcos alt, opt y loop.'
+sidebar:
+  label: '2. Diagramas de diseño: clases y secuencia'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un diseño se puede contar con código, pero enseguida hay demasiado detalle. Un diagrama enseña solo lo que
+importa para la conversación. Con dos tipos basta para esta asignatura: el de **clases**, que dice qué piezas
+hay, y el de **secuencia**, que dice cómo colaboran.
+
+## Dos vistas del mismo diseño
+
+<Explica concepto="vista-estatica-y-dinamica">
+
+- La **vista estática** es la estructura: qué clases hay, qué saben y a quién conocen. No depende del momento.
+  Es el diagrama de clases.
+- La **vista dinámica** es lo que pasa: qué objetos se llaman, en qué orden, en un caso concreto. Es el diagrama
+  de secuencia.
+
+Se necesitan las dos. El de clases no dice en qué orden se llaman los métodos, y el de secuencia solo cuenta un
+caso. Un fallo de reparto de trabajo, como un objeto que da todas las órdenes, se ve mucho antes en el de secuencia.
+
+</Explica>
+
+## El diagrama de clases de diseño
+
+<Explica concepto="diagrama-de-clases-de-diseno">
+
+En [[ingenieria-software/modelo-del-dominio|el modelo del dominio]], las cajas son cosas del cine: una sesión,
+una película. En un **diagrama de clases de diseño**, las cajas son clases del programa, y por eso lleva cosas que
+el otro no tiene: **operaciones**, **tipos**, **visibilidad** y **flechas** que dicen quién conoce a quién. También
+aparecen clases que no existen en el cine, como un `RepositorioSesiones` o una interfaz `Aviso`.
+
+</Explica>
+
+<Explica concepto="notacion-de-una-clase">
+
+Una caja tiene hasta tres partes: el nombre, los atributos y las operaciones. Delante de cada miembro va su
+visibilidad:
+
+| Signo | Visibilidad | En Java |
+|---|---|---|
+| `+` | pública | `public` |
+| `-` | privada | `private` |
+| `#` | protegida | `protected` |
+| `~` | de paquete | nada |
+
+Los atributos se escriben `nombre: Tipo` y las operaciones, `nombre(parámetro: Tipo): Resultado`. Lo **abstracto** va
+en cursiva, lo **de clase** (`static`) va subrayado y una interfaz lleva encima `<<interface>>`.
+
+</Explica>
+
+<Diagrama nombre="tema-2/sesion" />
+
+`Sesion` conoce una tarifa y tiene muchas entradas; `Tarifa` es una interfaz con dos clases que la realizan;
+`abiertas`, subrayado, es de la clase y no de cada sesión.
+
+### Las relaciones, de más débil a más fuerte
+
+<Explica concepto="relaciones-de-diseno">
+
+| Relación | Se dibuja | Quiere decir | En Java |
+|---|---|---|---|
+| **Dependencia** | discontinua, flecha abierta | la usa un momento | parámetro, variable local, `new` |
+| **Asociación** | continua, con flecha si va en un sentido | la conoce siempre | atributo |
+| **Agregación** | rombo hueco en el todo | la tiene, pero la parte vive sin ella | atributo |
+| **Composición** | rombo relleno en el todo | la parte es suya y desaparece con ella | atributo que crea ella misma |
+| **Realización** | discontinua, triángulo hueco | cumple esa interfaz | `implements` |
+| **Generalización** | continua, triángulo hueco | es un caso de ella | `extends` |
+
+La flecha va siempre de quien depende a quien es usado, y el triángulo, hacia la clase general. Las cuatro primeras
+están explicadas con más calma en
+[[programacion-orientada-objetos/elegir-la-relacion|Diseño y Programación Orientada a Objetos]].
+
+</Explica>
+
+### Del diagrama al código
+
+<Explica concepto="del-diagrama-al-codigo">
+
+Cada parte del diagrama tiene su traducción, y conviene saber hacerla en los dos sentidos:
+
+- Una asociación con multiplicidad `1` es un atributo; con `*`, una lista.
+- Una asociación con `0..1` es un atributo que puede ser `null`.
+- Una dependencia no deja atributo: se busca en los parámetros y dentro de los métodos.
+- Si la flecha va en un solo sentido, la otra clase no tiene ningún atributo hacia esta.
+
+Las listas no se escriben entre los atributos de la caja si ya están dibujadas como asociación: sería decirlo dos veces.
+
+</Explica>
+
+El diagrama de antes, en Java:
+
+```java
+interface Tarifa {
+    int precio(int edad);
+}
+
+class TarifaNormal implements Tarifa {
+    public int precio(int edad) {
+        return 9;
+    }
+}
+
+class TarifaInfantil implements Tarifa {
+    public int precio(int edad) {
+        return edad < 12 ? 5 : 9;
+    }
+}
+
+class Entrada {
+    private int precio;
+
+    Entrada(int precio) {
+        this.precio = precio;
+    }
+
+    int getPrecio() {
+        return precio;
+    }
+}
+
+class Sesion {
+    private static int abiertas = 0;
+    private String titulo;
+    private Tarifa tarifa;
+    private List<Entrada> entradas = new ArrayList<>();
+
+    Sesion(String titulo, Tarifa tarifa) {
+        this.titulo = titulo;
+        this.tarifa = tarifa;
+        abiertas++;
+    }
+
+    Entrada vender(int edad) {
+        Entrada entrada = new Entrada(tarifa.precio(edad));
+        entradas.add(entrada);
+        return entrada;
+    }
+}
+
+Sesion sesion = new Sesion("Momo", new TarifaInfantil());
+System.out.println(sesion.vender(8).getPrecio());
+System.out.println(sesion.vender(40).getPrecio());
+```
+
+```text
+5
+9
+```
+
+## El diagrama de secuencia
+
+<Explica concepto="diagrama-de-secuencia">
+
+Un **diagrama de secuencia** cuenta un caso concreto: qué objetos participan y qué mensajes se mandan, en orden. Los
+participantes van arriba, de izquierda a derecha, y **el tiempo baja**. Cada mensaje es una flecha de quien llama a quien
+recibe la llamada.
+
+Un participante es un objeto, no una clase: se escribe `nombre: Clase` o, si el nombre no importa, `:Clase`. Las personas
+y los sistemas de fuera se dibujan como un monigote.
+
+</Explica>
+
+La venta de una entrada de antes:
+
+<Diagrama nombre="tema-2/venta" />
+
+<Explica concepto="linea-de-vida">
+
+De cada participante baja una **línea de vida** discontinua: mientras existe, está. La **barra de activación**, el
+rectángulo estrecho encima, dice cuándo está trabajando: desde que recibe una llamada hasta que termina. Mientras espera la
+respuesta de otro, su barra sigue: el método no ha acabado.
+
+En el ejemplo, la barra de `:Sesion` dura toda la venta, y la de `:TarifaInfantil`, solo lo que tarda en decir el precio.
+
+</Explica>
+
+<Explica concepto="mensajes-de-secuencia">
+
+| Mensaje | Se dibuja | En Java |
+|---|---|---|
+| **Llamada** | continua, punta rellena | `tarifa.precio(8)` |
+| **Respuesta** | discontinua, punta abierta | el valor del `return` |
+| **Creación** | discontinua, punta abierta, hasta la caja del objeto nuevo | `new Entrada(5)` |
+| **A uno mismo** | una flecha que vuelve a su propia línea | `this.calcular()` |
+| **Destrucción** | una cruz al final de la línea de vida | el objeto deja de usarse |
+
+Las respuestas que no aportan nada, como las de un método `void`, se pueden no dibujar. El objeto creado aparece a la
+altura del mensaje que lo crea, no arriba, porque antes no existía. En Java no hay una orden para destruir objetos, así que
+la cruz se usa poco.
+
+</Explica>
+
+### Condiciones y repeticiones
+
+<Explica concepto="marcos-de-secuencia">
+
+Un **marco** rodea los mensajes que no pasan siempre, o que pasan varias veces. En la esquina lleva su tipo, y entre
+corchetes, la condición (la **guarda**):
+
+- `opt`: pasan solo si se cumple la guarda. Es un `if` sin `else`.
+- `alt`: dos o más partes, separadas por una línea discontinua, y pasa una sola. Es un `if` con `else`.
+- `loop`: se repiten mientras se cumpla la guarda. Es un bucle.
+
+</Explica>
+
+<Diagrama nombre="tema-2/marcos" />
+
+Un diagrama con tres marcos, uno dentro de otro, ya no se lee mejor que el código. Entonces conviene contar solo el caso
+normal, o hacer un diagrama para cada caso.
+
+## Que los dos digan lo mismo
+
+<Explica concepto="coherencia-entre-diagramas">
+
+Los dos diagramas describen el mismo programa, así que se pueden comparar:
+
+1. Cada **llamada** que recibe un objeto es una **operación** de su clase, con esos parámetros.
+2. Para llamar a otro objeto hay que **conocerlo**: tenerlo en un atributo, haberlo recibido como parámetro, haberlo creado
+   o haberlo obtenido de otra llamada.
+3. Si se conoce por un atributo, en el diagrama de clases hay una **asociación**; si no, una **dependencia**.
+
+Cuando un diagrama de secuencia necesita un mensaje que la clase no tiene, falta una operación. Así es como se
+descubren muchas: primero se dibuja quién pide qué y después se apuntan los métodos.
+
+</Explica>
+
+## Cuánto dibujar
+
+<Explica concepto="nivel-de-detalle">
+
+Un diagrama es para que alguien entienda algo. Se dibuja **lo que hace falta para esa pregunta** y nada más:
+
+- Sin getters ni setters, constructores ni atributos evidentes, salvo que la conversación vaya de eso.
+- Con las clases que participan en lo que se cuenta, no con todas las del programa.
+- En la pizarra, a mano, vale igual. Muchos diagramas útiles duran una reunión.
+
+Un diagrama que copia el código línea a línea no enseña nada nuevo y se queda viejo con el primer cambio.
+
+</Explica>

@@ -1,0 +1,9 @@
+nombre: { es: "Coherencia entre diagramas", en: "Consistency between diagrams" }
+tipo: regla
+definicion:
+  es: "Cada llamada del diagrama de secuencia es una operación de la clase que la recibe, y quien llama tiene que conocer al otro objeto por un atributo, un parámetro, haberlo creado o haberlo obtenido de otra llamada."
+  en: "Each call in the sequence diagram is an operation of the class that receives it, and the caller has to know the other object through an attribute, a parameter, having created it or having got it from another call."
+ejemplo:
+  es: "Si la secuencia manda precio(8) a la tarifa, Tarifa tiene la operación precio(edad: int)."
+  en: "If the sequence sends price(8) to the rate, Rate has the operation price(age: int)."
+relacionados: [diagrama-de-clases-de-diseno, diagrama-de-secuencia]

@@ -1,0 +1,59 @@
+entidades:
+  Tarifa:
+    nombre: Tarifa|Rate
+    en:
+    - 1.0
+    - 0.0
+    atributos: []
+    operaciones:
+    - '+precio(edad: int): int|+price(age: int): int'
+    estereotipo: interface
+  TarifaNormal:
+    nombre: TarifaNormal|RegularRate
+    en:
+    - 1.0
+    - 1.0
+  TarifaInfantil:
+    nombre: TarifaInfantil|ChildRate
+    en:
+    - 2.0
+    - 1.0
+  Sesion:
+    nombre: Sesion|Screening
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-titulo: String|-title: String'
+    - texto: '-abiertas: int|-open: int'
+      estatico: true
+    operaciones:
+    - '+vender(edad: int): Entrada|+sell(age: int): Ticket'
+  Entrada:
+    nombre: Entrada|Ticket
+    en:
+    - 0.0
+    - 1.0
+    atributos:
+    - '-precio: int|-price: int'
+    operaciones:
+    - '+getPrecio(): int|+getPrice(): int'
+relaciones:
+- de: Sesion
+  a: Tarifa
+  flecha: a
+  m:
+  - '*'
+  - '1'
+- de: Sesion
+  a: Entrada
+  tipo: composicion
+  m:
+  - '1'
+  - '*'
+jerarquias:
+- general: Tarifa
+  especificas:
+  - TarifaNormal
+  - TarifaInfantil
+  realizacion: true

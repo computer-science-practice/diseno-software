@@ -1,0 +1,10 @@
+nombre: { es: "Marcos alt, opt y loop", en: "alt, opt and loop frames" }
+tipo: definicion
+definicion:
+  es: "Rodean mensajes que dependen de una condición: opt, solo si se cumple; alt, una de varias partes; loop, repetidos mientras se cumpla."
+  en: "They surround messages that depend on a condition: opt, only if it holds; alt, one of several parts; loop, repeated while it holds."
+ejemplo:
+  es: "opt [es socio] rodea el mensaje que suma puntos."
+  en: "opt [is a member] surrounds the message that adds points."
+alias: { es: ["Fragmento combinado", "guarda"], en: ["Combined fragment", "guard"] }
+relacionados: [diagrama-de-secuencia]
