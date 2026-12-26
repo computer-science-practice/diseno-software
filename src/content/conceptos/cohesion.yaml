@@ -1,0 +1,10 @@
+nombre: { es: "Cohesión", en: "Cohesion" }
+tipo: definicion
+definicion:
+  es: "Cuánto va junto lo que hay dentro de un módulo. Con mucha cohesión, el módulo hace un solo trabajo. Se busca mucha."
+  en: "How much what is inside a module belongs together. With high cohesion, the module does a single job. We want a lot."
+ejemplo:
+  es: "Una clase que vende entradas, manda correos y calcula nóminas tiene poca cohesión."
+  en: "A class that sells tickets, sends emails and computes payrolls has low cohesion."
+alias: { es: ["Cohesión alta"], en: ["High cohesion"] }
+relacionados: [tipos-de-cohesion, acoplamiento, separacion-de-intereses]

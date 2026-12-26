@@ -1,0 +1,38 @@
+---
+title: Lessons
+description: Software Design lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject.
+
+## Principles
+
+1. [What good design is: coupling and cohesion](tema-1/)
+2. Design diagrams: class and sequence
+3. SOLID principles
+4. Other principles and signs of bad design
+5. What a pattern is and how to choose one
+
+## Analysis and responsibilities
+
+6. Analysis patterns
+7. Who does what: GRASP
+
+## Design patterns
+
+8. Creating objects: factories and singleton
+9. Connecting pieces: adapter, facade and proxy
+10. Composing objects: composite and decorator
+11. Changing behaviour: strategy, template method and state
+12. Communicating objects: observer, iterator, command and null object
+
+## Architecture
+
+13. Layered architecture
+14. Model, view and controller
+15. Dependency injection
+16. Saving objects: repositories and persistence
+17. A complete case

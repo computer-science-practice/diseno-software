@@ -1,0 +1,320 @@
+---
+title: 'Topic 1. What good design is: coupling and cohesion'
+description: 'What designing software is and why it matters: the cost of change, modules that hide their decisions, coupling and cohesion, with their types, circular dependencies and how to measure what each piece depends on.'
+sidebar:
+  label: '1. What good design is: coupling and cohesion'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Bambalina Cinemas is an invented cinema chain that will run through the whole subject. It sells tickets at the
+box office and on the web, has rates, members, a bar in every cinema and a great desire to change everything
+every few months. Its program works. The trouble is that each change costs more than the previous one, and this topic
+explains why.
+
+## What designing is
+
+<Explica concepto="diseno-de-software">
+
+**Designing** a program is deciding which pieces it is divided into, what each one does and how they know
+each other. It sits between two neighbouring jobs:
+
+- **Analysis** studies the problem: what the cinema needs, what a screening is, what a rate is. It does not
+  talk about Java classes.
+- **Design** decides the solution: which classes there will be, which methods they will have and who will call whom.
+- **Implementation** writes that solution in a particular language.
+
+The design cannot be seen when using the program. Two programs that do exactly the same can be designed in
+very different ways, and whoever buys a ticket notices no difference. Whoever has to change it
+does.
+
+</Explica>
+
+## The cost of change
+
+<Explica concepto="coste-del-cambio">
+
+A program that is used always changes: a new rate appears, VAT changes, the cinema joins another chain. That is
+why a design is judged with one question: **how much does the next change cost?** The cost has
+three parts:
+
+1. **Finding** the places that must be touched.
+2. **Touching** them all, without forgetting any.
+3. **Checking** that nothing else has been broken.
+
+In a good design, a small change in what is asked for is a small change in the code, in a single place. In a
+bad one, raising the price of a ticket means going through the box office, the web and the reports, and on
+opening night the web is still charging the old price.
+
+Not every change can be cheap: making a part flexible has a cost (more classes, more code to
+read). We design for the likely changes, not for every imaginable one.
+
+</Explica>
+
+## Modules
+
+<Explica concepto="modulo">
+
+A **module** is a piece of the program with a name, a job and two sides:
+
+- The **interface**: what the others can use.
+- The **implementation**: how it does it inside.
+
+In Java, the smallest module is a class: its public methods are the interface, and its attributes and the
+body of its methods, the implementation. A package is also a module, and a whole application can be one for
+another. What is said in this topic holds for every size.
+
+</Explica>
+
+This class knows which seats in a room are taken:
+
+```java
+class Room {
+    private boolean[] taken;
+
+    Room(int capacity) {
+        taken = new boolean[capacity];
+    }
+
+    boolean occupy(int seat) {
+        if (taken[seat]) {
+            return false;
+        }
+        taken[seat] = true;
+        return true;
+    }
+
+    int free() {
+        int free = 0;
+        for (boolean isTaken : taken) {
+            if (!isTaken) {
+                free++;
+            }
+        }
+        return free;
+    }
+}
+
+Room room = new Room(5);
+System.out.println(room.occupy(2));
+System.out.println(room.occupy(2));
+System.out.println(room.free());
+```
+
+```text
+true
+false
+4
+```
+
+<Explica concepto="ocultacion-de-informacion">
+
+**Hiding information** means locking inside each module a decision that may change, so that the others do not
+know it. The decision in `Room` is to keep the seats in an array of `boolean`. If tomorrow it is better to keep
+only the set of taken ones, `Room` is rewritten inside and the rest of the program does not even notice,
+because `occupy` and `free` are still there.
+
+It is more than writing `private`. A class with all its attributes private and a `getTaken()` that returns
+the array as it is has told its secret: whoever uses it will depend on it being an array. The useful question
+when designing a module is "which decision does it hide?". If it hides none, perhaps it is not needed.
+
+</Explica>
+
+## Coupling
+
+<Explica concepto="acoplamiento">
+
+**Coupling** measures how much one module depends on another. If `BoxOffice` depends on `Room`, a change in
+`Room` may force a change in `BoxOffice`. In a diagram, it is the arrows; in Java, `BoxOffice` depends on
+`Room` if it names it: an attribute, a parameter, a `new`, a method call, an inheritance.
+
+We want **low coupling**, not none. Modules that know nothing about each other cannot work together.
+What matters is:
+
+- **How many** modules it depends on: the fewer, the better.
+- **How much** of each one: better two methods than the way it is made inside.
+- **Which ones**: depending on something stable (`String`, `List`) is no worry; depending on what changes every
+  month is.
+
+</Explica>
+
+Here the box office only knows one method of the room, `occupy`:
+
+```java
+class BoxOffice {
+    private Room room;
+    private int price;
+
+    BoxOffice(Room room, int price) {
+        this.room = room;
+        this.price = price;
+    }
+
+    int sell(int... seats) {
+        int total = 0;
+        for (int seat : seats) {
+            if (room.occupy(seat)) {
+                total += price;
+            }
+        }
+        return total;
+    }
+}
+
+BoxOffice boxOffice = new BoxOffice(new Room(5), 8);
+System.out.println(boxOffice.sell(0, 1, 1));
+```
+
+```text
+16
+```
+
+### Some dependencies are worse than others
+
+<Explica concepto="tipos-de-acoplamiento">
+
+From worst to best, two modules may be coupled by:
+
+| Type | What happens | Example |
+|---|---|---|
+| **Content** | One uses or changes the internal data of the other. | `room.taken[3] = true` from `BoxOffice`. |
+| **Common** | Both share a global variable. | `Config.price`, which anyone reads and changes. |
+| **Control** | One tells the other how to work, with a flag. | `print(ticket, true)`, where `true` is "for the web". |
+| **Stamp** | It passes a whole object, and the other uses only a part. | `calculateVat(order)`, which only looks at the amount. |
+| **Data** | It passes just the data needed. | `calculateVat(amount)`. |
+
+Content coupling is always avoided: it means bypassing the interface. Common coupling is treacherous because it cannot be seen in
+any header, and a change of `Config.price` in one place shows up as an error in another. Control coupling
+usually calls for two methods instead of one with a flag. Stamp coupling is often reasonable: passing an
+`Order` reads better than passing six numbers.
+
+</Explica>
+
+Content coupling, in code, is easy to spot. With the attribute `private`, Java does not allow it:
+
+```java
+Room room = new Room(5);
+room.taken[3] = true;
+```
+
+## Cohesion
+
+<Explica concepto="cohesion">
+
+**Cohesion** measures how much what is inside a module belongs together. A class with **high cohesion** does
+a single job, and almost all its methods use almost all its attributes. `Room` only knows about seats.
+
+Three clues that cohesion is missing:
+
+- It is hard to describe the class without saying "and": "it sells tickets **and** sends emails **and** computes payrolls".
+- Its name says nothing: `Manager`, `Utilities`, `Miscellaneous`.
+- Its attributes form groups that do not mix: some methods use some and other methods, others.
+
+We want **high cohesion**, because then each change has an obvious place and the reasons to touch a class
+are few.
+
+</Explica>
+
+<Explica concepto="tipos-de-cohesion">
+
+From worst to best, the things in a module are together because:
+
+| Type | Why they are together | Example |
+|---|---|---|
+| **Coincidental** | For no reason. | `Miscellaneous`: rounding a price, opening the door, saying hello. |
+| **Logical** | They are alike, although they do not work together. | An `Printer` that prints tickets, payslips or posters depending on a code. |
+| **Temporal** | They are done at the same moment. | `OpenCinema`: turning on the lights, loading the rates, setting the till to zero. |
+| **Communicational** | They use the same data. | `SalesReport`: total, average and maximum of the same sales. |
+| **Functional** | Together they fulfil a single task. | `Room`: which seats are free. |
+
+The temporal kind is not always bad: something has to start the program. What is best is for that module to
+only call others, and for each step to live in its own place.
+
+</Explica>
+
+### They pull together
+
+Splitting a class with little cohesion well usually improves both measures at once. This one mixes three jobs:
+
+<Diagrama nombre="tema-1/antes" />
+
+Whoever only wants to know whether there are seats left also depends on the email server. Once split, each class has one
+job, and only `BoxOffice` knows the other two:
+
+<Diagrama nombre="tema-1/despues" />
+
+Taking one of the two to the extreme spoils the other. A program in a single class has no coupling,
+because there is nobody to be coupled to, but no cohesion either. With one class per method, each one is cohesive and
+together they form a cobweb. We look for the balance.
+
+<Explica concepto="separacion-de-intereses">
+
+**Separating concerns** is splitting the program so that each matter is dealt with in one place: the rules of
+selling, in one; the screen, in another; saving to disk, in another. It is the same idea
+as cohesion, applied to the whole program, and there is a test to recognise it: if the cinema changes the colours
+of the web, is any file opened that also computes prices? If so, two concerns are mixed.
+
+The last topics, on architecture, are well-known ways of making this split.
+
+</Explica>
+
+## Counting dependencies
+
+<Explica concepto="medir-dependencias">
+
+The arrows in a diagram can be counted. For a module:
+
+- The **incoming** ones are the modules that depend on it. If there are many, changing it is expensive: it affects them all.
+- The **outgoing** ones are the modules it depends on. If there are many, it is fragile: any of them may
+  force it to change.
+
+**Instability** combines the two: outgoing divided by the total, a number from 0 to 1.
+
+- Near **0**, the module is **stable**: many depend on it and it depends on almost nobody. It is costly to change.
+- Near **1**, it is **unstable**: nobody depends on it, so it can be changed without fear.
+
+Neither of the two is bad. What is best is for the arrows to go **towards the stable**: what changes often
+may depend on what hardly changes, and not the other way round.
+
+</Explica>
+
+<Diagrama nombre="tema-1/dependencias" />
+
+`Rates` has three incoming and one outgoing: its instability is 1/4 = 0,25. `Web` has zero incoming
+and one outgoing: 1/1 = 1. `Money` has one incoming and no outgoing: 0. The arrows go from 1 to 0,25 and from
+0,25 to 0, always towards the more stable.
+
+## Circular dependencies
+
+<Explica concepto="dependencia-circular">
+
+There is a **circular dependency** when, following the arrows, we come back to the starting point: A depends on B
+and B depends on A, directly or in a roundabout way. Then the modules in the circle are, in practice, **a single
+one**: none can be understood, tested or reused without taking the others along.
+
+It is broken by removing one of the arrows:
+
+- **Moving** what they share to another module, with both depending on it.
+- **Passing the data** instead of the object: if `Member` only needed the date of the ticket, let it receive the date.
+- **Putting an interface** in between, which will be seen in topic 3.
+
+</Explica>
+
+<Diagrama nombre="tema-1/circulo" />
+
+A ticket asks for its discount, the discount depends on the member and the member keeps their tickets. If `Discount`
+received the number of visits instead of the member, one arrow would disappear and, with it, the circle.
+
+## What we get
+
+With cohesive, loosely coupled modules:
+
+- Changes stay in one place.
+- Each piece is understood without reading the rest.
+- Each piece is tested alone, with the usual [[programacion-orientada-objetos/prueba-unitaria|unit tests]].
+- Several people work at once without getting in each other's way.
+- A piece can be used in another program.
+
+The rest of the subject is concrete ways of getting there.

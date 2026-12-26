@@ -1,0 +1,38 @@
+---
+title: Temario
+description: Temario de Diseño de Software, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura.
+
+## Principios
+
+1. [Qué es diseñar bien: acoplamiento y cohesión](tema-1/)
+2. Diagramas de diseño: clases y secuencia
+3. Principios SOLID
+4. Otros principios y señales de mal diseño
+5. Qué es un patrón y cómo se elige
+
+## Análisis y responsabilidades
+
+6. Patrones de análisis
+7. Quién hace qué: GRASP
+
+## Patrones de diseño
+
+8. Crear objetos: factorías e instancia única
+9. Conectar piezas: adaptador, fachada y representante
+10. Componer objetos: objeto compuesto y decorador
+11. Cambiar el comportamiento: estrategia, método plantilla y estado
+12. Comunicar objetos: observador, iterador, orden y objeto nulo
+
+## Arquitectura
+
+13. Arquitectura en capas
+14. Modelo, vista y controlador
+15. Inyección de dependencias
+16. Guardar los objetos: repositorios y persistencia
+17. Un caso completo

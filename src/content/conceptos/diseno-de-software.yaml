@@ -1,0 +1,10 @@
+nombre: { es: "Diseño de software", en: "Software design" }
+tipo: definicion
+definicion:
+  es: "Decidir en qué piezas se divide un programa, qué hace cada una y cómo se conocen entre ellas. Va entre el análisis, que estudia el problema, y la implementación, que lo escribe en un lenguaje."
+  en: "Deciding which pieces a program is divided into, what each one does and how they know each other. It goes between analysis, which studies the problem, and implementation, which writes it in a language."
+ejemplo:
+  es: "Que la taquilla le pregunte a la sala si queda sitio, en lugar de mirar ella las butacas."
+  en: "Having the box office ask the room whether there is space left, instead of looking at the seats itself."
+alias: { es: ["Diseño"], en: ["Design"] }
+relacionados: [coste-del-cambio, modulo, { id: ingenieria-software/analisis-y-diseno, nombre: { es: "Análisis y diseño", en: "Analysis and design" } }]

@@ -1,0 +1,10 @@
+nombre: { es: "Dependencia circular", en: "Circular dependency" }
+tipo: definicion
+definicion:
+  es: "Cuando, siguiendo las dependencias, se vuelve al módulo de partida. Los módulos del círculo no se pueden entender, probar ni reutilizar por separado."
+  en: "When, following the dependencies, we come back to the starting module. The modules in the circle cannot be understood, tested or reused separately."
+ejemplo:
+  es: "La entrada depende del descuento, el descuento del socio y el socio de la entrada."
+  en: "The ticket depends on the discount, the discount on the member and the member on the ticket."
+alias: { es: ["Ciclo de dependencias"], en: ["Dependency cycle"] }
+relacionados: [acoplamiento, medir-dependencias]

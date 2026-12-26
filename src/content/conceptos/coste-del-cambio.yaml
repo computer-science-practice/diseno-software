@@ -1,0 +1,12 @@
+nombre: { es: "Coste del cambio", en: "Cost of change" }
+tipo: regla
+definicion:
+  es: "Lo que cuesta encontrar los sitios que hay que tocar, tocarlos todos y comprobar que no se rompe nada. Un diseño es mejor cuanto más baratos salen los cambios probables."
+  en: "What it costs to find the places that must be touched, touch them all and check that nothing breaks. A design is better the cheaper the likely changes are."
+ejemplo:
+  es: "Si el precio de la entrada está en la taquilla, en la web y en los informes, subirlo son tres cambios."
+  en: "If the ticket price is in the box office, in the web and in the reports, raising it is three changes."
+relacionados: [diseno-de-software, acoplamiento, cohesion]
+errores:
+  - es: "Preparar el programa para cualquier cambio imaginable: la flexibilidad que no se usa también cuesta."
+    en: "Preparing the program for any imaginable change: flexibility that is not used also has a cost."

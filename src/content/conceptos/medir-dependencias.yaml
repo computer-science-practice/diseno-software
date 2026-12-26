@@ -1,0 +1,10 @@
+nombre: { es: "Inestabilidad de un módulo", en: "Instability of a module" }
+tipo: definicion
+definicion:
+  es: "Dependencias salientes entre el total de entrantes y salientes. Cerca de 0, el módulo es estable (muchos dependen de él); cerca de 1, inestable (se cambia sin afectar a nadie). Las flechas conviene que vayan hacia lo estable."
+  en: "Outgoing dependencies divided by the total of incoming and outgoing. Near 0, the module is stable (many depend on it); near 1, unstable (it can be changed without affecting anybody). Arrows should go towards the stable."
+ejemplo:
+  es: "Con tres entrantes y una saliente, 1/4 = 0,25."
+  en: "With three incoming and one outgoing, 1/4 = 0,25."
+alias: { es: ["Dependencias entrantes", "dependencias salientes", "estabilidad"], en: ["Incoming dependencies", "outgoing dependencies", "stability"] }
+relacionados: [acoplamiento, dependencia-circular]

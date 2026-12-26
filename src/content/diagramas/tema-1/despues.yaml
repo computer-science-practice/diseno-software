@@ -1,0 +1,35 @@
+entidades:
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-precio: int|-price: int'
+    operaciones:
+    - '+vender(butaca: int): int|+sell(seat: int): int'
+  Sala:
+    nombre: Sala|Room
+    en:
+    - 1.0
+    - 0.0
+    atributos:
+    - '-ocupadas: boolean[]|-taken: boolean[]'
+    operaciones:
+    - '+ocupar(butaca: int): boolean|+occupy(seat: int): boolean'
+  Correo:
+    nombre: Correo|Email
+    en:
+    - 1.0
+    - 1.0
+    atributos:
+    - '-servidor: String|-server: String'
+    operaciones:
+    - '+enviarRecibo(correo: String): void|+sendReceipt(email: String): void'
+relaciones:
+- de: Taquilla
+  a: Sala
+  flecha: a
+- de: Taquilla
+  a: Correo
+  flecha: a

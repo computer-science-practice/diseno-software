@@ -1,0 +1,14 @@
+entidades:
+  GestorCine:
+    nombre: GestorCine|CinemaManager
+    en:
+    - 0.0
+    - 0.0
+    atributos:
+    - '-ocupadas: boolean[]|-taken: boolean[]'
+    - '-precio: int|-price: int'
+    - '-servidorCorreo: String|-emailServer: String'
+    operaciones:
+    - '+ocupar(butaca: int): boolean|+occupy(seat: int): boolean'
+    - '+vender(butaca: int): int|+sell(seat: int): int'
+    - '+enviarRecibo(correo: String): void|+sendReceipt(email: String): void'

@@ -1,0 +1,12 @@
+nombre: { es: "Ocultación de información", en: "Information hiding" }
+tipo: regla
+definicion:
+  es: "Encerrar en cada módulo una decisión que puede cambiar, de forma que los demás no dependan de ella."
+  en: "Locking inside each module a decision that may change, so that the others do not depend on it."
+ejemplo:
+  es: "Sala esconde cómo guarda las butacas; se puede cambiar el vector por un conjunto sin tocar la taquilla."
+  en: "Room hides how it keeps the seats; the array can be replaced by a set without touching the box office."
+relacionados: [modulo, { id: programacion-orientada-objetos/encapsulacion, nombre: { es: "Encapsulación", en: "Encapsulation" } }, acoplamiento]
+errores:
+  - es: "Creer que basta con poner los atributos privados y devolver después el vector con un get."
+    en: "Believing that it is enough to make the attributes private and then return the array with a get."

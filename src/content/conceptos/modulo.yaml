@@ -1,0 +1,9 @@
+nombre: { es: "Módulo", en: "Module" }
+tipo: definicion
+definicion:
+  es: "Una pieza del programa con un trabajo, una interfaz (lo que los demás pueden usar) y una implementación (cómo lo hace por dentro). Puede ser una clase, un paquete o una aplicación entera."
+  en: "A piece of the program with a job, an interface (what the others can use) and an implementation (how it does it inside). It may be a class, a package or a whole application."
+ejemplo:
+  es: "En la clase Sala, los métodos ocupar y libres son la interfaz; el vector de butacas, la implementación."
+  en: "In the Room class, the methods occupy and free are the interface; the array of seats, the implementation."
+relacionados: [ocultacion-de-informacion, acoplamiento, cohesion]

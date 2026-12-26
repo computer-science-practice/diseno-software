@@ -1,0 +1,26 @@
+entidades:
+  Entrada:
+    nombre: Entrada|Ticket
+    en:
+    - 0.0
+    - 0.0
+  Socio:
+    nombre: Socio|Member
+    en:
+    - 1.0
+    - 0.0
+  Descuento:
+    nombre: Descuento|Discount
+    en:
+    - 1.0
+    - 1.0
+relaciones:
+- de: Entrada
+  a: Descuento
+  tipo: dependencia
+- de: Descuento
+  a: Socio
+  tipo: dependencia
+- de: Socio
+  a: Entrada
+  tipo: dependencia

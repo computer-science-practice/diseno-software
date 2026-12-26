@@ -1,0 +1,13 @@
+nombre: { es: "Acoplamiento", en: "Coupling" }
+tipo: definicion
+definicion:
+  es: "Cuánto depende un módulo de otro: un cambio en uno puede obligar a cambiar el otro. Se busca poco acoplamiento."
+  en: "How much one module depends on another: a change in one may force a change in the other. We want low coupling."
+ejemplo:
+  es: "Taquilla depende de Sala porque llama a su método ocupar."
+  en: "BoxOffice depends on Room because it calls its method occupy."
+alias: { es: ["Acoplamiento bajo", "dependencia entre módulos"], en: ["Low coupling", "dependency between modules"] }
+relacionados: [tipos-de-acoplamiento, cohesion, medir-dependencias, { id: programacion-orientada-objetos/dependencia, nombre: { es: "Dependencia en UML", en: "Dependency in UML" } }]
+errores:
+  - es: "Buscar que no haya ninguno: unos módulos que no se conocen no pueden colaborar."
+    en: "Trying to have none: modules that do not know each other cannot work together."

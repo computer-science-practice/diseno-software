@@ -1,0 +1,10 @@
+nombre: { es: "Tipos de cohesión", en: "Types of cohesion" }
+tipo: definicion
+definicion:
+  es: "De peor a mejor: casual (juntas por nada), lógica (se parecen), temporal (se hacen a la vez), de comunicación (usan los mismos datos) y funcional (cumplen una sola tarea)."
+  en: "From worst to best: coincidental (together for no reason), logical (they are alike), temporal (done at the same time), communicational (they use the same data) and functional (they fulfil a single task)."
+ejemplo:
+  es: "Encender las luces, cargar las tarifas y poner la caja a cero al abrir el cine es cohesión temporal."
+  en: "Turning on the lights, loading the rates and setting the till to zero when the cinema opens is temporal cohesion."
+alias: { es: ["Cohesión casual", "cohesión lógica", "cohesión temporal", "cohesión funcional"], en: ["Coincidental cohesion", "logical cohesion", "temporal cohesion", "functional cohesion"] }
+relacionados: [cohesion]

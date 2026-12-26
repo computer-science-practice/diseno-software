@@ -1,0 +1,39 @@
+entidades:
+  Web:
+    nombre: Web|Web
+    en:
+    - 0.0
+    - 0.0
+  Taquilla:
+    nombre: Taquilla|BoxOffice
+    en:
+    - 1.0
+    - 0.0
+  Informe:
+    nombre: Informe|Report
+    en:
+    - 2.0
+    - 0.0
+  Tarifas:
+    nombre: Tarifas|Rates
+    en:
+    - 1.0
+    - 1.0
+  Dinero:
+    nombre: Dinero|Money
+    en:
+    - 1.0
+    - 2.0
+relaciones:
+- de: Web
+  a: Tarifas
+  tipo: dependencia
+- de: Taquilla
+  a: Tarifas
+  tipo: dependencia
+- de: Informe
+  a: Tarifas
+  tipo: dependencia
+- de: Tarifas
+  a: Dinero
+  tipo: dependencia

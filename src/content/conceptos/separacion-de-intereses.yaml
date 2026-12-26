@@ -1,0 +1,10 @@
+nombre: { es: "Separación de intereses", en: "Separation of concerns" }
+tipo: regla
+definicion:
+  es: "Repartir el programa de forma que cada tema (las reglas, la pantalla, guardar los datos) se trate en un solo sitio."
+  en: "Splitting the program so that each matter (the rules, the screen, saving the data) is dealt with in a single place."
+ejemplo:
+  es: "Cambiar los colores de la web no tiene que abrir ningún archivo que calcule precios."
+  en: "Changing the colours of the web must not open any file that computes prices."
+alias: { es: ["Separación de asuntos", "separación de responsabilidades"], en: ["Separating concerns"] }
+relacionados: [cohesion, modulo]

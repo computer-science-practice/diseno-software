@@ -1,0 +1,65 @@
+---
+title: Diseño de Software
+description: Material de refuerzo para aprender a diseñar software (acoplamiento y cohesión, SOLID, GRASP, patrones de análisis y de diseño, y arquitectura) para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Casi todos los programas funcionan el primer día. La diferencia se nota después, cuando hay que cambiarlos: en uno bien diseñado, añadir
+una tarifa es escribir una clase; en uno mal diseñado, es tocar diez sitios y rezar. Diseñar es decidir cómo se reparte un programa en
+piezas y cómo se conocen entre ellas, para que los cambios que vendrán salgan baratos.
+
+La asignatura tiene cuatro partes: los **principios** que distinguen un buen diseño de uno malo, a quién dar cada
+**responsabilidad**, los **patrones de diseño** más usados, que son soluciones con nombre a problemas que se repiten, y la
+**arquitectura**, que organiza el programa entero.
+
+Todo se ve con diagramas UML y con código en **Java** que se compila y se ejecuta de verdad. Un mismo ejemplo recorre la asignatura: el
+programa de Cines Bambalina, una cadena de cines inventada.
+
+Se da por sabido lo que se explica en [Diseño y Programación Orientada a
+Objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/): clases, interfaces, herencia y polimorfismo en Java, y
+los diagramas de clases. Para el tema 6 viene bien el modelo del dominio de [Ingeniería del
+Software](https://computer-science-practice.github.io/ingenieria-software/).
+
+Según la universidad, esta materia tiene otros nombres, como "Patrones de Diseño" o "Diseño y Arquitectura de Software". El contenido
+también puede variar: compáralo con la guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con diagramas y código, y lo que escribe cada programa.
+- **Conceptos**: una ficha por principio, patrón o idea. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### Principios
+
+1. [Qué es diseñar bien: acoplamiento y cohesión](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
+2. Diagramas de diseño: clases y secuencia
+3. Principios SOLID
+4. Otros principios y señales de mal diseño
+5. Qué es un patrón y cómo se elige
+
+### Análisis y responsabilidades
+
+6. Patrones de análisis
+7. Quién hace qué: GRASP
+
+### Patrones de diseño
+
+8. Crear objetos: factorías e instancia única
+9. Conectar piezas: adaptador, fachada y representante
+10. Componer objetos: objeto compuesto y decorador
+11. Cambiar el comportamiento: estrategia, método plantilla y estado
+12. Comunicar objetos: observador, iterador, orden y objeto nulo
+
+### Arquitectura
+
+13. Arquitectura en capas
+14. Modelo, vista y controlador
+15. Inyección de dependencias
+16. Guardar los objetos: repositorios y persistencia
+17. Un caso completo
+

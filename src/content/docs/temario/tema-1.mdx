@@ -1,0 +1,320 @@
+---
+title: 'Tema 1. Qué es diseñar bien: acoplamiento y cohesión'
+description: 'Qué es diseñar software y por qué importa: el coste de cambiar, módulos que esconden sus decisiones, acoplamiento y cohesión, con sus tipos, dependencias circulares y cómo medir de qué depende cada pieza.'
+sidebar:
+  label: '1. Qué es diseñar bien: acoplamiento y cohesión'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Cines Bambalina es una cadena de cines inventada que va a recorrer toda la asignatura. Vende entradas en
+taquilla y por la web, tiene tarifas, socios, un bar en cada cine y muchas ganas de cambiarlo todo cada
+pocos meses. Su programa funciona. El problema es que cada cambio cuesta más que el anterior, y este tema
+explica por qué.
+
+## Qué es diseñar
+
+<Explica concepto="diseno-de-software">
+
+**Diseñar** un programa es decidir en qué piezas se divide, qué hace cada una y cómo se conocen entre
+ellas. Está entre dos trabajos vecinos:
+
+- El **análisis** estudia el problema: qué necesita el cine, qué es una sesión, qué es una tarifa. No
+  habla de clases de Java.
+- El **diseño** decide la solución: qué clases habrá, qué métodos tendrán y quién llamará a quién.
+- La **implementación** escribe esa solución en un lenguaje concreto.
+
+El diseño no se ve al usar el programa. Dos programas que hacen exactamente lo mismo pueden estar
+diseñados de maneras muy distintas, y quien compra una entrada no nota ninguna diferencia. Quien la nota
+es quien tiene que cambiarlo.
+
+</Explica>
+
+## El coste de cambiar
+
+<Explica concepto="coste-del-cambio">
+
+Un programa que se usa cambia siempre: sale una tarifa nueva, cambia el IVA, el cine se une a otra
+cadena. Por eso un diseño se juzga con una pregunta: **¿cuánto cuesta hacer el próximo cambio?** El coste
+tiene tres partes:
+
+1. **Encontrar** los sitios que hay que tocar.
+2. **Tocarlos** todos, sin olvidar ninguno.
+3. **Comprobar** que no se ha roto nada de lo demás.
+
+En un buen diseño, un cambio pequeño en lo que se pide es un cambio pequeño en el código, en un solo
+sitio. En uno malo, subir el precio de la entrada obliga a revisar la taquilla, la web y los informes, y
+el día del estreno la web sigue cobrando el precio viejo.
+
+No todos los cambios pueden salir baratos: hacer flexible una parte tiene un coste (más clases, más código que
+leer). Se diseña para los cambios probables, no para todos los imaginables.
+
+</Explica>
+
+## Módulos
+
+<Explica concepto="modulo">
+
+Un **módulo** es una pieza del programa con un nombre, un trabajo y dos caras:
+
+- La **interfaz**: lo que los demás pueden usar.
+- La **implementación**: cómo lo hace por dentro.
+
+En Java, el módulo más pequeño es una clase: sus métodos públicos son la interfaz, y sus atributos y el
+cuerpo de los métodos, la implementación. Un paquete también es un módulo, y una aplicación entera puede
+serlo para otra. Lo que se dice en este tema vale para todos los tamaños.
+
+</Explica>
+
+Esta clase sabe qué butacas de una sala están ocupadas:
+
+```java
+class Sala {
+    private boolean[] ocupadas;
+
+    Sala(int aforo) {
+        ocupadas = new boolean[aforo];
+    }
+
+    boolean ocupar(int butaca) {
+        if (ocupadas[butaca]) {
+            return false;
+        }
+        ocupadas[butaca] = true;
+        return true;
+    }
+
+    int libres() {
+        int libres = 0;
+        for (boolean estaOcupada : ocupadas) {
+            if (!estaOcupada) {
+                libres++;
+            }
+        }
+        return libres;
+    }
+}
+
+Sala sala = new Sala(5);
+System.out.println(sala.ocupar(2));
+System.out.println(sala.ocupar(2));
+System.out.println(sala.libres());
+```
+
+```text
+true
+false
+4
+```
+
+<Explica concepto="ocultacion-de-informacion">
+
+**Ocultar información** es encerrar en cada módulo una decisión que puede cambiar, de forma que los demás
+no la conozcan. La decisión de `Sala` es guardar las butacas en un vector de `boolean`. Si mañana conviene
+guardar solo el conjunto de las ocupadas, se reescribe `Sala` por dentro y el resto del programa ni se
+entera, porque `ocupar` y `libres` siguen ahí.
+
+Es más que poner `private`. Una clase con todos los atributos privados y un `getOcupadas()` que devuelve
+el vector tal cual ha contado su secreto: quien lo use dependerá de que sea un vector. La pregunta útil
+al diseñar un módulo es "¿qué decisión esconde?". Si no esconde ninguna, quizá sobra.
+
+</Explica>
+
+## Acoplamiento
+
+<Explica concepto="acoplamiento">
+
+El **acoplamiento** mide cuánto depende un módulo de otro. Si `Taquilla` depende de `Sala`, un cambio en
+`Sala` puede obligar a cambiar `Taquilla`. En un diagrama, son las flechas; en Java, `Taquilla` depende
+de `Sala` si la nombra: un atributo, un parámetro, un `new`, una llamada a un método, una herencia.
+
+Se busca **poco acoplamiento**, no ninguno. Unos módulos que no se conocen de nada no pueden colaborar.
+Lo que importa es:
+
+- **De cuántos** módulos se depende: cuantos menos, mejor.
+- **De cuánto** de cada uno: mejor de dos métodos que de cómo está hecho por dentro.
+- **De quiénes**: depender de algo estable (`String`, `List`) no preocupa; depender de lo que cambia cada
+  mes, sí.
+
+</Explica>
+
+Aquí la taquilla solo conoce de la sala un método, `ocupar`:
+
+```java
+class Taquilla {
+    private Sala sala;
+    private int precio;
+
+    Taquilla(Sala sala, int precio) {
+        this.sala = sala;
+        this.precio = precio;
+    }
+
+    int vender(int... butacas) {
+        int total = 0;
+        for (int butaca : butacas) {
+            if (sala.ocupar(butaca)) {
+                total += precio;
+            }
+        }
+        return total;
+    }
+}
+
+Taquilla taquilla = new Taquilla(new Sala(5), 8);
+System.out.println(taquilla.vender(0, 1, 1));
+```
+
+```text
+16
+```
+
+### Hay dependencias peores que otras
+
+<Explica concepto="tipos-de-acoplamiento">
+
+De peor a mejor, dos módulos pueden estar acoplados por:
+
+| Tipo | Qué pasa | Ejemplo |
+|---|---|---|
+| **Contenido** | Uno usa o cambia los datos internos del otro. | `sala.ocupadas[3] = true` desde `Taquilla`. |
+| **Común** | Los dos comparten una variable global. | `Config.precio`, que lee y cambia cualquiera. |
+| **Control** | Uno le dice al otro cómo trabajar, con una marca. | `imprimir(entrada, true)`, donde `true` es "para la web". |
+| **Estampado** | Le pasa un objeto entero, y el otro usa solo una parte. | `calcularIva(pedido)`, que solo mira el importe. |
+| **Datos** | Le pasa justo los datos que necesita. | `calcularIva(importe)`. |
+
+El de contenido se evita siempre: es saltarse la interfaz. El común es traicionero porque no se ve en
+ninguna cabecera, y un cambio de `Config.precio` en un sitio aparece como un error en otro. El de control
+suele pedir dos métodos en lugar de uno con una marca. El estampado es muchas veces razonable: pasar un
+`Pedido` se lee mejor que pasar seis números.
+
+</Explica>
+
+El acoplamiento de contenido, en código, se reconoce enseguida. Con el atributo `private`, Java no lo permite:
+
+```java
+Sala sala = new Sala(5);
+sala.ocupadas[3] = true;
+```
+
+## Cohesión
+
+<Explica concepto="cohesion">
+
+La **cohesión** mide cuánto va junto lo que hay dentro de un módulo. Una clase con **mucha cohesión** hace
+un solo trabajo, y casi todos sus métodos usan casi todos sus atributos. `Sala` solo sabe de butacas.
+
+Tres pistas de que falta cohesión:
+
+- Cuesta describir la clase sin decir "y": "vende entradas **y** manda correos **y** calcula nóminas".
+- Su nombre no dice nada: `Gestor`, `Utilidades`, `Varios`.
+- Sus atributos forman grupos que no se mezclan: unos métodos usan unos y otros métodos, otros.
+
+Se busca **mucha cohesión**, porque entonces cada cambio tiene un sitio evidente y las razones para tocar una
+clase son pocas.
+
+</Explica>
+
+<Explica concepto="tipos-de-cohesion">
+
+De peor a mejor, las cosas de un módulo están juntas por:
+
+| Tipo | Por qué están juntas | Ejemplo |
+|---|---|---|
+| **Casual** | Por nada. | `Varios`: redondear un precio, abrir la puerta, saludar. |
+| **Lógica** | Se parecen, aunque no colaboran. | `Impresora` que imprime entradas, nóminas o carteles según un código. |
+| **Temporal** | Se hacen en el mismo momento. | `AbrirCine`: encender luces, cargar tarifas, poner la caja a cero. |
+| **De comunicación** | Usan los mismos datos. | `InformeVentas`: total, media y máximo de las mismas ventas. |
+| **Funcional** | Cumplen entre todas una sola tarea. | `Sala`: qué butacas hay libres. |
+
+La temporal no siempre es mala: algo tiene que arrancar el programa. Lo que conviene es que ese módulo
+solo llame a otros, y que cada paso viva en su sitio.
+
+</Explica>
+
+### Las dos tiran juntas
+
+Repartir bien una clase poco cohesionada suele mejorar las dos medidas a la vez. Esta mezcla tres trabajos:
+
+<Diagrama nombre="tema-1/antes" />
+
+Quien solo quiera saber si queda sitio depende también del servidor de correo. Repartida, cada clase tiene un
+trabajo, y solo `Taquilla` conoce a las otras dos:
+
+<Diagrama nombre="tema-1/despues" />
+
+Llevar una de las dos al extremo estropea la otra. Un programa en una sola clase no tiene acoplamiento,
+porque no hay con quién, pero tampoco cohesión. Con una clase por método, cada una es cohesionada y
+entre todas forman una telaraña. Se busca el equilibrio.
+
+<Explica concepto="separacion-de-intereses">
+
+**Separar los intereses** (*separation of concerns*) es repartir el programa de forma que cada tema se
+trate en un sitio: las reglas de venta, en uno; la pantalla, en otro; guardar en disco, en otro. Es la misma idea
+de la cohesión, aplicada al programa entero, y se reconoce con una prueba: si el cine cambia los colores
+de la web, ¿se abre algún archivo que también calcule precios? Si es que sí, dos intereses están mezclados.
+
+Los últimos temas, los de arquitectura, son formas conocidas de hacer este reparto.
+
+</Explica>
+
+## Contar dependencias
+
+<Explica concepto="medir-dependencias">
+
+Las flechas de un diagrama se pueden contar. Para un módulo:
+
+- Las **entrantes** son los módulos que dependen de él. Si son muchos, cambiarlo es caro: afecta a todos.
+- Las **salientes** son los módulos de los que depende. Si son muchos, es frágil: cualquiera de ellos lo puede
+  obligar a cambiar.
+
+La **inestabilidad** junta las dos: salientes entre el total, un número de 0 a 1.
+
+- Cerca de **0**, el módulo es **estable**: muchos dependen de él y él, de casi nadie. Cuesta cambiarlo.
+- Cerca de **1**, es **inestable**: nadie depende de él, así que se cambia sin miedo.
+
+Ninguno de los dos es malo. Lo que conviene es que las flechas vayan **hacia lo estable**: lo que cambia a
+menudo puede depender de lo que casi no cambia, y no al revés.
+
+</Explica>
+
+<Diagrama nombre="tema-1/dependencias" />
+
+`Tarifas` tiene tres entrantes y una saliente: su inestabilidad es 1/4 = 0,25. `Web` tiene cero entrantes
+y una saliente: 1/1 = 1. `Dinero` tiene una entrante y ninguna saliente: 0. Las flechas van de 1 a 0,25 y de
+0,25 a 0, siempre hacia lo más estable.
+
+## Dependencias en círculo
+
+<Explica concepto="dependencia-circular">
+
+Hay una **dependencia circular** cuando, siguiendo las flechas, se vuelve al punto de partida: A depende de B
+y B depende de A, directamente o dando un rodeo. Entonces los módulos del círculo son, en la práctica, **uno
+solo**: no se puede entender, probar ni reutilizar uno sin llevarse los demás.
+
+Se rompe quitando una de las flechas:
+
+- **Mover** a otro módulo lo que comparten, y que los dos dependan de él.
+- **Pasar el dato** en lugar del objeto: si `Socio` solo necesitaba la fecha de la entrada, que reciba la fecha.
+- **Poner una interfaz** en medio, que se verá en el tema 3.
+
+</Explica>
+
+<Diagrama nombre="tema-1/circulo" />
+
+Una entrada pide su descuento, el descuento depende del socio y el socio guarda sus entradas. Si `Descuento`
+recibiera el número de visitas en lugar del socio, desaparecería una flecha y, con ella, el círculo.
+
+## Qué se consigue
+
+Con módulos cohesionados y poco acoplados:
+
+- Los cambios se quedan en un sitio.
+- Cada pieza se entiende sin leer el resto.
+- Cada pieza se prueba sola, con las [[programacion-orientada-objetos/prueba-unitaria|pruebas unitarias]] de siempre.
+- Varias personas trabajan a la vez sin pisarse.
+- Una pieza sirve para otro programa.
+
+El resto de la asignatura son maneras concretas de conseguirlo.

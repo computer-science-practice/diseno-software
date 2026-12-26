@@ -1,0 +1,65 @@
+---
+title: Software Design
+description: Study material for learning to design software (coupling and cohesion, SOLID, GRASP, analysis and design patterns, and architecture) for Computer Science degree students.
+tableOfContents: false
+---
+
+Almost every program works on the first day. The difference shows later, when it has to be changed: in a well-designed one, adding a rate
+means writing a class; in a badly designed one, it means touching ten places and hoping for the best. Designing is deciding how a program
+is split into pieces and how they know each other, so that the changes to come are cheap.
+
+The subject has four parts: the **principles** that tell a good design from a bad one, who gets each **responsibility**, the most
+widely used **design patterns**, which are named solutions to problems that come up again and again, and the **architecture**, which
+organises the whole program.
+
+Everything is shown with UML diagrams and with **Java** code that is really compiled and run. A single example runs through the subject:
+the program of Bambalina Cinemas, an invented cinema chain.
+
+What is explained in [Object-Oriented Design and
+Programming](https://computer-science-practice.github.io/programacion-orientada-objetos/en/) is taken as known: classes, interfaces,
+inheritance and polymorphism in Java, and class diagrams. For topic 6, the domain model from [Software
+Engineering](https://computer-science-practice.github.io/ingenieria-software/en/) is handy.
+
+Depending on the university, this subject has other names, such as "Patrones de Diseño" or "Diseño y Arquitectura de Software" in
+Spanish. The content may also vary: compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with diagrams and code, and what each program prints.
+- **Concepts**: one card per principle, pattern or idea. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### Principles
+
+1. [What good design is: coupling and cohesion](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
+2. Design diagrams: class and sequence
+3. SOLID principles
+4. Other principles and signs of bad design
+5. What a pattern is and how to choose one
+
+### Analysis and responsibilities
+
+6. Analysis patterns
+7. Who does what: GRASP
+
+### Design patterns
+
+8. Creating objects: factories and singleton
+9. Connecting pieces: adapter, facade and proxy
+10. Composing objects: composite and decorator
+11. Changing behaviour: strategy, template method and state
+12. Communicating objects: observer, iterator, command and null object
+
+### Architecture
+
+13. Layered architecture
+14. Model, view and controller
+15. Dependency injection
+16. Saving objects: repositories and persistence
+17. A complete case
+
